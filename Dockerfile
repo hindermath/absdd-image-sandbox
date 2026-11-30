@@ -1,5 +1,5 @@
 # Ubuntu 26.04; both MCR indexes contain native linux/amd64 and linux/arm64.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-resolute@sha256:b5e72aa3bc183d98a0fc5739c583201a4b97bdbaadcb9dcd1b69d428a8bd172b AS dotnet-compat-runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-resolute@sha256:77de3c370aa226044ddc1ba35ae0980dc65b98767b47a03e940e50f6ee9cec28 AS dotnet-compat-runtime
 FROM mcr.microsoft.com/dotnet/sdk:11.0.100-resolute@sha256:65f3c7c6a25a239ab3e6719f2896147e7b68242ff2d8818dd70498bde6ef8bea AS dotnet-base
 FROM dotnet-base AS sandbox
 # Preserve .NET 10 runtime compatibility without copying another SDK or host.
