@@ -13,7 +13,7 @@ ARG MAVEN_VERSION=3.10.2
 # toolchain-pin: argName=PYTHON_VERSION
 ARG PYTHON_VERSION=3.15.2
 # toolchain-pin: argName=PYTHON_BUILD_DATE
-ARG PYTHON_BUILD_DATE=20261026
+ARG PYTHON_BUILD_DATE=20261124
 # toolchain-pin: argName=POWERSHELL_VERSION
 ARG POWERSHELL_VERSION=7.6.9
 # toolchain-pin: argName=GO_VERSION
@@ -153,8 +153,8 @@ RUN if [ "${ADE_MSL_PROFILE}" = python ] || [ "${ADE_MSL_PROFILE}" = all ]; then
     rm -rf /var/lib/apt/lists/*; \
     arch="$(dpkg --print-architecture)"; \
     case "${arch}" in \
-        amd64) python_target="x86_64"; python_sha256="7b03163a980c607ba8194709d4a4086735a7a9c488cc475b098157306927b36b" ;; \
-        arm64) python_target="aarch64"; python_sha256="0f23351c03b39beb880de668976074fcc3c082d9c3b03d0b43185632b2b270a0" ;; \
+        amd64) python_target="x86_64"; python_sha256="d94bcba1ca1c63f591fa63109c3eeaacc76ee6796844ac7bdf2ae10715646f05" ;; \
+        arm64) python_target="aarch64"; python_sha256="dac9832fe240524c092015b99ed76fcef1a32a096d744fcb39eafa980d1a0ffa" ;; \
         *) echo "Unsupported Python architecture: ${arch}" >&2; exit 1 ;; \
     esac; \
     archive="cpython-${PYTHON_VERSION}+${PYTHON_BUILD_DATE}-${python_target}-unknown-linux-gnu-install_only_stripped.tar.gz"; \
