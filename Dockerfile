@@ -1,6 +1,6 @@
 # Ubuntu 26.04; both MCR indexes contain native linux/amd64 and linux/arm64.
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-resolute@sha256:77de3c370aa226044ddc1ba35ae0980dc65b98767b47a03e940e50f6ee9cec28 AS dotnet-compat-runtime
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100-resolute@sha256:65f3c7c6a25a239ab3e6719f2896147e7b68242ff2d8818dd70498bde6ef8bea AS dotnet-base
+FROM mcr.microsoft.com/dotnet/sdk:11.0.100-resolute@sha256:2794448a07118a6eaf00f29ab5d2bf44928517ce5ff86505a63a69230374f599 AS dotnet-base
 FROM dotnet-base AS sandbox
 # Preserve .NET 10 runtime compatibility without copying another SDK or host.
 # This must precede installation of the pinned PowerShell tool.
