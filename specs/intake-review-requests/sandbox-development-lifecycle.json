@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "reviewId": "796186b3-1508-4e81-8dd4-8cf8ac968bfa",
+  "reviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
   "mode": "Series",
   "policy": "learner-a11y-bilingual-series",
   "targets": [
@@ -12,22 +12,22 @@
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-      "normalizedSha256": "204d88a3977213f8764c3beaced0b2c089baed95d63bb55d696c462717c1e9fa"
+      "normalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145"
     },
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-      "normalizedSha256": "d6af174d6d1b201e5bae8571d8e698a65bccf2ad8b9e5549ecd86d82af9f2288"
+      "normalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b"
     },
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-      "normalizedSha256": "821a011ad4c48a287bca11096599416b42914a909bfcfe8fb503d7b6a155e871"
+      "normalizedSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f"
     },
     {
       "role": "OrderedMember",
       "path": "intakes/learner-fork-self-build-sandbox.md",
-      "normalizedSha256": "97e46b84644fd70b4dab747af0d820187821c4e288f68add3e70677ceb7f14e7"
+      "normalizedSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c"
     }
   ],
   "series": {
@@ -166,31 +166,36 @@
     ".github/workflows/toolchain-pins.yml",
     "docs/maintenance/toolchain-version-audit-2026-11-06.md",
     "docs/maintenance/feature-update-2026-11-06-acceptance.md",
-    ".specify/presets/intake-authoring-governance/tests/test-intake-authoring-lifecycle.ps1"
+    ".specify/presets/intake-authoring-governance/tests/test-intake-authoring-lifecycle.ps1",
+    "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/proposal.json",
+    "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/operation.json",
+    "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/proposal.json",
+    "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/operation.json",
+    ".specify/presets/secure-development-assurance-governance/preset.yml"
   ],
-  "authorityEvidence": "User annotation on 2026-11-08 explicitly authorizes executing bounded IR901–IR903 repair and then a complete five-member re-review. Preserve intake identities, scope, 85/80 thresholds, lifecycle, dependencies and human gates. No sandbox feature implementation, runtime action, commit, push or remote write.",
-  "operationId": "9df9c6a1-ceb8-4447-9277-d47640c99849",
-  "reviewScope": "Complete five-member semantic re-review after explicitly authorized IR901–IR903 repair; assess all requirements, current source deltas, distinct predecessor/archive custody, invariants and authority; no implementation.",
+  "authorityEvidence": "Explicit owner request on 2026-12-06: resolve IR1001 and IR1002, clarify FU-003 for .NET 11 SDK and .NET 10 runtime, and repeat independent full-series review. Local documentation only. No build, runtime tests or baseline approval. Home Baseline position 8 stays Blocked.",
+  "operationId": "fdc50ae2-880f-4f01-a620-52f9cbdccb19",
+  "reviewScope": "Independent full review of all five targets after IR1001/IR1002 and FU-003/FA-001 remediations, including provenance, series, and authority.",
   "seriesManifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "5dd6b930a55bea2d3e8dcdc3f9c0a0ba9b61664897aa1fd18dfa2e11383c298c"
+    "normalizedSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c"
   },
   "seriesReceipt": {
-    "normalizedSha256": "9515626e2a6a4be5e016a672ed414dafa1550030a141797fa56c606ee22bfd06",
+    "normalizedSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d",
     "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptId": "49946885-cc4f-40ca-a2ab-e898d5703485"
+    "receiptId": "a95ee3cc-ee46-491c-8a5a-17630ee829d4"
   },
-  "supersedesReviewId": "04d3e335-7b7a-494d-bc78-9587e1659572",
+  "supersedesReviewId": "79db3590-5ee2-45a4-b24e-3c66c5b861ab",
   "admissionEvidence": {
     "requestedNotExecuted": false,
     "priorSeriesReviewPath": "specs/intake-review-archive/5c452360-9bf7-44d9-84e0-10cae34e72ea/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json",
     "priorSingleReviewPath": "specs/intake-review-archive/0b5f49ef-5dcc-449c-a438-cdc8115ec0be/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json"
   },
-  "preparedState": "PreparedForCompleteReview",
+  "preparedState": "PreparedForIndependentReview",
   "supersededReview": {
-    "reviewId": "04d3e335-7b7a-494d-bc78-9587e1659572",
-    "archiveResultPath": "specs/intake-review-archive/04d3e335-7b7a-494d-bc78-9587e1659572/9df9c6a1-ceb8-4447-9277-d47640c99849/result.json",
-    "reason": "Authorized repair; prior NeedsRemediation preserved exactly.",
-    "archiveResultRawSha256": "f7bf89c216a24279d4e6ede82037e2ac4ae180ace11c0515155b13097ae5577e"
+    "reviewId": "79db3590-5ee2-45a4-b24e-3c66c5b861ab",
+    "archiveResultPath": "specs/intake-review-archive/79db3590-5ee2-45a4-b24e-3c66c5b861ab/fdc50ae2-880f-4f01-a620-52f9cbdccb19/result.json",
+    "archiveResultRawSha256": "a4a13f37b8faf4f1983dfad090dc544fccad0041967a706d2610999786074e38",
+    "reason": "Superseded by full review after authorized IR1001–IR1003 remediation."
   }
 }

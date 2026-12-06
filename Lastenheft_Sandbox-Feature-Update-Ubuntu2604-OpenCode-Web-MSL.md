@@ -153,9 +153,15 @@ Tag, Digest und tatsächliche SDK-/PowerShell-Version müssen zusammenpassen.
 Pakete und Swift-Artefakte für beide Architekturen mit Integritätsprüfung
 verwenden. Noble-spezifische Sperren und Meldungen müssen ersetzt werden.
 
-**FU-003 – Versionsbestand:** Java 25, gepinntes CPython 3.15,
-Ubuntu-System-Python und das vorhandene .NET-Kompatibilitäts-SDK MÜSSEN
-erhalten bleiben, jeweils in den dafür vorgesehenen Profilen.
+**FU-003 – Versionsbestand:** Java 25, gepinntes CPython 3.15 und
+Ubuntu-System-Python MÜSSEN in den vorgesehenen Profilen erhalten bleiben.
+Alle Profile MÜSSEN das über Tag und Digest gepinnte .NET-11-SDK als
+einziges SDK verwenden. Für .NET-10-Anwendungen MÜSSEN die gepinnten
+gemeinsam genutzten Laufzeiten `Microsoft.NETCore.App` und
+`Microsoft.AspNetCore.App` jeweils in den Hauptversionen 10 und 11
+bereitstehen. Der Kompatibilitätsumfang umfasst die .NET-10-Laufzeiten.
+Ein .NET-10-SDK, ein zusätzlicher .NET-Host und SDK-spezifische Workflows
+für .NET 10 sind außerhalb dieses Umfangs.
 Quell-Java-21 oder Quell-OpenCode-2.1.3 dürfen keinen Downgrade auslösen.
 
 **FU-004 – .NET-Ausgabe:** `bin`, `obj` und AppHost-Ausgaben MÜSSEN bei
@@ -280,7 +286,7 @@ Automatische Markdown-/HTTP-Prüfungen sind keine A11Y-Abnahme.
 
 | ID | Messbares Kriterium |
 |---|---|
-| FA-001 | Frischer Basis-Build, OS-/SDK-/PowerShell-Prüfung, verifizierte Downloads, Pins und Guards bestehen; Versionsbestand FU-003 bleibt im jeweiligen Profil erhalten. |
+| FA-001 | Frischer Basis-Build, OS-/PowerShell-Prüfung, verifizierte Downloads, Pins und Guards bestehen. Für FU-003 weist `dotnet --list-sdks` ausschließlich das gepinnte .NET-11-SDK aus. `dotnet --list-runtimes` weist je genau eine Laufzeit in Hauptversion 10 und 11 für `Microsoft.NETCore.App` und `Microsoft.AspNetCore.App` aus. Die .NET-10-Versionen stimmen mit dem gepinnten Laufzeitimage überein. Java und Python werden je nach Profil geprüft. Befehle, Exitcodes und Image-Identität werden im späteren Nachweis gebunden. |
 | FA-002 | Zwei verschiedene Mountwurzeln sowie Verzeichnis-/Unterstrich-Kollisionsfälle bauen ohne Ausgaben auf Bind-Mounts; Projekt-Props und AppHost werden geprüft. |
 | FA-003 | Alle sieben Profile bauen und laufen nativ auf AMD64 und ARM64. Positive/negative Werkzeugprüfungen und kleine ausführbare Sprachprojekte bestehen je Profil. |
 | FA-004 | CLI-/Umgebungs-/Standardauswahl ist dokumentiert und in beiden Wrappern gleich; ungültiges Profil und Image-/Profilabweichung, auch mit SkipBuild, scheitern. |
@@ -398,7 +404,7 @@ DE: Maßgeblich ist der [begrenzte Quellenabgleich](docs/maintenance/intake-ir90
 Vorhandene Resolute-/Web-/Profilfunktionen sind zuerst zu bewerten, nicht
 erneut einzuführen. Frühere Ausgangslagen und Statusangaben sind datierter
 Authoring-Kontext. Assurance 0.1.8 bezeichnet den historischen Werkzeugstand;
-aktuell installiert ist 0.1.9 mit denselben Kontrollprüfzielen und strengeren
+am 8. November 2026 war 0.1.9 mit denselben Kontrollprüfzielen und strengeren
 Risikometadaten. GSDB 3.4.4, Anforderungen, Grenzwerte, Plattformnachweise,
 Unabhängigkeit und menschliche Entscheidungen bleiben verbindlich.
 Dieser Abgleich übernimmt keine vollständige technische Abnahme, verändert
@@ -407,11 +413,17 @@ keinen Lifecycle und erteilt keine Implementierungs- oder Lieferfreigabe.
 EN: The [bounded source alignment](docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md) governs current context.
 Assess existing Resolute/Web/profile functionality before later work;
 earlier current-state/status statements are dated authoring context.
-Assurance 0.1.8 denotes the historical tool baseline; installed 0.1.9 keeps
+Assurance 0.1.8 denotes the historical tool baseline; on 8 November 2026, 0.1.9 retained
 control-check goals with stricter risk metadata. Preserve GSDB 3.4.4,
 requirements, thresholds, platform evidence, independence and human decisions.
 This alignment grants no complete technical acceptance, lifecycle change,
 implementation or delivery authority.
+
+## Prüfwerkzeug / Verification Tool — 2026-12-06
+
+DE: Für einen später beauftragten Nachweis gilt das im [Preset-Manifest](.specify/presets/secure-development-assurance-governance/preset.yml) gebundene Secure-Development-Assurance-Preset. Im hier geprüften Quellstand ist das Version 0.1.10. Die Stände 0.1.8 und 0.1.9 bleiben Teil der historischen Nachweiskette. Bei Versionswechsel die Nachweisbindung erneut prüfen. Kontroll-IDs, Schwellenwerte und menschliche Entscheidungen gelten weiter.
+
+EN: A separately authorized verification uses the Secure Development Assurance preset pinned in the [preset manifest](.specify/presets/secure-development-assurance-governance/preset.yml). The reviewed source pins version 0.1.10. Versions 0.1.8 and 0.1.9 remain part of the historical evidence. Recheck evidence bindings after a version change. Control IDs, thresholds and human decisions still apply.
 
 <!-- intake-authoring:prompts -->
 ## Vorbereitete spätere Spec-Kit-Prompts / Prepared Future Spec Kit Prompts
@@ -429,8 +441,8 @@ Enabled means copy-ready syntax rather than permission.
 ### Specify
 
 ```text
-$speckit-specify Erstelle nur nach gesondertem Auftrag eine Spezifikation aus Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md. Bewahre FU-001 bis FU-023, FA-001 bis FA-012 und die Quellen #101/#102/#104 als einen gemeinsamen Feature-Update-Block. Beachte Hardening-Erhalt, DE/EN-Leserpfade, A11Y, Plattform- und Daten-/Audit-Grenzen. Die Serienposition ist genehmigt; das neue Serienreview ist noch ausstehend. Keine Implementierung, kein Build, Containerstart, Commit, Push, Pull Request, Merge oder sonstige Remote-Schreiboperation.
-Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, aktuelle Pin-Governance und Assurance-0.1.9-Prüfwerkzeuge berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
+$speckit-specify Erstelle nur nach gesondertem Auftrag eine Spezifikation aus Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md. Bewahre FU-001 bis FU-023, FA-001 bis FA-012 und die Quellen #101/#102/#104 als einen gemeinsamen Feature-Update-Block. Beachte Hardening-Erhalt, DE/EN-Leserpfade, A11Y, Plattform- und Daten-/Audit-Grenzen. Die Serienposition ist genehmigt. Prüfe vor einem späteren Start das aktuelle Serienreview. Keine Implementierung, kein Build, Containerstart, Commit, Push, Pull Request, Merge oder sonstige Remote-Schreiboperation.
+Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.10) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
 ```
 
 <!-- spec-kit-command-id: speckit.autonomous -->
@@ -438,7 +450,7 @@ Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhan
 
 ```text
 $speckit-autonomous Starte einen Lauf für Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md ausschließlich nach gesonderter ausdrücklicher Startfreigabe, aktuellem Intake-Review, geklärter Serienaufnahme und Abschluss der genehmigten Vorgänger. Delivery Authority LocalImplementation ist die maximale lokale Obergrenze; dieser vorbereitete Prompt erteilt selbst keine Startautorität. Bewahre sämtliche FU-/FA-Verträge und bestehende Sicherheits-/Human-Gates. Keine bestehenden Läufe automatisch fortsetzen. Stoppe vor Commit, Push, Pull Request, Merge, Veröffentlichung, Provider-/Secret- oder Plattformänderungen.
-Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, aktuelle Pin-Governance und Assurance-0.1.9-Prüfwerkzeuge berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
+Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.10) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
 ```
 
 ## English
@@ -534,7 +546,7 @@ secret rotation, platform rules, template activation and unrelated intakes.
 |---|---|
 | FU-001 | Ubuntu 26.04 with an explicit tag/digest-bound native AMD64/ARM64 .NET base; verify candidate availability and actual SDK/PowerShell versions. |
 | FU-002 | Matching Ubuntu dependencies and integrity-checked Swift artifacts for both architectures; remove Noble-only guards. |
-| FU-003 | Preserve target Java 25, pinned CPython 3.15, separate system Python and compatibility SDK in appropriate profiles; no source-driven downgrade. |
+| FU-003 | Preserve Java 25, pinned CPython 3.15 and Ubuntu system Python in the appropriate profiles. Every profile uses the tag/digest-pinned .NET 11 SDK as its sole SDK. Provide the pinned shared runtimes `Microsoft.NETCore.App` and `Microsoft.AspNetCore.App`, each at majors 10 and 11. Compatibility covers the .NET 10 runtimes. A .NET 10 SDK, an extra .NET host and .NET 10 SDK-specific workflows are outside this scope. Source versions must not trigger a downgrade. |
 | FU-004 | Redirect bin/obj/AppHost from every supported project mount to /dotnet-build without path collisions; preserve repository props and prevent self-import. |
 | FU-005 | Reuse architecture guards; distinguish host, engine, target and image, and label cross-builds separately from native proof. |
 | FU-006 | Review SELinux/Bubblewrap compatibility, fail on unknown status and review narrow adjustments; do not weaken capability, privilege, Seccomp or inner policy controls. |
@@ -558,8 +570,14 @@ secret rotation, platform rules, template activation and unrelated intakes.
 
 ### Acceptance and evidence
 
-FA-001 verifies the fresh base, versions, artifacts and guards; FA-002 tests
-two mount roots, path collisions, props and AppHost outside bind mounts.
+FA-001 verifies the fresh base build, OS/PowerShell, downloads, pins and guards.
+For FU-003, `dotnet --list-sdks` must show only the pinned .NET 11 SDK, and
+`dotnet --list-runtimes` must show exactly one runtime for each of
+`Microsoft.NETCore.App` and `Microsoft.AspNetCore.App` at each of majors 10 and
+11. The .NET 10 versions must match the pinned runtime image. Verify Java and
+Python in their applicable profiles. Bind commands, exit codes and image
+identity in the separately authorized evidence. FA-002 tests two mount
+roots, path collisions, props and AppHost outside bind mounts.
 FA-003 requires all seven native AMD64/ARM64 builds/runs, selected/excluded
 tools and executable examples. FA-004 checks selection parity, invalid values
 and mismatched images including SkipBuild. FA-005 tests synthetic password
