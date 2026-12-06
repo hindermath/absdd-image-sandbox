@@ -1,0 +1,689 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeUpdateProposal",
+  "operationId": "accd0841-0f3a-4274-a55e-ceed4f19bd8c",
+  "repositoryHead": "159de814f7749787c705bbd37fe97b7b22839c03",
+  "authorityEvidence": "Explicit owner request on 2026-12-06: update the three identified ABS-DD Feature 004 intake receipts, archive predecessors and obtain independent full-series review. Local documentation only. Build, runtime tests and baseline approval excluded. Home Baseline position 8 remains Blocked.",
+  "scope": "Refresh three explained source bindings; preserve intake texts, requirements, prompts, series and lifecycle.",
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "normalizedSha256": "204d88a3977213f8764c3beaced0b2c089baed95d63bb55d696c462717c1e9fa",
+      "receiptPath": "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+      "intakeId": "a92a7ced-bbf3-4408-9754-7b739be19a41",
+      "priorReceiptId": "59a173e6-5bd5-45c9-810f-cbf28b4989d2",
+      "receiptId": "ede33ce3-251c-4906-a490-ec214ea44b58",
+      "receiptRawSha256": "1dbb16b5f8a68b932be855d523b3a01ab8bcc0888a00afbb0efc1672a31a5252",
+      "sourceCount": 89,
+      "predecessor": {
+        "receiptPath": "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/predecessor-inputs/secure-development-container-hardening.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/accd0841-0f3a-4274-a55e-ceed4f19bd8c/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/accd0841-0f3a-4274-a55e-ceed4f19bd8c/receipt.json",
+        "targetNormalizedSha256": "204d88a3977213f8764c3beaced0b2c089baed95d63bb55d696c462717c1e9fa",
+        "priorReceiptId": "59a173e6-5bd5-45c9-810f-cbf28b4989d2",
+        "receiptRawSha256": "f0166a1f49c797526556b03bde435b0c0c9bb35962aac5999fb79b43eb5151e3",
+        "targetRawSha256": "204d88a3977213f8764c3beaced0b2c089baed95d63bb55d696c462717c1e9fa"
+      },
+      "changes": [
+        {
+          "sourceId": "SRC015",
+          "path": "AGENTS.md",
+          "oldNormalizedSha256": "461a01f311fffc5655a4ba175da8052cb88845dd0e4c56cbe90c345f550cf60c",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "currentGitBlob": "7ec36c1d99a5de9d33a074eb235eb5d777cc4a72",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC019",
+          "path": "docs/fuer-lernende/barrierefreiheit.md",
+          "oldNormalizedSha256": "ed0dc1fcd700882941d99fee7f0df9eb2f67ed22147d99a5f947cdd32efdf425",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "24ca746579eea0a52152bca4a985eb3ff38bbcfb6055cd2eca5ac7a43957caf9",
+          "currentGitBlob": "0c958251973a748bb82290f2070a36acc990efd1",
+          "commits": [
+            "f4e43af Merge pull request #131 from hindermath/codex/document-a11y-evidence-20261109",
+            "d055c14 docs: record limited Safari and OpenCode accessibility review"
+          ]
+        },
+        {
+          "sourceId": "SRC028",
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.md",
+          "oldNormalizedSha256": "a1ab9750af08d57675e12da567d2d99f12486a2a7da00df141566dc7ed5b132b",
+          "priorRevision": "59bdf14405e890aca5fe1d950532bfeb5fbe3b01",
+          "currentNormalizedSha256": "654f7583b50959d71edf1d065c44a3449505fc572b797813ad904ffb8e95796c",
+          "currentGitBlob": "8339b9f3422c58d32025ccd342c89250b91c675f",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC029",
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.EN.md",
+          "oldNormalizedSha256": "803bc1e639741a8c47cba55fc3288c558ae8e7caead0db028ab36753ae0dda4d",
+          "priorRevision": "59bdf14405e890aca5fe1d950532bfeb5fbe3b01",
+          "currentNormalizedSha256": "db1729f69d30571dcc71d2f20cdaae3154b77832ce83002eafc09d49f0e8d757",
+          "currentGitBlob": "8510db9074d06e758e2d1465f7adc3c0328acbaf",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC033",
+          "path": "scripts/config/required-cli-tools-registry.json",
+          "oldNormalizedSha256": "b1bd990e86b27ed89a2384715f97266a38ccf7b1bf0ae9a327bcde1384dbd390",
+          "priorRevision": "874f494743287c8a2c15d53584fb7b3869961396",
+          "currentNormalizedSha256": "ab55f91057e3359912796f40771bfbf9a6a3d92ee83fe145824a3d3842dc0007",
+          "currentGitBlob": "548057198267f4555120065fd86065a1bdb08824",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC034",
+          "path": "scripts/tests/test_toolchain_version_pins.py",
+          "oldNormalizedSha256": "55c6e72023a4825ce9237404b5ae08ea882d31a007f4ced698c65b1c577f2de8",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+          "currentGitBlob": "97637983c67827021351e61f1b758bf5e7e948cd",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC035",
+          "path": "docs/fuer-lernende/sandbox-profil.md",
+          "oldNormalizedSha256": "f14ba825a5878cb9103a597c556e1f5abd8431236ce84ff6bd3679686c035da0",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "e69c1a42fdd0102959eeb076f5a46e7e29d30ac1dc54e415fbdee13d61c2ffa6",
+          "currentGitBlob": "9a4d847d4eccbba6ed89c2457d77124e38732ab1",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC037",
+          "path": "Dockerfile",
+          "oldNormalizedSha256": "ec66528d6336e86d3757f64d3d168e1eb4d6c551d7f1838549bc553fdda7d3d4",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+          "currentGitBlob": "41b0d699c1cb3bd2dbc32029c7f4edc17c2edd98",
+          "commits": [
+            "159de81 Merge pull request #152 from hindermath/dependabot/docker/dotnet/aspnet-77de3c3",
+            "0d16cd0 Merge current main and preserve both dependency updates",
+            "e206b49 Merge pull request #151 from hindermath/dependabot/docker/dotnet/sdk-2794448",
+            "c79b7b0 build(deps): bump dotnet/aspnet from `b5e72aa` to `77de3c3`",
+            "94d1f6b build(deps): bump dotnet/sdk from `65f3c7c` to `2794448`",
+            "f258421 Merge pull request #145 from hindermath/codex/toolchain-pin-maven_version",
+            "3f9318c Merge remote-tracking branch 'origin/main' into HEAD",
+            "cf9b81e chore(deps): propose MAVEN_VERSION toolchain update",
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes",
+            "fece3c6 Merge pull request #142 from hindermath/codex/toolchain-pin-maven_version",
+            "a02000a build: refresh Maven pin with native ARM64 evidence",
+            "edf9695 chore(deps): propose MAVEN_VERSION toolchain update",
+            "dfbe883 Merge pull request #129 from hindermath/codex/toolchain-pin-opencode_version",
+            "9690da1 Merge main into reviewed OpenCode pin update",
+            "de08845 chore(deps): propose OPENCODE_VERSION toolchain update"
+          ]
+        },
+        {
+          "sourceId": "SRC045",
+          "path": "README.md",
+          "oldNormalizedSha256": "07e32a32769686cacf39c39fb6bc811ebc44a9a703241d210983aca30669422e",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "5cdfbe8eaf35304929d360ba1bb86205f6fab2d4fb831869b92a515d6517ca66",
+          "currentGitBlob": "7d24bad66d5057bb0d9a55fa2b19489297c20516",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes",
+            "6e5a235 Merge pull request #141 from hindermath/codex/repeatable-integration-test-doc-links",
+            "0425e79 docs: point sandbox runbook links to home main",
+            "306f720 docs: link repeatable integration test runbook",
+            "818c07e Merge pull request #140 from hindermath/codex/secure-development-practice-guide",
+            "f645702 docs: Sandbox mit Praxisleitfaden verknüpfen",
+            "ed73407 Merge pull request #134 from hindermath/codex/sequencing-v0213-rollout",
+            "e2d31de docs: align current sequencing version references"
+          ]
+        },
+        {
+          "sourceId": "SRC046",
+          "path": "CLAUDE.md",
+          "oldNormalizedSha256": "a9c47de83a4d2dc29e33285b375a3a8ec576287beb5e3f2701900ac974f6b307",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "a2c87e924b943ba5b4d995c851795578c3c19174f11f702c4088e82342f54a8b",
+          "currentGitBlob": "6f14684ae7cbddf329c6c905501ae416b90c41f1",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC047",
+          "path": "GEMINI.md",
+          "oldNormalizedSha256": "9a469af7f23748e10b5cd68f123cd832a757477da01731bec45a5b55b8b62316",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "43a5460c134f7b9432683870ab844eb00e498f8434f949ec416e6fea57934c87",
+          "currentGitBlob": "4101e117b402a9288b16672075af48ed4e26e3c7",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC048",
+          "path": ".github/copilot-instructions.md",
+          "oldNormalizedSha256": "7f76e55718be492d045e03fd0583ac878bc6d932a30c89cbb3a8e02dc0397125",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "4f361b9af371a73ddca26e6c2dd6443ac3b81be95ff35abcc575952d1bf0cecb",
+          "currentGitBlob": "543bb99d200c214f604b00e21812f72762cb69b8",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC049",
+          "path": ".github/agents/copilot-instructions.md",
+          "oldNormalizedSha256": "36699eda23eae71d67b252d0161b9d389d5bf2a2a51724ef2d5ea21ff563e69d",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "ae2d5f5d4420b617e018eb04d43070f9a9f412673156262cf0bbf7087903e27e",
+          "currentGitBlob": "90f7a67a0d562935eddabf99042d91a6561e54ad",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC052",
+          "path": "docs/fuer-lernende/entwickler-kurzpfad.md",
+          "oldNormalizedSha256": "2b3e3757915a5e89e5f350f0818c75834d74e2765785b3e85c9de9b365074133",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "8ad928b9376a4591e4426165ddb06bd472883c80bd13425146c3406bf74e3377",
+          "currentGitBlob": "725670fd28ef60dfd0b75950be58caa834bbf661",
+          "commits": [
+            "6e5a235 Merge pull request #141 from hindermath/codex/repeatable-integration-test-doc-links",
+            "0425e79 docs: point sandbox runbook links to home main",
+            "306f720 docs: link repeatable integration test runbook"
+          ]
+        },
+        {
+          "sourceId": "SRC054",
+          "path": "docs/fuer-lernende/README.md",
+          "oldNormalizedSha256": "d0cbabef81408d2e03118292d7864f7424a04649cc9d04006132c961a271ef31",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "a75b72611b849f6d576589d75c8ebca35a3ea47e2c09bb434824fbcf90c99241",
+          "currentGitBlob": "1a4ea3b0dbd606613b4bc3982f037a139a2ab6c2",
+          "commits": [
+            "6e5a235 Merge pull request #141 from hindermath/codex/repeatable-integration-test-doc-links",
+            "0425e79 docs: point sandbox runbook links to home main",
+            "306f720 docs: link repeatable integration test runbook",
+            "818c07e Merge pull request #140 from hindermath/codex/secure-development-practice-guide",
+            "f645702 docs: Sandbox mit Praxisleitfaden verknüpfen"
+          ]
+        },
+        {
+          "sourceId": "SRC082",
+          "path": "docs/security/dependency-update-policy.md",
+          "oldNormalizedSha256": "e9dc3213f200c01cf59efe6af2df74c751f664042063c9e6221a48c2049febd5",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "currentGitBlob": "080d928a96ee11fdca99b4863e06a62755a00f28",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC083",
+          "path": "scripts/config/toolchain-pins.json",
+          "oldNormalizedSha256": "522029b97fc79ce4d01f95efd85dc29e179a6a90327eadbef3d75c96b30da35a",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "currentGitBlob": "1b74e2f824ca8af688cf0bc62788a795d8bffaba",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC084",
+          "path": ".github/dependabot.yml",
+          "oldNormalizedSha256": "8cea29a127199c8f109b48469f774d697b10b5a1147cc6b341794574633d4e38",
+          "priorRevision": "874f494743287c8a2c15d53584fb7b3869961396",
+          "currentNormalizedSha256": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "currentGitBlob": "bc1b8e3354e48a6b06a5f0446957cf19202e96ee",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC088",
+          "path": ".specify/presets/intake-authoring-governance/tests/test-intake-authoring-lifecycle.ps1",
+          "oldNormalizedSha256": "fceee684358c0262e3b73f901c3d85b5ac50d2cfba9d2dc332f2f304f438152d",
+          "priorRevision": "96a05b599fc0b4ad88e84b67bdd35e7d12952581",
+          "currentNormalizedSha256": "47a0ede43be1ac048baa382d354d54840da158d13722ed3f12e647dbb21c4dc0",
+          "currentGitBlob": "2e8dae56a94a1b4f74febc4c82766adb7a890fe5",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "ef72217 fix: bind verified authoring follow-up and preserve audit history",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "normalizedSha256": "d6af174d6d1b201e5bae8571d8e698a65bccf2ad8b9e5549ecd86d82af9f2288",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+      "intakeId": "0c9292bb-f43b-4f7b-905e-f602b5b229f5",
+      "priorReceiptId": "19ce7687-7bb7-4c57-bb5b-ce581207dd4a",
+      "receiptId": "62c4a59c-7892-49ff-8c63-d9b1b5392b05",
+      "receiptRawSha256": "46ec15131cd4113f2950b9d42191ea77b9d559f659c8d2e1e647e1b5537a7186",
+      "sourceCount": 22,
+      "predecessor": {
+        "receiptPath": "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/predecessor-inputs/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/accd0841-0f3a-4274-a55e-ceed4f19bd8c/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/accd0841-0f3a-4274-a55e-ceed4f19bd8c/receipt.json",
+        "targetNormalizedSha256": "d6af174d6d1b201e5bae8571d8e698a65bccf2ad8b9e5549ecd86d82af9f2288",
+        "priorReceiptId": "19ce7687-7bb7-4c57-bb5b-ce581207dd4a",
+        "receiptRawSha256": "3db297c115a54ab48c3c58e9d4c6486c3fe81730d083cb834600a3f785c4fb96",
+        "targetRawSha256": "d6af174d6d1b201e5bae8571d8e698a65bccf2ad8b9e5549ecd86d82af9f2288"
+      },
+      "changes": [
+        {
+          "sourceId": "SRC014",
+          "path": "AGENTS.md",
+          "oldNormalizedSha256": "461a01f311fffc5655a4ba175da8052cb88845dd0e4c56cbe90c345f550cf60c",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "currentGitBlob": "7ec36c1d99a5de9d33a074eb235eb5d777cc4a72",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC015",
+          "path": "docs/security/dependency-update-policy.md",
+          "oldNormalizedSha256": "e9dc3213f200c01cf59efe6af2df74c751f664042063c9e6221a48c2049febd5",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "currentGitBlob": "080d928a96ee11fdca99b4863e06a62755a00f28",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC016",
+          "path": "scripts/config/toolchain-pins.json",
+          "oldNormalizedSha256": "522029b97fc79ce4d01f95efd85dc29e179a6a90327eadbef3d75c96b30da35a",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "currentGitBlob": "1b74e2f824ca8af688cf0bc62788a795d8bffaba",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC017",
+          "path": ".github/dependabot.yml",
+          "oldNormalizedSha256": "8cea29a127199c8f109b48469f774d697b10b5a1147cc6b341794574633d4e38",
+          "priorRevision": "874f494743287c8a2c15d53584fb7b3869961396",
+          "currentNormalizedSha256": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "currentGitBlob": "bc1b8e3354e48a6b06a5f0446957cf19202e96ee",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC021",
+          "path": ".specify/presets/intake-authoring-governance/tests/test-intake-authoring-lifecycle.ps1",
+          "oldNormalizedSha256": "fceee684358c0262e3b73f901c3d85b5ac50d2cfba9d2dc332f2f304f438152d",
+          "priorRevision": "96a05b599fc0b4ad88e84b67bdd35e7d12952581",
+          "currentNormalizedSha256": "47a0ede43be1ac048baa382d354d54840da158d13722ed3f12e647dbb21c4dc0",
+          "currentGitBlob": "2e8dae56a94a1b4f74febc4c82766adb7a890fe5",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "ef72217 fix: bind verified authoring follow-up and preserve audit history",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "normalizedSha256": "821a011ad4c48a287bca11096599416b42914a909bfcfe8fb503d7b6a155e871",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json",
+      "intakeId": "51d24064-dfa6-4375-9bcd-58cccc545167",
+      "priorReceiptId": "ef9d87da-80b5-4b5b-bb6e-5b04b6eea9b0",
+      "receiptId": "9fcef0cb-d6fc-4240-89fa-42c14daef0bb",
+      "receiptRawSha256": "cdd280f5322efee755fa8c3c9b15224b277c3d274ecc26dc53518f6ffe1d5411",
+      "sourceCount": 95,
+      "predecessor": {
+        "receiptPath": "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/accd0841-0f3a-4274-a55e-ceed4f19bd8c/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/accd0841-0f3a-4274-a55e-ceed4f19bd8c/receipt.json",
+        "targetNormalizedSha256": "821a011ad4c48a287bca11096599416b42914a909bfcfe8fb503d7b6a155e871",
+        "priorReceiptId": "ef9d87da-80b5-4b5b-bb6e-5b04b6eea9b0",
+        "receiptRawSha256": "0e7521f4924e6d4bd03fd47e0fd1d1e875a535f647b42348a457ea16b52d1e0c",
+        "targetRawSha256": "821a011ad4c48a287bca11096599416b42914a909bfcfe8fb503d7b6a155e871"
+      },
+      "changes": [
+        {
+          "sourceId": "SRC021",
+          "path": "AGENTS.md",
+          "oldNormalizedSha256": "461a01f311fffc5655a4ba175da8052cb88845dd0e4c56cbe90c345f550cf60c",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "currentGitBlob": "7ec36c1d99a5de9d33a074eb235eb5d777cc4a72",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC025",
+          "path": "docs/fuer-lernende/barrierefreiheit.md",
+          "oldNormalizedSha256": "ed0dc1fcd700882941d99fee7f0df9eb2f67ed22147d99a5f947cdd32efdf425",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "24ca746579eea0a52152bca4a985eb3ff38bbcfb6055cd2eca5ac7a43957caf9",
+          "currentGitBlob": "0c958251973a748bb82290f2070a36acc990efd1",
+          "commits": [
+            "f4e43af Merge pull request #131 from hindermath/codex/document-a11y-evidence-20261109",
+            "d055c14 docs: record limited Safari and OpenCode accessibility review"
+          ]
+        },
+        {
+          "sourceId": "SRC034",
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.md",
+          "oldNormalizedSha256": "a1ab9750af08d57675e12da567d2d99f12486a2a7da00df141566dc7ed5b132b",
+          "priorRevision": "59bdf14405e890aca5fe1d950532bfeb5fbe3b01",
+          "currentNormalizedSha256": "654f7583b50959d71edf1d065c44a3449505fc572b797813ad904ffb8e95796c",
+          "currentGitBlob": "8339b9f3422c58d32025ccd342c89250b91c675f",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC035",
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.EN.md",
+          "oldNormalizedSha256": "803bc1e639741a8c47cba55fc3288c558ae8e7caead0db028ab36753ae0dda4d",
+          "priorRevision": "59bdf14405e890aca5fe1d950532bfeb5fbe3b01",
+          "currentNormalizedSha256": "db1729f69d30571dcc71d2f20cdaae3154b77832ce83002eafc09d49f0e8d757",
+          "currentGitBlob": "8510db9074d06e758e2d1465f7adc3c0328acbaf",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC039",
+          "path": "scripts/config/required-cli-tools-registry.json",
+          "oldNormalizedSha256": "b1bd990e86b27ed89a2384715f97266a38ccf7b1bf0ae9a327bcde1384dbd390",
+          "priorRevision": "874f494743287c8a2c15d53584fb7b3869961396",
+          "currentNormalizedSha256": "ab55f91057e3359912796f40771bfbf9a6a3d92ee83fe145824a3d3842dc0007",
+          "currentGitBlob": "548057198267f4555120065fd86065a1bdb08824",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC040",
+          "path": "scripts/tests/test_toolchain_version_pins.py",
+          "oldNormalizedSha256": "55c6e72023a4825ce9237404b5ae08ea882d31a007f4ced698c65b1c577f2de8",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+          "currentGitBlob": "97637983c67827021351e61f1b758bf5e7e948cd",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC041",
+          "path": "docs/fuer-lernende/sandbox-profil.md",
+          "oldNormalizedSha256": "f14ba825a5878cb9103a597c556e1f5abd8431236ce84ff6bd3679686c035da0",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "e69c1a42fdd0102959eeb076f5a46e7e29d30ac1dc54e415fbdee13d61c2ffa6",
+          "currentGitBlob": "9a4d847d4eccbba6ed89c2457d77124e38732ab1",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC043",
+          "path": "Dockerfile",
+          "oldNormalizedSha256": "ec66528d6336e86d3757f64d3d168e1eb4d6c551d7f1838549bc553fdda7d3d4",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+          "currentGitBlob": "41b0d699c1cb3bd2dbc32029c7f4edc17c2edd98",
+          "commits": [
+            "159de81 Merge pull request #152 from hindermath/dependabot/docker/dotnet/aspnet-77de3c3",
+            "0d16cd0 Merge current main and preserve both dependency updates",
+            "e206b49 Merge pull request #151 from hindermath/dependabot/docker/dotnet/sdk-2794448",
+            "c79b7b0 build(deps): bump dotnet/aspnet from `b5e72aa` to `77de3c3`",
+            "94d1f6b build(deps): bump dotnet/sdk from `65f3c7c` to `2794448`",
+            "f258421 Merge pull request #145 from hindermath/codex/toolchain-pin-maven_version",
+            "3f9318c Merge remote-tracking branch 'origin/main' into HEAD",
+            "cf9b81e chore(deps): propose MAVEN_VERSION toolchain update",
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes",
+            "fece3c6 Merge pull request #142 from hindermath/codex/toolchain-pin-maven_version",
+            "a02000a build: refresh Maven pin with native ARM64 evidence",
+            "edf9695 chore(deps): propose MAVEN_VERSION toolchain update",
+            "dfbe883 Merge pull request #129 from hindermath/codex/toolchain-pin-opencode_version",
+            "9690da1 Merge main into reviewed OpenCode pin update",
+            "de08845 chore(deps): propose OPENCODE_VERSION toolchain update"
+          ]
+        },
+        {
+          "sourceId": "SRC051",
+          "path": "README.md",
+          "oldNormalizedSha256": "07e32a32769686cacf39c39fb6bc811ebc44a9a703241d210983aca30669422e",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "5cdfbe8eaf35304929d360ba1bb86205f6fab2d4fb831869b92a515d6517ca66",
+          "currentGitBlob": "7d24bad66d5057bb0d9a55fa2b19489297c20516",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes",
+            "6e5a235 Merge pull request #141 from hindermath/codex/repeatable-integration-test-doc-links",
+            "0425e79 docs: point sandbox runbook links to home main",
+            "306f720 docs: link repeatable integration test runbook",
+            "818c07e Merge pull request #140 from hindermath/codex/secure-development-practice-guide",
+            "f645702 docs: Sandbox mit Praxisleitfaden verknüpfen",
+            "ed73407 Merge pull request #134 from hindermath/codex/sequencing-v0213-rollout",
+            "e2d31de docs: align current sequencing version references"
+          ]
+        },
+        {
+          "sourceId": "SRC052",
+          "path": "CLAUDE.md",
+          "oldNormalizedSha256": "a9c47de83a4d2dc29e33285b375a3a8ec576287beb5e3f2701900ac974f6b307",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "a2c87e924b943ba5b4d995c851795578c3c19174f11f702c4088e82342f54a8b",
+          "currentGitBlob": "6f14684ae7cbddf329c6c905501ae416b90c41f1",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC053",
+          "path": "GEMINI.md",
+          "oldNormalizedSha256": "9a469af7f23748e10b5cd68f123cd832a757477da01731bec45a5b55b8b62316",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "43a5460c134f7b9432683870ab844eb00e498f8434f949ec416e6fea57934c87",
+          "currentGitBlob": "4101e117b402a9288b16672075af48ed4e26e3c7",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC054",
+          "path": ".github/copilot-instructions.md",
+          "oldNormalizedSha256": "7f76e55718be492d045e03fd0583ac878bc6d932a30c89cbb3a8e02dc0397125",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "4f361b9af371a73ddca26e6c2dd6443ac3b81be95ff35abcc575952d1bf0cecb",
+          "currentGitBlob": "543bb99d200c214f604b00e21812f72762cb69b8",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC055",
+          "path": ".github/agents/copilot-instructions.md",
+          "oldNormalizedSha256": "36699eda23eae71d67b252d0161b9d389d5bf2a2a51724ef2d5ea21ff563e69d",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "ae2d5f5d4420b617e018eb04d43070f9a9f412673156262cf0bbf7087903e27e",
+          "currentGitBlob": "90f7a67a0d562935eddabf99042d91a6561e54ad",
+          "commits": [
+            "8316754 build: reconcile Maven proposal with current main",
+            "5b32f3a Merge pull request #143 from hindermath/codex/compact-agent-guidance",
+            "35c48eb docs: retain the required sandbox toolchain summary",
+            "02b9f23 docs: compact agent guidance",
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        },
+        {
+          "sourceId": "SRC058",
+          "path": "docs/fuer-lernende/entwickler-kurzpfad.md",
+          "oldNormalizedSha256": "2b3e3757915a5e89e5f350f0818c75834d74e2765785b3e85c9de9b365074133",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "8ad928b9376a4591e4426165ddb06bd472883c80bd13425146c3406bf74e3377",
+          "currentGitBlob": "725670fd28ef60dfd0b75950be58caa834bbf661",
+          "commits": [
+            "6e5a235 Merge pull request #141 from hindermath/codex/repeatable-integration-test-doc-links",
+            "0425e79 docs: point sandbox runbook links to home main",
+            "306f720 docs: link repeatable integration test runbook"
+          ]
+        },
+        {
+          "sourceId": "SRC060",
+          "path": "docs/fuer-lernende/README.md",
+          "oldNormalizedSha256": "d0cbabef81408d2e03118292d7864f7424a04649cc9d04006132c961a271ef31",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "a75b72611b849f6d576589d75c8ebca35a3ea47e2c09bb434824fbcf90c99241",
+          "currentGitBlob": "1a4ea3b0dbd606613b4bc3982f037a139a2ab6c2",
+          "commits": [
+            "6e5a235 Merge pull request #141 from hindermath/codex/repeatable-integration-test-doc-links",
+            "0425e79 docs: point sandbox runbook links to home main",
+            "306f720 docs: link repeatable integration test runbook",
+            "818c07e Merge pull request #140 from hindermath/codex/secure-development-practice-guide",
+            "f645702 docs: Sandbox mit Praxisleitfaden verknüpfen"
+          ]
+        },
+        {
+          "sourceId": "SRC088",
+          "path": "docs/security/dependency-update-policy.md",
+          "oldNormalizedSha256": "e9dc3213f200c01cf59efe6af2df74c751f664042063c9e6221a48c2049febd5",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "currentGitBlob": "080d928a96ee11fdca99b4863e06a62755a00f28",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC089",
+          "path": "scripts/config/toolchain-pins.json",
+          "oldNormalizedSha256": "522029b97fc79ce4d01f95efd85dc29e179a6a90327eadbef3d75c96b30da35a",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "currentGitBlob": "1b74e2f824ca8af688cf0bc62788a795d8bffaba",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC090",
+          "path": ".github/dependabot.yml",
+          "oldNormalizedSha256": "8cea29a127199c8f109b48469f774d697b10b5a1147cc6b341794574633d4e38",
+          "priorRevision": "874f494743287c8a2c15d53584fb7b3869961396",
+          "currentNormalizedSha256": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "currentGitBlob": "bc1b8e3354e48a6b06a5f0446957cf19202e96ee",
+          "commits": [
+            "abe3f10 Merge pull request #144 from hindermath/codex/dotnet11-runtime-compat",
+            "eac8b8e Move sandbox to .NET 11 with .NET 10 runtimes"
+          ]
+        },
+        {
+          "sourceId": "SRC094",
+          "path": ".specify/presets/intake-authoring-governance/tests/test-intake-authoring-lifecycle.ps1",
+          "oldNormalizedSha256": "fceee684358c0262e3b73f901c3d85b5ac50d2cfba9d2dc332f2f304f438152d",
+          "priorRevision": "96a05b599fc0b4ad88e84b67bdd35e7d12952581",
+          "currentNormalizedSha256": "47a0ede43be1ac048baa382d354d54840da158d13722ed3f12e647dbb21c4dc0",
+          "currentGitBlob": "2e8dae56a94a1b4f74febc4c82766adb7a890fe5",
+          "commits": [
+            "09afaab Merge pull request #137 from hindermath/codex/shared-security-rollout-20261113",
+            "ef72217 fix: bind verified authoring follow-up and preserve audit history",
+            "5902492 chore: update security presets while retaining the sandbox runtime pin"
+          ]
+        }
+      ]
+    }
+  ],
+  "outsideScope": [
+    "learner-fork-self-build-sandbox.json"
+  ]
+}
