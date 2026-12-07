@@ -58,6 +58,11 @@ jobs:
         if: runner.os != 'Windows'
         run: bash scripts/check-homogeneity.sh --dry-run --no-patch "$GITHUB_WORKSPACE"
 
+      - name: Simulate WSL virtual disk maintenance (PowerShell)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/tests/test-wsl-vhdx-maintenance.ps1
+
       - name: Run Homogeneity Check (PowerShell)
         if: runner.os == 'Windows'
         shell: pwsh

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "windows-wsl-vhdx-maintenance",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Document optional Windows-host compaction of registered WSL 2 virtual disks and guarded recovery",
+      "decision": "UpdateRequired",
+      "rationale": "Operators need the separate downtime, backup acknowledgement, and service-recovery steps before using the new host-only maintenance commands.",
+      "documents": [
+        "docs/wsl-vhdx-wartung.md",
+        "docs/betrieb/validierung-und-wartung.md"
+      ],
+      "owner": "Sandbox maintainers",
+      "audiences": ["Windows sandbox operators", "Maintainers"],
+      "readerPaths": ["Validation and maintenance to Windows-host storage recovery"],
+      "canonicalSource": "scripts/compress-wsl-vhdx.ps1",
+      "navigationImpact": "The operator guide links to the dedicated host maintenance instructions; container cleanup remains separate.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first and equivalent English in the host instructions and operator guide.",
+      "languagePartners": [],
+      "platformAndExampleProof": "Windows PowerShell preview and simulated shutdown, compaction, and recovery cases. The new package was not run live against real virtual disks.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "scripts/tests/test-wsl-vhdx-maintenance.ps1",
+      "risk": "Compaction requires downtime, does not create backups, and can affect data if interrupted. An HCS service restart must remain opt-in and fail closed around active compute systems.",
+      "criticality": "Security",
+      "reevaluationTrigger": "The WSL virtual disk format, supported shutdown scopes, or HCS restart conditions change."
+    }
+  ]
+}
