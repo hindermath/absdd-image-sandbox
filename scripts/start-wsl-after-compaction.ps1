@@ -23,44 +23,39 @@ if ($LASTEXITCODE -ne 0 -or ($running -replace "`0", '').Trim()) {
 
 # Use the same elevated process for the host-wide checks and the service restart.
 $worker = @'
-param([string]$ResultPath)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
-$result = [ordered]@{ Restarted = $false; Error = $null }
-try {
-    $systems = & "$env:SystemRoot\System32\hcsdiag.exe" list 2>&1 | Out-String
-    if ($LASTEXITCODE -ne 0) { throw 'hcsdiag list failed.' }
-    if (($systems -replace "`0", '').Trim() -or @(Get-Process -Name vmwp -ErrorAction SilentlyContinue).Count) {
-        throw 'Found active compute systems or VM worker processes.'
-    }
-    $service = Get-Service -Name vmcompute
-    if ($service.Status -ne 'Running') { throw 'vmcompute was not in the Running state.' }
-    Restart-Service -Name vmcompute -ErrorAction Stop
-    $result.Restarted = $true
-    (Get-Service -Name vmcompute).WaitForStatus('Running', [TimeSpan]::FromSeconds(30))
-} catch {
-    $result.Error = $_.Exception.Message
+$hcsdiag = Join-Path ([Environment]::GetFolderPath('System')) 'hcsdiag.exe'
+$systems = & $hcsdiag list 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) { return 10 }
+if (($systems -replace "`0", '').Trim() -or @(Get-Process -Name vmwp -ErrorAction SilentlyContinue).Count) {
+    return 11
 }
-[IO.File]::WriteAllText($ResultPath, ($result | ConvertTo-Json -Compress))
+$service = Get-Service -Name vmcompute
+if ($service.Status -ne 'Running') { return 12 }
+Restart-Service -Name vmcompute -ErrorAction Stop
+(Get-Service -Name vmcompute).WaitForStatus('Running', [TimeSpan]::FromSeconds(30))
+return 0
 '@
 
-$resultPath = Join-Path $env:TEMP ([guid]::NewGuid().ToString() + '.vmcompute.json')
-try {
-    $principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
-    if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-        & ([scriptblock]::Create($worker)) $resultPath
-    } else {
-        $command = "& {`n$worker`n} '" + $resultPath.Replace("'", "''") + "'"
-        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
-        Write-Host 'Windows administrator approval is required to check HCS and restart vmcompute.'
-        $process = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -Verb RunAs -WindowStyle Hidden -ArgumentList @('-NoProfile','-EncodedCommand',$encoded) -PassThru
-        $process.WaitForExit()
-    }
-    if (-not (Test-Path -LiteralPath $resultPath -PathType Leaf)) { throw 'The elevated HCS check did not return a result.' }
-    $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
-    if ($result.Error -or -not $result.Restarted) { throw "vmcompute recovery did not complete: $($result.Error)" }
-} finally {
-    if (Test-Path -LiteralPath $resultPath) { Remove-Item -LiteralPath $resultPath -ErrorAction SilentlyContinue }
+$principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    $exitCode = & ([scriptblock]::Create($worker))
+} else {
+    $command = "exit (& {`n$worker`n})"
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+    Write-Host 'Windows administrator approval is required to check HCS and restart vmcompute.'
+    $process = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -Verb RunAs -WindowStyle Hidden -ArgumentList @('-NoProfile','-EncodedCommand',$encoded) -PassThru
+    $process.WaitForExit()
+    $exitCode = $process.ExitCode
+}
+if ($null -eq $exitCode) { throw 'The elevated HCS check did not report a completion status.' }
+switch ($exitCode) {
+    0 { break }
+    10 { throw 'hcsdiag list failed.' }
+    11 { throw 'Found active compute systems or VM worker processes.' }
+    12 { throw 'vmcompute was not in the Running state.' }
+    default { throw "The elevated HCS check did not complete ($exitCode)." }
 }
 
 Write-Host 'vmcompute restarted once. Retrying WSL startup.'

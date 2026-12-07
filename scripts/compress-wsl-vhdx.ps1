@@ -106,60 +106,107 @@ function Wait-Offline([object[]]$Targets) {
                     $handle.Dispose()
                 }
                 return
-            } catch [IO.IOException] { }
-              catch [UnauthorizedAccessException] { }
+            } catch [IO.IOException], [UnauthorizedAccessException] {
+                Write-Verbose 'Waiting for exclusive access to the selected VHDX files.'
+            }
         }
         Start-Sleep -Seconds 2
     } until ((Get-Date) -ge $deadline)
     throw 'A selected distribution or VHDX is still active or locked. No DiskPart action performed.'
 }
 
-function Invoke-Compaction([string[]]$Paths) {
-    # Keep the WSL inventory in the caller's account; elevate only the DiskPart worker.
-    $worker = @'
-param([string]$ResultPath, [string]$PathJson)
-$ErrorActionPreference = 'Stop'
-$PSNativeCommandUseErrorActionPreference = $false
-$result = [ordered]@{ Completed = 0; Error = $null }
-try {
-    $paths = @($PathJson | ConvertFrom-Json)
-    foreach ($path in $paths) {
-        $handle = [IO.File]::Open($path, 'Open', 'ReadWrite', 'None')
-        $handle.Dispose()
+function New-DiskPartDirectory {
+    # Apply the ACL at creation so an unelevated caller can never modify the script.
+    $security = [Security.AccessControl.DirectorySecurity]::new()
+    $security.SetAccessRuleProtection($true, $false)
+    $administrators = [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+    $system = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+    $security.SetOwner($administrators)
+    foreach ($identity in @($administrators, $system)) {
+        $rule = [Security.AccessControl.FileSystemAccessRule]::new(
+            $identity, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')
+        $security.AddAccessRule($rule)
     }
-    $commands = "$ResultPath.diskpart.txt"
+    # Prevent implicit WRITE_DAC if Windows assigns a child file to the caller.
+    $ownerRights = [Security.Principal.SecurityIdentifier]::new('S-1-3-4')
+    $security.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+        $ownerRights, 'ReadPermissions', 'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+    $parent = [Environment]::GetFolderPath('ProgramFiles')
+    $path = Join-Path $parent ('WslDiskCompaction-' + [guid]::NewGuid().ToString('N'))
+    [IO.FileSystemAclExtensions]::CreateDirectory($security, $path).FullName
+}
+
+function Invoke-DiskPartScript([string]$Path) {
+    $PSNativeCommandUseErrorActionPreference = $false
+    $diskPart = Join-Path ([Environment]::GetFolderPath('System')) 'diskpart.exe'
+    & $diskPart /s $Path | Out-Host
+    $LASTEXITCODE
+}
+
+function Invoke-CompactionWorker([string[]]$Paths) {
+    $ErrorActionPreference = 'Stop'
     try {
-        $operations = @(foreach ($path in $paths) { "select vdisk file=`"$path`""; 'compact vdisk' }) + @('exit')
-        [IO.File]::WriteAllLines($commands, $operations, [Text.UTF8Encoding]::new($false))
-        $output = & "$env:SystemRoot\System32\diskpart.exe" /s $commands 2>&1 | Out-String
-        if ($LASTEXITCODE -ne 0) { throw "DiskPart failed ($LASTEXITCODE); some disks may already have been compacted: $output" }
-        $result.Completed = $paths.Count
+        foreach ($path in $Paths) {
+            $handle = [IO.File]::Open($path, 'Open', 'ReadWrite', 'None')
+            $handle.Dispose()
+        }
+    } catch { return 10 }
+
+    $directory = New-DiskPartDirectory
+    $commands = Join-Path $directory 'compact.txt'
+    try {
+        $operations = @(foreach ($path in $Paths) { "select vdisk file=`"$path`""; 'compact vdisk' }) + @('exit')
+        $stream = [IO.File]::Open($commands, 'CreateNew', 'Write', 'None')
+        try {
+            $writer = [IO.StreamWriter]::new($stream, [Text.UTF8Encoding]::new($false))
+            try { foreach ($operation in $operations) { $writer.WriteLine($operation) } }
+            finally { $writer.Dispose() }
+        } finally { $stream.Dispose() }
+        # Allow DiskPart to read the file while denying further writes and deletion.
+        $guard = [IO.File]::Open($commands, 'Open', 'Read', 'Read')
+        try {
+            if ((Invoke-DiskPartScript $commands) -ne 0) { return 11 }
+        } finally { $guard.Dispose() }
+        return 0
     } finally {
-        if (Test-Path -LiteralPath $commands) { Remove-Item -LiteralPath $commands -ErrorAction SilentlyContinue }
+        [IO.File]::Delete($commands)
+        [IO.Directory]::Delete($directory)
     }
-} catch { $result.Error = $_.Exception.Message }
-[IO.File]::WriteAllText($ResultPath, ($result | ConvertTo-Json -Compress))
-'@
-    $pathJson = ConvertTo-Json -InputObject $Paths -Compress
-    $resultPath = Join-Path $env:TEMP ([guid]::NewGuid().ToString() + '.wsl-compact.json')
-    try {
-        $principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
-        if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-            & ([scriptblock]::Create($worker)) $resultPath $pathJson
-        } else {
-            $command = "& {`n$worker`n} '" + $resultPath.Replace("'", "''") + "' '" + $pathJson.Replace("'", "''") + "'"
-            $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
-            Write-Host 'Windows administrator approval is required for DiskPart.'
+}
+
+function Test-CompactionAdministrator {
+    $principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+    $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+function Invoke-Compaction([string[]]$Paths) {
+    if (Test-CompactionAdministrator) {
+        $exitCode = Invoke-CompactionWorker $Paths
+    } else {
+        # An exit code comes from the elevated process, without a caller-writable result file.
+        $json = ConvertTo-Json -InputObject $Paths -Compress
+        $command = @"
+`$ErrorActionPreference = 'Stop'
+function New-DiskPartDirectory { ${function:New-DiskPartDirectory} }
+function Invoke-DiskPartScript { ${function:Invoke-DiskPartScript} }
+function Invoke-CompactionWorker { ${function:Invoke-CompactionWorker} }
+`$paths = '$($json.Replace("'", "''"))' | ConvertFrom-Json
+exit (Invoke-CompactionWorker `$paths)
+"@
+        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+        Write-Host 'Windows administrator approval is required for DiskPart.'
+        try {
             $process = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -Verb RunAs -WindowStyle Hidden -ArgumentList @('-NoProfile','-EncodedCommand',$encoded) -PassThru
             $process.WaitForExit()
-        }
-        if (-not (Test-Path -LiteralPath $resultPath -PathType Leaf)) { throw 'The elevated DiskPart worker did not return a result.' }
-        $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
-        if ($result.Error -or $result.Completed -ne $Paths.Count) {
-            throw "DiskPart completed $($result.Completed) of $($Paths.Count) disks: $($result.Error)"
-        }
-    } finally {
-        if (Test-Path -LiteralPath $resultPath) { Remove-Item -LiteralPath $resultPath -ErrorAction SilentlyContinue }
+        } catch { throw "Could not complete the elevated DiskPart worker: $($_.Exception.Message)" }
+        $exitCode = $process.ExitCode
+    }
+    if ($null -eq $exitCode) { throw 'The elevated DiskPart worker did not report a completion status.' }
+    switch ($exitCode) {
+        0 { return }
+        10 { throw 'Elevated recheck could not open a selected VHDX exclusively. No DiskPart action performed.' }
+        11 { throw 'DiskPart failed. Some disks may already have been compacted.' }
+        default { throw "The elevated DiskPart worker returned no recognized completion status ($exitCode). Compaction could not be verified." }
     }
 }
 
@@ -278,6 +325,7 @@ try {
         if ($compacted -and $RecoverVmcompute) {
             $vmcomputeRestarted = (& $recoveryScript -DistributionName $DistributionName -Confirm:$false).VmcomputeRestarted
         } else { Invoke-Linux $DistributionName @('true') | Out-Null }
+        if ($services.Count) { Invoke-Linux $DistributionName (@('systemctl','start','--') + $services) | Out-Null }
         $deadline = (Get-Date).AddSeconds(90)
         do {
             $pending = @(foreach ($service in $services) {

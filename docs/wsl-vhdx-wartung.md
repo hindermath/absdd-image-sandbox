@@ -64,9 +64,10 @@ Das Ergebnis enthält `BeforeBytes`, `AfterBytes` und `SavedBytes` pro VHDX.
 Die Zahlen beziehen sich auf die Windows-Dateien vor dem Wiederanlauf. Die
 TRIM-Meldung ist kein Maß für den frei gewordenen Windows-Speicher. Eine
 erneute Kompaktierung kann auch null Byte einsparen. Das Skript prüft die
-logische Größe und Referenzprüfsummen. Es prüft die zuvor aktiven Docker- und
-PostgreSQL-Dienste, soweit vorhanden, und startet nur die zuvor erfassten
-Container in den geprüften Podman- und Docker-Kontexten wieder. `RecoveryVerified`
+logische Größe und Referenzprüfsummen. Es startet die zuvor laufenden
+Docker-, containerd- und PostgreSQL-Dienste ohne Änderung ihres automatischen
+Startverhaltens. In den geprüften Podman- und Docker-Kontexten startet es nur
+die zuvor erfassten Container wieder. `RecoveryVerified`
 steht für diesen begrenzten Wiederanlauftest, nicht für einen Integritätstest
 aller Daten oder Dienste.
 
@@ -152,9 +153,10 @@ If the run stops, check which WSL application has the disk open.
 The result includes `BeforeBytes`, `AfterBytes` and `SavedBytes` for each
 VHDX, based on the Windows file sizes before startup resumes. TRIM output is
 not a measure of Windows disk space recovered. A repeat run may save zero
-bytes. The script checks logical capacity and reference checksums. It checks
-previously active Docker and PostgreSQL services when present and only starts
-the previously recorded containers in the checked Podman and Docker contexts.
+bytes. The script checks logical capacity and reference checksums. It restarts
+previously running Docker, containerd, and PostgreSQL services without changing
+whether they start at boot. In the checked Podman and Docker contexts, it
+starts only previously recorded containers.
 `RecoveryVerified` covers this limited startup test, not the integrity of all
 data or services.
 

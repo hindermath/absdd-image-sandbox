@@ -1,28 +1,25 @@
 #Requires -Version 7.0
-# Run in an ordinary Windows PowerShell 7 session. No real stop, trim, or elevation.
+# Command doubles only. No live WSL, service restart, DiskPart, or elevation.
 $ErrorActionPreference = 'Stop'
-if (-not $IsWindows -or [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    throw 'Run this test in a non-elevated Windows PowerShell 7 session.'
-}
 $maintenance = Split-Path -Parent $PSScriptRoot
 $main = Join-Path $maintenance 'compress-wsl-vhdx.ps1'
 $helper = Join-Path $maintenance 'start-wsl-after-compaction.ps1'
 
 function wsl.exe {
-    if ($global:VhdxTestMode -eq 'compact') {
+    if ($script:VhdxTestMode -eq 'compact') {
         if ($args -notcontains 'is-active') { throw 'Unexpected direct WSL call in compaction test.' }
-        $global:LASTEXITCODE = 0
+        $script:LASTEXITCODE = [int](-not $script:Case.ServiceActive)
         return
     }
     if ($args[0] -eq '--list') {
-        $global:LASTEXITCODE = $global:VhdxTestCase.ListExit
-        if ($global:VhdxTestCase.Running) { $global:VhdxTestCase.Running }
+        $script:LASTEXITCODE = $script:VhdxTestCase.ListExit
+        if ($script:VhdxTestCase.Running) { $script:VhdxTestCase.Running }
         return
     }
     if ($args -notcontains 'true') { throw 'Unexpected WSL call in recovery test.' }
-    $global:VhdxTestCase.Starts++
-    $global:LASTEXITCODE = if ($global:VhdxTestCase.Starts -eq 1) { $global:VhdxTestCase.FirstExit } else { $global:VhdxTestCase.RetryExit }
-    if ($LASTEXITCODE) { $global:VhdxTestCase.Message }
+    $script:VhdxTestCase.Starts++
+    $script:LASTEXITCODE = if ($script:VhdxTestCase.Starts -eq 1) { $script:VhdxTestCase.FirstExit } else { $script:VhdxTestCase.RetryExit }
+    if ($LASTEXITCODE) { $script:VhdxTestCase.Message }
 }
 function diskpart.exe { throw 'DiskPart is forbidden in this test.' }
 
@@ -42,6 +39,12 @@ function Invoke-FakeCommand([string]$File, [string[]]$Argv) {
         }
     }
     if ($Argv[0] -eq 'system') { return '[{"Name":"podman-machine-default","IsMachine":true}]' }
+    if ($Argv -contains 'systemctl' -and $Argv -contains 'start') {
+        if ($Argv[-1] -ne 'docker.service') { throw 'Unexpected service start.' }
+        $s.ServiceActive = $true
+        $s.Events.Add('service-start')
+        return
+    }
     if ($Argv -contains 'cat') { return 'systemd' }
     if ($Argv -contains 'list-units') { return 'docker.service loaded active running Docker' }
     if ($Argv -contains 'df') { return "Type 1B-blocks`next4 4096" }
@@ -49,6 +52,7 @@ function Invoke-FakeCommand([string]$File, [string[]]$Argv) {
     if ($Argv -contains 'pg_isready') { return }
     if ($Argv -contains 'ps' -and $Argv -contains 'comm=') { return }
     if ($Argv -contains 'ps') {
+        if ($Argv -contains 'docker' -and -not $s.ServiceActive) { throw 'Docker service was not restored.' }
         if ($Argv -contains 'docker' -and $s.ContainerRunning) { return ('a' * 64) }
         return
     }
@@ -58,7 +62,7 @@ function Invoke-FakeCommand([string]$File, [string[]]$Argv) {
     if ($Argv -contains 'test') { return }
     if ($Argv -contains '/usr/sbin/fstrim') { $s.Events.Add("trim:$($Argv[1])"); return }
     if ($Argv -contains 'sync') { return }
-    if ($Argv -contains 'poweroff') { $s.Wsl = @($s.Wsl | Where-Object { $_ -ne 'TestLinux' }); $s.Events.Add('linux-stop'); return }
+    if ($Argv -contains 'poweroff') { $s.ServiceActive = $false; $s.Wsl = @($s.Wsl | Where-Object { $_ -ne 'TestLinux' }); $s.Events.Add('linux-stop'); return }
     if ($Argv -contains 'true') { if ('TestLinux' -notin $s.Wsl) { $s.Wsl += 'TestLinux' }; return }
     throw "Unknown mock command: $File $($Argv -join ' ')"
 }
@@ -79,12 +83,12 @@ foreach ($node in ($ast.FindAll({param($n) $n -is [System.Management.Automation.
         $source = $source.Remove($node.Extent.StartOffset,$node.Extent.EndOffset-$node.Extent.StartOffset).Insert($node.Extent.StartOffset,$replacement[$node.Name])
     }
 }
-$sim = [scriptblock]::Create($source.Replace('$PSScriptRoot', ("'" + $maintenance.Replace("'","''") + "'")))
-$global:VhdxTestMode = 'compact'
+$sim = [scriptblock]::Create(($source -replace '(?m)^if \(-not \$IsWindows\).*$', '').Replace('$PSScriptRoot', ("'" + $maintenance.Replace("'","''") + "'")))
+$script:VhdxTestMode = 'compact'
 function Test-Compaction([string]$Name, [hashtable]$Options, [string[]]$ExpectedEvents, [string]$ExpectedError, [string]$ExtraDistro, [switch]$Locked) {
     $wsl = @('TestLinux','podman-machine-default')
     if ($ExtraDistro) { $wsl += $ExtraDistro }
-    $script:Case = @{ Wsl=$wsl; Events=[Collections.Generic.List[string]]::new(); ContainerRunning=$true; Locked=$Locked }
+    $script:Case = @{ Wsl=$wsl; Events=[Collections.Generic.List[string]]::new(); ContainerRunning=$true; ServiceActive=$true; Locked=$Locked }
     $failure = $null
     try { $result = @(& $sim -DistributionName TestLinux @Options) } catch { $failure = $_.Exception.Message }
     if (($failure -and -not $ExpectedError) -or ($ExpectedError -and $failure -notlike "*$ExpectedError*")) { throw "${Name}: unexpected result: $failure" }
@@ -100,53 +104,63 @@ Test-Compaction 'recovery requires global scope' @{RecoverVmcompute=$true; Ackno
 Test-Compaction 'no implicit backup acknowledgement' @{} @() 'AcknowledgeNoBackup' ''
 Test-Compaction 'foreign distro blocks global shutdown' @{AllWslShutdown=$true; AcknowledgeNoBackup=$true} @() 'Other WSL distributions' 'OtherLinux'
 $single = @('container-stop','trim:TestLinux','linux-stop')
-Test-Compaction 'single distro' @{AcknowledgeNoBackup=$true} ($single + @('compact:1','container-start')) '' 'OtherLinux'
-Test-Compaction 'locked VHDX restores without diskpart' @{AcknowledgeNoBackup=$true} ($single + @('container-start')) 'Simulated VHDX lock' '' -Locked
-Test-Compaction 'two disks and graceful return' @{AllWslShutdown=$true; IncludePodmanVhdx=$true; AcknowledgeNoBackup=$true} @('container-stop','trim:TestLinux','trim:podman-machine-default','podman-stop','linux-stop','shutdown','compact:2','container-start','podman-start') '' ''
+Test-Compaction 'single distro restores a service disabled at boot' @{AcknowledgeNoBackup=$true} ($single + @('compact:1','service-start','container-start')) '' 'OtherLinux'
+Test-Compaction 'locked VHDX restores without diskpart' @{AcknowledgeNoBackup=$true} ($single + @('service-start','container-start')) 'Simulated VHDX lock' '' -Locked
+Test-Compaction 'two disks and graceful return' @{AllWslShutdown=$true; IncludePodmanVhdx=$true; AcknowledgeNoBackup=$true} @('container-stop','trim:TestLinux','trim:podman-machine-default','podman-stop','linux-stop','shutdown','compact:2','service-start','container-start','podman-start') '' ''
 
 function Test-HcsDiag {
-    $global:LASTEXITCODE = $global:VhdxTestCase.HcsExit
-    if ($global:VhdxTestCase.Systems) { $global:VhdxTestCase.Systems }
+    $script:LASTEXITCODE = $script:VhdxTestCase.HcsExit
+    if ($script:VhdxTestCase.Systems) { $script:VhdxTestCase.Systems }
 }
-function Get-Process {
+function Invoke-TestGetProcess {
     [CmdletBinding()]param([string]$Name)
     if ($Name -ne 'vmwp') { throw 'Unexpected process check.' }
-    if ($global:VhdxTestCase.VmWorker) { [pscustomobject]@{Id=5678} }
+    if ($script:VhdxTestCase.VmWorker) { [pscustomobject]@{Id=5678} }
 }
-function Get-Service {
+function Invoke-TestGetService {
     param([string]$Name)
     if ($Name -ne 'vmcompute') { throw 'Unexpected service check.' }
     $service = [pscustomobject]@{Status='Running'}
     $service | Add-Member ScriptMethod WaitForStatus { param($State,$Timeout) }
     $service
 }
-function Restart-Service {
+function Invoke-TestRestartService {
     [CmdletBinding()]param([string]$Name)
     if ($Name -ne 'vmcompute') { throw 'Unexpected service restart.' }
-    $global:VhdxTestCase.Restarts++
+    $script:VhdxTestCase.Restarts++
 }
-function Start-Process {
+function Invoke-TestStartProcess {
     param([string]$FilePath,[string]$Verb,[string]$WindowStyle,[string[]]$ArgumentList,[switch]$PassThru)
-    $global:VhdxTestCase.Elevations++
+    $script:VhdxTestCase.Elevations++
     if ($Verb -ne 'RunAs' -or $WindowStyle -ne 'Hidden' -or -not $PassThru) { throw 'Unexpected elevated invocation.' }
-    if ($global:VhdxTestMode -ne 'recover' -or $global:VhdxTestCase.CancelUac) { throw 'Simulated UAC refusal.' }
+    if ($script:VhdxTestMode -ne 'recover' -or $script:VhdxTestCase.CancelUac) { throw 'Simulated UAC refusal.' }
     $decoded = [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($ArgumentList[-1]))
-    $actual = '& "$env:SystemRoot\System32\hcsdiag.exe" list'
-    if (-not $decoded.Contains($actual)) { throw 'Missing hcsdiag guard.' }
-    & ([scriptblock]::Create($decoded.Replace($actual,'& Test-HcsDiag')))
-    $stub = [pscustomobject]@{}
+    if (-not $decoded.Contains('& $hcsdiag list')) { throw 'Missing hcsdiag guard.' }
+    $decoded = $decoded.Replace('exit (& {', '& {').TrimEnd().TrimEnd(')')
+    $decoded = $decoded.Replace('& $hcsdiag list', '& Test-HcsDiag')
+    foreach ($command in @('Get-Process','Get-Service','Restart-Service')) {
+        $decoded = $decoded.Replace($command, ('Invoke-Test' + $command.Replace('-', '')))
+    }
+    $stub = [pscustomobject]@{ ExitCode = & ([scriptblock]::Create($decoded)) }
     $stub | Add-Member ScriptMethod WaitForExit {}
     $stub
 }
 
-$global:VhdxTestMode = 'recover'
+$helperSource = Get-Content -LiteralPath $helper -Raw
+$helperSource = $helperSource -replace '(?m)^if \(-not \$IsWindows\).*$', ''
+$helperSource = $helperSource.Replace('$principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())', '')
+$helperSource = $helperSource.Replace('$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)', '$false')
+$helperSource = $helperSource.Replace('Start-Process -FilePath', 'Invoke-TestStartProcess -FilePath')
+$recovery = [scriptblock]::Create($helperSource)
+
+$script:VhdxTestMode = 'recover'
 function Test-Recovery([string]$Name,[hashtable]$Values,[int]$Restarts,[int]$Starts,[int]$Elevations,[string]$ExpectedError) {
-    $global:VhdxTestCase = @{ Starts=0; Restarts=0; Elevations=0; ListExit=0; HcsExit=0; RetryExit=0; FirstExit=-1
+    $script:VhdxTestCase = @{ Starts=0; Restarts=0; Elevations=0; ListExit=0; HcsExit=0; RetryExit=0; FirstExit=-1
         Message='Wsl/Service/CreateInstance/CreateVm/HCS/ERROR_LOGON_TYPE_NOT_GRANTED' }
-    foreach ($key in $Values.Keys) { $global:VhdxTestCase[$key] = $Values[$key] }
+    foreach ($key in $Values.Keys) { $script:VhdxTestCase[$key] = $Values[$key] }
     $failure = $null
-    try { $result = & $helper -DistributionName TestLinux } catch { $failure = $_.Exception.Message }
-    if ($global:VhdxTestCase.Restarts -ne $Restarts -or $global:VhdxTestCase.Starts -ne $Starts -or $global:VhdxTestCase.Elevations -ne $Elevations -or
+    try { $result = & $recovery -DistributionName TestLinux } catch { $failure = $_.Exception.Message }
+    if ($script:VhdxTestCase.Restarts -ne $Restarts -or $script:VhdxTestCase.Starts -ne $Starts -or $script:VhdxTestCase.Elevations -ne $Elevations -or
         ($ExpectedError -and $failure -notlike "*$ExpectedError*") -or (-not $ExpectedError -and ($failure -or $result.VmcomputeRestarted -ne [bool]$Restarts))) {
         throw "${Name}: unexpected recovery result: $failure"
     }
@@ -163,3 +177,63 @@ Test-Recovery 'canceled elevation' @{CancelUac=$true} 0 1 1 'UAC refusal'
 Test-Recovery 'guarded restart' @{} 1 2 1 ''
 Test-Recovery 'hexadecimal HCS status' @{Message='Wsl/Service/CreateInstance/CreateVm/HCS/0x80070569'} 1 2 1 ''
 Test-Recovery 'failed retry does not repeat restart' @{RetryExit=1} 1 2 1 'still fails'
+
+# Execute the actual compaction coordinator and worker. Replace only the OS
+# boundaries for elevation, protected-directory creation, and DiskPart.
+foreach ($node in $ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst]},$false)) {
+    if ($node.Name -in @('Invoke-Compaction', 'Invoke-CompactionWorker')) {
+        $definition = $node.Extent.Text.Replace('Start-Process -FilePath', 'Invoke-TestCompactionProcess -FilePath')
+        . ([scriptblock]::Create($definition))
+    }
+}
+function Test-CompactionAdministrator { return $false }
+function New-DiskPartDirectory {
+    $script:Worker.Directory = [IO.Directory]::CreateTempSubdirectory('wsl-compaction-test-').FullName
+    $script:Worker.Directory
+}
+function Invoke-DiskPartScript([string]$Path) {
+    $script:Worker.Calls++
+    $commands = [IO.File]::ReadAllLines($Path)
+    $expected = @(foreach ($disk in $script:Worker.Paths) { "select vdisk file=`"$disk`""; 'compact vdisk' }) + @('exit')
+    if (($commands -join '|') -cne ($expected -join '|')) { throw 'Unexpected DiskPart command script.' }
+    $script:Worker.DiskPartExit
+}
+function Invoke-TestCompactionProcess([string]$FilePath,[string]$Verb,[string]$WindowStyle,[string[]]$ArgumentList,[switch]$PassThru) {
+    if ($Verb -ne 'RunAs' -or $WindowStyle -ne 'Hidden' -or -not $PassThru) { throw 'Unexpected compaction launch.' }
+    if ($script:Worker.Cancel) { throw 'Simulated UAC refusal.' }
+    $decoded = [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($ArgumentList[-1]))
+    $decoded = $decoded.Replace('exit (Invoke-CompactionWorker $paths)', 'Invoke-CompactionWorker $paths')
+    $exitCode = switch ($script:Worker.Status) {
+        'missing' { $null }
+        'invalid' { 99 }
+        default { & ([scriptblock]::Create($decoded)) }
+    }
+    $stub = [pscustomobject]@{ ExitCode = $exitCode }
+    $stub | Add-Member ScriptMethod WaitForExit {}
+    $stub
+}
+function Test-Worker([string]$Name,[string[]]$Paths,[int]$Calls,[string]$ExpectedError,[hashtable]$Options=@{}) {
+    $script:Worker = @{ Paths=$Paths; Calls=0; DiskPartExit=0; Status=''; Cancel=$false; Directory=$null }
+    foreach ($key in $Options.Keys) { $script:Worker[$key] = $Options[$key] }
+    $failure = $null
+    try { Invoke-Compaction $Paths } catch { $failure = $_.Exception.Message }
+    if (($ExpectedError -and $failure -notlike "*$ExpectedError*") -or (-not $ExpectedError -and $failure) -or
+        $script:Worker.Calls -ne $Calls -or ($script:Worker.Directory -and (Test-Path -LiteralPath $script:Worker.Directory))) {
+        throw "${Name}: unexpected elevated result: $failure"
+    }
+    "PASS: $Name"
+}
+$fixtures = [IO.Directory]::CreateTempSubdirectory('wsl-compaction-disks-').FullName
+try {
+    $disk1, $disk2 = @('first disk.vhdx', "second's disk.vhdx" | ForEach-Object { Join-Path $fixtures $_ })
+    foreach ($disk in @($disk1,$disk2)) { [IO.File]::WriteAllText($disk, 'fixture') }
+    Test-Worker 'elevated single disk' @($disk1) 1 ''
+    Test-Worker 'elevated two disks' @($disk1,$disk2) 1 ''
+    $lock = [IO.File]::Open($disk2, 'Open', 'ReadWrite', 'None')
+    try { Test-Worker 'elevated lock recheck' @($disk1,$disk2) 0 'recheck could not open' }
+    finally { $lock.Dispose() }
+    Test-Worker 'compaction UAC cancellation' @($disk1) 0 'UAC refusal' @{Cancel=$true}
+    Test-Worker 'DiskPart nonzero may mean partial compaction' @($disk1,$disk2) 1 'may already have been compacted' @{DiskPartExit=1}
+    Test-Worker 'missing worker status' @($disk1) 0 'did not report a completion status' @{Status='missing'}
+    Test-Worker 'invalid worker status' @($disk1) 0 'no recognized completion status' @{Status='invalid'}
+} finally { [IO.Directory]::Delete($fixtures, $true) }
