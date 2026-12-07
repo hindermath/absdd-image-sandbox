@@ -15,7 +15,7 @@ ARG PYTHON_VERSION=3.15.2
 # toolchain-pin: argName=PYTHON_BUILD_DATE
 ARG PYTHON_BUILD_DATE=20261026
 # toolchain-pin: argName=POWERSHELL_VERSION
-ARG POWERSHELL_VERSION=7.6.9
+ARG POWERSHELL_VERSION=7.7.0
 # toolchain-pin: argName=GO_VERSION
 ARG GO_VERSION=1.27.3
 # toolchain-pin: argName=GOPLS_VERSION
@@ -233,8 +233,8 @@ RUN set -eux; \
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     case "${arch}" in \
-        amd64) ps_arch="x64"; ps_sha256="e14ad06e1192ccb221a6bfbc804476dabae792bb5c9c7ad62793e5ff058d826e" ;; \
-        arm64) ps_arch="arm64"; ps_sha256="9d098cb700f518702a87bbc037dadb6a9d6b34489012431756fb2531503f436b" ;; \
+        amd64) ps_arch="x64"; ps_sha256="7948dc6e2749cb33ea8408b9a384a3e2011e3ff7be5b6b250db705b749a90318" ;; \
+        arm64) ps_arch="arm64"; ps_sha256="c0901e97756d76b1104391c86e674ad5cc7600963bc12f43459360953f8174d2" ;; \
         *) echo "Unsupported PowerShell architecture: ${arch}" >&2; exit 1 ;; \
     esac; \
     tmp_dir="$(mktemp -d)"; \
