@@ -289,6 +289,16 @@ Volume-Daten und benötigt eine geplante Unterbrechung.
 separate maintenance on the Windows host. It does not delete container or
 volume data and requires planned downtime.
 
+## Podman-Datenträgerwartung auf macOS / Podman disk maintenance on macOS
+
+**DE:** [Podman-Datenträger auf macOS kompaktieren](../macos-podman-datentraeger.md#deutsch)
+beschreibt die manuelle Wartung der gesamten `applehv`-VM mit Sicherung,
+Messung des belegten Host-Speichers und Wiederanlaufprüfung.
+
+**EN:** [Compact a Podman disk on macOS](../macos-podman-datentraeger.md#english)
+describes manual maintenance for the entire `applehv` VM, including backup,
+measurement of allocated host storage, and startup checks.
+
 ## Audit und sicherer Shutdown / Audit and Safe Shutdown
 
 Ohne Volumenlöschung / Without volume deletion:
