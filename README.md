@@ -550,10 +550,11 @@ automatically during build or startup.*
 
 ## Bauen und Starten
 
+Baue und prüfe das Image mit dem [Baupfad für Lernende](#baupfad-für-lernende--build-path-for-learners)
+und nutze den dort beschriebenen Start. Prüfe danach den Containerstatus und
+öffne bei Bedarf eine Shell:
+
 ```bash
-podman-compose config
-podman compose build --pull
-podman compose up -d
 podman compose ps
 podman compose exec ade bash
 ```
@@ -757,17 +758,9 @@ approvals remain human decisions.*
 
 ## SBOM
 
-Vor Weitergabe eines neu gebauten Images eine CycloneDX-SBOM erzeugen:
-
-```bash
-bash scripts/build-and-sbom.sh --skip-build
-```
-
-PowerShell:
-
-```powershell
-.\scripts\build-and-sbom.ps1 -SkipBuild
-```
+Vor Weitergabe eines neu gebauten Images eine CycloneDX-SBOM erzeugen.
+Die Befehle stehen im [verbindlichen Baupfad](#baupfad-für-lernende--build-path-for-learners).
+For the commands, use the linked build path.
 
 Die Skripte pruefen zuerst die Architektur und nutzen bevorzugt Syft aus dem
 geprueften Image. Nur wenn es dort fehlt, ist die exakt vorgegebene lokale
@@ -804,21 +797,121 @@ volumes may need a separate backup. Keep potentially secret backups local,
 access-restricted, and out of Git. Do not restore old binaries or caches over
 new installations.*
 
-PowerShell 7, vom Repository-Wurzelverzeichnis / from the repository root:
+### Baupfad für Lernende / Build path for learners
+
+**DE:** Führe die Befehle auf dem Host im Repository-Wurzelverzeichnis aus.
+Voraussetzungen sind ein Git-Checkout, eine laufende Podman-Engine,
+ein Compose-Anbieter (`podman compose version`), genügend Speicher,
+Internetzugriff für die gepinnten Downloads und Bash oder PowerShell 7.
+Lege für einen neuen Checkout die beiden lokalen Konfigurationsdateien aus den
+Vorlagen an. Wenn du nicht alle Toolchains benötigst, setze
+`ADE_MSL_PROFILE` in der lokalen `.env` vor dem Build auf das gewünschte
+Profil, zum Beispiel `go`. Ohne Auswahl gilt `all`. Für Build und
+Offline-Prüfung sind keine echten Zugangsdaten nötig.
+
+**EN:** Run these commands on the host from the repository root. You need a Git
+checkout, a running Podman engine, a Compose provider (`podman compose version`),
+sufficient disk space, network access for pinned downloads, and Bash or
+PowerShell 7. Copy the two local configuration templates in a fresh checkout.
+If you do not need all toolchains, set `ADE_MSL_PROFILE` in the local
+`.env` before building, for example to `go`. The default is `all`.
+The build and offline checks do not require real credentials.
+
+PowerShell 7:
 
 ```powershell
+$ErrorActionPreference = 'Stop'
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
+if (-not (Test-Path -LiteralPath opencode.env)) { Copy-Item opencode.env.example opencode.env }
+podman compose config | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Compose configuration check failed.' }
 pwsh -NoProfile -File scripts/sandbox-lifecycle.ps1 build
-pwsh -NoProfile -File scripts/build-and-sbom.ps1 -SkipBuild
-pwsh -NoProfile -File scripts/sandbox-lifecycle.ps1 up
+if ($LASTEXITCODE -ne 0) { throw 'Image build failed.' }
+$image = 'localhost/absdd-image-sandbox_ade:latest'
+$imageProfile = podman image inspect $image --format '{{ index .Labels "org.absdd-image-sandbox.msl-profile" }}'
+if ($LASTEXITCODE -ne 0 -or -not $imageProfile) { throw 'Cannot read the built image profile.' }
+pwsh -NoProfile -File scripts/build-and-sbom.ps1 -ImageName $image -SkipBuild -LanguageProfile $imageProfile
+if ($LASTEXITCODE -ne 0) { throw 'SBOM generation failed.' }
+podman image inspect $image --format '{{.Id}} {{.Os}}/{{.Architecture}} {{ index .Labels "org.absdd-image-sandbox.msl-profile" }}'
+if ($LASTEXITCODE -ne 0) { throw 'Image inspection failed.' }
 ```
 
 Bash:
 
 ```bash
+set -euo pipefail
+if [ ! -e .env ]; then cp .env.example .env; fi
+if [ ! -e opencode.env ]; then cp opencode.env.example opencode.env; fi
+podman compose config >/dev/null
 bash scripts/sandbox-lifecycle.sh build
-bash scripts/build-and-sbom.sh --skip-build
-bash scripts/sandbox-lifecycle.sh up
+image='localhost/absdd-image-sandbox_ade:latest'
+profile="$(podman image inspect "$image" --format '{{ index .Labels "org.absdd-image-sandbox.msl-profile" }}')"
+bash scripts/build-and-sbom.sh --image "$image" --skip-build --profile "${profile:?Cannot read the built image profile.}"
+podman image inspect "$image" --format '{{.Id}} {{.Os}}/{{.Architecture}} {{ index .Labels "org.absdd-image-sandbox.msl-profile" }}'
 ```
+
+**DE:** Die Konfigurationsprüfung endet mit Exitcode 0, ohne die zusammengeführte
+Konfiguration anzuzeigen. Ein Hinweis auf den Compose-Anbieter ist normal.
+Bei Fehlern prüfe Vorlagen, Compose-Anbieter und Arbeitsverzeichnis. Der
+architekturgeprüfte Compose-Build übernimmt die Profilwahl. Die SBOM wird
+für das bereits gebaute Image erzeugt und als CycloneDX-JSON-Datei unter
+`sboms/` gemeldet (`SBOM written:`). Bei einem Abbruch den ersten Fehler
+prüfen: etwa falsche Plattform, fehlender Speicher oder nicht erreichbare
+Downloadquelle. Pins,
+Prüfsummen und Architekturprüfung nicht umgehen. Die letzte Zeile zeigt die
+Image-ID, die native Plattform und das tatsächlich gebaute Profil. Falls
+das Profil nicht deiner Auswahl entspricht, prüfe, ob die Shell
+`ADE_MSL_PROFILE` bereits gesetzt hat und damit die `.env` übersteuert.
+Bis hier wurde noch kein Dienst gestartet.
+
+**EN:** Configuration validation exits with code 0 without showing the merged
+configuration. A notice identifying the Compose provider is normal. On failure,
+check the templates, Compose provider and working directory. The architecture-checked
+Compose build uses the selected profile. The SBOM step scans the existing image
+and reports `SBOM written:` with a CycloneDX JSON file under `sboms/`.
+On failure, check the first error, such as a platform mismatch, low disk space
+or an unreachable download source. Do not bypass pins, checksums or
+architecture checks. The final line shows the image ID, native platform, and
+actual profile. If the profile differs from your selection, check whether a
+shell value for `ADE_MSL_PROFILE` overrides `.env`. No service has started yet.
+
+**DE:** Für die Offline-Funktionsprüfung starte einen kurzlebigen Prüfcontainer
+ohne Netzwerk oder persistente Volumes. Erwartet: Werkzeug- und
+Dokumentations-Smoke enden mit Exitcode 0. Die Linkprüfung testet auch
+absichtlich einen kaputten Testlink; verbindlich sind der abschließende
+`PASS:`-Hinweis für den PDF-Test und der Exitcode.
+**EN:** For an offline smoke test, run a temporary test container without network
+access or persistent volumes. Both toolchain and documentation checks must
+exit with code 0. The link checker deliberately tests a broken fixture link;
+look for the final PDF `PASS:` and exit code 0.
+
+```powershell
+podman run --rm --network none --image-volume ignore --entrypoint /bin/bash -v "$($PWD.Path)/scripts:/smoke:ro" localhost/absdd-image-sandbox_ade:latest -c 'bash /smoke/smoke-test-toolchains.sh && bash /smoke/smoke-test-documentation.sh'
+if ($LASTEXITCODE -ne 0) { throw 'Offline smoke checks failed.' }
+```
+
+```bash
+podman run --rm --network none --image-volume ignore --entrypoint /bin/bash -v "$PWD/scripts:/smoke:ro" localhost/absdd-image-sandbox_ade:latest -c 'bash /smoke/smoke-test-toolchains.sh && bash /smoke/smoke-test-documentation.sh'
+```
+
+**DE:** Betreibende und Maintainer wenden bei Abweichungen die
+[Dokumentations-Lernschleife](docs/documentation-governance.md#dokumentations-lernschleife--documentation-feedback-loop)
+an. **Vor beiden Startbefehlen** trage in der ignorierten lokalen
+`opencode.env` ein privates `OPENCODE_PASSWORD` mit mindestens 16 Zeichen
+ein. Die Vorlage enthält kein gültiges Passwort; ohne gültigen Wert startet
+der Webdienst nicht, auch wenn die Offline-Prüfungen bestanden haben.
+Verwende keinen Platzhalter und gib den Wert weder in Befehlen noch in Logs
+aus. Starte dann mit `bash scripts/sandbox-lifecycle.sh up` oder
+`pwsh -NoProfile -File scripts/sandbox-lifecycle.ps1 up`.
+
+**EN:** Maintainers use the linked documentation feedback loop when results
+deviate. **Before either startup command**, set a private
+`OPENCODE_PASSWORD` of at least 16 characters in the ignored local
+`opencode.env`. The template has no valid password; the web service will not
+start without one, even if the offline checks passed. Do not use a
+placeholder or expose the value in commands or logs. Then use
+`bash scripts/sandbox-lifecycle.sh up` or
+`pwsh -NoProfile -File scripts/sandbox-lifecycle.ps1 up`.
 
 `up` behaelt vorhandene Container und meldet ein veraltetes Image als Fehler.
 Erst nach der Sicherung `recreate` statt `up` verwenden, um einen vorhandenen
@@ -862,11 +955,8 @@ laufen, wenn die Podman-Machine beziehungsweise der Podman-Socket funktioniert.
 Ein lokaler Socket- oder Machine-Fehler ist kein Repo-Fehler, solange
 `podman-compose config` erfolgreich ist.
 
-Bei Dockerfile-Aenderungen:
-
-```bash
-podman compose build --pull
-```
+Bei Dockerfile-Aenderungen den [verbindlichen Baupfad](#baupfad-für-lernende--build-path-for-learners)
+ausführen und seine Nachweise prüfen.
 
 Bei Toolchain-Aenderungen zusaetzlich die Toolchecks aus diesem Dokument
 ausfuehren. Wenn eine Plattform, Podman-Machine oder Netzwerkzugriff nicht
@@ -929,12 +1019,10 @@ Set `ADE_MSL_PROFILE` in local `.env` to `dotnet`, `java`, `go`, `rust`,
 profile. A change requires rebuilding and recreating the container while
 preserving volumes.
 
-3. Build and start:
+3. Use the [canonical build path](#baupfad-für-lernende--build-path-for-learners)
+   and its documented start command. Then open a shell if needed:
 
 ```bash
-podman-compose config
-podman compose build --pull
-podman compose up -d
 podman compose exec ade bash
 ```
 
