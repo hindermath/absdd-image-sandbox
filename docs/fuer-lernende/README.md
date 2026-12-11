@@ -188,11 +188,14 @@ podman machine list
 # init nur wenn noch keine Machine besteht / init only if no machine exists
 podman machine start
 
-# 4. Konfig prüfen, bauen, starten / Validate, build, start
-podman-compose config
-podman compose build --pull
-podman compose up -d
+```
 
+**DE:** Folge jetzt dem [Baupfad für Lernende](../../README.md#baupfad-für-lernende--build-path-for-learners).
+Wähle Bash oder PowerShell und nutze danach den dort beschriebenen Start.
+**EN:** Follow the linked build path, choose Bash or PowerShell, and use the
+documented start command afterwards.
+
+```bash
 # 5. Shell im Container / Shell in the container
 podman compose exec ade bash
 
