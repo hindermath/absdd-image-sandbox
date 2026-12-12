@@ -279,6 +279,26 @@ not silently choose a different file. The CycloneDX JSON file under
 untracked unless the release process requires publication. An SBOM describes
 components; it does not automatically prove their security.
 
+## WSL2-Datenträgerwartung / WSL 2 virtual disk maintenance
+
+**DE:** [WSL2-Datenträger kompaktieren](../wsl-vhdx-wartung.md#deutsch) erklärt
+die separate Wartung auf dem Windows-Host. Sie löscht keine Container- oder
+Volume-Daten und benötigt eine geplante Unterbrechung.
+
+**EN:** [Compact WSL 2 virtual disks](../wsl-vhdx-wartung.md#english) describes
+separate maintenance on the Windows host. It does not delete container or
+volume data and requires planned downtime.
+
+## Podman-Datenträgerwartung auf macOS / Podman disk maintenance on macOS
+
+**DE:** [Podman-Datenträger auf macOS kompaktieren](../macos-podman-datentraeger.md#deutsch)
+beschreibt die manuelle Wartung der gesamten `applehv`-VM mit Sicherung,
+Messung des belegten Host-Speichers und Wiederanlaufprüfung.
+
+**EN:** [Compact a Podman disk on macOS](../macos-podman-datentraeger.md#english)
+describes manual maintenance for the entire `applehv` VM, including backup,
+measurement of allocated host storage, and startup checks.
+
 ## Audit und sicherer Shutdown / Audit and Safe Shutdown
 
 Ohne Volumenlöschung / Without volume deletion:
