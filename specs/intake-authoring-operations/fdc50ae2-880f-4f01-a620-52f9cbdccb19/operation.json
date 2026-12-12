@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "fdc50ae2-880f-4f01-a620-52f9cbdccb19",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-06T22:04:04Z",
+  "authorityEvidence": "Explicit owner request on 2026-12-06: resolve IR1001 and IR1002, clarify FU-003 for .NET 11 SDK and .NET 10 runtime, and repeat independent full-series review. Local documentation only. No build, runtime tests or baseline approval. Home Baseline position 8 stays Blocked.",
+  "proposalPath": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/proposal.json",
+  "proposalNormalizedSha256": "901097ae580eb50789f3ba0faf1dfd125b9ebda5c86b6db19d1d414431c12a20",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Repository owner",
+    "approvedAt": "2026-12-06T22:04:04Z",
+    "evidence": "Explicit owner request on 2026-12-06: resolve IR1001 and IR1002, clarify FU-003 for .NET 11 SDK and .NET 10 runtime, and repeat independent full-series review. Local documentation only. No build, runtime tests or baseline approval. Home Baseline position 8 stays Blocked."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/staging",
+  "intendedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "rollbackBoundary": "Isolated validation before local publication; restore exact working-tree preimages on failure.",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "$speckit-intake-review specs/intake-review-requests/sandbox-development-lifecycle.json"
+}

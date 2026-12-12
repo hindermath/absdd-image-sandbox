@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeUpdateProposal",
+  "operationId": "fdc50ae2-880f-4f01-a620-52f9cbdccb19",
+  "repositoryHead": "159de814f7749787c705bbd37fe97b7b22839c03",
+  "authorityEvidence": "Explicit owner request on 2026-12-06: resolve IR1001 and IR1002, clarify FU-003 for .NET 11 SDK and .NET 10 runtime, and repeat independent full-series review. Local documentation only. No build, runtime tests or baseline approval. Home Baseline position 8 stays Blocked.",
+  "scope": "IR1001 learner source freshness; IR1002 historical and installed Assurance boundaries; IR1003 FU-003/FA-001. Preserve identity, all other requirements, lifecycle and authority.",
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "normalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145",
+      "receiptPath": "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+      "intakeId": "a92a7ced-bbf3-4408-9754-7b739be19a41",
+      "priorReceiptId": "ede33ce3-251c-4906-a490-ec214ea44b58",
+      "receiptId": "89388159-4830-4413-87f3-6d3635aa405c",
+      "receiptRawSha256": "5333bb5ea06635571822f5f30d0ea2f78d3bea69f8b40b8e147eceb94c779191",
+      "sourceCount": 91,
+      "predecessor": {
+        "receiptPath": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/predecessor-inputs/secure-development-container-hardening.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/fdc50ae2-880f-4f01-a620-52f9cbdccb19/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/fdc50ae2-880f-4f01-a620-52f9cbdccb19/receipt.json",
+        "targetNormalizedSha256": "204d88a3977213f8764c3beaced0b2c089baed95d63bb55d696c462717c1e9fa",
+        "priorReceiptId": "ede33ce3-251c-4906-a490-ec214ea44b58",
+        "receiptRawSha256": "1dbb16b5f8a68b932be855d523b3a01ab8bcc0888a00afbb0efc1672a31a5252",
+        "targetRawSha256": "204d88a3977213f8764c3beaced0b2c089baed95d63bb55d696c462717c1e9fa"
+      },
+      "changes": []
+    },
+    {
+      "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "normalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+      "intakeId": "0c9292bb-f43b-4f7b-905e-f602b5b229f5",
+      "priorReceiptId": "62c4a59c-7892-49ff-8c63-d9b1b5392b05",
+      "receiptId": "89f7c587-f2aa-4ccc-8a63-336e417084fe",
+      "receiptRawSha256": "98e43f89e619ba1ad598ab6732939b0a7bd3bb4689d750b7e0a33eb570ea9bef",
+      "sourceCount": 25,
+      "predecessor": {
+        "receiptPath": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/predecessor-inputs/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/fdc50ae2-880f-4f01-a620-52f9cbdccb19/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/fdc50ae2-880f-4f01-a620-52f9cbdccb19/receipt.json",
+        "targetNormalizedSha256": "d6af174d6d1b201e5bae8571d8e698a65bccf2ad8b9e5549ecd86d82af9f2288",
+        "priorReceiptId": "62c4a59c-7892-49ff-8c63-d9b1b5392b05",
+        "receiptRawSha256": "46ec15131cd4113f2950b9d42191ea77b9d559f659c8d2e1e647e1b5537a7186",
+        "targetRawSha256": "d6af174d6d1b201e5bae8571d8e698a65bccf2ad8b9e5549ecd86d82af9f2288"
+      },
+      "changes": []
+    },
+    {
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "normalizedSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json",
+      "intakeId": "51d24064-dfa6-4375-9bcd-58cccc545167",
+      "priorReceiptId": "9fcef0cb-d6fc-4240-89fa-42c14daef0bb",
+      "receiptId": "f37944c1-56b8-4f18-b854-e092b2560f06",
+      "receiptRawSha256": "3da321cacf5693d2fe6efd0b19079664c39416ce2dad747cabf3ba9df84f3d0a",
+      "sourceCount": 97,
+      "predecessor": {
+        "receiptPath": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/fdc50ae2-880f-4f01-a620-52f9cbdccb19/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/fdc50ae2-880f-4f01-a620-52f9cbdccb19/receipt.json",
+        "targetNormalizedSha256": "821a011ad4c48a287bca11096599416b42914a909bfcfe8fb503d7b6a155e871",
+        "priorReceiptId": "9fcef0cb-d6fc-4240-89fa-42c14daef0bb",
+        "receiptRawSha256": "cdd280f5322efee755fa8c3c9b15224b277c3d274ecc26dc53518f6ffe1d5411",
+        "targetRawSha256": "821a011ad4c48a287bca11096599416b42914a909bfcfe8fb503d7b6a155e871"
+      },
+      "changes": [
+        {
+          "sourceId": "SRC014",
+          "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+          "oldNormalizedSha256": "d6af174d6d1b201e5bae8571d8e698a65bccf2ad8b9e5549ecd86d82af9f2288",
+          "priorRevision": "159de814f7749787c705bbd37fe97b7b22839c03",
+          "currentNormalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b",
+          "currentGitBlob": "2515057d7e6ffc4f6f73f2016a6edeca3699d599"
+        }
+      ]
+    },
+    {
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "normalizedSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c",
+      "receiptPath": "specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json",
+      "intakeId": "5926e53e-39b7-475f-8a6b-e2ec08b0a803",
+      "priorReceiptId": "b7ce76cf-f5fc-4eff-9932-a7467d76d421",
+      "receiptId": "0d0c3e0e-ffb5-49a5-86c6-48986f24d471",
+      "receiptRawSha256": "b72cfea2dbebdb1bdcb5f6044c9db468554b25b5003c4aac628f68d69c0a3570",
+      "sourceCount": 92,
+      "predecessor": {
+        "receiptPath": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/predecessor-inputs/learner-fork-self-build-sandbox.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/fdc50ae2-880f-4f01-a620-52f9cbdccb19/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/fdc50ae2-880f-4f01-a620-52f9cbdccb19/receipt.json",
+        "targetNormalizedSha256": "97e46b84644fd70b4dab747af0d820187821c4e288f68add3e70677ceb7f14e7",
+        "priorReceiptId": "b7ce76cf-f5fc-4eff-9932-a7467d76d421",
+        "receiptRawSha256": "0fec081bd62a5039ebd9e602cb23e4fc8951986502b2a8318403efd0eb078734",
+        "targetRawSha256": "97e46b84644fd70b4dab747af0d820187821c4e288f68add3e70677ceb7f14e7"
+      },
+      "changes": [
+        {
+          "sourceId": "SRC017",
+          "path": "AGENTS.md",
+          "oldNormalizedSha256": "461a01f311fffc5655a4ba175da8052cb88845dd0e4c56cbe90c345f550cf60c",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "currentGitBlob": "7ec36c1d99a5de9d33a074eb235eb5d777cc4a72"
+        },
+        {
+          "sourceId": "SRC021",
+          "path": "docs/fuer-lernende/barrierefreiheit.md",
+          "oldNormalizedSha256": "ed0dc1fcd700882941d99fee7f0df9eb2f67ed22147d99a5f947cdd32efdf425",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "24ca746579eea0a52152bca4a985eb3ff38bbcfb6055cd2eca5ac7a43957caf9",
+          "currentGitBlob": "0c958251973a748bb82290f2070a36acc990efd1"
+        },
+        {
+          "sourceId": "SRC030",
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.md",
+          "oldNormalizedSha256": "a1ab9750af08d57675e12da567d2d99f12486a2a7da00df141566dc7ed5b132b",
+          "priorRevision": "59bdf14405e890aca5fe1d950532bfeb5fbe3b01",
+          "currentNormalizedSha256": "654f7583b50959d71edf1d065c44a3449505fc572b797813ad904ffb8e95796c",
+          "currentGitBlob": "8339b9f3422c58d32025ccd342c89250b91c675f"
+        },
+        {
+          "sourceId": "SRC031",
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.EN.md",
+          "oldNormalizedSha256": "803bc1e639741a8c47cba55fc3288c558ae8e7caead0db028ab36753ae0dda4d",
+          "priorRevision": "59bdf14405e890aca5fe1d950532bfeb5fbe3b01",
+          "currentNormalizedSha256": "db1729f69d30571dcc71d2f20cdaae3154b77832ce83002eafc09d49f0e8d757",
+          "currentGitBlob": "8510db9074d06e758e2d1465f7adc3c0328acbaf"
+        },
+        {
+          "sourceId": "SRC035",
+          "path": "scripts/config/required-cli-tools-registry.json",
+          "oldNormalizedSha256": "b1bd990e86b27ed89a2384715f97266a38ccf7b1bf0ae9a327bcde1384dbd390",
+          "priorRevision": "874f494743287c8a2c15d53584fb7b3869961396",
+          "currentNormalizedSha256": "ab55f91057e3359912796f40771bfbf9a6a3d92ee83fe145824a3d3842dc0007",
+          "currentGitBlob": "548057198267f4555120065fd86065a1bdb08824"
+        },
+        {
+          "sourceId": "SRC036",
+          "path": "scripts/tests/test_toolchain_version_pins.py",
+          "oldNormalizedSha256": "55c6e72023a4825ce9237404b5ae08ea882d31a007f4ced698c65b1c577f2de8",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+          "currentGitBlob": "97637983c67827021351e61f1b758bf5e7e948cd"
+        },
+        {
+          "sourceId": "SRC037",
+          "path": "docs/fuer-lernende/sandbox-profil.md",
+          "oldNormalizedSha256": "f14ba825a5878cb9103a597c556e1f5abd8431236ce84ff6bd3679686c035da0",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "e69c1a42fdd0102959eeb076f5a46e7e29d30ac1dc54e415fbdee13d61c2ffa6",
+          "currentGitBlob": "9a4d847d4eccbba6ed89c2457d77124e38732ab1"
+        },
+        {
+          "sourceId": "SRC039",
+          "path": "Dockerfile",
+          "oldNormalizedSha256": "ec66528d6336e86d3757f64d3d168e1eb4d6c551d7f1838549bc553fdda7d3d4",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+          "currentGitBlob": "41b0d699c1cb3bd2dbc32029c7f4edc17c2edd98"
+        },
+        {
+          "sourceId": "SRC047",
+          "path": "README.md",
+          "oldNormalizedSha256": "07e32a32769686cacf39c39fb6bc811ebc44a9a703241d210983aca30669422e",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "5cdfbe8eaf35304929d360ba1bb86205f6fab2d4fb831869b92a515d6517ca66",
+          "currentGitBlob": "7d24bad66d5057bb0d9a55fa2b19489297c20516"
+        },
+        {
+          "sourceId": "SRC048",
+          "path": "CLAUDE.md",
+          "oldNormalizedSha256": "a9c47de83a4d2dc29e33285b375a3a8ec576287beb5e3f2701900ac974f6b307",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "a2c87e924b943ba5b4d995c851795578c3c19174f11f702c4088e82342f54a8b",
+          "currentGitBlob": "6f14684ae7cbddf329c6c905501ae416b90c41f1"
+        },
+        {
+          "sourceId": "SRC049",
+          "path": "GEMINI.md",
+          "oldNormalizedSha256": "9a469af7f23748e10b5cd68f123cd832a757477da01731bec45a5b55b8b62316",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "43a5460c134f7b9432683870ab844eb00e498f8434f949ec416e6fea57934c87",
+          "currentGitBlob": "4101e117b402a9288b16672075af48ed4e26e3c7"
+        },
+        {
+          "sourceId": "SRC050",
+          "path": ".github/copilot-instructions.md",
+          "oldNormalizedSha256": "7f76e55718be492d045e03fd0583ac878bc6d932a30c89cbb3a8e02dc0397125",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "4f361b9af371a73ddca26e6c2dd6443ac3b81be95ff35abcc575952d1bf0cecb",
+          "currentGitBlob": "543bb99d200c214f604b00e21812f72762cb69b8"
+        },
+        {
+          "sourceId": "SRC051",
+          "path": ".github/agents/copilot-instructions.md",
+          "oldNormalizedSha256": "36699eda23eae71d67b252d0161b9d389d5bf2a2a51724ef2d5ea21ff563e69d",
+          "priorRevision": "0df4f98a6948aef37582cec69f29cc23425ce67b",
+          "currentNormalizedSha256": "ae2d5f5d4420b617e018eb04d43070f9a9f412673156262cf0bbf7087903e27e",
+          "currentGitBlob": "90f7a67a0d562935eddabf99042d91a6561e54ad"
+        },
+        {
+          "sourceId": "SRC054",
+          "path": "docs/fuer-lernende/entwickler-kurzpfad.md",
+          "oldNormalizedSha256": "2b3e3757915a5e89e5f350f0818c75834d74e2765785b3e85c9de9b365074133",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "8ad928b9376a4591e4426165ddb06bd472883c80bd13425146c3406bf74e3377",
+          "currentGitBlob": "725670fd28ef60dfd0b75950be58caa834bbf661"
+        },
+        {
+          "sourceId": "SRC056",
+          "path": "docs/fuer-lernende/README.md",
+          "oldNormalizedSha256": "d0cbabef81408d2e03118292d7864f7424a04649cc9d04006132c961a271ef31",
+          "priorRevision": "a7939b5662a6d884707f543dff4387e7f5c1610a",
+          "currentNormalizedSha256": "a75b72611b849f6d576589d75c8ebca35a3ea47e2c09bb434824fbcf90c99241",
+          "currentGitBlob": "1a4ea3b0dbd606613b4bc3982f037a139a2ab6c2"
+        },
+        {
+          "sourceId": "SRC084",
+          "path": "docs/security/dependency-update-policy.md",
+          "oldNormalizedSha256": "e9dc3213f200c01cf59efe6af2df74c751f664042063c9e6221a48c2049febd5",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "currentGitBlob": "080d928a96ee11fdca99b4863e06a62755a00f28"
+        },
+        {
+          "sourceId": "SRC085",
+          "path": "scripts/config/toolchain-pins.json",
+          "oldNormalizedSha256": "522029b97fc79ce4d01f95efd85dc29e179a6a90327eadbef3d75c96b30da35a",
+          "priorRevision": "0d99dd16b98e6c3bf869fc8d3f08389b089dbe7e",
+          "currentNormalizedSha256": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "currentGitBlob": "1b74e2f824ca8af688cf0bc62788a795d8bffaba"
+        },
+        {
+          "sourceId": "SRC086",
+          "path": ".github/dependabot.yml",
+          "oldNormalizedSha256": "8cea29a127199c8f109b48469f774d697b10b5a1147cc6b341794574633d4e38",
+          "priorRevision": "874f494743287c8a2c15d53584fb7b3869961396",
+          "currentNormalizedSha256": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "currentGitBlob": "bc1b8e3354e48a6b06a5f0446957cf19202e96ee"
+        },
+        {
+          "sourceId": "SRC090",
+          "path": ".specify/presets/intake-authoring-governance/tests/test-intake-authoring-lifecycle.ps1",
+          "oldNormalizedSha256": "fceee684358c0262e3b73f901c3d85b5ac50d2cfba9d2dc332f2f304f438152d",
+          "priorRevision": "96a05b599fc0b4ad88e84b67bdd35e7d12952581",
+          "currentNormalizedSha256": "47a0ede43be1ac048baa382d354d54840da158d13722ed3f12e647dbb21c4dc0",
+          "currentGitBlob": "2e8dae56a94a1b4f74febc4c82766adb7a890fe5"
+        }
+      ]
+    }
+  ],
+  "series": {
+    "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
+    "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "archivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fdc50ae2-880f-4f01-a620-52f9cbdccb19",
+    "oldManifestSha256": "5dd6b930a55bea2d3e8dcdc3f9c0a0ba9b61664897aa1fd18dfa2e11383c298c",
+    "newManifestSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c",
+    "oldReceiptSha256": "9515626e2a6a4be5e016a672ed414dafa1550030a141797fa56c606ee22bfd06",
+    "newReceiptSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d",
+    "targets": 5,
+    "roots": 1,
+    "dependencies": 5,
+    "routingAndStatesUnchanged": true
+  }
+}

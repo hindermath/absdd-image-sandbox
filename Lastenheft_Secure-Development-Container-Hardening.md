@@ -144,8 +144,8 @@ baseline assessment is its binding baseline.
 ## Aktualisierte Baseline / Updated Baseline
 
 **DE:** Die historische GSDB-Lueckenliste bleibt verbindlich. Ergaenzend gilt
-GSDB 3.4.4 mit 157 stabilen Kontroll-IDs bleibt unveraendert. Aktive
-Pruefwerkzeug-Basis ist Assurance 0.1.8 aus dem stabilen Preset-Abgleich
+GSDB 3.4.4 mit 157 stabilen Kontroll-IDs bleibt unveraendert. Die historische
+Pruefwerkzeug-Basis war Assurance 0.1.8 aus dem stabilen Preset-Abgleich
 vom 2026-10-24 (PR #99). Der
 [Intake-Delta-Abgleich](docs/maintenance/intake-gsdb344-delta-2026-10-21.md)
 ordnet alle 50 geaenderten Kontrolltexte zehn Anforderungsgruppen zu.
@@ -157,7 +157,7 @@ Quellenuebernahme oder die abgeschlossene Feature-003-Studie ersetzen keine
 aktuelle praktische Sandbox-Abnahme.
 
 **EN:** The historical GSDB gap list remains binding, supplemented by GSDB
-3.4.4 with 157 stable control IDs. The active verification-tool baseline is
+3.4.4 with 157 stable control IDs. The historical verification-tool baseline was
 Assurance 0.1.8 from the 2026-10-24 stable preset alignment (PR #99). The linked
 delta alignment maps all 50 changed control texts to ten requirement groups.
 Assurance is the preset for structured control and approval evidence; a
@@ -331,12 +331,12 @@ Open. Open/_TODO_ records owner, follow-up and re-evaluation trigger.
   public TLS service.
 - **H-344-08 / G08:** Das zugeordnete Profil 14 mit allen 14 Presets auf
   Version, Prioritaet, Overrides (bewusste Regelersetzungen) und Abdeckung
-  pruefen. Assurance 0.1.8 muss exakte eindeutige aktive Versionen,
+  pruefen. Das im Abschnitt Prüfwerkzeug gebundene Preset muss exakte eindeutige aktive Versionen,
   Checklisten-Dokument-IDs und Sammelband-Baseline in beiden Sprachabschnitten
   pruefen. Quartals-/Anlassreview und zusaetzliche Jahrespruefung am
   3. Oktober mit Owner festhalten; keine automatische Aktualisierung. /
   Review all 14 presets of assigned profile 14 for versions, priority,
-  overrides and coverage. Assurance 0.1.8 checks exact unique active versions,
+  overrides and coverage. The preset bound in Verification Tool checks exact unique active versions,
   checklist document IDs and compendium baseline in both languages. Assign
   owners for quarterly/event-driven review and the additional annual
   3 October review; apply no automatic update.
@@ -511,7 +511,7 @@ DE: Maßgeblich ist der [begrenzte Quellenabgleich](docs/maintenance/intake-ir90
 Vorhandene Resolute-/Web-/Profilfunktionen sind zuerst zu bewerten, nicht
 erneut einzuführen. Frühere Ausgangslagen und Statusangaben sind datierter
 Authoring-Kontext. Assurance 0.1.8 bezeichnet den historischen Werkzeugstand;
-aktuell installiert ist 0.1.9 mit denselben Kontrollprüfzielen und strengeren
+am 8. November 2026 war 0.1.9 mit denselben Kontrollprüfzielen und strengeren
 Risikometadaten. GSDB 3.4.4, Anforderungen, Grenzwerte, Plattformnachweise,
 Unabhängigkeit und menschliche Entscheidungen bleiben verbindlich.
 Dieser Abgleich übernimmt keine vollständige technische Abnahme, verändert
@@ -520,24 +520,30 @@ keinen Lifecycle und erteilt keine Implementierungs- oder Lieferfreigabe.
 EN: The [bounded source alignment](docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md) governs current context.
 Assess existing Resolute/Web/profile functionality before later work;
 earlier current-state/status statements are dated authoring context.
-Assurance 0.1.8 denotes the historical tool baseline; installed 0.1.9 keeps
+Assurance 0.1.8 denotes the historical tool baseline; on 8 November 2026, 0.1.9 retained
 control-check goals with stricter risk metadata. Preserve GSDB 3.4.4,
 requirements, thresholds, platform evidence, independence and human decisions.
 This alignment grants no complete technical acceptance, lifecycle change,
 implementation or delivery authority.
+
+## Prüfwerkzeug / Verification Tool — 2026-12-06
+
+DE: Für einen später beauftragten Nachweis gilt das im [Preset-Manifest](.specify/presets/secure-development-assurance-governance/preset.yml) gebundene Secure-Development-Assurance-Preset. Im hier geprüften Quellstand ist das Version 0.1.10. Die Stände 0.1.8 und 0.1.9 bleiben Teil der historischen Nachweiskette. Bei Versionswechsel die Nachweisbindung erneut prüfen. Kontroll-IDs, Schwellenwerte und menschliche Entscheidungen gelten weiter.
+
+EN: A separately authorized verification uses the Secure Development Assurance preset pinned in the [preset manifest](.specify/presets/secure-development-assurance-governance/preset.yml). The reviewed source pins version 0.1.10. Versions 0.1.8 and 0.1.9 remain part of the historical evidence. Recheck evidence bindings after a version change. Control IDs, thresholds and human decisions still apply.
 
 <!-- intake-authoring:prompts -->
 ## Kopierbare Folgekommandos / Copy-Ready Follow-Up Commands
 
 <!-- spec-kit-command-id: speckit.specify -->
 ```text
-$speckit-specify Erstelle eine Spezifikation auf Grundlage von Lastenheft_Secure-Development-Container-Hardening.md, der historischen GSDB-Lueckenliste und docs/maintenance/intake-gsdb344-delta-2026-10-21.md. Beruecksichtige H-344-01 bis H-344-10 und deren Akzeptanzkriterien, GSDB 3.4.4 und Assurance 0.1.8. Plane technische und dokumentarische Haertung ohne Registry-Verteilung oder formale Freigabe; keine Implementierung starten. Beruecksichtige den Dokumentations- und Versionsnachtrag vom 2026-10-25 sowie docs/maintenance/documentation-alignment-2026-10-25.md und docs/security/toolchain-followups-2026-10-25.md; offene Nachweise nicht als erledigt behandeln. Aktuellen Statusnachtrag docs/maintenance/sandbox-current-state-2026-10-25.md mit REV-001 bis REV-003 beruecksichtigen; technische und menschliche Nachweise nicht vorwegnehmen. Beruecksichtige docs/maintenance/maven-fallback-intake-alignment-2026-10-25.md; isolierte Downloadtests sind kein Image-Build oder neue Abnahme. Beruecksichtige docs/maintenance/template-profile-alignment-2026-10-25.md und die neuen Rechte-/Historiengrenzen; Fork bleibt Standard, Template ist nicht aktiviert, bestehende Lifecycle- und Startgates bleiben erhalten. Beruecksichtige docs/maintenance/closeout-rights-alignment-2026-10-25.md: Ownerrechte nur fuer die benannte Lernmaterial-Lieferung bestaetigt; LIC-01 und andere LIC-02-Betroffenheiten sowie saemtliche Startgates bleiben offen. Beruecksichtige docs/maintenance/closeout-review-remediation-2026-10-25.md: IR201/IR202 nur als nachreviewte Quellenkorrektur behandeln; Lifecycle und Startautoritaet bleiben unveraendert. Beruecksichtige docs/maintenance/usability-alignment-2026-10-27.md und die dort benannten drei Lernendenpfade: begrenzte Usability-Konkretisierung ohne Scope-Ausweitung, Schutzlockerung, Pilot-Ausfuehrung oder neue Startautoritaet; unabhaengiges Vollreview erforderlich.
-Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, aktuelle Pin-Governance und Assurance-0.1.9-Prüfwerkzeuge berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
+$speckit-specify Erstelle eine Spezifikation auf Grundlage von Lastenheft_Secure-Development-Container-Hardening.md, der historischen GSDB-Lueckenliste und docs/maintenance/intake-gsdb344-delta-2026-10-21.md. Beruecksichtige H-344-01 bis H-344-10 und deren Akzeptanzkriterien, GSDB 3.4.4 und den historischen Assurance-Nachweis zu 0.1.8. Plane technische und dokumentarische Haertung ohne Registry-Verteilung oder formale Freigabe; keine Implementierung starten. Beruecksichtige den Dokumentations- und Versionsnachtrag vom 2026-10-25 sowie docs/maintenance/documentation-alignment-2026-10-25.md und docs/security/toolchain-followups-2026-10-25.md; offene Nachweise nicht als erledigt behandeln. Aktuellen Statusnachtrag docs/maintenance/sandbox-current-state-2026-10-25.md mit REV-001 bis REV-003 beruecksichtigen; technische und menschliche Nachweise nicht vorwegnehmen. Beruecksichtige docs/maintenance/maven-fallback-intake-alignment-2026-10-25.md; isolierte Downloadtests sind kein Image-Build oder neue Abnahme. Beruecksichtige docs/maintenance/template-profile-alignment-2026-10-25.md und die neuen Rechte-/Historiengrenzen; Fork bleibt Standard, Template ist nicht aktiviert, bestehende Lifecycle- und Startgates bleiben erhalten. Beruecksichtige docs/maintenance/closeout-rights-alignment-2026-10-25.md: Ownerrechte nur fuer die benannte Lernmaterial-Lieferung bestaetigt; LIC-01 und andere LIC-02-Betroffenheiten sowie saemtliche Startgates bleiben offen. Beruecksichtige docs/maintenance/closeout-review-remediation-2026-10-25.md: IR201/IR202 nur als nachreviewte Quellenkorrektur behandeln; Lifecycle und Startautoritaet bleiben unveraendert. Beruecksichtige docs/maintenance/usability-alignment-2026-10-27.md und die dort benannten drei Lernendenpfade: begrenzte Usability-Konkretisierung ohne Scope-Ausweitung, Schutzlockerung, Pilot-Ausfuehrung oder neue Startautoritaet; unabhaengiges Vollreview erforderlich.
+Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.10) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
 ```
 
 <!-- spec-kit-command-id: speckit.autonomous -->
 ```text
-$speckit-autonomous Fuehre erst nach aktuellem Review und gesonderter Startautoritaet den vollstaendigen Spec-Kit-Lauf fuer Lastenheft_Secure-Development-Container-Hardening.md mit Delivery Authority LocalImplementation aus. Bewahre historische Befunde, den GSDB-3.4.4-Delta-Abgleich, Assurance 0.1.8 und offene menschliche Entscheidungen. Implementiere und pruefe die priorisierten Haertungen lokal und stoppe vor Commit, Push, Pull Request, Merge oder Hosting-Aenderungen. Beruecksichtige den Dokumentations- und Versionsnachtrag vom 2026-10-25 sowie docs/maintenance/documentation-alignment-2026-10-25.md und docs/security/toolchain-followups-2026-10-25.md; offene Nachweise nicht als erledigt behandeln. Aktuellen Statusnachtrag docs/maintenance/sandbox-current-state-2026-10-25.md mit REV-001 bis REV-003 beruecksichtigen; technische und menschliche Nachweise nicht vorwegnehmen. Beruecksichtige docs/maintenance/maven-fallback-intake-alignment-2026-10-25.md; isolierte Downloadtests sind kein Image-Build oder neue Abnahme. Beruecksichtige docs/maintenance/template-profile-alignment-2026-10-25.md und die neuen Rechte-/Historiengrenzen; Fork bleibt Standard, Template ist nicht aktiviert, bestehende Lifecycle- und Startgates bleiben erhalten. Beruecksichtige docs/maintenance/closeout-rights-alignment-2026-10-25.md: Ownerrechte nur fuer die benannte Lernmaterial-Lieferung bestaetigt; LIC-01 und andere LIC-02-Betroffenheiten sowie saemtliche Startgates bleiben offen. Beruecksichtige docs/maintenance/closeout-review-remediation-2026-10-25.md: IR201/IR202 nur als nachreviewte Quellenkorrektur behandeln; Lifecycle und Startautoritaet bleiben unveraendert. Beruecksichtige docs/maintenance/usability-alignment-2026-10-27.md und die dort benannten drei Lernendenpfade: begrenzte Usability-Konkretisierung ohne Scope-Ausweitung, Schutzlockerung, Pilot-Ausfuehrung oder neue Startautoritaet; unabhaengiges Vollreview erforderlich.
-Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, aktuelle Pin-Governance und Assurance-0.1.9-Prüfwerkzeuge berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
+$speckit-autonomous Fuehre erst nach aktuellem Review und gesonderter Startautoritaet den vollstaendigen Spec-Kit-Lauf fuer Lastenheft_Secure-Development-Container-Hardening.md mit Delivery Authority LocalImplementation aus. Bewahre historische Befunde, den GSDB-3.4.4-Delta-Abgleich, den historischen Assurance-Nachweis zu 0.1.8 und offene menschliche Entscheidungen. Implementiere und pruefe die priorisierten Haertungen lokal und stoppe vor Commit, Push, Pull Request, Merge oder Hosting-Aenderungen. Beruecksichtige den Dokumentations- und Versionsnachtrag vom 2026-10-25 sowie docs/maintenance/documentation-alignment-2026-10-25.md und docs/security/toolchain-followups-2026-10-25.md; offene Nachweise nicht als erledigt behandeln. Aktuellen Statusnachtrag docs/maintenance/sandbox-current-state-2026-10-25.md mit REV-001 bis REV-003 beruecksichtigen; technische und menschliche Nachweise nicht vorwegnehmen. Beruecksichtige docs/maintenance/maven-fallback-intake-alignment-2026-10-25.md; isolierte Downloadtests sind kein Image-Build oder neue Abnahme. Beruecksichtige docs/maintenance/template-profile-alignment-2026-10-25.md und die neuen Rechte-/Historiengrenzen; Fork bleibt Standard, Template ist nicht aktiviert, bestehende Lifecycle- und Startgates bleiben erhalten. Beruecksichtige docs/maintenance/closeout-rights-alignment-2026-10-25.md: Ownerrechte nur fuer die benannte Lernmaterial-Lieferung bestaetigt; LIC-01 und andere LIC-02-Betroffenheiten sowie saemtliche Startgates bleiben offen. Beruecksichtige docs/maintenance/closeout-review-remediation-2026-10-25.md: IR201/IR202 nur als nachreviewte Quellenkorrektur behandeln; Lifecycle und Startautoritaet bleiben unveraendert. Beruecksichtige docs/maintenance/usability-alignment-2026-10-27.md und die dort benannten drei Lernendenpfade: begrenzte Usability-Konkretisierung ohne Scope-Ausweitung, Schutzlockerung, Pilot-Ausfuehrung oder neue Startautoritaet; unabhaengiges Vollreview erforderlich.
+Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.10) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
 ```
 <!-- intake-authoring:end -->

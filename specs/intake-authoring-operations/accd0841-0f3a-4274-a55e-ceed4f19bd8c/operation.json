@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "accd0841-0f3a-4274-a55e-ceed4f19bd8c",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-06T21:54:29Z",
+  "authorityEvidence": "Explicit owner request on 2026-12-06: update the three identified ABS-DD Feature 004 intake receipts, archive predecessors and obtain independent full-series review. Local documentation only. Build, runtime tests and baseline approval excluded. Home Baseline position 8 remains Blocked.",
+  "proposalPath": "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/proposal.json",
+  "proposalNormalizedSha256": "43a2c7b52559a3406a57c9de96f632ae5b638de669ed8377a29c00a3d3ef4fd6",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Repository owner",
+    "approvedAt": "2026-12-06T21:54:29Z",
+    "evidence": "Explicit owner request on 2026-12-06: update the three identified ABS-DD Feature 004 intake receipts, archive predecessors and obtain independent full-series review. Local documentation only. Build, runtime tests and baseline approval excluded. Home Baseline position 8 remains Blocked."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/staging",
+  "intendedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md"
+  ],
+  "rollbackBoundary": "Validate in an isolated checkout before local publication; restore preimages on failed write.",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "$speckit-intake-review specs/intake-review-requests/sandbox-development-lifecycle.json"
+}
