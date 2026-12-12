@@ -1,125 +1,74 @@
-# Nachreview IR901–IR903 / IR901–IR903 Re-review — 2026-11-08
+# Unabhängiger Intake-Vollreview / Independent full intake review
+
+**2026-12-06 23:05 CET · `Ready` · `94918009-498b-4119-a50a-6124a5d05fb0`**
 
 ## Deutsch
 
-**Ergebnis: Ready.** Die vollständige fünfgliedrige Reihe wurde nach der
-autorisierten Reparatur erneut fachlich geprüft. Null offene Befunde aller
-Schweregrade, keine akzeptierten Risiken, keine offenen Fragen, null Worker.
-Ready bewertet die Anforderungs- und Provenienzbereitschaft; es startet keine
-Implementierung und ersetzt keine unabhängige technische oder menschliche Abnahme.
+Ein separater Codex-Reviewer hat alle fünf Lastenhefte und die Reihenbindungen
+nach dem Abgleich geprüft. Basis war `159de814f7749787c705bbd37fe97b7b22839c03` mit den lokalen Fassungen,
+deren Hashes der neue Reviewauftrag bindet. Der Reviewer hat die Kandidaten
+gelesen und das Urteil unabhängig vom Quellenautor getroffen. Der frühere
+Review, sein Auftrag und sein Bericht bleiben bytegleich archiviert.
 
-| Befund | Reparatur und erneute Bewertung |
-|---|---|
-| IR901 | Die 17 Quellenänderungen wurden fachlich eingeordnet. Alle 293 Repository-Quellenbindungen in vier erneuerten Receipts sind aktuell; bisherige Quellenreihenfolge erhalten. Resolved. |
-| IR902 | Tatsächlich konsumiertes Vorgänger-Receipt und seine Archivkopie sind getrennte, bytegleiche Dateien gemäß kanonischem Vertrag. Alle vier neuen Receipts bestehen; historische Receipts bleiben unverändert. Keine Validatoränderung. Resolved. |
-| IR903 | FU-018, Glossar und Selbstbau-Qualitätsregeln verwenden die aktuelle Pin-Register-/Dependabot-Governance in DE/EN. Integritätsziele und manuelle Gates erhalten. Resolved. |
+| Intake | Neue Quittung | Quellen |
+| --- | --- | ---: |
+| Lastenheft_Secure-Development-Container-Hardening.md | `89388159-4830-4413-87f3-6d3635aa405c` | 91 |
+| Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md | `89f7c587-f2aa-4ccc-8a63-336e417084fe` | 25 |
+| Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md | `f37944c1-56b8-4f18-b854-e092b2560f06` | 97 |
+| intakes/learner-fork-self-build-sandbox.md | `0d0c3e0e-ffb5-49a5-86c6-48986f24d471` | 92 |
 
-### Vollständige Prüfungsabdeckung
+- **IR1001.** Die 19 veralteten Quellenbindungen der Quittung zum Selbstbau
+  durch Lernende wurden gegen den aktuellen Quellstand und den Git-Verlauf
+  abgeglichen. In der Selbstprüfung wurde zusätzlich der Verweis auf das
+  geänderte Ubuntu/OpenCode-Lastenheft neu gebunden.
+- **IR1002.** Vier Lastenhefte und ihre vorbereiteten Prompts verweisen für
+  spätere beauftragte Prüfungen auf das installierte Assurance-Preset 0.1.10.
+  Die früheren Werkzeugstände 0.1.8 und 0.1.9 bleiben historische Nachweise.
+- **IR1003.** FU-003 verlangt in allen Profilen das gepinnte .NET-11-SDK
+  und die gepinnten Shared Runtimes. Der Kompatibilitätsumfang für .NET 10
+  umfasst `Microsoft.NETCore.App` und `Microsoft.AspNetCore.App` als Laufzeit.
+  FA-001 fordert für den späteren Nachweis getrennte Listen für SDK und
+  Laufzeiten, die passenden Pins und eine Bindung an das geprüfte Image.
 
-| Mitglied | Inhalt und Übergabe |
-|---|---|
-| Archivierte GSDB-Bestandsprüfung | Identität, Zielgruppe, zwölf Checklisten, Anwendbarkeit/Evidenz, Open/N/A, priorisierte Lückenliste und menschliche Grenzen geprüft. Keine Neubewertung historischer Kontrollerfüllung. |
-| Container-Hardening | Allgemeine Anforderungen, H-344-01–10 und AC-H-344-01–10, zehn Delta-Gruppen, 85 % Branch-/80 % Interface-/UI-Abdeckung, Lieferkette, Daten/Privacy, Presets und offene Übergaben vollständig geprüft. |
-| Ubuntu/OpenCode-Web/MSL | Alle FU-001–023/FA-001–012 einschließlich Basis/Architektur, Ausgabepfade, Passwort/Readiness, gemeinsame Clients, sieben Profile, Wrapper, SBOM, Daten/Audit, Sicherheitsbestand, DE/EN und A11Y vollständig geprüft. |
-| Unabhängige Selbstprüfung | A-344-/AC-A-344- und A-FU-/AC-A-FU-Verträge verlangen beide abgeschlossenen Vorgänger auf passender gemeinsamer Quellrevision/Image-ID, vollständige FU/FA-Zuordnung und unabhängige risikobasierte Gegenprüfungen ohne Selbstabnahme. |
-| Lernenden-Selbstbau | FR-001–015, L-FR-016–023, AC-001–012, L-AC-013–020 einschließlich Fork/Institution, origin/upstream, Selbstbau, sechs Sprachen im Standardprofil all, keine Registry-Verteilung und optionale Template-/Lizenz-/menschliche Gates vollständig geprüft. |
+Der Vollreview meldet keine offenen Intake-Befunde. Der Reviewer hat die Quellen aller vier Quittungen sowie die neuen Ziel- und Serienbindungen geprüft. Für FA-001 bleibt der technische Nachweis am vorgesehenen Image offen. Es wurde kein Risiko akzeptiert.
 
-Je Ziel wurden zusätzlich Voraussetzungen/Begriffe, Scope/Nicht-Ziele,
-Messbarkeit, Risiken, Referenzen, kopierbare Prompts, Deutsch/Englisch,
-textorientierte Status-/Abhängigkeitserklärungen und Lieferautorität geprüft.
-Die vier Quellenstand-Nachträge machen historische Versions-/Statusangaben
-als Kontext erkennbar und nennen installierte Assurance-0.1.9-Prüfwerkzeuge
-bei erhaltener GSDB-3.4.4-Baseline und strengeren menschlichen Risikometadaten.
-Vorhandene Resolute-/Web-/Profilimplementierung zuerst bewerten; kein Auftrag
-zur Doppelimplementierung. Datierte ARM64-Kandidatennachweise sind keine
-vollständige native AMD64-/Windows-/WSL2-, WCAG- oder formale Abnahme.
+Die Vorgängertexte und Quittungen sowie Manifest, Reihenquittung und
+Reihenfolgeansicht wurden bytegleich archiviert. Die vier Intake-IDs sowie
+die fünf Ziele, eine Wurzel, fünf bindenden Kanten und Statusfolge
+`Completed → Eligible → Blocked → Blocked → Blocked` bleiben erhalten.
 
-Fünf Mitglieder, eine Root und fünf bindende Kanten sind konsistent.
-GSDB → Hardening; Hardening → Update und Selbstprüfung; Update → Selbstprüfung;
-Selbstprüfung → Selbstbau. Reihenfolge und Lifecycle bleiben
-Completed/Eligible/Blocked/Blocked/Blocked. Eligible bedeutet Kandidat,
-keine Startautorität. Historische Completed-Läufe ersetzen keine aktuelle
-Übergabe zum erweiterten Hardening-Intake. Vier portable Rollen, sechs
-Collections, de-DE-Namensprofil, kanonischer Index und Legacy-Alias sind konsistent.
-
-### Provenienz, Validierung und Grenzen
-
-Vier Intake-IDs bleiben erhalten. Neue Receipt-/Operations-IDs und
-Vorgängerbindungen sind im
-[Reparaturnachweis](sandbox-development-lifecycle-2026-11-08-repair-evidence.json)
-aufgeführt. 22 Vorgängersicherungen sind bytegleich. Der vorherige
-NeedsRemediation-Bericht, sein JSON und der Auftrag sind archiviert;
-`supersedes` benennt die ersetzte Bewertung ausdrücklich.
-
-Bash-/PowerShell-Receipt-Prüfungen, Serienmanifest/-Receipt und die
-vorhandenen positiven/negativen Lifecycle-Fixtures prüfen die reparierte
-Bindung. Die Ergebnisvalidatoren prüfen anschließend das neue Ready auf
-aktuelle Ziel-/Auftragshashes. Das ist keine praktische Produktabnahme.
-
-Autor und Reviewer dieser begrenzten Intake-Reparatur sind derselbe Agent.
-Dieses vollständige Nachreview ist entsprechend transparent; es behauptet
-keine unabhängige technische oder menschliche Abnahme. Die spätere
-Unabhängigkeit je selbst implementiertem Hardening-/Update-Anteil bleibt
-verbindlich. Kein Risiko wird agentisch akzeptiert.
-Keine Feature-Implementierung, Builds, Containeraktionen, Inferenz,
-Commit-, Push- oder Remote-Schreiboperationen.
-
-Nächste Aktion, nicht ausgeführt:
-
-```text
-$speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json
-```
+Dokumentationsauswirkung `UpdateRequired` für Lastenhefte, Bindungen,
+Archive und Review. NIST SSDF und CWE Top 25 bleiben die Prüfbasis.
+SBOM und bei Bedarf VEX gehören zur separaten technischen Prüfung.
+FA-001 und T068 werden durch diesen Intake-Review nicht abgenommen.
+Home Baseline Position 8 bleibt `Blocked`. Build, Laufzeittests und
+Baseline-Freigabe waren nicht Teil des Auftrags.
 
 ## English
 
-**Outcome: Ready.** The complete five-member series was semantically
-re-reviewed after the authorized repair. No open findings at any severity,
-accepted risks, unanswered questions or campaign workers. Ready concerns
-requirements/provenance readiness, without implementation authority or
-independent technical/human acceptance.
+A separate read-only Codex reviewer reviewed all five intake texts and the
+series bindings after remediation. The new review request binds the working-tree
+target hashes on the source base shown above. The previous request, result and
+report were archived byte for byte.
 
-IR901 is Resolved: all 17 source changes were assessed and all 293 local
-source bindings in four successor receipts are current, preserving inherited
-order. IR902 is Resolved: the consumed predecessor receipt and its archival
-copy are distinct files with identical bytes, following the canonical
-positive/negative contract. Historical receipts are unchanged and validators
-were not modified. IR903 is Resolved: FU-018, glossary and learner quality
-rules now name current pin-registry/Dependabot governance in both languages,
-preserving integrity and manual gates.
+- **IR1001.** The 19 stale learner self-build bindings were reconciled with
+  the current sources and Git history. The self-assessment receipt was also
+  rebound to the revised Ubuntu/OpenCode text.
+- **IR1002.** Four intakes and their prompts reference installed Assurance
+  preset 0.1.10 for later authorized verification. Versions 0.1.8 and 0.1.9
+  remain part of the historical evidence.
+- **IR1003.** FU-003 requires the pinned .NET 11 SDK and pinned shared runtimes
+  in every profile. .NET 10 compatibility covers the `Microsoft.NETCore.App`
+  and `Microsoft.AspNetCore.App` runtimes. FA-001 requires later separate
+  SDK and runtime inventories, matching pins and candidate image binding.
 
-Full coverage includes the archived twelve-checklist GSDB assessment;
-hardening general/H-344/AC-H-344 requirements and 85%/80% thresholds;
-all FU-001–023/FA-001–012; acceptance A-344/AC-A-344 and A-FU/AC-A-FU handoffs;
-learner FR-001–015, L-FR-016–023, AC-001–012 and L-AC-013–020.
-Audience, prerequisites, terms, scope/non-goals, measurability, risks,
-references, prompts, language, text-first states and authority were reviewed
-for every target. Acceptance still consumes both completed H/U handoffs on
-the same final source/image per profile/architecture, with complete FU/FA
-mapping, independent risk-based counterchecks and justified evidence reuse.
-Learner standard all retains six languages; optional template, licence and
-human gates remain separate from fork/institution self-build.
+The full review reports no open intake findings. The reviewer verified all four receipts and the new target and series bindings. Candidate-specific technical proof for FA-001 remains open. No risks were accepted.
 
-Current Assurance 0.1.9 is separated from historical 0.1.8 references while
-retaining GSDB3.4.4 and stricter human risk metadata. Existing Resolute/Web/
-profile work must be assessed before later changes. Dated ARM64 candidate
-evidence grants no complete native AMD64/Windows/WSL2, WCAG or formal approval.
-
-Five members, one root and five binding DAG edges are preserved, with
-Completed/Eligible/Blocked/Blocked/Blocked lifecycle. H precedes U and A;
-U also precedes A; A precedes L; GSDB supplies H's baseline. Eligibility
-grants no execution authority. Historical completed runs do not close today's
-expanded handoff. Schema2 de-DE roles/collections, canonical index/order and
-bounded legacy alias remain consistent.
-
-Intake identities are retained; successor receipts and operation evidence
-bind current hashes and 22 exact predecessor snapshots. Prior
-NeedsRemediation/report/request are explicitly archived and superseded.
-Both-shell receipts, series validators and canonical positive/negative
-lifecycle fixtures validate the repair; result validators bind the new
-outcome to current targets/request. No product acceptance follows from this.
-
-The same agent repaired and re-reviewed these intake artifacts; no independent
-external, technical or human review is claimed. Later portion-specific
-independence and human decisions remain mandatory. No risks were accepted.
-No feature implementation, builds, runtime, inference, commits, pushes or
-remote writes. Next action is the read-only series-status command above.
+The table lists the renewed receipts. Predecessor texts, receipts, manifest,
+series receipt and order view were archived byte for byte. Four intake
+identities, five targets, one root, five binding edges and the lifecycle above
+remain intact. Documentation impact is `UpdateRequired`. NIST SSDF and
+CWE Top 25 remain applicable. SBOM and any VEX belong to separate technical
+verification. This intake review does not satisfy FA-001 or T068. Build,
+runtime tests and baseline approval were outside scope. Home Baseline
+position 8 remains `Blocked`.
