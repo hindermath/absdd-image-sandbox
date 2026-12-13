@@ -1,0 +1,50 @@
+{
+  "documentationImpact": [
+    {
+      "scope": "Reader guidance; versions remain canonical in Dockerfile",
+      "owner": "Repository Maintainer",
+      "reevaluation": "Changed update source, channel, trust boundary or install mechanism",
+      "decision": "NoUpdateRequired"
+    },
+    {
+      "decision": "GeneratedUpdate",
+      "source": "Committed Dockerfile and Git history",
+      "homeSyncRequired": false,
+      "scope": "Configured statistics outputs and any derived Go/Rust learner version row",
+      "distributionClass": "sourceOnly",
+      "owner": "Repository Maintainer"
+    }
+  ],
+  "proposal": {
+    "hashes": {
+      "amd64": "7948dc6e2749cb33ea8408b9a384a3e2011e3ff7be5b6b250db705b749a90318",
+      "arm64": "c0901e97756d76b1104391c86e674ad5cc7600963bc12f43459360953f8174d2"
+    },
+    "schemaVersion": 1,
+    "baseSha256": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+    "baseHead": "e6255359aac5ce5a661c7c942e5d816ffd8851a3",
+    "resultSha256": "47c8afd0148923f552bf99d0db03e782d2ba1e0a3811b743d869aa92c330ec06",
+    "updates": {
+      "POWERSHELL_VERSION": "7.7.0"
+    },
+    "source": "https://api.github.com/repos/PowerShell/PowerShell/releases/latest",
+    "group": "POWERSHELL_VERSION"
+  },
+  "schemaVersion": 1,
+  "proof": {
+    "sbomSha256": "c01883dda61edea84d17783e4bf33b151e269fd3356a8b947f28f6fa47905558",
+    "dockerfileSha256": "47c8afd0148923f552bf99d0db03e782d2ba1e0a3811b743d869aa92c330ec06",
+    "imageId": "sha256:8dd6b7f35d6216910a2b36e5062f0139c5ffbaad65f20aae126c6ab78b270695",
+    "toolchainSmokeExit": 0,
+    "platform": "linux/amd64",
+    "schemaVersion": 1,
+    "sbomExit": 0,
+    "run": "https://github.com/hindermath/absdd-image-sandbox/actions/runs/47766409698",
+    "buildExit": 0,
+    "runtime": "podman",
+    "documentationSmokeExit": 0,
+    "humanReview": "Pending",
+    "sourceRevision": "e6255359aac5ce5a661c7c942e5d816ffd8851a3",
+    "arm64Execution": "NotPerformed"
+  }
+}

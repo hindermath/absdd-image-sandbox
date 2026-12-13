@@ -36,6 +36,8 @@ $fixtures['https://nodejs.org/dist/index.json']='[{"version":"v24.22.1","lts":"F
 # EN: The fixture release is always one patch ahead of the pin under test.
 $mavenPin = [version]$context.values.MAVEN_VERSION
 $mavenFixtureVersion = '{0}.{1}.{2}' -f $mavenPin.Major, $mavenPin.Minor, ($mavenPin.Build + 1)
+$powerShellPin = [version]$context.values.POWERSHELL_VERSION
+$powerShellFixtureVersion = '{0}.{1}.{2}' -f $powerShellPin.Major, $powerShellPin.Minor, ($powerShellPin.Build + 1)
 $fixtures['https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml'] = "<metadata><versioning><versions><version>$mavenFixtureVersion</version><version>4.0.0-rc-1</version></versions></versioning></metadata>"
 $mavenArchive = "apache-maven-$mavenFixtureVersion-bin.tar.gz"
 $fixtures["https://archive.apache.org/dist/maven/maven-$($mavenPin.Major)/$mavenFixtureVersion/binaries/$mavenArchive.sha512"] = 'c' * 128
@@ -55,7 +57,7 @@ foreach($pin in $context.registry.pins){
         else{$fixtures[$url+'/latest']='{"version":"9.0.0"}'}
     }
     if($pin.provider -cin @('github','powershell')){
-        $plain=if($pin.arg -ceq 'SWIFT_DOCKER_TAG'){'6.4.3'}elseif($pin.arg -ceq 'POWERSHELL_VERSION'){'7.6.9'}elseif($pin.arg -ceq 'PANDOC_VERSION'){'9.0'}else{'9.0.0'}
+        $plain=if($pin.arg -ceq 'SWIFT_DOCKER_TAG'){'6.4.3'}elseif($pin.arg -ceq 'POWERSHELL_VERSION'){$powerShellFixtureVersion}elseif($pin.arg -ceq 'PANDOC_VERSION'){'9.0'}else{'9.0.0'}
         $assets=@()
         if($pin.ContainsKey('assets')){
             $assets=@(@{name=$pin.assets.amd64.Replace('{version}',$plain);digest=('sha256:'+('a'*64))},
@@ -64,14 +66,16 @@ foreach($pin in $context.registry.pins){
         $fixtures["https://api.github.com/repos/$($pin.package)/releases/latest"]=ConvertTo-PinFixtureJson @{tag_name=($pin.tagPrefix+$plain+$pin.tagSuffix);draft=$false;prerelease=$false;assets=$assets}
     }
 }
-$fixtures['https://powershellinfraartifacts-gkhedzdeaghdezhr.z01.azurefd.net/tool/7.6.9/PowerShell.Linux.x64.7.6.9.nupkg']='a'*64
-$fixtures['https://powershellinfraartifacts-gkhedzdeaghdezhr.z01.azurefd.net/tool/7.6.9/PowerShell.Linux.arm64.7.6.9.nupkg']='b'*64
+$powerShellFixtureBase = "https://powershellinfraartifacts-gkhedzdeaghdezhr.z01.azurefd.net/tool/$powerShellFixtureVersion"
+$fixtures["$powerShellFixtureBase/PowerShell.Linux.x64.$powerShellFixtureVersion.nupkg"]='a'*64
+$fixtures["$powerShellFixtureBase/PowerShell.Linux.arm64.$powerShellFixtureVersion.nupkg"]='b'*64
 Set-AdePinFixtures $fixtures
 $report=Get-AdePinReport $context
 foreach($entry in $report.groups){ if($entry.status -ceq 'Blocked'){Write-Output "$($entry.group): $($entry.reason)"} }
 Assert-Pin ($report.status -ceq 'Ready') 'all provider families resolve against fixtures'
 Assert-Pin (@($report.groups).Count -eq 27) 'Python version and date are one atomic group'
 Assert-Pin (@($report.groups|Where-Object status -eq 'Candidate').Count -gt 0) 'fixtures still produce mutable group proposals'
+Assert-Pin (@($report.groups|Where-Object { $_.group -ceq 'POWERSHELL_VERSION' -and $_.status -ceq 'Candidate' }).Count -eq 1) 'PowerShell fixture proposes a patch update'
 Assert-Pin (@($report.groups|Where-Object { $_.group -ceq 'SWIFT_DOCKER_TAG' -and $_.status -ceq 'PolicyHeld' }).Count -eq 1) 'Swift update awaits canonical Level-0 registry propagation'
 foreach($arg in @('GO_VERSION','RUST_TOOLCHAIN')) {
     $entry=@($report.groups|Where-Object group -eq $arg)[0]
