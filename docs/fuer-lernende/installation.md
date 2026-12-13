@@ -333,30 +333,15 @@ findet Tippfehler früh und startet nichts.
 **EN:** First validate the configuration **without** starting the container.
 This finds typos early and starts nothing.
 
-```bash
-podman-compose config
-```
+**DE:** Folge dem [Baupfad für Lernende](../../README.md#baupfad-für-lernende--build-path-for-learners)
+für Konfigurationsprüfung, Image-Build und Funktionstest. Der erste Build lädt
+viele Werkzeuge und kann länger dauern. Starte erst nach dem erfolgreichen
+Build mit dem dort angegebenen Befehl und öffne dann eine Shell im Container:
 
-**DE:** Erwartete Ausgabe: die zusammengeführte Compose-Konfiguration als Text,
-**ohne** Fehlermeldung. Baue jetzt das Image und starte den Container. Der erste
-Build lädt viele Werkzeuge und dauert einige Minuten.
-
-**EN:** Expected output: the merged Compose configuration as text, **without** an
-error message. Now build the image and start the container. The first build
-downloads many tools and takes several minutes.
-
-```bash
-podman compose build --pull
-podman compose up -d
-```
-
-**DE:** `build --pull` erstellt das Image und prueft das digest-gepinnte Basisimage;
-`up -d` startet den Container im Hintergrund (`-d` = detached). Öffne dann eine
-Shell im Container:
-
-**EN:** `build --pull` builds the image and checks the digest-pinned base; `up -d`
-starts the container in the background (`-d` = detached). Then open a shell in
-the container:
+**EN:** Use the linked build path for configuration validation, image build
+and smoke checks. The first build downloads many tools and may take some
+time. Only after a successful build, use the documented start command and
+open a shell in the container:
 
 ```bash
 podman compose exec ade bash
