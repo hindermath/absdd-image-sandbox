@@ -464,12 +464,12 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 616989 lines |
-| Textdateien / Text files | 2762 |
+| Textbasis / Text base | 617039 lines |
+| Textdateien / Text files | 2763 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-21..2026-12-13 |
 | Aktivtage / Active days | 111 |
-| Relevante Commits / Relevant commits | 386 |
-| Zeilen je Aktivtag / Lines per active day | 5558.5 |
+| Relevante Commits / Relevant commits | 387 |
+| Zeilen je Aktivtag / Lines per active day | 5558.9 |
 | Peak-Tag im Fenster / Peak day in window | 2026-10-25 / 101840 |
 | Peak-Woche im Fenster / Peak week in window | 2026-10-25 / 266277 |
 | Laengste Serie / Longest streak | 8 days |
@@ -482,7 +482,7 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 ```text
 Produktiv / Production          [#...................]   0.0% | 97
 Tests                           [#...................]   3.0% | 18225
-Dokumentation / Documentation   [############........]  58.6% | 361327
+Dokumentation / Documentation   [############........]  58.6% | 361377
 Skripte / Scripts               [#...................]   7.4% | 45930
 Konfiguration / Configuration   [####................]  22.2% | 136765
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -617,7 +617,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [###########.........] 5558.5
+Visible repository [###########.........] 5558.9
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -643,6 +643,6 @@ DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-13. Es enthaelt 111 a
 | 2026-09 | 61410 |
 | 2026-10 | 325107 |
 | 2026-11 | 82872 |
-| 2026-12 | 34152 |
+| 2026-12 | 34208 |
 
 <!-- project-statistics-v2:end -->
