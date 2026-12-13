@@ -464,24 +464,24 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 617039 lines |
+| Textbasis / Text base | 617043 lines |
 | Textdateien / Text files | 2763 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-21..2026-12-13 |
-| Aktivtage / Active days | 111 |
-| Relevante Commits / Relevant commits | 387 |
-| Zeilen je Aktivtag / Lines per active day | 5558.9 |
+| Aktivtage / Active days | 112 |
+| Relevante Commits / Relevant commits | 388 |
+| Zeilen je Aktivtag / Lines per active day | 5509.3 |
 | Peak-Tag im Fenster / Peak day in window | 2026-10-25 / 101840 |
 | Peak-Woche im Fenster / Peak week in window | 2026-10-25 / 266277 |
 | Laengste Serie / Longest streak | 8 days |
-| Speedup vs. 80 lines/day | 69.5x |
-| Speedup vs. 100 lines/day | 55.6x |
-| Methodik / Methodology | v2; source `2f738c97ee3b` |
+| Speedup vs. 80 lines/day | 68.9x |
+| Speedup vs. 100 lines/day | 55.1x |
+| Methodik / Methodology | v2; source `4a8246e0c772` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.0% | 97
-Tests                           [#...................]   3.0% | 18225
+Tests                           [#...................]   3.0% | 18229
 Dokumentation / Documentation   [############........]  58.6% | 361377
 Skripte / Scripts               [#...................]   7.4% | 45930
 Konfiguration / Configuration   [####................]  22.2% | 136765
@@ -508,7 +508,7 @@ Sa/Sa  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 2 0 0 0 2
 
 ```text
 Wochen / Weeks 27..52 | 2026-06-21..2026-12-19
-So/Su  0 0 4 2 4 4 1 4 4 0 4 4 4 4 0 3 0 0 4 0 4 2 2 0 4 0
+So/Su  0 0 4 2 4 4 1 4 4 0 4 4 4 4 0 3 0 0 4 0 4 2 2 0 4 1
 Mo/Mo  0 0 0 4 4 0 0 0 2 0 0 4 2 0 0 0 0 4 0 4 3 1 1 1 3 -
 Di/Tu  0 0 0 3 4 4 0 0 0 0 0 4 4 0 0 4 0 4 4 4 2 0 0 0 0 -
 Mi/We  0 0 2 1 2 4 0 0 2 0 0 0 0 0 0 0 0 4 0 0 0 0 0 1 0 -
@@ -603,8 +603,8 @@ Die festen Slots halten den Phasenvergleich auch bei fehlenden oder spaeter erga
 
 ```text
 Scale: 0..100x
-80 lines/day       [##############......] 69.5x
-100 lines/day      [###########.........] 55.6x
+80 lines/day       [##############......] 68.9x
+100 lines/day      [###########.........] 55.1x
 ```
 
 Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen Referenzen. Sie messen keine Arbeitszeit.
@@ -617,7 +617,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [###########.........] 5558.9
+Visible repository [###########.........] 5509.3
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -626,9 +626,9 @@ Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schre
 
 ### Textalternative / Text Alternative
 
-DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-13. Es enthaelt 111 aktive und 247 inaktive vergangene Tage. Peak-Tag: 2026-10-25 / 101840. Peak-Woche: 2026-10-25 / 266277. Laengste Serie: 8 Tage (2026-07-10..2026-07-17).
+DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-13. Es enthaelt 112 aktive und 246 inaktive vergangene Tage. Peak-Tag: 2026-10-25 / 101840. Peak-Woche: 2026-10-25 / 266277. Laengste Serie: 8 Tage (2026-07-10..2026-07-17).
 
-*EN: The window starts on 2025-12-21 and ends on 2026-12-13. It contains 111 active and 247 inactive elapsed days. Peak day: 2026-10-25 / 101840. Peak week: 2026-10-25 / 266277. Longest streak: 8 days (2026-07-10..2026-07-17).*
+*EN: The window starts on 2025-12-21 and ends on 2026-12-13. It contains 112 active and 246 inactive elapsed days. Peak day: 2026-10-25 / 101840. Peak week: 2026-10-25 / 266277. Longest streak: 8 days (2026-07-10..2026-07-17).*
 
 | Monat / Month | Geaenderte Textzeilen / Changed text lines |
 |---|---:|
@@ -643,6 +643,6 @@ DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-13. Es enthaelt 111 a
 | 2026-09 | 61410 |
 | 2026-10 | 325107 |
 | 2026-11 | 82872 |
-| 2026-12 | 34208 |
+| 2026-12 | 34218 |
 
 <!-- project-statistics-v2:end -->
