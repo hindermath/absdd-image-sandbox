@@ -1,0 +1,51 @@
+{
+  "documentationImpact": [
+    {
+      "reevaluation": "Changed update source, channel, trust boundary or install mechanism",
+      "owner": "Repository Maintainer",
+      "scope": "Reader guidance; versions remain canonical in Dockerfile",
+      "decision": "NoUpdateRequired"
+    },
+    {
+      "source": "Committed Dockerfile and Git history",
+      "homeSyncRequired": false,
+      "owner": "Repository Maintainer",
+      "scope": "Configured statistics outputs and any derived Go/Rust learner version row",
+      "distributionClass": "sourceOnly",
+      "decision": "GeneratedUpdate"
+    }
+  ],
+  "proposal": {
+    "group": "PYTHON_RUNTIME",
+    "updates": {
+      "PYTHON_VERSION": "3.15.2",
+      "PYTHON_BUILD_DATE": "20261124"
+    },
+    "schemaVersion": 1,
+    "baseSha256": "593a5f5dc1e2e8f9122cb1a599191689b6ca2d2d71c672aaa2640525a8539820",
+    "hashes": {
+      "arm64": "dac9832fe240524c092015b99ed76fcef1a32a096d744fcb39eafa980d1a0ffa",
+      "amd64": "d94bcba1ca1c63f591fa63109c3eeaacc76ee6796844ac7bdf2ae10715646f05"
+    },
+    "baseHead": "69d367bb4499e2e491107815837dd6cbf1421279",
+    "resultSha256": "51a2e56cdd7900089654b4e8fbc46b1e7debe667495ad1f3f9aea7e7d8b1c023",
+    "source": "https://api.github.com/repos/astral-sh/python-build-standalone/releases/latest"
+  },
+  "schemaVersion": 1,
+  "proof": {
+    "buildExit": 0,
+    "sbomSha256": "23828c8fd45dca4dd6f503a37498ec613fc490349f03dede6fcb91852eee0b8e",
+    "sbomExit": 0,
+    "imageId": "sha256:b641600bf85d6a887883248f9b1253d72e90f9cc57e2cd94fafd4154e6a8436f",
+    "humanReview": "Pending",
+    "runtime": "podman",
+    "arm64Execution": "NotPerformed",
+    "schemaVersion": 1,
+    "platform": "linux/amd64",
+    "run": "https://github.com/hindermath/absdd-image-sandbox/actions/runs/46368767419",
+    "documentationSmokeExit": 0,
+    "dockerfileSha256": "51a2e56cdd7900089654b4e8fbc46b1e7debe667495ad1f3f9aea7e7d8b1c023",
+    "toolchainSmokeExit": 0,
+    "sourceRevision": "69d367bb4499e2e491107815837dd6cbf1421279"
+  }
+}
