@@ -384,13 +384,13 @@ shell commands, and other important information, read the current plan
 
 ## Secure Development Assurance – freigegebenes Projektprofil / Approved Project Profile
 
-- Die unveraenderte Basis des optionalen 14er-Statistik-Piloten ist `secure-development-assurance-thirteen-governance-presets`: die bisherigen zwölf Presets plus `secure-development-assurance-governance` v0.1.11, aktiviert mit Priorität 15. Andere Profile und globale Defaults bleiben unverändert.
+- Die frühere Basis des Statistik-Piloten war `secure-development-assurance-thirteen-governance-presets`: die bisherigen zwölf Presets plus `secure-development-assurance-governance` v0.1.11, aktiviert mit Priorität 15. Heute gilt das 15er-Profil.
 - Maßgebliche Produktquellen sind ausschließlich die veröffentlichten eigenständigen GitHub-Preset-Repositories. Lokale Installationen sind Integrationskopien, keine zusätzlichen Produktquellen; Änderungen entstehen im jeweiligen Preset-Repository, nicht in einem Home-Baseline-Scaffold.
 - `speckit.secure-development-status` prüft Evidence strikt lesend. `speckit.secure-development-review` benötigt einen ausdrücklich beauftragten Gate-/Kontext-Review; die Installation startet keine Reviews und erteilt keine menschlichen Freigaben.
 - Keine C5-Testat-, Zertifizierungs- oder vollständige Readiness-Prüfung; `Ready` gilt nur für den gebundenen Evidence-Kontext. Projektgeführte Baseline-Versionen werden nicht durch die Preset-Version ersetzt.
 - Bedienung, Paketbindung, Erhaltungsnachweis und Grenzen: [Integrationsnachweis](../docs/maintenance/secure-development-assurance-integration.md), relativ zur Repository-Wurzel.
 
-*The optional fourteen-preset statistics pilot retains this thirteen-preset base: its existing twelve presets plus Secure Development Assurance v0.1.11, enabled at priority 15. Other profiles and global defaults stay unchanged. Published standalone GitHub repositories are the only product sources; installed copies are integrations, not competing sources. Status is read-only; a gate review requires explicit context-specific authority. Installation starts no reviews and grants no human approvals. This is not a C5 attestation, certification, or full readiness check; `Ready` is evidence-context-specific. The project baseline retains its own version. See the integration record relative to the repository root.*
+*The earlier fourteen-preset statistics pilot used this thirteen-preset base: its existing twelve presets plus Secure Development Assurance v0.1.11, enabled at priority 15. The fifteen-preset profile now applies. Published standalone GitHub repositories are the only product sources; installed copies are integrations, not competing sources. Status is read-only; a gate review requires explicit context-specific authority. Installation starts no reviews and grants no human approvals. This is not a C5 attestation, certification, or full readiness check; `Ready` is evidence-context-specific. The project baseline retains its own version. See the integration record relative to the repository root.*
 
 <!-- BEGIN spec-kit-diagrams-completion -->
 ## Mermaid und Spec-Kit-Abschlussbericht / Mermaid and Spec Kit completion report
@@ -427,29 +427,27 @@ across Spec Kit updates.*
 <!-- END spec-kit-diagrams-completion -->
 
 <!-- project-statistics-pilot:begin -->
-## Optionaler Statistik-Pilot / Optional Statistics Pilot
+## Einheitliches Fleet-Profil / Shared fleet profile
 
-Dieses Projekt verwendet im genehmigten Pilotbranch das Profil
-`project-statistics-fourteen-governance-presets`: unveraenderte 13er-Basis plus
-`project-statistics-governance` v0.1.5, aktiviert mit Prioritaet 90.
-Das Preset dient reproduzierbarer Projekttransparenz, nicht der Bewertung von
-Lernenden, Qualitaet oder KI-Zeitersparnis. Die bestehende Statistik bleibt
-kanonisch. Der kuenftige getrennte Kontext ist `docs/project-statistics-pilot/`;
-Referenz-Modellrechnungen bleiben ausgeschaltet. Installation startet weder
-Messung noch Spec-Kit-Feature und erteilt keine Commit-/Push-/Mergefreigabe.
-Integrationsnachweis: `docs/maintenance/project-statistics-installation-v010.md`
-relativ zur Repository-Wurzel. Kein Home-Runtime-Sync und keine globale
-Default-Aenderung. Operative Profilzuordnung erst nach gepruefter Lieferung.
+DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
+`constitution-fifteen-governance-presets`. Die 15 Presets enthalten
+`secure-development-assurance-governance` v0.1.11 (Priorität 15),
+`project-statistics-governance` v0.1.5 (90) und
+`constitution-governance` v0.1.5 (5). Die Quellrepos der Klasse
+`preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
+eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
+Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
+bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
 
-This project's approved pilot branch opts into fourteen presets: the unchanged
-thirteen-preset base plus Project Statistics Governance v0.1.5 at priority 90.
-It provides reproducible project transparency, not learner ratings, quality
-scores or AI time-savings measurements. Existing statistics remain canonical;
-the future pilot context is separate and reference estimates remain off.
-Installation starts no measurement or Spec Kit feature and grants no delivery
-authority. See the integration record relative to the repository root.
-No Home Runtime sync or global default change; operational assignment follows
-reviewed delivery.
+EN: Level 0 and all canonical Level 1/2 targets use
+`constitution-fifteen-governance-presets`. The 15 presets include
+`secure-development-assurance-governance` v0.1.11 (priority 15),
+`project-statistics-governance` v0.1.5 (90) and
+`constitution-governance` v0.1.5 (5). Source repositories in the
+`preset` class stay excluded. Select a trusted Level 0 source for
+constitution commands on Levels 1/2. Installation does not change a
+constitution or start measurement or rollout. Existing statistics stay
+authoritative. Never use statistics to rate learners.
 <!-- project-statistics-pilot:end -->
 
 ## macOS-CI-Runner / macOS CI runners
@@ -467,9 +465,8 @@ migration templates whenever runner labels change. See the linked guide.
 
 ## Governance-Zielstand 2026-10-24 / Governance target 2026-10-24
 
-DE: Das explizit genehmigte 14er-Profil bindet Security 0.7.4, Architecture
-0.6.5 und Intake Authoring 0.3.10 / Review 0.2.7 / Sequencing 0.2.11. Alle vierzehn
-Presets werden aktualisiert; Prioritaeten bleiben erhalten. DS-GVO, KI-VO, CRA, NIS2
+DE: Das 15er-Profil bindet Security 0.7.5, Architecture 0.6.6 und Intake
+Authoring 0.3.14 / Review 0.2.9 / Sequencing 0.2.14. DS-GVO, KI-VO, CRA, NIS2
 und DORA werden fuer Beispielprodukt, Entwicklungswerkzeuge und Organisation
 getrennt auf Anwendbarkeit geprueft; Ausbildung ist keine pauschale Ausnahme.
 Ungeklaerte Rollen bleiben Open. C5 Typ 1 und Typ 2 sind getrennte Nachweise,
@@ -478,9 +475,8 @@ keine Intake-Receipts und ersetzt keine menschliche Sandbox-/Risikofreigabe.
 Vor einem Lauf Quellen-/Review-Frische, Serie, lokales Routing und aktuelle
 Delivery-Autoritaet erneut pruefen. Nachweis: docs/maintenance/stable-preset-rollout-2026-10-24.md.
 
-EN: The explicitly approved fourteen-preset profile binds Security 0.7.4,
-Architecture 0.6.5 and Intake Authoring 0.3.10 / Review 0.2.7 / Sequencing 0.2.11.
-Update all fourteen packages and preserve all priorities. Screen GDPR, AI Act, CRA,
+EN: The fifteen-preset profile includes Security 0.7.5, Architecture 0.6.6
+and Intake Authoring 0.3.14 / Review 0.2.9 / Sequencing 0.2.14. Screen GDPR, AI Act, CRA,
 NIS2 and DORA separately for example product, development tools and organization;
 education is not a blanket exemption and unknown roles remain Open. Distinguish
 C5 Type 1 from Type 2 evidence, without claiming product certification.

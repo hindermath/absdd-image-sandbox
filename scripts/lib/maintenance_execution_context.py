@@ -207,7 +207,7 @@ def run_phase(args):
     bindings = source_bindings(args.source)
     payload = {"source": router.data["source"], "mode": mode, "phase": args.phase,
                "entries": entries, "bindings": bindings, "runId": report["runId"],
-               "defaultPresetProfile": registry.get("defaultPresetProfile", "standard-eight-governance-presets"),
+               "defaultPresetProfile": registry.get("defaultPresetProfile", "constitution-fifteen-governance-presets"),
                "repairDrift": args.repair_drift, "cleanupProfile": args.cleanup_profile,
                "confirmDeepCleanup": args.confirm_deep_cleanup}
     result = subprocess.run(["podman", "exec", "-i", router.container_id, "python3", "-c", PHASE_PROGRAM],

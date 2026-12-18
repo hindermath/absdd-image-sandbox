@@ -37,7 +37,7 @@ class TemplateProfileTests(unittest.TestCase):
         rights = self.read("docs/licensing.md")
         for required in ("nachweislich eigenen", "LIC-01", "LIC-02", "Open", "Follow-up", "Trigger"):
             self.assertIn(required, rights)
-        self.assertEqual(len(list((ROOT / ".specify/presets").glob("*/LICENSE"))), 14)
+        self.assertEqual(len(list((ROOT / ".specify/presets").glob("*/LICENSE"))), 15)
         for path in (ROOT / ".specify/presets").glob("*/LICENSE"):
             self.assertIn("MIT License", path.read_text())
 

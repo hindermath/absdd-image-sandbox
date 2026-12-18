@@ -160,19 +160,19 @@ class HardeningBranchTests(unittest.TestCase):
         self.assertEqual(self.validate(), [])
 
     def profile(self):
-        entries = [{"id": f"synthetic-{n}", "version": "v1.0.0", "priority": n} for n in range(13)]
+        entries = [{"id": f"synthetic-{n}", "version": "v1.0.0", "priority": n} for n in range(14)]
         entries.append({"id": "secure-development-assurance-governance", "version": "v0.1.11", "priority": 15})
         for entry in entries:
             self.write(f".specify/presets/{entry['id']}/preset.yml",
                 f"preset:\n  id: \"{entry['id']}\"\n  version: \"{entry['version'][1:]}\"\n")
-        path = "scripts/config/spec-kit-project-statistics-governance-presets.json"
+        path = "scripts/config/spec-kit-constitution-governance-presets.json"
         self.write(path, {"presets": entries})
         return path, entries
 
     def test_profile_manifest_registry_semantics_and_exact_installed_set(self):
         path, entries = self.profile()
         self.assertEqual(core.validate_feature_004_assurance_profile(self.repo), [])
-        for values in ([], [None] * 14, entries[:13] + [entries[0]],
+        for values in ([], entries[:14], [None] * 15, entries[:14] + [entries[0]],
                 [{**e, "version": "invalid"} for e in entries],
                 [{**e, "priority": True} for e in entries]):
             self.write(path, {"presets": values})

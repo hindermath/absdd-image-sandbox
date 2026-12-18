@@ -71,7 +71,10 @@ if ($manifest.guideline.version -cne $manifest.baselineVersion) { throw 'Guideli
 $catalog = Get-Content (Join-Path $PSScriptRoot 'config/spec-kit-preset-profiles.json') -Raw | ConvertFrom-Json
 $alignment = Get-Content (Join-Path $DocRoot 'mitgeltende-dokumente/Verzahnung_Richtlinie_Checklisten_Spec-Kit-Presets.md') -Raw
 foreach ($presetProfileName in $catalog.profiles.PSObject.Properties.Name | Where-Object { $_ -ne 'none' }) {
-    if (-not $alignment.Contains('`' + $presetProfileName + '`')) { throw "Profile missing from alignment: ${presetProfileName}" }
+    $overview = if ($presetProfileName -eq 'constitution-fifteen-governance-presets') {
+         Get-Content (Join-Path $DocRoot 'fleet-profile.md') -Raw
+     } else { $alignment }
+     if (-not $overview.Contains('`' + $presetProfileName + '`')) { throw "Profile missing from alignment: ${presetProfileName}" }
 }
 
 $guidelinePath = Join-Path $DocRoot $manifest.guideline.path

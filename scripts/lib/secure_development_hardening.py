@@ -815,14 +815,14 @@ FEATURE_004_IMPLEMENTATION = {
 
 
 def validate_feature_004_assurance_profile(repo: Path) -> list[str]:
-    """Bind the fourteen local manifests to the pinned project registry."""
+    """Bind the fifteen local manifests to the pinned project registry."""
     errors: list[str] = []
     registry = load_json(safe_repo_path(
-        repo, "scripts/config/spec-kit-project-statistics-governance-presets.json"
+        repo, "scripts/config/spec-kit-constitution-governance-presets.json"
     ))
     presets = registry.get("presets")
-    if not isinstance(presets, list) or len(presets) != 14:
-        return ["Feature 004 requires the fourteen-preset registry"]
+    if not isinstance(presets, list) or len(presets) != 15:
+        return ["Feature 004 requires the fifteen-preset registry"]
     seen_ids: set[str] = set()
     seen_priorities: set[int] = set()
     for preset in presets:
@@ -861,7 +861,7 @@ def validate_feature_004_assurance_profile(repo: Path) -> list[str]:
     preset_root = safe_repo_path(repo, ".specify/presets")
     installed_ids = {item.name for item in preset_root.iterdir() if item.is_dir()}
     if installed_ids != seen_ids:
-        errors.append("installed preset directory set differs from fourteen-preset registry")
+        errors.append("installed preset directory set differs from fifteen-preset registry")
     return errors
 
 

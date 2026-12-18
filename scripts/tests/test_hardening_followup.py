@@ -369,7 +369,7 @@ class Feature004CliSelectionTests(unittest.TestCase):
         self.assertEqual([], MODULE.validate_feature_004_assurance_profile(ROOT))
         with tempfile.TemporaryDirectory(prefix="ade004-presets-") as directory:
             fixture = Path(directory)
-            registry = ROOT / "scripts/config/spec-kit-project-statistics-governance-presets.json"
+            registry = ROOT / "scripts/config/spec-kit-constitution-governance-presets.json"
             target = fixture / "scripts/config"
             target.mkdir(parents=True)
             shutil.copy2(registry, target / registry.name)

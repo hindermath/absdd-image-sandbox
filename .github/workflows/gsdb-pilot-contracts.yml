@@ -23,7 +23,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pwsh -NoProfile -File scripts/build-secure-development-docs.ps1 -Check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Repo . -PresetConfig scripts/config/spec-kit-project-statistics-governance-presets.json -CheckOnly
+          pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Repo . -PresetConfig scripts/config/spec-kit-constitution-governance-presets.json -CheckOnly
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       # Reference evidence is not personal acceptance in independent copies.
       # Generic generator, pin, parity and negative-fixture checks still run there.

@@ -6,7 +6,23 @@ Dieses Dokument hält die ausdrückliche Owner-Entscheidung fest. Sie ist keine 
 
 ## Deutsch
 
-### Image vom 15.11.2026: exakte Owner-Freigabe erteilt, Aktivierung ausstehend
+### Image vom 18.12.2026 / Image approved on December 18, 2026
+
+Der Workspace-Owner hat die zentrale Bindung, den Lock und die lokale
+Aktivierung für die 21 Secure-Trader-Ziele auf diesem Mac bis zum
+31.12.2026 UTC freigegeben. Der Offline-Test war erfolgreich. Der
+Container-Preflight bleibt vor dem Zugriff auf die Projekte erforderlich.
+
+The workspace owner approved the central binding, lock and local activation
+for the 21 Secure Trader targets on this Mac through December 31, 2026 UTC.
+The offline test passed. Container preflight is required before project access.
+
+- ARM64, all — `sha256:e86e0e859019b86ae49fef888d0ab4075e65b6824e55e87a7054a9e10f583a25`
+- Level 0 — `1ceb3d9827233762c94ceb8c18f6b77093536bc2`
+- 176 Dateien / files (SHA-256) — `30df5bd0ea996b655a25d352c549f9f827e4ba39e933ee223e563305e07b2dba`
+- [Vertrag / Contract](https://github.com/hindermath/home-baseline/pull/429)
+
+### Image vom 15.11.2026: historisch / historical, exakte Owner-Freigabe erteilt, Aktivierung ausstehend
 
 Das neue ARM64-`all`-Image `sha256:53830cee3164a5112067a3681095e7d26f58ce930f452c7f9114592b0e1edb49` enthält Level-0 `a56d19cea928edb8048589428828727b76c51d6f` und den Paketfingerabdruck `37dee3bcbdb81874ba890110e7a7c4bcab0564e3d0a5f464ea5a62ec2f0ba3fd`. [Build-, SBOM- und Smoke-Nachweis](agent-session-log/2026-11-15-image-candidate.md) liegen vor. Thorsten antwortete auf die exakte Kandidatenfrage am 15.11.2026: „Ja, exakt dieses Image freigeben“. Der [gebundene Owner-Nachweis in Level-0](https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/secure-trader-owner-approval-2026-11-15.md) begrenzt Umfang und Laufzeit. Bis zum technischen Wechsel läuft das vorherige Image weiter. Organisatorische Rollenfreigaben bleiben offen.
 

@@ -66,7 +66,9 @@ expected_checklist_ids="$(printf 'CL-%02d\n' {1..12})"
 [ "$(jq -r '.guideline.version' "$MANIFEST")" = "$baseline_version" ] || { printf 'Guideline/baseline version mismatch.\n' >&2; exit 1; }
 alignment="$DOC_ROOT/mitgeltende-dokumente/Verzahnung_Richtlinie_Checklisten_Spec-Kit-Presets.md"
 while IFS= read -r profile; do
-  grep -Fq "\`$profile\`" "$alignment" || { printf 'Profile missing from alignment: %s\n' "$profile" >&2; exit 1; }
+  overview="$alignment"
+   if [ "$profile" = constitution-fifteen-governance-presets ]; then overview="$DOC_ROOT/fleet-profile.md"; fi
+   grep -Fq "\`$profile\`" "$overview" || { printf 'Profile missing from alignment: %s\n' "$profile" >&2; exit 1; }
 done < <(jq -r '.profiles | keys[] | select(. != "none")' "$SCRIPT_DIR/config/spec-kit-preset-profiles.json")
 
 compendium_version="$(jq -r '.compendium.version' "$MANIFEST")"
