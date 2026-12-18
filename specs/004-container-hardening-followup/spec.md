@@ -381,13 +381,13 @@ observations remain unresolved.
   cryptography or key rotation.
 - **FR-010 (US2, US3; H-344-08)**: DE: Das zugeordnete Profil MUSS genau
   14 Presets mit Versionen, Prioritaeten, Overrides und Abdeckung erfassen.
-  Assurance 0.1.8 prueft in beiden Shells exakte eindeutige aktive Versionen,
+  Das installierte Assurance-Preset 0.1.10 prueft in beiden Shells exakte eindeutige aktive Versionen,
   Checklisten-Dokument-IDs und Sammelband-Baseline in DE/EN; falsch gebundene
   Metadaten werden auch mit frischen Hashes abgelehnt. Reviewplan: quartals-,
   anlassbezogen und zusaetzlich am 3. Oktober, mit Owner, ohne Auto-Update.
   EN: Assigned profile contains exactly 14 presets with versions, priorities,
-  overrides and coverage. Both-shell Assurance 0.1.8 checks exact unique active
-  versions, checklist document IDs and compendium baseline in DE/EN, rejecting
+  overrides and coverage. The installed Assurance preset 0.1.10 checks exact unique active
+  versions in both shells, checklist document IDs and compendium baseline in DE/EN, rejecting
   wrong metadata even with refreshed hashes. Assign quarterly, event-driven
   and additional 3 October review, without automatic update.
 - **FR-011 (US3; H-344-09)**: DE: Hosting-, Registry- und Providerabhaengigkeiten
@@ -710,12 +710,15 @@ and substantive review; historical hashes are no substitute.
   remaining receipt sources stay binding.
 
 DE: Ausgangsrevision `ebf7794c86a242e4f673d716f446036abe14565d`.
-GSDB 3.4.4, 157 stabile CL-IDs und Assurance 0.1.8 gelten; historische
-Assurance-Versionen sind kein Rueckstufungsauftrag. Externe Rechtsquellen
+GSDB 3.4.4 und 157 stabile CL-IDs gelten. Fuer neue Pruefungen gilt
+Assurance 0.1.10. Die Werkzeugstaende 0.1.8 und 0.1.9 bleiben historische
+Belege. Bei einem Versionswechsel die Nachweisbindung erneut pruefen.
+Externe Rechtsquellen
 sind hier nur aufgezeichneter Baseline-Kontext, keine neue Rechtsauskunft.
 Quellen vor Planung/Umsetzung erneut auf Aktualitaet pruefen.
-EN: Source revision is shown above. Use GSDB 3.4.4, 157 stable CL IDs and
-Assurance 0.1.8; historical versions mandate no downgrade. External legal
+EN: Source revision is shown above. Use GSDB 3.4.4 and 157 stable CL IDs. New
+verification uses Assurance 0.1.10. Versions 0.1.8 and 0.1.9 remain historical evidence. Recheck
+evidence bindings after a version change. External legal
 references are recorded baseline context, not fresh legal advice. Recheck
 source currency before planning/implementation.
 
