@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0",
+  "registryVersion": "1.0.0",
+  "level0Self": {
+    "repositoryId": "home-baseline",
+    "remoteResolution": "executing-level0-configured-origin"
+  },
+  "fleetManifestPath": "scripts/config/agentic-workspace-fleet.json",
+  "profiles": [
+    {
+      "profileId": "public-canary",
+      "displayName": "Public Canary",
+      "requiredVisibility": "public",
+      "gateSetId": "level0-standard-gates",
+      "workflowPolicyId": "public-canary-policy",
+      "budgetClass": "public"
+    },
+    {
+      "profileId": "public-product",
+      "displayName": "Public Product",
+      "requiredVisibility": "public",
+      "gateSetId": "level0-standard-gates",
+      "workflowPolicyId": "public-product-policy",
+      "budgetClass": "public"
+    },
+    {
+      "profileId": "private-product",
+      "displayName": "Private Product",
+      "requiredVisibility": "private",
+      "gateSetId": "level0-standard-gates",
+      "workflowPolicyId": "private-product-policy",
+      "budgetClass": "private-demand"
+    },
+    {
+      "profileId": "private-governance-scaffold",
+      "displayName": "Private Governance/Scaffold",
+      "requiredVisibility": "private",
+      "gateSetId": "level0-standard-gates",
+      "workflowPolicyId": "private-governance-policy",
+      "budgetClass": "private-recurring"
+    },
+    {
+      "profileId": "public-preset",
+      "displayName": "Public Preset",
+      "requiredVisibility": "public",
+      "gateSetId": "level0-standard-gates",
+      "workflowPolicyId": "public-preset-policy",
+      "budgetClass": "no-repository-workflow"
+    }
+  ],
+  "assignments": [
+    {
+      "repositoryId": "home-baseline",
+      "profileId": "public-canary",
+      "rationale": "Isolated test fixture."
+    },
+    {
+      "repositoryId": "agent-operations-cockpit",
+      "profileId": "public-canary",
+      "rationale": "Isolated test fixture."
+    },
+    {
+      "repositoryId": "tui-vision",
+      "profileId": "public-canary",
+      "rationale": "Isolated test fixture."
+    },
+    {
+      "repositoryId": "a-product",
+      "profileId": "public-product",
+      "rationale": "Isolated test fixture."
+    },
+    {
+      "repositoryId": "b-product",
+      "profileId": "private-product",
+      "rationale": "Isolated test fixture."
+    },
+    {
+      "repositoryId": "c-governance",
+      "profileId": "private-governance-scaffold",
+      "rationale": "Isolated test fixture."
+    },
+    {
+      "repositoryId": "d-preset",
+      "profileId": "public-preset",
+      "rationale": "Isolated test fixture."
+    }
+  ],
+  "gateSets": [
+    {
+      "gateSetId": "level0-standard-gates",
+      "version": "1.0.0",
+      "gates": [
+        {
+          "order": 1,
+          "gateId": "build-contract",
+          "executable": "python3",
+          "arguments": [
+            "-c",
+            "print(\"fixture\")"
+          ],
+          "workingDirectory": ".",
+          "timeoutSeconds": 120
+        },
+        {
+          "order": 2,
+          "gateId": "security-contract",
+          "executable": "python3",
+          "arguments": [
+            "-c",
+            "print(\"fixture\")"
+          ],
+          "workingDirectory": ".",
+          "timeoutSeconds": 300
+        },
+        {
+          "order": 3,
+          "gateId": "governance-contract",
+          "executable": "python3",
+          "arguments": [
+            "-c",
+            "print(\"fixture\")"
+          ],
+          "workingDirectory": ".",
+          "timeoutSeconds": 300
+        },
+        {
+          "order": 4,
+          "gateId": "dependency-contract",
+          "executable": "python3",
+          "arguments": [
+            "-c",
+            "print(\"fixture\")"
+          ],
+          "workingDirectory": ".",
+          "timeoutSeconds": 120
+        },
+        {
+          "order": 5,
+          "gateId": "product-contract",
+          "executable": "python3",
+          "arguments": [
+            "-c",
+            "print(\"fixture\")"
+          ],
+          "workingDirectory": ".",
+          "timeoutSeconds": 900
+        },
+        {
+          "order": 6,
+          "gateId": "documentation-contract",
+          "executable": "python3",
+          "arguments": [
+            "-c",
+            "print(\"fixture\")"
+          ],
+          "workingDirectory": ".",
+          "timeoutSeconds": 300
+        }
+      ]
+    }
+  ],
+  "budgetAssumptions": {
+    "weeksPerMonthNumerator": 52,
+    "weeksPerMonthDenominator": 12,
+    "privateMonthlyBudgetMinutes": 3000,
+    "privateMonthlyTargetExclusiveMinutes": 500,
+    "recurringPrivateJobsPerWeekReference": 22
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "providerRepositoryId": "1001",
+  "rulesetId": "2001",
+  "slug": "hindermath/private-fixture",
+  "desiredRuleset": {
+    "target": "default_branch",
+    "enforcement": "active",
+    "pullRequestRequired": true,
+    "requiredApprovingReviews": 1,
+    "requiredStatusChecks": ["home-baseline/ci-minimal-gate"],
+    "strictStatusChecks": true,
+    "bypassActors": [
+      {
+        "actor_id": 5,
+        "actor_type": "RepositoryRole",
+        "bypass_mode": "pull_request"
+      }
+    ],
+    "blockedWritePaths": ["api", "direct", "web"],
+    "adminBypassNormalPath": false
+  }
+}
