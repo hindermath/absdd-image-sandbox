@@ -3,7 +3,7 @@
 **Branch**: `codex/004-container-hardening-followup` | **Date**: 2026-10-26 | **Spec**: [spec.md](spec.md)
 **Input**: aktueller Intake samt autorisiert erneuertem Receipt und sieben Clarifications; vormals 67 Quellen / current renewed receipt and seven clarifications; formerly 67 sources.
 **Requirements Review**: 2026-10-27, base commit `88ade20`; see [review record](checklists/requirements-quality-review.md).
-**Planning revision**: `5e60e21` (historischer Entwurfsstand / historical design basis); usability amendment after `596b4ca`, current Spec raw SHA-256: `2b4c407f2900e1cb97e8c373804e4f66dfb32a5eef2b7ec25b238811801cdf25`.
+**Planning revision**: `5e60e21` (historischer Entwurfsstand / historical design basis); usability amendment after `596b4ca`, Spec raw SHA-256 at that usability amendment: `2b4c407f2900e1cb97e8c373804e4f66dfb32a5eef2b7ec25b238811801cdf25`.
 
 ## Zusammenfassung / Summary
 
@@ -46,7 +46,7 @@ commit/push, hardening implementation, builds or runtime actions.
 | Feld / Field | Entscheidung / Decision |
 | --- | --- |
 | Language/Version | Python 3: Standardbibliothek für gemeinsame Logik; Image-Pin CPython 3.15.1. Bash und PowerShell 7 als bestehende Prozessgrenzen. Host-Python nicht durch Image-Python ersetzen. / Standard-library core with existing shell/PowerShell entrypoints; retain host interpreter separation. |
-| Primary Dependencies | Podman, podman-compose, jq, Git, gepinnte MCR-.NET-Basis, Syft 1.55.0, vorhandener Grype-Pin aus `scripts/analyze-sbom.*`, 14 Presets, Assurance 0.1.8. Keine Upgrades allein aus diesem Plan. / Reuse pinned inputs without incidental upgrades. |
+| Primary Dependencies | Podman, podman-compose, jq, Git, gepinnte MCR-.NET-Basis, Syft 1.55.0, vorhandener Grype-Pin aus `scripts/analyze-sbom.*`, 14 Presets, Assurance 0.1.10. Keine Upgrades allein aus diesem Plan. / Reuse pinned inputs without incidental upgrades. |
 | Storage | Sechs benannte Daten-/Build-Volumes, Projekt-Bind-Mounts, Metadaten-JSONL im Audit-Mount. Kein neuer DB-Dienst; OpenCode-DB nicht öffnen/exportieren. / Persistent volumes, mounts and metadata JSONL; no new database. |
 | Testing | Vorhandene Python-unittest-Suiten und native Bash-/PowerShell-Prozesse mit isolierten Fixtures; Coverage-/Grenzfallmatrix ergänzen, nichts hier ausführen. / Reuse isolated tests; add measurement rather than execute now. |
 | Target Platform | macOS/Apple Silicon → linux/arm64; Windows-Host PowerShell 7/Podman-Machine und Ubuntu/WSL2-rootless → linux/amd64. Keine Rosetta-Abhängigkeit. / Separate native paths. |
@@ -417,7 +417,7 @@ this plan claims neither installation nor successful execution.
 | Preset | Version | Priority |
 | --- | --- | --- |
 | security-governance | 0.7.4 | 10 |
-| secure-development-assurance-governance | 0.1.8 | 15 |
+| secure-development-assurance-governance | 0.1.10 | 15 |
 | architecture-governance | 0.6.5 | 20 |
 | isaqb-architecture-governance | 0.2.5 | 30 |
 | a11y-governance | 0.4.6 | 40 |

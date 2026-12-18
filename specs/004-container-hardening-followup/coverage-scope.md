@@ -36,7 +36,7 @@ scripts/build-secure-development-docs.sh
 scripts/check-archived-markdown-links.ps1
 scripts/check-container-architecture.ps1
 scripts/check-container-architecture.sh
-scripts/check-dockerfile-arg-renovate.py
+scripts/check-toolchain-pins.py
 scripts/check-gsdb-self-assessment.ps1
 scripts/check-gsdb-self-assessment.sh
 scripts/check-home-baseline-lock.py

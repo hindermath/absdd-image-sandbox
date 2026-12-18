@@ -41,3 +41,23 @@ transitives remain review boundaries. No custom cryptography, FIPS claim,
 key rotation or exception approval is made. The maintainer and Security,
 Provider and Privacy reviewers own the listed decisions before affected use;
 T053 must rebind this inventory after the remaining code changes.
+
+## Quellabgleich / Source Comparison — 2026-12-07
+
+DE: Der statische Abgleich an `3e452f7935fd403ba351f978163bbf3845089f16` bestätigt
+die zwei per Digest gebundenen MCR-Basisimages für SDK 11 und ASP.NET 10.
+Gegenüber dem historischen Kandidaten `69d367b` sind beide Basis-Digests
+anders. Compose und Home-Baseline-Lock sind bytegleich. Die heutigen
+Prüfeinstiege für die Pins sind `scripts/check-toolchain-pins.py`,
+das Toolchain-Register und die Dependabot-Konfiguration. Der oben genannte
+Renovate-Bezug gehört zum historischen Stand. Beide lokalen Pin-Prüfungen
+bestanden. TLS/Proxy, Egress, Image-Provenienz und die finale SBOM/CVE-Bewertung
+bleiben offen.
+
+EN: Static comparison on `3e452f7935fd403ba351f978163bbf3845089f16` confirms digest-pinned MCR
+SDK 11 and ASP.NET 10 bases. Both base digests differ from candidate
+`69d367b`. Compose and the Home Baseline lock match byte for byte.
+Current pin authority is the pin checker, registry and Dependabot
+configuration. The Renovate reference above is historical. Both local
+pin checks passed. TLS/proxy, egress, image provenance and final SBOM/CVE
+assessment remain open.

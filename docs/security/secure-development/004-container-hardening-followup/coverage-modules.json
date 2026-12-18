@@ -3,7 +3,7 @@
   "feature": "004-container-hardening-followup",
   "sourceRevision": "f59cc695f346ff48e32c44ec4454d7c7482c8e57",
   "scopePath": "specs/004-container-hardening-followup/coverage-scope.md",
-  "scopeSourceHash": "1fcab3b72e5bcfaac9147b244710c4658ad07caa38a7ac83a8ff4edc319ff1d4",
+  "scopeSourceHash": "2df44973878e4065160f72c23c9c401bfdd3a6b15013962fdf96bc7ddc2fecd6",
   "inventoryStatus": "ReviewedProvisionalForT012; execution coverage remains Open",
   "independentReview": "2026-10-31: separate T006 subagent review; 106 paths and 48 nested regions accepted as provisional inventory; parser/runtime measurement deferred to T040/T053",
   "moduleCount": 106,
@@ -7244,444 +7244,611 @@
       "unmeasuredReason": "Static source candidates only. Parser review, dynamic exceptions/short-circuit branches, child or generated code and executed branch/outcome evidence are pending; zero sites does not prove no security decisions."
     },
     {
-      "path": "scripts/check-dockerfile-arg-renovate.py",
-      "sourceHash": "ce2203b4dfb1cb7aba6eb304dc3e2678ea43d4e00d8d7d55d72d62afffbc7613",
+      "path": "scripts/check-toolchain-pins.py",
+      "sourceHash": "4e1beca9b3865c803ee40435f8119580611e24c4e52c1c9548c1e20f73f4d657",
       "language": "Python",
       "securityBoundary": "Public CLI or helper boundary",
       "branchModel": "planned coverage.py branch arcs plus exception/subprocess outcome review",
       "decisionSites": [
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:52:for",
-          "line": 52,
-          "construct": "for",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/check-dockerfile-arg-renovate.py:53:match",
-          "line": 53,
-          "construct": "match",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/check-dockerfile-arg-renovate.py:54:if",
+          "id": "scripts/check-toolchain-pins.py:54:arc",
           "line": 54,
-          "construct": "if",
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "55",
+            "62"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:58:if",
-          "line": 58,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:59:arc",
+          "line": 59,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "54",
+            "60"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:63:if",
-          "line": 63,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:62:arc",
+          "line": 62,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "63",
+            "86"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:71:if",
-          "line": 71,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:64:arc",
+          "line": 64,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "65",
+            "67"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:78:for",
-          "line": 78,
-          "construct": "for",
+          "id": "scripts/check-toolchain-pins.py:68:arc",
+          "line": 68,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "69",
+            "72"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:79:for",
-          "line": 79,
-          "construct": "for",
+          "id": "scripts/check-toolchain-pins.py:73:arc",
+          "line": 73,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "74",
+            "80"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:81:for",
+          "id": "scripts/check-toolchain-pins.py:81:arc",
           "line": 81,
-          "construct": "for",
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "62",
+            "82"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:82:if",
-          "line": 82,
-          "construct": "if",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/check-dockerfile-arg-renovate.py:84:if",
-          "line": 84,
-          "construct": "if",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/check-dockerfile-arg-renovate.py:86:if",
-          "line": 86,
-          "construct": "if",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/check-dockerfile-arg-renovate.py:88:if",
-          "line": 88,
-          "construct": "if",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/check-dockerfile-arg-renovate.py:91:for",
+          "id": "scripts/check-toolchain-pins.py:91:arc",
           "line": 91,
-          "construct": "for",
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "92",
+            "93"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:92:if",
-          "line": 92,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:93:arc",
+          "line": 93,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "94",
+            "95"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:94:if",
-          "line": 94,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:95:arc",
+          "line": 95,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "96",
+            "97"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:96:if",
-          "line": 96,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:97:arc",
+          "line": 97,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "98",
+            "100"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:110:for",
+          "id": "scripts/check-toolchain-pins.py:105:arc",
+          "line": 105,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "106",
+            "115"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:106:arc",
+          "line": 106,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "107",
+            "108"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:108:arc",
+          "line": 108,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "109",
+            "110"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:110:arc",
           "line": 110,
-          "construct": "for",
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "111",
+            "112"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:111:if",
-          "line": 111,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:112:arc",
+          "line": 112,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "105",
+            "113"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:120:for",
+          "id": "scripts/check-toolchain-pins.py:115:arc",
+          "line": 115,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "116",
+            "124"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:116:arc",
+          "line": 116,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "117",
+            "118"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:118:arc",
+          "line": 118,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "119",
+            "120"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:120:arc",
           "line": 120,
-          "construct": "for",
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "115",
+            "121"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:121:if",
-          "line": 121,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:130:arc",
+          "line": 130,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "131",
+            "134"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:123:if",
-          "line": 123,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:131:arc",
+          "line": 131,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "130",
+            "132"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:125:if",
-          "line": 125,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:140:arc",
+          "line": 140,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "141",
+            "143"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:127:if",
-          "line": 127,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:141:arc",
+          "line": 141,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "140",
+            "142"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:133:if",
-          "line": 133,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:143:arc",
+          "line": 143,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "144",
+            "145"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:135:if",
-          "line": 135,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:145:arc",
+          "line": 145,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "146",
+            "147"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:137:if",
-          "line": 137,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:147:arc",
+          "line": 147,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "148",
+            "149"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:153:for",
+          "id": "scripts/check-toolchain-pins.py:149:arc",
+          "line": 149,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "150",
+            "151"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:151:arc",
+          "line": 151,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "152",
+            "153"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:153:arc",
           "line": 153,
-          "construct": "for",
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "154",
+            "155"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:154:if",
-          "line": 154,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:155:arc",
+          "line": 155,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "159",
+            "161"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:158:if",
-          "line": 158,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:161:arc",
+          "line": 161,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "162",
+            "163"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:160:if",
-          "line": 160,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:163:arc",
+          "line": 163,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "164",
+            "165"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:162:if",
-          "line": 162,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:165:arc",
+          "line": 165,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "166",
+            "169"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:164:if",
-          "line": 164,
-          "construct": "if",
+          "id": "scripts/check-toolchain-pins.py:181:arc",
+          "line": 181,
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "182",
+            "186"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
         },
         {
-          "id": "scripts/check-dockerfile-arg-renovate.py:167:if",
-          "line": 167,
-          "construct": "if",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/check-dockerfile-arg-renovate.py:182:if",
+          "id": "scripts/check-toolchain-pins.py:182:arc",
           "line": 182,
-          "construct": "if",
+          "construct": "arc",
           "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
+            "181",
+            "184"
           ],
-          "reviewStatus": "StaticCandidate"
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:186:arc",
+          "line": 186,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "187",
+            "188"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:188:arc",
+          "line": 188,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "189",
+            "190"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:190:arc",
+          "line": 190,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "191",
+            "192"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:192:arc",
+          "line": 192,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "193",
+            "195"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:195:arc",
+          "line": 195,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "196",
+            "206"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
+        },
+        {
+          "id": "scripts/check-toolchain-pins.py:210:arc",
+          "line": 210,
+          "construct": "arc",
+          "candidateOutcomes": [
+            "-1",
+            "211"
+          ],
+          "reviewStatus": "MeasuredPythonOnMacOS"
         }
       ],
       "possibleOutcomes": [
-        "scripts/check-dockerfile-arg-renovate.py:52:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:52:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:53:match:taken",
-        "scripts/check-dockerfile-arg-renovate.py:53:match:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:54:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:54:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:58:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:58:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:63:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:63:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:71:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:71:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:78:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:78:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:79:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:79:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:81:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:81:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:82:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:82:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:84:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:84:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:86:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:86:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:88:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:88:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:91:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:91:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:92:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:92:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:94:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:94:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:96:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:96:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:110:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:110:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:111:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:111:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:120:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:120:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:121:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:121:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:123:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:123:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:125:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:125:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:127:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:127:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:133:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:133:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:135:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:135:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:137:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:137:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:153:for:taken",
-        "scripts/check-dockerfile-arg-renovate.py:153:for:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:154:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:154:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:158:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:158:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:160:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:160:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:162:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:162:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:164:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:164:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:167:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:167:if:other-or-failure",
-        "scripts/check-dockerfile-arg-renovate.py:182:if:taken",
-        "scripts/check-dockerfile-arg-renovate.py:182:if:other-or-failure"
+        "scripts/check-toolchain-pins.py:54:arc:55",
+        "scripts/check-toolchain-pins.py:54:arc:62",
+        "scripts/check-toolchain-pins.py:59:arc:54",
+        "scripts/check-toolchain-pins.py:59:arc:60",
+        "scripts/check-toolchain-pins.py:62:arc:63",
+        "scripts/check-toolchain-pins.py:62:arc:86",
+        "scripts/check-toolchain-pins.py:64:arc:65",
+        "scripts/check-toolchain-pins.py:64:arc:67",
+        "scripts/check-toolchain-pins.py:68:arc:69",
+        "scripts/check-toolchain-pins.py:68:arc:72",
+        "scripts/check-toolchain-pins.py:73:arc:74",
+        "scripts/check-toolchain-pins.py:73:arc:80",
+        "scripts/check-toolchain-pins.py:81:arc:62",
+        "scripts/check-toolchain-pins.py:81:arc:82",
+        "scripts/check-toolchain-pins.py:91:arc:92",
+        "scripts/check-toolchain-pins.py:91:arc:93",
+        "scripts/check-toolchain-pins.py:93:arc:94",
+        "scripts/check-toolchain-pins.py:93:arc:95",
+        "scripts/check-toolchain-pins.py:95:arc:96",
+        "scripts/check-toolchain-pins.py:95:arc:97",
+        "scripts/check-toolchain-pins.py:97:arc:98",
+        "scripts/check-toolchain-pins.py:97:arc:100",
+        "scripts/check-toolchain-pins.py:105:arc:106",
+        "scripts/check-toolchain-pins.py:105:arc:115",
+        "scripts/check-toolchain-pins.py:106:arc:107",
+        "scripts/check-toolchain-pins.py:106:arc:108",
+        "scripts/check-toolchain-pins.py:108:arc:109",
+        "scripts/check-toolchain-pins.py:108:arc:110",
+        "scripts/check-toolchain-pins.py:110:arc:111",
+        "scripts/check-toolchain-pins.py:110:arc:112",
+        "scripts/check-toolchain-pins.py:112:arc:105",
+        "scripts/check-toolchain-pins.py:112:arc:113",
+        "scripts/check-toolchain-pins.py:115:arc:116",
+        "scripts/check-toolchain-pins.py:115:arc:124",
+        "scripts/check-toolchain-pins.py:116:arc:117",
+        "scripts/check-toolchain-pins.py:116:arc:118",
+        "scripts/check-toolchain-pins.py:118:arc:119",
+        "scripts/check-toolchain-pins.py:118:arc:120",
+        "scripts/check-toolchain-pins.py:120:arc:115",
+        "scripts/check-toolchain-pins.py:120:arc:121",
+        "scripts/check-toolchain-pins.py:130:arc:131",
+        "scripts/check-toolchain-pins.py:130:arc:134",
+        "scripts/check-toolchain-pins.py:131:arc:130",
+        "scripts/check-toolchain-pins.py:131:arc:132",
+        "scripts/check-toolchain-pins.py:140:arc:141",
+        "scripts/check-toolchain-pins.py:140:arc:143",
+        "scripts/check-toolchain-pins.py:141:arc:140",
+        "scripts/check-toolchain-pins.py:141:arc:142",
+        "scripts/check-toolchain-pins.py:143:arc:144",
+        "scripts/check-toolchain-pins.py:143:arc:145",
+        "scripts/check-toolchain-pins.py:145:arc:146",
+        "scripts/check-toolchain-pins.py:145:arc:147",
+        "scripts/check-toolchain-pins.py:147:arc:148",
+        "scripts/check-toolchain-pins.py:147:arc:149",
+        "scripts/check-toolchain-pins.py:149:arc:150",
+        "scripts/check-toolchain-pins.py:149:arc:151",
+        "scripts/check-toolchain-pins.py:151:arc:152",
+        "scripts/check-toolchain-pins.py:151:arc:153",
+        "scripts/check-toolchain-pins.py:153:arc:154",
+        "scripts/check-toolchain-pins.py:153:arc:155",
+        "scripts/check-toolchain-pins.py:155:arc:159",
+        "scripts/check-toolchain-pins.py:155:arc:161",
+        "scripts/check-toolchain-pins.py:161:arc:162",
+        "scripts/check-toolchain-pins.py:161:arc:163",
+        "scripts/check-toolchain-pins.py:163:arc:164",
+        "scripts/check-toolchain-pins.py:163:arc:165",
+        "scripts/check-toolchain-pins.py:165:arc:166",
+        "scripts/check-toolchain-pins.py:165:arc:169",
+        "scripts/check-toolchain-pins.py:181:arc:182",
+        "scripts/check-toolchain-pins.py:181:arc:186",
+        "scripts/check-toolchain-pins.py:182:arc:181",
+        "scripts/check-toolchain-pins.py:182:arc:184",
+        "scripts/check-toolchain-pins.py:186:arc:187",
+        "scripts/check-toolchain-pins.py:186:arc:188",
+        "scripts/check-toolchain-pins.py:188:arc:189",
+        "scripts/check-toolchain-pins.py:188:arc:190",
+        "scripts/check-toolchain-pins.py:190:arc:191",
+        "scripts/check-toolchain-pins.py:190:arc:192",
+        "scripts/check-toolchain-pins.py:192:arc:193",
+        "scripts/check-toolchain-pins.py:192:arc:195",
+        "scripts/check-toolchain-pins.py:195:arc:196",
+        "scripts/check-toolchain-pins.py:195:arc:206",
+        "scripts/check-toolchain-pins.py:210:arc:-1",
+        "scripts/check-toolchain-pins.py:210:arc:211"
       ],
-      "observedOutcomes": [],
-      "evidenceRefs": [],
-      "candidateOutcomeCount": 70.0,
-      "branchDenominator": 70.0,
-      "denominatorStatus": "Provisional source-bound decision model; parser/runtime review and measured coverage pending",
+      "observedOutcomes": [
+        "scripts/check-toolchain-pins.py:54:arc:55",
+        "scripts/check-toolchain-pins.py:54:arc:62",
+        "scripts/check-toolchain-pins.py:59:arc:54",
+        "scripts/check-toolchain-pins.py:59:arc:60",
+        "scripts/check-toolchain-pins.py:62:arc:63",
+        "scripts/check-toolchain-pins.py:62:arc:86",
+        "scripts/check-toolchain-pins.py:64:arc:65",
+        "scripts/check-toolchain-pins.py:64:arc:67",
+        "scripts/check-toolchain-pins.py:68:arc:69",
+        "scripts/check-toolchain-pins.py:68:arc:72",
+        "scripts/check-toolchain-pins.py:73:arc:74",
+        "scripts/check-toolchain-pins.py:73:arc:80",
+        "scripts/check-toolchain-pins.py:81:arc:62",
+        "scripts/check-toolchain-pins.py:81:arc:82",
+        "scripts/check-toolchain-pins.py:91:arc:93",
+        "scripts/check-toolchain-pins.py:93:arc:94",
+        "scripts/check-toolchain-pins.py:93:arc:95",
+        "scripts/check-toolchain-pins.py:95:arc:97",
+        "scripts/check-toolchain-pins.py:97:arc:100",
+        "scripts/check-toolchain-pins.py:105:arc:106",
+        "scripts/check-toolchain-pins.py:105:arc:115",
+        "scripts/check-toolchain-pins.py:106:arc:107",
+        "scripts/check-toolchain-pins.py:106:arc:108",
+        "scripts/check-toolchain-pins.py:108:arc:109",
+        "scripts/check-toolchain-pins.py:108:arc:110",
+        "scripts/check-toolchain-pins.py:110:arc:111",
+        "scripts/check-toolchain-pins.py:110:arc:112",
+        "scripts/check-toolchain-pins.py:112:arc:105",
+        "scripts/check-toolchain-pins.py:112:arc:113",
+        "scripts/check-toolchain-pins.py:115:arc:116",
+        "scripts/check-toolchain-pins.py:115:arc:124",
+        "scripts/check-toolchain-pins.py:116:arc:117",
+        "scripts/check-toolchain-pins.py:116:arc:118",
+        "scripts/check-toolchain-pins.py:118:arc:119",
+        "scripts/check-toolchain-pins.py:118:arc:120",
+        "scripts/check-toolchain-pins.py:120:arc:115",
+        "scripts/check-toolchain-pins.py:120:arc:121",
+        "scripts/check-toolchain-pins.py:130:arc:131",
+        "scripts/check-toolchain-pins.py:130:arc:134",
+        "scripts/check-toolchain-pins.py:131:arc:130",
+        "scripts/check-toolchain-pins.py:131:arc:132",
+        "scripts/check-toolchain-pins.py:140:arc:141",
+        "scripts/check-toolchain-pins.py:140:arc:143",
+        "scripts/check-toolchain-pins.py:141:arc:140",
+        "scripts/check-toolchain-pins.py:141:arc:142",
+        "scripts/check-toolchain-pins.py:143:arc:144",
+        "scripts/check-toolchain-pins.py:143:arc:145",
+        "scripts/check-toolchain-pins.py:145:arc:146",
+        "scripts/check-toolchain-pins.py:145:arc:147",
+        "scripts/check-toolchain-pins.py:147:arc:148",
+        "scripts/check-toolchain-pins.py:147:arc:149",
+        "scripts/check-toolchain-pins.py:149:arc:150",
+        "scripts/check-toolchain-pins.py:149:arc:151",
+        "scripts/check-toolchain-pins.py:151:arc:152",
+        "scripts/check-toolchain-pins.py:151:arc:153",
+        "scripts/check-toolchain-pins.py:153:arc:154",
+        "scripts/check-toolchain-pins.py:153:arc:155",
+        "scripts/check-toolchain-pins.py:155:arc:159",
+        "scripts/check-toolchain-pins.py:155:arc:161",
+        "scripts/check-toolchain-pins.py:161:arc:162",
+        "scripts/check-toolchain-pins.py:161:arc:163",
+        "scripts/check-toolchain-pins.py:163:arc:164",
+        "scripts/check-toolchain-pins.py:163:arc:165",
+        "scripts/check-toolchain-pins.py:165:arc:166",
+        "scripts/check-toolchain-pins.py:165:arc:169",
+        "scripts/check-toolchain-pins.py:181:arc:182",
+        "scripts/check-toolchain-pins.py:181:arc:186",
+        "scripts/check-toolchain-pins.py:182:arc:181",
+        "scripts/check-toolchain-pins.py:186:arc:187",
+        "scripts/check-toolchain-pins.py:186:arc:188",
+        "scripts/check-toolchain-pins.py:188:arc:189",
+        "scripts/check-toolchain-pins.py:188:arc:190",
+        "scripts/check-toolchain-pins.py:190:arc:191",
+        "scripts/check-toolchain-pins.py:190:arc:192",
+        "scripts/check-toolchain-pins.py:192:arc:193",
+        "scripts/check-toolchain-pins.py:192:arc:195",
+        "scripts/check-toolchain-pins.py:195:arc:196",
+        "scripts/check-toolchain-pins.py:195:arc:206",
+        "scripts/check-toolchain-pins.py:210:arc:-1",
+        "scripts/check-toolchain-pins.py:210:arc:211"
+      ],
+      "evidenceRefs": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "candidateOutcomeCount": 84,
+      "branchDenominator": 84,
+      "denominatorStatus": "Measured source-level Python arcs on macOS ARM64; final feature review remains Open",
       "nestedExecutableRegions": [],
       "unmeasuredNestedRegionCount": 0,
       "additionalChildBoundaries": null,
-      "unmeasuredReason": "Static source candidates only. Parser review, dynamic exceptions/short-circuit branches, child or generated code and executed branch/outcome evidence are pending; zero sites does not prove no security decisions."
+      "unmeasuredReason": "Four Python arc outcomes unobserved. Native platform and whole-feature conclusions remain Open."
     },
     {
       "path": "scripts/check-gsdb-self-assessment.ps1",
@@ -69380,5 +69547,163 @@
       "additionalChildBoundaries": "injected Python source into installed Spec Kit",
       "unmeasuredReason": "Static source candidates only. Parser review, dynamic exceptions/short-circuit branches, child or generated code and executed branch/outcome evidence are pending; zero sites does not prove no security decisions."
     }
-  ]
+  ],
+  "sourceReconciliation": {
+    "observedOn": "2026-12-07",
+    "sourceBase": "3e452f7935fd403ba351f978163bbf3845089f16",
+    "status": "Open",
+    "successor": {
+      "previousPath": "scripts/check-dockerfile-arg-renovate.py",
+      "previousSourceSha256": "ce2203b4dfb1cb7aba6eb304dc3e2678ea43d4e00d8d7d55d72d62afffbc7613",
+      "currentPath": "scripts/check-toolchain-pins.py",
+      "currentSourceSha256": "4e1beca9b3865c803ee40435f8119580611e24c4e52c1c9548c1e20f73f4d657",
+      "gitChange": "9f663ef"
+    },
+    "pendingBindings": [
+      {
+        "path": "scripts/build-and-sbom.ps1",
+        "previousSourceSha256": "42e6551a5e1e73d6fc0508591ee49f06ea1d3df8165a5adb1158b782d5736ef9",
+        "observedSourceSha256": "480d9db28ed136284c8189b4d6a522785892bc81cfac33a28cb4e3b5ab23a21c",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/build-and-sbom.sh",
+        "previousSourceSha256": "135049322622382b025b677cc13dff57226b5b3e4276e0a750e3ea3d1bc7ed1f",
+        "observedSourceSha256": "7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/check-homogeneity.ps1",
+        "previousSourceSha256": "a4dfe9d9b047c5f538fff1172eae21a0554a3d91528d0dbb726ffbc737a0e0fd",
+        "observedSourceSha256": "9fbc55ebdac676641b548a8301c859fe2d9ae94c54f2dd62fc18e9abb2b4b2b8",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/check-homogeneity.sh",
+        "previousSourceSha256": "5970aac2d69b3641a530d4d16dc24f4bf97d81debcfe3ccd605ce28235690c17",
+        "observedSourceSha256": "edf3a32fe8d3629375185aa439747bb92afa4246976c41dc651fa8f23126b367",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/codex-bwrap-wrapper.sh",
+        "previousSourceSha256": "796e99d21d327b654a0e2370093d7436e9a21091d22990ab0f658754c3e2ea14",
+        "observedSourceSha256": "a498d6054f64fff81aa92e41469dcad4d925ceed5051b469f718060f3522b40c",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/init-stats.ps1",
+        "previousSourceSha256": "de11e70a8a7668a878f02ab008c167c6e498399aff9cdec2c49955c3891efcc2",
+        "observedSourceSha256": "8ae5e6fc2f7952049a5ccc89a83e98bc9cb71f5ca8b8d991808f581819cd1e40",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/init-stats.sh",
+        "previousSourceSha256": "d068ea35bb0b322d452009ecafa24bdd72692f97bfb145eba5ea0f9cb550ca11",
+        "observedSourceSha256": "42ff23f3c517e857725bc0377153ff5ec0d0cbaf05574a322aeca8e2af65ab11",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/agentic_workspace_fleet.py",
+        "previousSourceSha256": "b04602b0fe56c171be32002b21e2e94acc0d39b0aa4430d27afe5fab2ce4adda",
+        "observedSourceSha256": "e5d95dfe07c6a293413c81e2408d8548e14d3e6d11c26d0d75e3fc51eea5cc08",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/hg-forgejo.ps1",
+        "previousSourceSha256": "c6c4cd5f83abc2b319181589fda537b2b3f70615dbd25c2068ab179ef0607544",
+        "observedSourceSha256": "fd6b425c3f85de68c0d994183e90f2ee8d0db670ad8e7b1d47fccd17d36604ab",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/hg-forgejo.sh",
+        "previousSourceSha256": "aa18d0cda561f945409093bfe18bac357bb4cbac86e7940131ca7391e7e29571",
+        "observedSourceSha256": "7fc791037a2d2ba53d198d9b6447a81838021a82f52b0097af5be5a0e9c19848",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/hg-patch.ps1",
+        "previousSourceSha256": "87b27a971cc4f7639abbca78b430bf98a7643fc19cf8c3c6557c057b5f812335",
+        "observedSourceSha256": "6db43ac6bc0f313251568762774a9dcb39a436d05e45c979b8303ed98a5df322",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/hg-patch.sh",
+        "previousSourceSha256": "acce31daf1bbb40e414f3d76a62e8e425e669558276ed68ff2ecb01487337673",
+        "observedSourceSha256": "00734e2f6fdef33f8d00cf67eb41dcf18a37a8e41b5d82aaf805bb5d27fac8cc",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/linux-maintenance-hardening.py",
+        "previousSourceSha256": "283fa569d21adc1ff8cfe65f52f4bbf3d92d9dc0b2097d740fbc595aaa4510ba",
+        "observedSourceSha256": "c5bf9b831bda7ef1b0fad9a07b0b4f78661adf60394cab623c128b969f1573d3",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/secure_development_hardening.py",
+        "previousSourceSha256": "d84777350ce22327a82f9ded551a78c0694c367aa5a4401269cf90afefe713d4",
+        "observedSourceSha256": "a3137ee80fac998e8bc3abf59f8519670eca97635462dd41f178ccb1877b02ca",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/windows-maintenance-hardening.psm1",
+        "previousSourceSha256": "60f483fb8e26d4247b0b3ec31c521f0920ba23b70dd5095d2f1a3c34dd9a7616",
+        "observedSourceSha256": "d7d313eba748de13f656c7469b89692baf51c61bf9333ef90538def285ad203a",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/lib/workspace_storage_maintenance.py",
+        "previousSourceSha256": "9396fa6f59d15d6069ffc81c65f057fafeb6d5303b09bd4812dcd524716b761d",
+        "observedSourceSha256": "498587e663805a8e36c519eac207914347dca74e70d0b426004910256027af4a",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/maintain-agentic-brew-apps.sh",
+        "previousSourceSha256": "7219cbe022c593dfb3d6b5f60cc4199972676fc9ca2606819910aac0bfd90901",
+        "observedSourceSha256": "9a56443206e64dc9f6afe232d5e310ac753518dbccfb0838468e16128eaf8300",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/maintain-agentic-winget-apps.ps1",
+        "previousSourceSha256": "58acf1cd284982d677eb1f110a2b62840f4eb7b95d3514c1506a1846a5876a4d",
+        "observedSourceSha256": "0fa144a0e586080aec9a21bdd2164ab3a6b287a59e511564ab22ea4fcf281b9c",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/maintain-agentic-workspace.ps1",
+        "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+        "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/maintain-agentic-workspace.sh",
+        "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+        "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/render-project-statistics.ps1",
+        "previousSourceSha256": "53bef2515ad48ce13db2b8792ccb506cbf72c367e0eb4e4c3a935ded41048b3a",
+        "observedSourceSha256": "b3f2f9f5b2bb1d717c73dbe778a378ee3f238a0fbcaf1aa3a6d0e97f59dcfe9f",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/resolve-model-routing.ps1",
+        "previousSourceSha256": "bd17cb214f860077efe20748522a7b8f1326a14b668dbb783813c0b992f678dc",
+        "observedSourceSha256": "b79f5980a629ceeb88cbae9c377383e5bcbb421bce50b0f9dadfcab185545ff1",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/smoke-test-toolchains.sh",
+        "previousSourceSha256": "871f944251d1dc17b074c474f079243366f29bcceadb4e90bd3e8a109b463ab6",
+        "observedSourceSha256": "1f2d679c5369c39ac476448b6a14f072a7a4b4cb7279f76894c7c5acc8ae87f9",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/sync-home-baseline-runtime.sh",
+        "previousSourceSha256": "dbae00d0089a2fec7171b0e1c1a89c5d8a816afd65ba251a6421982801d27449",
+        "observedSourceSha256": "8f7e8d199c6297d5099cd6a1c55d04966bbca21d5cc3897faf7a2ac395364f65",
+        "reviewStatus": "Open"
+      }
+    ]
+  }
 }

@@ -6,20 +6,20 @@
     {
       "path": "specs/004-container-hardening-followup/spec.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "2b4c407f2900e1cb97e8c373804e4f66dfb32a5eef2b7ec25b238811801cdf25",
-      "normalizedSha256": "2b4c407f2900e1cb97e8c373804e4f66dfb32a5eef2b7ec25b238811801cdf25"
+      "rawSha256": "88a6d0ab2dd07a1131cc677ea46b22897dfa4a7a8e06bbe2d40c27fb37c47f69",
+      "normalizedSha256": "88a6d0ab2dd07a1131cc677ea46b22897dfa4a7a8e06bbe2d40c27fb37c47f69"
     },
     {
       "path": "specs/004-container-hardening-followup/plan.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "87d71fe0a6288068c0fb1f6e939981cb2f0d815aed02fadb1cb9b99cbcf682b5",
-      "normalizedSha256": "87d71fe0a6288068c0fb1f6e939981cb2f0d815aed02fadb1cb9b99cbcf682b5"
+      "rawSha256": "962359e15c27c990516e70ffbd30994343eff566001b995dd8ba03eb5ce1aeec",
+      "normalizedSha256": "962359e15c27c990516e70ffbd30994343eff566001b995dd8ba03eb5ce1aeec"
     },
     {
       "path": "specs/004-container-hardening-followup/tasks.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "aaecb3043214ae99988074811c45d6855b62b6cba2312cf4a9964acb6a020d6e",
-      "normalizedSha256": "aaecb3043214ae99988074811c45d6855b62b6cba2312cf4a9964acb6a020d6e"
+      "rawSha256": "2c62ce9eb1049bef7ddd892778aafe38066aad2437031cb888de72c1180758dc",
+      "normalizedSha256": "2c62ce9eb1049bef7ddd892778aafe38066aad2437031cb888de72c1180758dc"
     },
     {
       "path": "specs/004-container-hardening-followup/data-model.md",
@@ -36,8 +36,8 @@
     {
       "path": "specs/004-container-hardening-followup/coverage-scope.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "1fcab3b72e5bcfaac9147b244710c4658ad07caa38a7ac83a8ff4edc319ff1d4",
-      "normalizedSha256": "1fcab3b72e5bcfaac9147b244710c4658ad07caa38a7ac83a8ff4edc319ff1d4"
+      "rawSha256": "2df44973878e4065160f72c23c9c401bfdd3a6b15013962fdf96bc7ddc2fecd6",
+      "normalizedSha256": "2df44973878e4065160f72c23c9c401bfdd3a6b15013962fdf96bc7ddc2fecd6"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/input-bindings.md",
@@ -60,14 +60,14 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/coverage-modules.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "b117858431518718e009c76d5514286fb7e1f0629402540dfa83c74c8d1842f4",
-      "normalizedSha256": "b117858431518718e009c76d5514286fb7e1f0629402540dfa83c74c8d1842f4"
+      "rawSha256": "22d32e7f2149d6dc63ee3af6ea0628d0db785dcc0fbe3699341b7d1598108e92",
+      "normalizedSha256": "22d32e7f2149d6dc63ee3af6ea0628d0db785dcc0fbe3699341b7d1598108e92"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/interface-catalog.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "19696881c017a9c2383007ef42f474833fc89dd793c78a51a69d6dd37046566e",
-      "normalizedSha256": "19696881c017a9c2383007ef42f474833fc89dd793c78a51a69d6dd37046566e"
+      "rawSha256": "e8ef0c364c47471c2ea95cffe5fc9211e7a34bafffcb024344fcba5692311a65",
+      "normalizedSha256": "e8ef0c364c47471c2ea95cffe5fc9211e7a34bafffcb024344fcba5692311a65"
     },
     {
       "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
@@ -90,8 +90,8 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "ef08c72a02e9c8876d86261165e4ccb03e90c3a37847c1801c379da3b7974b2b",
-      "normalizedSha256": "ef08c72a02e9c8876d86261165e4ccb03e90c3a37847c1801c379da3b7974b2b"
+      "rawSha256": "d782ca65b7cdaf127e9c467098d999617d86b13bb717f0915aa4ec227ff47293",
+      "normalizedSha256": "d782ca65b7cdaf127e9c467098d999617d86b13bb717f0915aa4ec227ff47293"
     },
     {
       "path": "scripts/tests/fixtures/hardening-followup/security-cases.json",
@@ -102,20 +102,20 @@
     {
       "path": "scripts/tests/fixtures/hardening-followup/assurance-mutation-matrix.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "e5fbe0569d758fab2068ae46197f6273b9ba32dab9649e0f854f08211f578e65",
-      "normalizedSha256": "e5fbe0569d758fab2068ae46197f6273b9ba32dab9649e0f854f08211f578e65"
+      "rawSha256": "7f0494c2dd9b12d17b164e1814aadd0e961fba27eb9dd3f25345e972e74da88f",
+      "normalizedSha256": "7f0494c2dd9b12d17b164e1814aadd0e961fba27eb9dd3f25345e972e74da88f"
     },
     {
       "path": "scripts/config/spec-kit-secure-development-assurance-governance-presets.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "512d3a6e2b47a51a0e702b6a76b7555927adbf8e969efa7c2906164ade155d81",
-      "normalizedSha256": "512d3a6e2b47a51a0e702b6a76b7555927adbf8e969efa7c2906164ade155d81"
+      "rawSha256": "be35fb59e0e2250de731e6ffa57cf1f7e4c4ff046df491138acd05cdd41d5d10",
+      "normalizedSha256": "be35fb59e0e2250de731e6ffa57cf1f7e4c4ff046df491138acd05cdd41d5d10"
     },
     {
       "path": ".specify/presets/secure-development-assurance-governance/preset.yml",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "d6d15d42efd7d2fdf8efeecc9925bd82171a86181d295b734be6eb9db4d232bc",
-      "normalizedSha256": "d6d15d42efd7d2fdf8efeecc9925bd82171a86181d295b734be6eb9db4d232bc"
+      "rawSha256": "2d79cc9d2b1fa8f9b925966f495e9f2ee58f45d664803bc130228f20449f9de8",
+      "normalizedSha256": "2d79cc9d2b1fa8f9b925966f495e9f2ee58f45d664803bc130228f20449f9de8"
     }
   ],
   "contractReview": {

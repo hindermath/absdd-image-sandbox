@@ -1068,28 +1068,28 @@
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
-      "interfaceId": "check-dockerfile-arg-renovate/Default",
+      "interfaceId": "check-toolchain-pins/Default",
       "entrypointPaths": [
-        "scripts/check-dockerfile-arg-renovate.py"
+        "scripts/check-toolchain-pins.py"
       ],
       "sourceHashes": {
-        "scripts/check-dockerfile-arg-renovate.py": "ce2203b4dfb1cb7aba6eb304dc3e2678ea43d4e00d8d7d55d72d62afffbc7613"
+        "scripts/check-toolchain-pins.py": "4e1beca9b3865c803ee40435f8119580611e24c4e52c1c9548c1e20f73f4d657"
       },
-      "documentationPaths": [],
-      "documentationSources": null,
+      "documentationPaths": [
+        "docs/security/dependency-update-policy.md"
+      ],
+      "documentationSources": [
+        "docs/security/dependency-update-policy.md"
+      ],
       "documentedInputs": [
-        "--version",
-        "-dotnet",
-        "-NoLogo",
-        "-NoProfile",
-        "-version"
+        "Repository working directory containing Dockerfile and pinned toolchain inputs"
       ],
       "variantInputs": {
-        "scripts/check-dockerfile-arg-renovate.py": [
-          "--version"
+        "scripts/check-toolchain-pins.py": [
+          "No command-line parameters in the documented invocation"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Verified against the documented invocation and local source",
       "mode": "Default",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -1098,26 +1098,28 @@
       ],
       "criticalFlows": [],
       "positiveCases": [
-        "check-dockerfile-arg-renovate/Default:valid-synthetic"
+        "check-toolchain-pins/Default:valid-repository"
       ],
       "negativeCases": [
-        "check-dockerfile-arg-renovate/Default:invalid-or-failed-boundary"
+        "check-toolchain-pins/Default:invalid-pin-input"
       ],
       "plannedCaseDefinitions": {
         "positive": {
-          "id": "check-dockerfile-arg-renovate/Default:valid-synthetic",
-          "setup": "Isolated synthetic input and owned temporary output",
-          "expected": "Documented mode completes with its declared result"
+          "id": "check-toolchain-pins/Default:valid-repository",
+          "setup": "Invoke the checker on the isolated checkout with valid pinned inputs",
+          "expected": "Exit 0 and Dockerfile toolchain pin policy OK"
         },
         "negative": {
-          "id": "check-dockerfile-arg-renovate/Default:invalid-or-failed-boundary",
-          "setup": "Invalid input or failed dependency at this mode boundary",
-          "expected": "Nonzero/fail-closed result without protected state change"
+          "id": "check-toolchain-pins/Default:invalid-pin-input",
+          "setup": "Invoke the checker on an owned source fixture with one invalid pin input",
+          "expected": "Exit 1 and the expected diagnostic"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Positive and negative observations on macOS ARM64; feature-wide review Open",
+      "unmeasuredReason": "Current local execution covers macOS ARM64 only; final variant review is Open."
     },
     {
       "interfaceId": "check-gsdb-self-assessment/Write",
@@ -7569,5 +7571,470 @@
       "reviewStatus": "ReviewedCatalog; execution evidence pending",
       "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
     }
-  ]
+  ],
+  "sourceReconciliation": {
+    "observedOn": "2026-12-07",
+    "sourceBase": "3e452f7935fd403ba351f978163bbf3845089f16",
+    "status": "Open",
+    "supersession": {
+      "previousInterfaceId": "check-dockerfile-arg-renovate/Default",
+      "currentInterfaceId": "check-toolchain-pins/Default"
+    },
+    "pendingBindings": [
+      {
+        "interfaceId": "build-and-sbom/BuildAndSbom",
+        "sources": [
+          {
+            "path": "scripts/build-and-sbom.ps1",
+            "previousSourceSha256": "42e6551a5e1e73d6fc0508591ee49f06ea1d3df8165a5adb1158b782d5736ef9",
+            "observedSourceSha256": "480d9db28ed136284c8189b4d6a522785892bc81cfac33a28cb4e3b5ab23a21c",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/build-and-sbom.sh",
+            "previousSourceSha256": "135049322622382b025b677cc13dff57226b5b3e4276e0a750e3ea3d1bc7ed1f",
+            "observedSourceSha256": "7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "build-and-sbom/SkipBuild",
+        "sources": [
+          {
+            "path": "scripts/build-and-sbom.ps1",
+            "previousSourceSha256": "42e6551a5e1e73d6fc0508591ee49f06ea1d3df8165a5adb1158b782d5736ef9",
+            "observedSourceSha256": "480d9db28ed136284c8189b4d6a522785892bc81cfac33a28cb4e3b5ab23a21c",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/build-and-sbom.sh",
+            "previousSourceSha256": "135049322622382b025b677cc13dff57226b5b3e4276e0a750e3ea3d1bc7ed1f",
+            "observedSourceSha256": "7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "build-and-sbom/Preview",
+        "sources": [
+          {
+            "path": "scripts/build-and-sbom.ps1",
+            "previousSourceSha256": "42e6551a5e1e73d6fc0508591ee49f06ea1d3df8165a5adb1158b782d5736ef9",
+            "observedSourceSha256": "480d9db28ed136284c8189b4d6a522785892bc81cfac33a28cb4e3b5ab23a21c",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/build-and-sbom.sh",
+            "previousSourceSha256": "135049322622382b025b677cc13dff57226b5b3e4276e0a750e3ea3d1bc7ed1f",
+            "observedSourceSha256": "7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "check-homogeneity/Check",
+        "sources": [
+          {
+            "path": "scripts/check-homogeneity.ps1",
+            "previousSourceSha256": "a4dfe9d9b047c5f538fff1172eae21a0554a3d91528d0dbb726ffbc737a0e0fd",
+            "observedSourceSha256": "9fbc55ebdac676641b548a8301c859fe2d9ae94c54f2dd62fc18e9abb2b4b2b8",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/check-homogeneity.sh",
+            "previousSourceSha256": "5970aac2d69b3641a530d4d16dc24f4bf97d81debcfe3ccd605ce28235690c17",
+            "observedSourceSha256": "edf3a32fe8d3629375185aa439747bb92afa4246976c41dc651fa8f23126b367",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "check-homogeneity/DryRun",
+        "sources": [
+          {
+            "path": "scripts/check-homogeneity.ps1",
+            "previousSourceSha256": "a4dfe9d9b047c5f538fff1172eae21a0554a3d91528d0dbb726ffbc737a0e0fd",
+            "observedSourceSha256": "9fbc55ebdac676641b548a8301c859fe2d9ae94c54f2dd62fc18e9abb2b4b2b8",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/check-homogeneity.sh",
+            "previousSourceSha256": "5970aac2d69b3641a530d4d16dc24f4bf97d81debcfe3ccd605ce28235690c17",
+            "observedSourceSha256": "edf3a32fe8d3629375185aa439747bb92afa4246976c41dc651fa8f23126b367",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "check-homogeneity/ApplyPatch",
+        "sources": [
+          {
+            "path": "scripts/check-homogeneity.ps1",
+            "previousSourceSha256": "a4dfe9d9b047c5f538fff1172eae21a0554a3d91528d0dbb726ffbc737a0e0fd",
+            "observedSourceSha256": "9fbc55ebdac676641b548a8301c859fe2d9ae94c54f2dd62fc18e9abb2b4b2b8",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/check-homogeneity.sh",
+            "previousSourceSha256": "5970aac2d69b3641a530d4d16dc24f4bf97d81debcfe3ccd605ce28235690c17",
+            "observedSourceSha256": "edf3a32fe8d3629375185aa439747bb92afa4246976c41dc651fa8f23126b367",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "codex-bwrap-wrapper/Default",
+        "sources": [
+          {
+            "path": "scripts/codex-bwrap-wrapper.sh",
+            "previousSourceSha256": "796e99d21d327b654a0e2370093d7436e9a21091d22990ab0f658754c3e2ea14",
+            "observedSourceSha256": "a498d6054f64fff81aa92e41469dcad4d925ceed5051b469f718060f3522b40c",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "init-stats/Default",
+        "sources": [
+          {
+            "path": "scripts/init-stats.ps1",
+            "previousSourceSha256": "de11e70a8a7668a878f02ab008c167c6e498399aff9cdec2c49955c3891efcc2",
+            "observedSourceSha256": "8ae5e6fc2f7952049a5ccc89a83e98bc9cb71f5ca8b8d991808f581819cd1e40",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/init-stats.sh",
+            "previousSourceSha256": "d068ea35bb0b322d452009ecafa24bdd72692f97bfb145eba5ea0f9cb550ca11",
+            "observedSourceSha256": "42ff23f3c517e857725bc0377153ff5ec0d0cbaf05574a322aeca8e2af65ab11",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-brew-apps/CheckOnly",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-brew-apps.sh",
+            "previousSourceSha256": "7219cbe022c593dfb3d6b5f60cc4199972676fc9ca2606819910aac0bfd90901",
+            "observedSourceSha256": "9a56443206e64dc9f6afe232d5e310ac753518dbccfb0838468e16128eaf8300",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-brew-apps/DryRun",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-brew-apps.sh",
+            "previousSourceSha256": "7219cbe022c593dfb3d6b5f60cc4199972676fc9ca2606819910aac0bfd90901",
+            "observedSourceSha256": "9a56443206e64dc9f6afe232d5e310ac753518dbccfb0838468e16128eaf8300",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-brew-apps/Update",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-brew-apps.sh",
+            "previousSourceSha256": "7219cbe022c593dfb3d6b5f60cc4199972676fc9ca2606819910aac0bfd90901",
+            "observedSourceSha256": "9a56443206e64dc9f6afe232d5e310ac753518dbccfb0838468e16128eaf8300",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-winget-apps/CheckOnly",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-winget-apps.ps1",
+            "previousSourceSha256": "58acf1cd284982d677eb1f110a2b62840f4eb7b95d3514c1506a1846a5876a4d",
+            "observedSourceSha256": "0fa144a0e586080aec9a21bdd2164ab3a6b287a59e511564ab22ea4fcf281b9c",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-winget-apps/DryRun",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-winget-apps.ps1",
+            "previousSourceSha256": "58acf1cd284982d677eb1f110a2b62840f4eb7b95d3514c1506a1846a5876a4d",
+            "observedSourceSha256": "0fa144a0e586080aec9a21bdd2164ab3a6b287a59e511564ab22ea4fcf281b9c",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-winget-apps/Update",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-winget-apps.ps1",
+            "previousSourceSha256": "58acf1cd284982d677eb1f110a2b62840f4eb7b95d3514c1506a1846a5876a4d",
+            "observedSourceSha256": "0fa144a0e586080aec9a21bdd2164ab3a6b287a59e511564ab22ea4fcf281b9c",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/CheckOnly",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/DryRun",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/Update",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/InteractiveSelection",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/CiGate",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/StageBPreflight",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/StageBValidate",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/StageBDeliver",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/StageBResume",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintain-agentic-workspace/StageBVerify",
+        "sources": [
+          {
+            "path": "scripts/maintain-agentic-workspace.ps1",
+            "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
+            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/maintain-agentic-workspace.sh",
+            "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
+            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "render-project-statistics/Render",
+        "sources": [
+          {
+            "path": "scripts/render-project-statistics.ps1",
+            "previousSourceSha256": "53bef2515ad48ce13db2b8792ccb506cbf72c367e0eb4e4c3a935ded41048b3a",
+            "observedSourceSha256": "b3f2f9f5b2bb1d717c73dbe778a378ee3f238a0fbcaf1aa3a6d0e97f59dcfe9f",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "render-project-statistics/CheckOnly",
+        "sources": [
+          {
+            "path": "scripts/render-project-statistics.ps1",
+            "previousSourceSha256": "53bef2515ad48ce13db2b8792ccb506cbf72c367e0eb4e4c3a935ded41048b3a",
+            "observedSourceSha256": "b3f2f9f5b2bb1d717c73dbe778a378ee3f238a0fbcaf1aa3a6d0e97f59dcfe9f",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "render-project-statistics/DryRun",
+        "sources": [
+          {
+            "path": "scripts/render-project-statistics.ps1",
+            "previousSourceSha256": "53bef2515ad48ce13db2b8792ccb506cbf72c367e0eb4e4c3a935ded41048b3a",
+            "observedSourceSha256": "b3f2f9f5b2bb1d717c73dbe778a378ee3f238a0fbcaf1aa3a6d0e97f59dcfe9f",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "resolve-model-routing/Default",
+        "sources": [
+          {
+            "path": "scripts/resolve-model-routing.ps1",
+            "previousSourceSha256": "bd17cb214f860077efe20748522a7b8f1326a14b668dbb783813c0b992f678dc",
+            "observedSourceSha256": "b79f5980a629ceeb88cbae9c377383e5bcbb421bce50b0f9dadfcab185545ff1",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "smoke-test-toolchains/Default",
+        "sources": [
+          {
+            "path": "scripts/smoke-test-toolchains.sh",
+            "previousSourceSha256": "871f944251d1dc17b074c474f079243366f29bcceadb4e90bd3e8a109b463ab6",
+            "observedSourceSha256": "1f2d679c5369c39ac476448b6a14f072a7a4b4cb7279f76894c7c5acc8ae87f9",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "sync-home-baseline-runtime/DryRun",
+        "sources": [
+          {
+            "path": "scripts/sync-home-baseline-runtime.sh",
+            "previousSourceSha256": "dbae00d0089a2fec7171b0e1c1a89c5d8a816afd65ba251a6421982801d27449",
+            "observedSourceSha256": "8f7e8d199c6297d5099cd6a1c55d04966bbca21d5cc3897faf7a2ac395364f65",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "sync-home-baseline-runtime/CheckOnly",
+        "sources": [
+          {
+            "path": "scripts/sync-home-baseline-runtime.sh",
+            "previousSourceSha256": "dbae00d0089a2fec7171b0e1c1a89c5d8a816afd65ba251a6421982801d27449",
+            "observedSourceSha256": "8f7e8d199c6297d5099cd6a1c55d04966bbca21d5cc3897faf7a2ac395364f65",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "sync-home-baseline-runtime/Apply",
+        "sources": [
+          {
+            "path": "scripts/sync-home-baseline-runtime.sh",
+            "previousSourceSha256": "dbae00d0089a2fec7171b0e1c1a89c5d8a816afd65ba251a6421982801d27449",
+            "observedSourceSha256": "8f7e8d199c6297d5099cd6a1c55d04966bbca21d5cc3897faf7a2ac395364f65",
+            "reviewStatus": "Open"
+          }
+        ]
+      }
+    ]
+  }
 }
