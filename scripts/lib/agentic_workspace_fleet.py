@@ -205,7 +205,7 @@ def normalize_remote(remote: str) -> str:
     value = remote.strip().replace("\\", "/")
     parsed = urlsplit(value)
     if parsed.scheme in {"http", "https"}:
-        if parsed.username or parsed.password:
+        if parsed.username is not None or parsed.password is not None:
             raise ContractError("remote URLs with embedded credentials are forbidden")
         value = f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{parsed.path}"
     return value.rstrip("/").removesuffix(".git").lower()
