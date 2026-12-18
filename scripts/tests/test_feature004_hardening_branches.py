@@ -84,6 +84,19 @@ class HardeningBranchTests(unittest.TestCase):
             self.assertTrue(errors)
         self.assertEqual(core.duplicates(["a", "b", "a"]), ["a"])
 
+    def test_gap_register_rejects_wrong_root_contract(self):
+        invalid = {"schemaVersion": "2.0", "acceptedInputBindings": [], "extra": True}
+        errors = core.validate_gap_document(invalid, self.repo)
+        for expected in (
+            "gap document has unexpected fields: ['extra']",
+            "gap document is missing fields:",
+            "gap document schemaVersion must be 1.0",
+            "acceptedInputBindings must contain exactly six entries",
+        ):
+            with self.subTest(expected=expected):
+                self.assertTrue(any(expected in error for error in errors))
+        self.spawn.assert_not_called()
+
     def test_feature_requirements_mutations_are_rejected(self):
         mutations = [("schemaVersion", "invalid"), ("feature", "other"), ("gateCount", 17),
             ("gates", None), ("gates", [None] * 18),

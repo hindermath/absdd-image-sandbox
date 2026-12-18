@@ -108,6 +108,31 @@ class FleetBranchTests(unittest.TestCase):
                 fleet.validate_stage_b_plan_state_separation(value)
         fleet.validate_stage_b_plan_state_separation({"immutable": True})
 
+    def test_git_state_requires_current_clean_default_branch(self):
+        clean = {
+            "repositoryId": "fixture",
+            "status": [],
+            "ahead": 0,
+            "behind": 0,
+            "localHead": HEAD,
+            "remoteHead": HEAD,
+            "defaultBranch": "main",
+            "observedDefaultBranch": "main",
+        }
+        fleet.validate_stage_b_git_state(clean)
+        cases = (
+            ({"status": [" M fixture.md"]}, "dirty target"),
+            ({"ahead": 1}, "divergent target"),
+            ({"behind": 1}, "divergent target"),
+            ({"remoteHead": "c" * 40}, "stale target head"),
+            ({"observedDefaultBranch": "other"}, "default branch drift"),
+        )
+        for changes, expected in cases:
+            with self.subTest(changes=changes):
+                with self.assertRaisesRegex(fleet.ContractError, expected):
+                    fleet.validate_stage_b_git_state({**clean, **changes})
+        self.spawn.assert_not_called()
+
     def test_schema_reference_and_branch_type_validation(self):
         schema = {"$defs": {"name": {"type": "string", "minLength": 1}}, "$ref": "#/$defs/name"}
         fleet.validate_stage_b_schema_instance("ok", schema)
