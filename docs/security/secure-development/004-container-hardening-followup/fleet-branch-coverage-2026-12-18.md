@@ -63,3 +63,37 @@ Ubuntu/WSL2 evidence remain open. No feature or image approval is implied.
 - Testlog / Test log · `tests.log` · `27e1e564af5dedcbc80a4f4052b474aacb608490033e5bd5789eb2e62e25974f`
 - coverage.py · `coverage.json` · `08afab002fb4738765e184c31180d804b45b873214e0617a924369f5c4a6edd4`
 - Fleet · `fleet/coverage.json` · `07bb21e433d4111e365745890de425f9c253b4e0b43d52716b16b2bc08a13ef5`
+
+## Fleet-Messung wiederholen / Repeat the Fleet measurement
+
+DE: Auf dem macOS-Host im Projektverzeichnis mit Bash, Git, CPython 3.11.14
+und coverage.py 7.10.7 in einer isolierten Python-Umgebung ausführen.
+Erwartet werden 171 erfolgreiche Tests und 1.204 von 1.382 Zweigausgängen.
+Bei Abweichungen die Python-Version und die Messung der Kindprozesse prüfen.
+
+EN: Run in the project directory on macOS with Bash, Git, CPython 3.11.14
+and coverage.py 7.10.7 in an isolated Python environment. Expect 171 passing
+tests and 1,204 of 1,382 branch outcomes. If the results differ, check the
+Python version and subprocess tracing.
+
+```bash
+(
+  set -euo pipefail
+  out="$(mktemp -d)"
+  export COVERAGE_RCFILE="$out/coveragerc" COVERAGE_FILE="$out/.coverage"
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_ALLOW_PROTOCOL=file
+  printf '%s\n' '[run]' 'branch = true' 'parallel = true' 'patch = subprocess' \
+    'include = */scripts/lib/agentic_workspace_fleet.py' > "$COVERAGE_RCFILE"
+  python -m coverage run -m unittest scripts/tests/test_feature004_fleet_*.py
+  python -m coverage combine "$out"
+  python -m coverage json --include="$PWD/scripts/lib/agentic_workspace_fleet.py" -o "$out/coverage.json"
+  python - "$out/coverage.json" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as report:
+    stats = json.load(report)["files"]["scripts/lib/agentic_workspace_fleet.py"]["summary"]
+covered, total = stats["covered_branches"], stats["num_branches"]
+print(f"{covered}/{total} ({covered / total:.2%})")
+sys.exit(0 if covered * 100 >= 85 * total else 1)
+PY
+)
+```
