@@ -753,7 +753,11 @@ class RegistryMutationTests(_FleetFixtureMixin, unittest.TestCase):
             with self.assertRaises(engine.ContractError):
                 collect(None)
             self.assertEqual(collect([None, dict(id="x", kind="other", active=True), *targets]), self.authoritative)
-            for rows in (targets * 2, targets[:-1], targets[1:], [dict(targets[0], id="home-baseline")]):
+            # Sammlungen sind optional. Nur registrierte Git-Ziele zählen.
+            # Collections are optional. Only registered Git targets count.
+            repositories = [t for t in targets if t["kind"] == "git-repository"]
+            self.assertEqual(collect(repositories), self.authoritative)
+            for rows in (targets * 2, repositories[:-1], targets[1:], [dict(targets[0], id="home-baseline")]):
                 with self.assertRaises(engine.CIGateBlocked):
                     collect(rows)
             with self.assertRaises(engine.CIGateBlocked):

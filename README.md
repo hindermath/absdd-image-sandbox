@@ -895,7 +895,7 @@ podman run --rm --network none --image-volume ignore --entrypoint /bin/bash -v "
 ```
 
 **DE:** Betreibende und Maintainer wenden bei Abweichungen die
-[Dokumentations-Lernschleife](docs/documentation-governance.md#dokumentations-lernschleife--documentation-feedback-loop)
+[Dokumentations-Lernschleife](docs/betrieb/dokumentations-lernschleife.md)
 an. **Vor beiden Startbefehlen** trage in der ignorierten lokalen
 `opencode.env` ein privates `OPENCODE_PASSWORD` mit mindestens 16 Zeichen
 ein. Die Vorlage enthält kein gültiges Passwort; ohne gültigen Wert startet
@@ -1169,16 +1169,16 @@ Die lebende Projektstatistik steht in `docs/project-statistics.md`. Sie wird rep
 
 ## Secure Development Assurance – Projektintegration / Project Integration
 
-Das ausdrücklich freigegebene 13-Preset-Profil ergänzt die bisherigen zwölf Presets unverändert. [Bedienung und Integrationsnachweis](docs/maintenance/secure-development-assurance-integration.md).
+Das frühere 13-Preset-Profil ergänzte die bisherigen zwölf Presets unverändert. [Bedienung und Integrationsnachweis](docs/maintenance/secure-development-assurance-integration.md).
 
-*The explicitly approved thirteen-preset profile preserves the existing twelve presets. See the linked usage and integration record.*
+*The earlier thirteen-preset profile preserved the existing twelve presets. See the linked usage and integration record.*
 
-Aktueller begrenzter Nachlauf: Intake Sequencing Governance v0.2.13 im
+Historischer Nachlauf: Intake Sequencing Governance v0.2.13 im
 bestehenden 14er-Profil. Die anderen 13 Presets bleiben unveraendert;
 Source- und Installed-Locks enthalten ihre genauen Versionen.
 [Quellen, Pruefungen und Freigabegrenzen](docs/maintenance/intake-sequencing-v0213-rollout-2026-11-12.md).
 
-*Current bounded follow-up: Intake Sequencing Governance v0.2.13 in the existing
+*Historical follow-up: Intake Sequencing Governance v0.2.13 in the existing
 fourteen-preset profile. The other thirteen presets are unchanged; source and
 installed locks record their exact versions. See the linked rollout record.*
 
@@ -1230,3 +1230,19 @@ Markdown-to-PDF conversion, page count, and extracted text. It uses temporary
 files and no external downloads. The full toolchain smoke test also runs it.
 The result does not prove PDF accessibility. Tinymist is a CLI language
 server; installing it does not automatically install an editor extension.
+
+<!-- fleet-standard-2026-12 -->
+## Spec-Kit-Governance-Presets / Spec Kit Governance Presets
+
+DE: Das verbindliche Profil `constitution-fifteen-governance-presets`
+enthält 15 Presets. [Die Projektverfassung](constitution.md) nennt die
+Versionen und Prioritäten. Prüfe den lokalen Stand mit `specify preset list`.
+Frühere Pilotberichte dokumentieren den damaligen Stand. Eine Installation
+startet keinen autonomen Lauf und erteilt keine Freigabe.
+
+EN: The required `constitution-fifteen-governance-presets` profile contains
+15 presets. The [project constitution](constitution.md) lists versions and
+priorities. Check the local installation with `specify preset list`.
+Earlier pilot reports describe their historical state. Installation starts
+no autonomous run and grants no approval.
+<!-- /fleet-standard-2026-12 -->

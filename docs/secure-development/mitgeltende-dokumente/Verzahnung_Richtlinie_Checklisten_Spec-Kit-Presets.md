@@ -9,17 +9,17 @@
 
 ## Zweck / Purpose
 
-**DE:** Diese Datei zeigt die Verbindung zur Richtlinie Sichere Entwicklung, zu den zwoelf Checklisten und zu den Spec-Kit-Preset-Profilen. Das oeffentliche Standardprofil umfasst acht Presets. Das verwaltete Zwölf-Preset-Profil ergänzt Model Routing und drei Intake-Presets; Profil 13 ergänzt Assurance, Profil 14 Project Statistics. Die Datei ist eine Lese- und Pruefbruecke und ersetzt keine projektspezifischen Nachweise.
+**DE:** Diese Datei zeigt die Verbindung zur Richtlinie Sichere Entwicklung, zu den zwoelf Checklisten und zu den Spec-Kit-Preset-Profilen. Die kanonische Flotte verwendet 15 Presets einschließlich Constitution Governance. Das verwaltete Zwölf-Preset-Profil ergänzt Model Routing und drei Intake-Presets; Profil 13 ergänzt Assurance, Profil 14 Project Statistics. Die Datei ist eine Lese- und Pruefbruecke und ersetzt keine projektspezifischen Nachweise.
 
-**EN:** This file connects the related documents to the Secure Development Guideline, the twelve checklists, and the Spec Kit preset profiles. The public default contains eight presets. The managed twelve-preset profile adds Model Routing and three Intake presets; profile 13 adds Assurance and profile 14 Project Statistics. The file is a reading and review bridge and does not replace project-specific evidence.
+**EN:** This file connects the related documents to the Secure Development Guideline, the twelve checklists, and the Spec Kit preset profiles. The canonical fleet uses 15 presets including Constitution Governance. The managed twelve-preset profile adds Model Routing and three Intake presets; profile 13 adds Assurance and profile 14 Project Statistics. The file is a reading and review bridge and does not replace project-specific evidence.
 
 ## Preset-Profile und Prioritaet / Preset Profiles and Priority
 
-**DE:** Eine Preset-Prioritaet bestimmt die Aufloesungsreihenfolge beim Stapeln. Sie ist weder Wichtigkeitsstufe noch Ausfuehrungsbefehl. Das verwaltete Profil `model-routing-twelve-governance-presets` fuegt Model Routing auf Prioritaet 61, Intake Authoring auf 64, Intake Review auf 65 und Intake Sequencing auf 66 ein. Installation startet keinen Befehl und erteilt keine Delivery Authority.
+**DE:** Eine Preset-Prioritaet bestimmt die Aufloesungsreihenfolge beim Stapeln. Sie ist weder Wichtigkeitsstufe noch Ausfuehrungsbefehl. Das Teilprofil `model-routing-twelve-governance-presets` fuegt Model Routing auf Prioritaet 61, Intake Authoring auf 64, Intake Review auf 65 und Intake Sequencing auf 66 ein. Installation startet keinen Befehl und erteilt keine Delivery Authority.
 
-**EN:** A preset priority defines resolution order when presets are stacked. It is neither an importance level nor an execution command. The managed profile `model-routing-twelve-governance-presets` adds Model Routing at priority 61, Intake Authoring at 64, Intake Review at 65, and Intake Sequencing at 66. Installation starts no command and grants no delivery authority.
+**EN:** A preset priority defines resolution order when presets are stacked. It is neither an importance level nor an execution command. The underlying profile `model-routing-twelve-governance-presets` adds Model Routing at priority 61, Intake Authoring at 64, Intake Review at 65, and Intake Sequencing at 66. Installation starts no command and grants no delivery authority.
 
-| Optionales Preset / Optional preset | Zweck / Purpose | Grenze / Boundary |
+| Preset / Preset | Zweck / Purpose | Grenze / Boundary |
 |---|---|---|
 | `model-routing-governance` | Lokal erkannte Modelle providerneutralen Rollen zuordnen / Map locally discovered models to provider-neutral roles | Konkrete Modelle bleiben lokal; kein stiller Fallback / Concrete models remain local; no silent fallback |
 | `intake-authoring-governance` | Intake erzeugen, lesen, aktualisieren oder logisch loeschen / Create, read, update, or logically delete an intake | Startet kein Review oder Feature / Starts no review or feature |
@@ -120,24 +120,26 @@ Kanonische Quelle / canonical source: `scripts/config/spec-kit-preset-profiles.j
 
 | Profil / Profile | Anzahl / Count | Ergänzung / Addition |
 |---|---:|---|
-| `standard-eight-governance-presets` | 8 | Öffentliches Standardprofil / public default |
+| `standard-eight-governance-presets` | 8 | Kompatibilitätsprofil / compatibility profile |
 | `intake-review-nine-governance-presets` | 9 | Intake Review |
 | `intake-authoring-ten-governance-presets` | 10 | Intake Authoring |
 | `intake-sequencing-eleven-governance-presets` | 11 | Intake Sequencing |
 | `model-routing-twelve-governance-presets` | 12 | Model Routing |
 | `secure-development-assurance-thirteen-governance-presets` | 13 | Secure Development Assurance, Priorität / priority 15 |
 | `project-statistics-fourteen-governance-presets` | 14 | Project Statistics |
+| `constitution-fifteen-governance-presets` | 15 | Constitution Governance, Fleet-Standard / fleet default |
 | `none` | 0 | Explizite Profilentscheidung, kein stiller Fallback / explicit decision, no silent fallback |
 
-DE: Level 0 verwendet das zugewiesene Vierzehnerprofil. Andere Repositories behalten ihre ausdrücklich zugeordnete Matrix. Die Registrierung allein beweist keine Installation. Eine höhere Profilzahl ist keine höhere Sicherheitsbewertung.
+DE: Level 0 und die kanonischen Ziele auf Level 1 und 2 verwenden das 15er-Profil. Die Klasse `preset` ist ausgenommen. Die Registrierung allein beweist keine Installation. Eine höhere Profilzahl ist keine höhere Sicherheitsbewertung.
 
-EN: Level 0 uses its assigned fourteen-preset profile. Other repositories retain their explicitly assigned matrix. Registration alone does not prove installation. A higher profile count is not a higher security rating.
+EN: Level 0 and canonical Level 1 and 2 targets use the fifteen-preset profile. The `preset` class is excluded. Registration alone does not prove installation. A higher profile count is not a higher security rating.
 
 | Bestandteil / Component | Zuständigkeit / Responsibility | Grenze / Boundary |
 |---|---|---|
 | GSDB | Fachliche Anforderungen und CL-IDs / subject-matter requirements and checklist IDs | Projektspezifische Anwendbarkeit bleibt erforderlich / project applicability still required |
 | `security-governance` | Sicherheitsanforderungen in Spec-Kit-Artefakten / security in Spec Kit artefacts | Keine vollständige GSDB-Abnahme / no full GSDB acceptance |
 | `secure-development-assurance-governance` | Manifest-, Versions-, Hash- und Evidence-Bindung; Baseline, Delta, Closure, Image Impact / manifest, version, hash and evidence binding; four gates | Besitzt oder aktualisiert die GSDB nicht; kein menschlicher Freigabeersatz / does not own or update GSDB or replace human approval |
+| `constitution-governance` | Verfassungen prüfen / Review constitutions | Keine automatische Änderung / No automatic edits |
 | `project-statistics-governance` | Reproduzierbare Statistik und Methodik / reproducible statistics and methodology | Aktivität ist kein Sicherheitsnachweis / activity is not security proof |
 
 DE: Der quartalsweise GSDB-Review prüft alle aktiven Presets auf Bezug und Aktualität. Die jährliche vertiefte Preset-Prüfung am 3. Oktober bleibt zusätzlich bestehen. Ein technischer Pass ohne semantischen Review ist kein fachlicher Pass. Der aktuelle Befundstand steht im [unabhängigen Korrekturbericht](../../maintenance/gsdb-p3-followup-2026-10-20.md); der [Bericht vom 19.10.](../../maintenance/gsdb-level0-review-2026-10-19.md) bleibt historisch.
