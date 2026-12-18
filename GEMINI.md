@@ -483,3 +483,15 @@ C5 Type 1 from Type 2 evidence, without claiming product certification.
 Installation starts no product run, refreshes no intake receipts and grants
 no human sandbox/risk acceptance. Before a run recheck source/review freshness,
 series, local routing and delivery authority; see the linked integration record.
+
+<!-- fleet-security-2026-12 -->
+## Gemeinsame Sicherheitsprüfung / Shared security review
+
+DE: Vor der Planung `constitution.md` und die passende Projektzeile lesen.
+Auf Level 2 NIST SSDF und CWE Top 25 anwenden. Nach XVI–XIX Lieferkette,
+Bedrohungen, Vertrauensgrenzen und Pflichten mit Begründung und Belegen prüfen.
+
+EN: Read `constitution.md` and the relevant project row before planning.
+Apply NIST SSDF and CWE Top 25 at Level 2. Under XVI–XIX assess supply
+chains, threats, trust boundaries and obligations. Record reasons and evidence.
+<!-- /fleet-security-2026-12 -->
