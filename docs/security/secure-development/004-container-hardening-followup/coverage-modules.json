@@ -69549,8 +69549,8 @@
     }
   ],
   "sourceReconciliation": {
-    "observedOn": "2026-12-07",
-    "sourceBase": "3e452f7935fd403ba351f978163bbf3845089f16",
+    "observedOn": "2026-12-18",
+    "sourceBase": "a388a080223311ef5f18860e979aba00e8765d45",
     "status": "Open",
     "successor": {
       "previousPath": "scripts/check-dockerfile-arg-renovate.py",
@@ -69570,6 +69570,18 @@
         "path": "scripts/build-and-sbom.sh",
         "previousSourceSha256": "135049322622382b025b677cc13dff57226b5b3e4276e0a750e3ea3d1bc7ed1f",
         "observedSourceSha256": "7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/build-secure-development-docs.ps1",
+        "previousSourceSha256": "a26d9ccd90428ea9f9df3af1b851b61c3d69bb491207674c104ef956fa97be70",
+        "observedSourceSha256": "6bd9cce87d68468e6a70279880b7927d030d0a35b57cea37f287cb55c46826b2",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/build-secure-development-docs.sh",
+        "previousSourceSha256": "b6f0fed0360573c54f9c693fdf29d3f4f74b15347440fb2e2ec37a409c04709c",
+        "observedSourceSha256": "073b192df34e696a6727dbf5aa249f93231ee8f02e512bb59c50fa1c84373f78",
         "reviewStatus": "Open"
       },
       {
@@ -69603,9 +69615,21 @@
         "reviewStatus": "Open"
       },
       {
+        "path": "scripts/install-spec-kit-governance-presets.ps1",
+        "previousSourceSha256": "0bdc3cf01ef84dcccbc54b5c8189cb7e29e5eb2913a5c08b7d4ca13800dfcc04",
+        "observedSourceSha256": "5ad2540ccd76643cd069c8c15bf34ad9bb3cd73feb970794a98e2965fbf73ce4",
+        "reviewStatus": "Open"
+      },
+      {
+        "path": "scripts/install-spec-kit-governance-presets.sh",
+        "previousSourceSha256": "649adfdd4d690d90b92a96169028db5406395beb4eb645422b7b0a15a46a63cd",
+        "observedSourceSha256": "c1a08c158ad1923f47b98b7745c5cd9fc8aab71c9bfa038d2809709b6c984607",
+        "reviewStatus": "Open"
+      },
+      {
         "path": "scripts/lib/agentic_workspace_fleet.py",
         "previousSourceSha256": "b04602b0fe56c171be32002b21e2e94acc0d39b0aa4430d27afe5fab2ce4adda",
-        "observedSourceSha256": "e5d95dfe07c6a293413c81e2408d8548e14d3e6d11c26d0d75e3fc51eea5cc08",
+        "observedSourceSha256": "e03482c86ef23e27f09b544e0762c55b109d94a526febf788c8594054ad25af7",
         "reviewStatus": "Open"
       },
       {
@@ -69639,9 +69663,15 @@
         "reviewStatus": "Open"
       },
       {
+        "path": "scripts/lib/maintenance_execution_context.py",
+        "previousSourceSha256": "e9566dffca28d3a64f9dff352c90d202c64709e6d6e2f405a7d392d8215addc7",
+        "observedSourceSha256": "50bb44648c71edd1ad2414dbf44ba206dd1b4bb6507a5fe9ab4cf46dd2661602",
+        "reviewStatus": "Open"
+      },
+      {
         "path": "scripts/lib/secure_development_hardening.py",
         "previousSourceSha256": "d84777350ce22327a82f9ded551a78c0694c367aa5a4401269cf90afefe713d4",
-        "observedSourceSha256": "a3137ee80fac998e8bc3abf59f8519670eca97635462dd41f178ccb1877b02ca",
+        "observedSourceSha256": "3d0d13699324bff324e073de67275cb5628ecf53060035f997ccc55a2858c693",
         "reviewStatus": "Open"
       },
       {
@@ -69671,13 +69701,13 @@
       {
         "path": "scripts/maintain-agentic-workspace.ps1",
         "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-        "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+        "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
         "reviewStatus": "Open"
       },
       {
         "path": "scripts/maintain-agentic-workspace.sh",
         "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-        "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+        "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
         "reviewStatus": "Open"
       },
       {

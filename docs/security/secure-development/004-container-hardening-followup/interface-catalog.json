@@ -7573,8 +7573,8 @@
     }
   ],
   "sourceReconciliation": {
-    "observedOn": "2026-12-07",
-    "sourceBase": "3e452f7935fd403ba351f978163bbf3845089f16",
+    "observedOn": "2026-12-18",
+    "sourceBase": "a388a080223311ef5f18860e979aba00e8765d45",
     "status": "Open",
     "supersession": {
       "previousInterfaceId": "check-dockerfile-arg-renovate/Default",
@@ -7628,6 +7628,40 @@
             "path": "scripts/build-and-sbom.sh",
             "previousSourceSha256": "135049322622382b025b677cc13dff57226b5b3e4276e0a750e3ea3d1bc7ed1f",
             "observedSourceSha256": "7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "build-secure-development-docs/Build",
+        "sources": [
+          {
+            "path": "scripts/build-secure-development-docs.ps1",
+            "previousSourceSha256": "a26d9ccd90428ea9f9df3af1b851b61c3d69bb491207674c104ef956fa97be70",
+            "observedSourceSha256": "6bd9cce87d68468e6a70279880b7927d030d0a35b57cea37f287cb55c46826b2",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/build-secure-development-docs.sh",
+            "previousSourceSha256": "b6f0fed0360573c54f9c693fdf29d3f4f74b15347440fb2e2ec37a409c04709c",
+            "observedSourceSha256": "073b192df34e696a6727dbf5aa249f93231ee8f02e512bb59c50fa1c84373f78",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "build-secure-development-docs/Check",
+        "sources": [
+          {
+            "path": "scripts/build-secure-development-docs.ps1",
+            "previousSourceSha256": "a26d9ccd90428ea9f9df3af1b851b61c3d69bb491207674c104ef956fa97be70",
+            "observedSourceSha256": "6bd9cce87d68468e6a70279880b7927d030d0a35b57cea37f287cb55c46826b2",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/build-secure-development-docs.sh",
+            "previousSourceSha256": "b6f0fed0360573c54f9c693fdf29d3f4f74b15347440fb2e2ec37a409c04709c",
+            "observedSourceSha256": "073b192df34e696a6727dbf5aa249f93231ee8f02e512bb59c50fa1c84373f78",
             "reviewStatus": "Open"
           }
         ]
@@ -7712,6 +7746,74 @@
         ]
       },
       {
+        "interfaceId": "install-spec-kit-governance-presets/Install",
+        "sources": [
+          {
+            "path": "scripts/install-spec-kit-governance-presets.ps1",
+            "previousSourceSha256": "0bdc3cf01ef84dcccbc54b5c8189cb7e29e5eb2913a5c08b7d4ca13800dfcc04",
+            "observedSourceSha256": "5ad2540ccd76643cd069c8c15bf34ad9bb3cd73feb970794a98e2965fbf73ce4",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/install-spec-kit-governance-presets.sh",
+            "previousSourceSha256": "649adfdd4d690d90b92a96169028db5406395beb4eb645422b7b0a15a46a63cd",
+            "observedSourceSha256": "c1a08c158ad1923f47b98b7745c5cd9fc8aab71c9bfa038d2809709b6c984607",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "install-spec-kit-governance-presets/CheckOnly",
+        "sources": [
+          {
+            "path": "scripts/install-spec-kit-governance-presets.ps1",
+            "previousSourceSha256": "0bdc3cf01ef84dcccbc54b5c8189cb7e29e5eb2913a5c08b7d4ca13800dfcc04",
+            "observedSourceSha256": "5ad2540ccd76643cd069c8c15bf34ad9bb3cd73feb970794a98e2965fbf73ce4",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/install-spec-kit-governance-presets.sh",
+            "previousSourceSha256": "649adfdd4d690d90b92a96169028db5406395beb4eb645422b7b0a15a46a63cd",
+            "observedSourceSha256": "c1a08c158ad1923f47b98b7745c5cd9fc8aab71c9bfa038d2809709b6c984607",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "install-spec-kit-governance-presets/DryRun",
+        "sources": [
+          {
+            "path": "scripts/install-spec-kit-governance-presets.ps1",
+            "previousSourceSha256": "0bdc3cf01ef84dcccbc54b5c8189cb7e29e5eb2913a5c08b7d4ca13800dfcc04",
+            "observedSourceSha256": "5ad2540ccd76643cd069c8c15bf34ad9bb3cd73feb970794a98e2965fbf73ce4",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/install-spec-kit-governance-presets.sh",
+            "previousSourceSha256": "649adfdd4d690d90b92a96169028db5406395beb4eb645422b7b0a15a46a63cd",
+            "observedSourceSha256": "c1a08c158ad1923f47b98b7745c5cd9fc8aab71c9bfa038d2809709b6c984607",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "install-spec-kit-governance-presets/Force",
+        "sources": [
+          {
+            "path": "scripts/install-spec-kit-governance-presets.ps1",
+            "previousSourceSha256": "0bdc3cf01ef84dcccbc54b5c8189cb7e29e5eb2913a5c08b7d4ca13800dfcc04",
+            "observedSourceSha256": "5ad2540ccd76643cd069c8c15bf34ad9bb3cd73feb970794a98e2965fbf73ce4",
+            "reviewStatus": "Open"
+          },
+          {
+            "path": "scripts/install-spec-kit-governance-presets.sh",
+            "previousSourceSha256": "649adfdd4d690d90b92a96169028db5406395beb4eb645422b7b0a15a46a63cd",
+            "observedSourceSha256": "c1a08c158ad1923f47b98b7745c5cd9fc8aab71c9bfa038d2809709b6c984607",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
         "interfaceId": "maintain-agentic-brew-apps/CheckOnly",
         "sources": [
           {
@@ -7783,13 +7885,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7800,13 +7902,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7817,13 +7919,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7834,13 +7936,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7851,13 +7953,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7868,13 +7970,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7885,13 +7987,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7902,13 +8004,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7919,13 +8021,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]
@@ -7936,13 +8038,13 @@
           {
             "path": "scripts/maintain-agentic-workspace.ps1",
             "previousSourceSha256": "b916adbe375311fd47bd08b18de9decacf117ab86f2d378d7a152a6e2fbc924d",
-            "observedSourceSha256": "916df0b2849c751138ad931e757486eb705d7ccb9912a9c8aaae406ea1012653",
+            "observedSourceSha256": "b65c0d4d18c130e42f425a491aae77491749a13700559747ae77cf9f8f9e76bd",
             "reviewStatus": "Open"
           },
           {
             "path": "scripts/maintain-agentic-workspace.sh",
             "previousSourceSha256": "d1892fbfc09da1e44a5755e8d152a54625953355a504d44d5a759ae9fe210cef",
-            "observedSourceSha256": "cef36f93541a185a6acb4c1845a7981c77f2cb1a61938ea7342ee3c4dd7d92b3",
+            "observedSourceSha256": "c73ef33c9f2d0ec5fdb9628d2bf15ace3fff2cde9ad6ebd450b307cec2066bea",
             "reviewStatus": "Open"
           }
         ]

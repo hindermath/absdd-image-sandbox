@@ -35,6 +35,58 @@ class FleetBranchTests(unittest.TestCase):
         self.enterContext(patch("sys.stdout", new_callable=io.StringIO))
         self.enterContext(patch("sys.stderr", new_callable=io.StringIO))
 
+    def test_canonical_registry_enforces_profiles_and_language_without_writes(self):
+        profile = "constitution-fifteen-governance-presets"
+        args = SimpleNamespace(manifest=self.root / "fleet.json", registry=self.root / "registry.json")
+        target = dict(active=True, kind="git-repository", maintenanceClass="canonical-fleet", path="Group/Repo")
+        manifest = {"targets": [target, dict(target, active=False, path="Disabled"),
+                                dict(target, maintenanceClass="preset", path="Sources/Preset")]}
+        entry = dict(path="group/repo", presetProfile=profile)
+        valid = dict(level0PresetProfile=profile, defaultPresetProfile=profile, repositories=[entry])
+        cases = [(valid, 0), (dict(valid, defaultPresetProfile="legacy"), 1),
+                 (dict(valid, level0PresetProfile=None), 1), (dict(valid, repositories=[]), 1),
+                 (dict(valid, repositories={}), 2), (dict(valid, repositories=[None]), 2),
+                 (dict(valid, repositories=[dict(entry, presetProfile="legacy")]), 1),
+                 (dict(valid, repositories=[dict(entry, path="Sources/Preset")]), 2),
+                 (dict(valid, repositories=[entry, dict(entry, path="Group/Repo")]), 2)]
+        for lang, status in (("Rust", "msl"), ("C", "non-msl"), ("none", "n/a")):
+            for current, expected in ((status, 0), ("unknown", 1)):
+                row = dict(entry, primaryLanguage=lang, mslStatus=current)
+                cases.append((dict(valid, repositories=[row]), expected))
+        with patch.object(fleet, "load_manifest", return_value=manifest):
+            self.assertEqual(fleet.validate_registry(args), 2)
+            for value, expected in cases:
+                with self.subTest(value=value):
+                    raw = json.dumps(value).encode()
+                    args.registry.write_bytes(raw)
+                    self.assertEqual(fleet.validate_registry(args), expected)
+                    self.assertEqual(args.registry.read_bytes(), raw)
+        self.spawn.assert_not_called()
+
+    def test_profile_matrix_selection_rejects_missing_or_ambiguous_sources(self):
+        args = SimpleNamespace(catalog=self.root / "catalog.json", profile=None,
+                               source_root=self.root, field="path")
+        matrix = self.root / "matrix.json"
+        config = dict(defaultProfile="fleet", profiles={"fleet": {"presetConfig": matrix.name}})
+        for value in (dict(profiles=[]), dict(config, defaultProfile="other"),
+                      dict(config, profiles={"fleet": None}),
+                      dict(config, profiles={"fleet": {"presetConfig": "../missing.json"}})):
+            args.catalog.write_text(json.dumps(value))
+            self.assertEqual(fleet.resolve_preset_profile(args), 2)
+        args.catalog.write_text(json.dumps(config))
+        for items in ([], [None], [{"id": "test"}] * 2):
+            matrix.write_text(json.dumps({"presets": items}))
+            self.assertEqual(fleet.resolve_preset_profile(args), 2)
+        matrix.write_text(json.dumps({"presets": [{"id": "test"}]}))
+        for args.field in ("path", "json"):
+            with patch("sys.stdout", new_callable=io.StringIO) as output:
+                self.assertEqual(fleet.resolve_preset_profile(args), 0)
+                if args.field == "path":
+                    self.assertEqual(output.getvalue().strip(), str(matrix))
+                else:
+                    self.assertEqual(json.loads(output.getvalue())["presetIds"], ["test"])
+        self.spawn.assert_not_called()
+
     def test_git_transports_preserve_argv_and_fail_without_host_fallback(self):
         self.spawn.side_effect = None
         self.spawn.return_value = subprocess.CompletedProcess([], 0, "ok", "")

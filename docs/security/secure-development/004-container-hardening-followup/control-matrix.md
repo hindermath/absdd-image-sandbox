@@ -15,7 +15,7 @@ Die historische Liste ist ein offener Ausgangsbefund, kein heutiger Wirksamkeits
 | G05 | Der Scan meldet zwei Audit-Gate-Befunde; Export/Retention/Down sind nicht abgenommen. / Two audit-gate findings; export/retention/down are not accepted. |
 | G06 | Produkt-, Rollen- und Rechtsanwendbarkeit benötigt qualifizierten menschlichen Review. / Product, role and legal applicability need qualified human review. |
 | G07 | `gpg --assert-signer` bindet den Swift-Fingerprint im Quellstand; [Krypto-/TLS-Inventar](crypto-tls-inventory.md) dokumentiert Transport, Restgrenzen und Reviewfragen. Native Wirkung und H-344-07/AC-H-344-07 bleiben offen. / Swift's signer is source-bound; transport, residuals and review remain open. |
-| G08 | 14 Presets und Assurance-Wirksamkeit noch nicht versionsgebunden geprüft. / Fourteen presets and assurance effectiveness not yet version-bound reviewed. |
+| G08 | 15 Presets und Assurance-Wirksamkeit noch nicht versionsgebunden geprüft. / Fifteen presets and assurance effectiveness not yet version-bound reviewed. |
 | G09 | Cloud-/Registry-Anwendbarkeit und C3A/C5-Entscheidung offen. / Cloud/registry applicability and C3A/C5 decision open. |
 | G10 | Lern-/Dokumentations- und SAMM-Belege noch nicht bewertet. / Learning, documentation and SAMM evidence not yet assessed. |
 

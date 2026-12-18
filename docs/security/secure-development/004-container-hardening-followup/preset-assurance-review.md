@@ -1,5 +1,31 @@
 # Preset- und Assurance-Prüfung / Preset and assurance review
 
+## 2026-12-18 · Profilwechsel / Profile change
+
+DE: Nach ABS-DD PR #163 sind die 15 Einträge der
+[Planmatrix](../../../../specs/004-container-hardening-followup/plan.md)
+mit `.registry`, Manifesten, Versionen, Prioritäten und Aktivierung abgeglichen.
+Constitution Governance 0.1.5 hat Priorität 5. Für die Vorlagen spec, plan,
+tasks und constitution meldet `specify preset resolve` Security Governance
+0.7.5 als obersten Beitrag. Die Auflösung einer Vorlage belegt keine
+vollständige Kontrollabdeckung. Assurance 0.1.11 bestand separat 47
+Negativfälle je Shell, vier gemischte Gate-Prüfungen und den Paritätsvergleich
+zwischen Bash und PowerShell. G004-11 bleibt bis zur unabhängigen Prüfung
+und der kontextbezogenen Evidenz offen. Die Termine mit dem Owner sind
+vierteljährlich, bei Änderungen und zum 3. Oktober zu bestätigen.
+
+EN: After ABS-DD PR #163 all fifteen plan entries matched the installed
+registry, manifests, versions, priorities and enabled flags. Constitution
+Governance 0.1.5 has priority 5. Template resolution for spec, plan, tasks
+and constitution reported Security Governance 0.7.5 as the top contributing
+layer. Resolution alone cannot prove full control coverage. Assurance
+0.1.11 separately passed 47 negative cases per shell, four mixed-mode gate
+reviews and Bash/PowerShell parity. G004-11 remains open for independent
+review and context-specific evidence. Confirm quarterly, event-driven and
+October 3 reviews with the owner.
+
+## Historischer Stand / Historical record
+
 ## Deutsch
 
 **Stand 2026-10-31: teilweise geprüft, G004-11 Open.** Die Repository-Dateien enthalten genau 14 Verzeichnisse unter `.specify/presets/`. Für jede Zeile stimmen `preset.id` und `preset.version` in `preset.yml` mit dem Register `scripts/config/spec-kit-project-statistics-governance-presets.json` überein (Registerversion mit führendem `v`). Die Priorität stammt aus dem Register; das Vorhandensein einer Datei beweist weder die effektive Spec-Kit-Aktivierung noch das Ergebnis des Presets. `.specify/extensions.yml` enthält `installed: []` für Extensions, was kein Beleg für Preset-Deaktivierung oder -Aktivierung ist.

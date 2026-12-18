@@ -380,13 +380,13 @@ observations remain unresolved.
   Route unresolved profiles to Security Review with owner/trigger; no new
   cryptography or key rotation.
 - **FR-010 (US2, US3; H-344-08)**: DE: Das zugeordnete Profil MUSS genau
-  14 Presets mit Versionen, Prioritaeten, Overrides und Abdeckung erfassen.
-  Das installierte Assurance-Preset 0.1.10 prueft in beiden Shells exakte eindeutige aktive Versionen,
+  15 Presets mit Versionen, Prioritaeten, Overrides und Abdeckung erfassen.
+  Das installierte Assurance-Preset 0.1.11 prueft in beiden Shells exakte eindeutige aktive Versionen,
   Checklisten-Dokument-IDs und Sammelband-Baseline in DE/EN; falsch gebundene
   Metadaten werden auch mit frischen Hashes abgelehnt. Reviewplan: quartals-,
   anlassbezogen und zusaetzlich am 3. Oktober, mit Owner, ohne Auto-Update.
-  EN: Assigned profile contains exactly 14 presets with versions, priorities,
-  overrides and coverage. The installed Assurance preset 0.1.10 checks exact unique active
+  EN: Assigned profile contains exactly 15 presets with versions, priorities,
+  overrides and coverage. The installed Assurance preset 0.1.11 checks exact unique active
   versions in both shells, checklist document IDs and compendium baseline in DE/EN, rejecting
   wrong metadata even with refreshed hashes. Assign quarterly, event-driven
   and additional 3 October review, without automatic update.
@@ -519,13 +519,13 @@ observations remain unresolved.
   unten benannten Feature-Pfaden; keine zweite Rechtsentscheidung durch
   Architecture. EN: Trust boundaries/security records use the feature paths
   below; Architecture references rather than duplicates legal decisions.
-- **CR-012**: DE: Alle 14 installierten Presets sind zu inventarisieren;
-  die acht Verfassungs-Presets bleiben Mindestprofil, nicht Rueckstufungsziel.
+- **CR-012**: DE: Alle 15 installierten Presets sind zu inventarisieren;
+  Constitution Governance prüft Verfassungen nur auf ausdrücklichen Auftrag.
   Authoring, Sequencing, Review und Assurance gelten fuer Provenienz;
   Statistics fuer die aktuelle Methodik, Model Routing nur operativ.
   Autonomous-/Parallel-Presets sind installiert, starten aber keinen Lauf.
-  EN: Inventory all 14 installed presets; the eight constitution presets
-  remain a minimum, not a downgrade target. Authoring/sequencing/review/
+  EN: Inventory all 15 installed presets; Constitution Governance
+  checks constitutions only on explicit request. Authoring/sequencing/review/
   assurance govern provenance, Statistics current methodology, Model Routing
   operations only. Installed autonomous/parallel presets start no run.
 - **CR-013**: DE: Documentation Impact = `UpdateRequired`. Zielgruppen und
@@ -622,9 +622,9 @@ observations remain unresolved.
   The final image has 0 Critical CVEs and 0 fixable High CVEs lacking a
   VEX/Open disposition per FR-007.
 - **SC-005 (FR-008, FR-010, FR-011, FR-014)**: DE: Alle zehn
-  Delta-Gruppen sind bewertet; exakt 14 Presets sind zugeordnet; jede offene
+  Delta-Gruppen sind bewertet; exakt 15 Presets sind zugeordnet; jede offene
   menschliche Entscheidung hat Owner, Folgemassnahme und Wiedervorlage.
-  EN: Assess all ten delta groups, map exactly 14 presets, and give every
+  EN: Assess all ten delta groups, map exactly 15 presets, and give every
   unresolved human decision an owner, follow-up and reevaluation.
 - **SC-006 (FR-012)**: DE: Jede geaenderte Lernenden-Anleitung hat
   gleichwertiges DE/EN, erklaerte Erstbegriffe und einen textbasierten
@@ -711,13 +711,13 @@ and substantive review; historical hashes are no substitute.
 
 DE: Ausgangsrevision `ebf7794c86a242e4f673d716f446036abe14565d`.
 GSDB 3.4.4 und 157 stabile CL-IDs gelten. Fuer neue Pruefungen gilt
-Assurance 0.1.10. Die Werkzeugstaende 0.1.8 und 0.1.9 bleiben historische
+Assurance 0.1.11. Die Werkzeugstaende 0.1.8 und 0.1.9 bleiben historische
 Belege. Bei einem Versionswechsel die Nachweisbindung erneut pruefen.
 Externe Rechtsquellen
 sind hier nur aufgezeichneter Baseline-Kontext, keine neue Rechtsauskunft.
 Quellen vor Planung/Umsetzung erneut auf Aktualitaet pruefen.
 EN: Source revision is shown above. Use GSDB 3.4.4 and 157 stable CL IDs. New
-verification uses Assurance 0.1.10. Versions 0.1.8 and 0.1.9 remain historical evidence. Recheck
+verification uses Assurance 0.1.11. Versions 0.1.8 and 0.1.9 remain historical evidence. Recheck
 evidence bindings after a version change. External legal
 references are recorded baseline context, not fresh legal advice. Recheck
 source currency before planning/implementation.
@@ -921,7 +921,7 @@ machine-readable records; listed paths are obligations, not passed checks.
 | G05 / FR-006 | Applicable | `audit-retention-review.md`, `gdpr-applicability.md` | Datenminimierung, Integritaet, Loeschung / minimization, integrity and deletion |
 | G06 / FR-008 | Open | `regulatory-applicability.md`, `ai-act-applicability.md`, `cra-applicability.md`, `nis2-applicability.md`, `dora-applicability.md` | Rollenentscheidung durch zustaendige Personen / responsible role decision |
 | G07 / FR-009 | Applicable | `crypto-tls-inventory.md` | Nutzung, Konflikte und Migration / use, conflicts and migration |
-| G08 / FR-010 | Applicable | `preset-assurance-review.md` | 14 Presets, aktive Metadaten, positive/negative Faelle / profile, metadata, positive/negative cases |
+| G08 / FR-010 | Applicable | `preset-assurance-review.md` | 15 Presets, aktive Metadaten, positive/negative Faelle / profile, metadata, positive/negative cases |
 | G09 / FR-011 | Open | `cloud-autonomy-applicability.md`, `cloud-compliance-assurance.md` | O-344-CLOUD begrenzt pruefen / bounded cloud scope |
 | G10 / FR-012 | Applicable | `documentation-review.md`, `samm-assessment.md` | Lesepfade, Schulung versus Teilnahme, Reifegrenzen / reader paths, training versus attendance and maturity |
 | Secure architecture / FR-002/005/006 | Applicable | `threat-model.md`, `zero-trust-applicability.md` | Vertrauensgrenzen und Datenfluesse / trust boundaries and data flows |

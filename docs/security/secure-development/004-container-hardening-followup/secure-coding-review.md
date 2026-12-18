@@ -358,3 +358,52 @@ remains separate from this source-level report.
 - `fleet/unittest.log` · SHA-256 `9757789de35f39aff8f61d096376fe0fd6466fd303f77d498f6b2f8150779d83`
 - `pin-positive/validator.log` · SHA-256 `75e923622c18aa853f635d11c0709dca233232c09c33359f46b9d10b58826e28`
 - `combined/python-coverage.json` · SHA-256 `ad3cb0a1c59e7088ea420370f53d9d3d212d2c665c913bb124532d11bf3c1ea9`
+
+## 2026-12-18 · Q2/Q4 Zwischenstand / Interim results
+
+**Offen.** Auf macOS ARM64 liefen die Q2-Tests und die neun
+`test_feature004_*.py`-Module mit CPython 3.11.14 und coverage.py 7.10.7.
+302 von 312 Tests bestanden, zehn wurden übersprungen. Die neuen
+Fleet-Fixtures prüfen Profilabweichungen, ausgeschlossene Ziele, Sprachstatus
+und ungültige Matrizen ohne externe Prozesse. Bei gleichbleibendem Nenner
+fehlen dem Fleet-Modul 846 Zweigausgänge bis zur Schwelle von 85 %.
+
+**Open.** On macOS ARM64 the Q2 suite and nine Feature 004 test modules ran
+with CPython 3.11.14 and coverage.py 7.10.7. Of 312 tests, 302 passed and
+ten were skipped. New fleet fixtures cover profile drift, excluded targets,
+language status and invalid matrices without external processes. With the
+same denominator the fleet module requires 846 more branch outcomes for 85%.
+
+| Modul / Module | Erreicht / Total branches | Anteil / Share | Fehlend bis 85 % / Gap |
+| --- | ---: | ---: | ---: |
+| `scripts/check-home-baseline-lock.py` | 19 / 22 | 86.4 % | 0 |
+| `scripts/check-toolchain-pins.py` | 79 / 84 | 94.0 % | 0 |
+| `scripts/lib/agentic_workspace_fleet.py` | 329 / 1382 | 23.8 % | 846 |
+| `scripts/lib/audit_retention.py` | 48 / 50 | 96.0 % | 0 |
+| `scripts/lib/linux-maintenance-hardening.py` | 151 / 168 | 89.9 % | 0 |
+| `scripts/lib/maintenance_container_worker.py` | 56 / 58 | 96.6 % | 0 |
+| `scripts/lib/maintenance_execution_context.py` | 87 / 90 | 96.7 % | 0 |
+| `scripts/lib/secure_development_hardening.py` | 382 / 432 | 88.4 % | 0 |
+| `scripts/lib/workspace_storage_maintenance.py` | 295 / 342 | 86.3 % | 0 |
+| `spec-kit/patch-specify-cli.py` | 14 / 14 | 100.0 % | 0 |
+
+DE: Messung mit Branch- und Subprozessunterstützung. Die Auswertung zählt
+nur die zehn physischen Python-Quellen im Arbeitsbaum. Temporäre Kopien,
+Inline-Code und nicht zugeordnete Kindprozesse bleiben außerhalb der Quote.
+29 Module und 38 Schnittstellen haben offene Quelländerungen gegenüber
+dem früheren Katalog. Native Windows- und Ubuntu/WSL2-Nachweise, Shell-
+Entscheidungen und die vollständige Schnittstellenquote bleiben offen.
+Das Fleet-Wartungsimage ist kein Feature-004-Laufzeitnachweis.
+
+EN: Branch and subprocess tracing were enabled. Only the ten physical Python
+sources in the checkout count. Temporary copies, inline programs and
+unattributed children remain outside these ratios. Changes to 29 modules
+and 38 interfaces await review against the earlier catalog. Native Windows
+and Ubuntu/WSL2 evidence, shell outcomes and the full interface ratio remain
+open. The fleet maintenance image provides no Feature 004 runtime evidence.
+
+- Quellbasis / Source base: `a388a080223311ef5f18860e979aba00e8765d45`
+- Fleet-Fixture SHA-256: `8e401ae899931b5777b1d605643522e5675e190d72326cc44a9b5d05995faaf0`
+- Testlog / Test log SHA-256: `9fce7412178c31784c4199ae405c763106fe0938b5c221fa1cd51afcae15d864`
+- Coverage JSON SHA-256: `8211eb113c39db15ea9c022b4ab8db5787d378018ebe2b875331a44650dbf948`
+- T041–T046, T053, G004-04: Open. NIST SSDF, CWE Top 25.
