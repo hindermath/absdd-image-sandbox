@@ -12,6 +12,28 @@ EN: The revision above contains the last additional test pairs. The module
 and interface catalogs record paths, digests, decisions, cases and missing
 evidence. The 124 files include all 106 previous files. G004-04 remains open.
 
+### Ausgabe und UI-Prüfung / Output and UI verification · `e1511d1f2526`
+
+DE: Beide Messwerkzeuge geben JSON ausschließlich auf der Standardausgabe
+aus. Die Shell legt die Dateien in einem neuen privaten Verzeichnis ab.
+PowerShell bettet die Trace-Einträge im Bericht ein. Die erneute Ausführung
+bestätigte alle 275 Bash- und 135 PowerShell-Fälle. Quelldaten, Zweige
+und Fallzuordnungen sind unverändert. Die sechs Unittests bestanden.
+Der isolierte .NET-10-Lauf bestand alle 68 Tests der Wartungsoberfläche.
+Interaktive Nutzbarkeit und native Plattformvarianten bleiben offen.
+
+EN: Both tools emit JSON to standard output only. The shell saves files in
+a new private directory. The PowerShell report embeds trace events. All
+275 Bash and 135 PowerShell cases reproduced the same sources, branches
+and case mappings. Six unit tests passed. The isolated .NET 10 run passed
+all 68 maintenance UI tests. Interactive usability and native platform
+variants remain open.
+
+| Bericht / Report | SHA-256 |
+|---|---|
+| `bash.json` | `8cf454ef0850f153136eb8d726ca676e22ba6028ace4f67103238b5e0a49a2c4` |
+| `ps.json` | `d8b9e3fc1c63016b9b7722c7f7176c082448988dda650dc4d39918383aa78be8` |
+
 ### Nachprüfung / Fixture recheck · `85c4a81b66cb`
 
 DE: Der Push-Hook erkannte Zuweisungen an die OpenCode-Umgebungsvariable

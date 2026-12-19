@@ -174,9 +174,8 @@ file. Never average percentages.
 python3 -m unittest scripts.tests.test_codex_session_smoke scripts.tests.test_maintenance_git_bundle scripts.tests.test_opencode_web_entrypoints
 python3 -m unittest discover -s scripts/tests -p 'test_feature004_*.py'
 proof="$(mktemp -d)"
-mkdir -m 700 "$proof/pwsh"
-python3 scripts/tests/test_feature004_powershell_outcomes.py --evidence-dir "$proof/pwsh"
-uv run --offline --no-project --python 3.11 --with tree-sitter==0.25.2 --with tree-sitter-bash==0.25.0 python scripts/tests/test_feature004_bash_outcomes.py --report "$proof/bash.json"
+python3 scripts/tests/test_feature004_powershell_outcomes.py --report > "$proof/ps.json"
+uv run --offline --no-project --python 3.11 --with tree-sitter==0.25.2 --with tree-sitter-bash==0.25.0 python scripts/tests/test_feature004_bash_outcomes.py --report > "$proof/bash.json"
 ```
 
 DE: Der erste Beispielaufruf oben ist ein Einstieg. Für alle 124
