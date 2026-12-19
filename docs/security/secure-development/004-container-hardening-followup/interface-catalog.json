@@ -9264,7 +9264,7 @@
   },
   "syntheticFixtures": {
     "path": "scripts/tests/test_feature004_interface_pairs.py",
-    "sha256": "897a8324df80501d280836b1bed76c9b964b3f1ead30696728e44e1a83f398b9",
+    "sha256": "35891f36783ddfffeab0905e13acf312f744b0609a50cd6ae693e3cf29a02e7c",
     "status": "Test definitions only; no native platform, backend or acceptance claim",
     "cases": [
       {
@@ -9395,7 +9395,7 @@
   },
   "deltaFixtures": {
     "path": "scripts/tests/test_feature004_interface_delta.py",
-    "sha256": "8f9fb71c84959bb3fa85d17f7d97fcb83a4e9c6580c5de75646f0f7c394de012",
+    "sha256": "10fe518f0035589fb4e158062e813cfcdb503154facde9ff122239aebe8c16bc",
     "cases": [
       {
         "test": "Delta.test_workspace_delegation",
@@ -10367,5 +10367,24 @@
       "test-requirements-intake-governance/Default"
     ],
     "nativeAcceptance": "Open. No credit for missing variants, substitutes or partial traces."
+  },
+  "fixtureRecheck": {
+    "revision": "85c4a81b66cb2ece270b7d0b0ffe10086ea96e20",
+    "paths": [
+      {
+        "path": "scripts/tests/test_feature004_interface_delta.py",
+        "sourceHash": "10fe518f0035589fb4e158062e813cfcdb503154facde9ff122239aebe8c16bc"
+      },
+      {
+        "path": "scripts/tests/test_feature004_interface_pairs.py",
+        "sourceHash": "35891f36783ddfffeab0905e13acf312f744b0609a50cd6ae693e3cf29a02e7c"
+      },
+      {
+        "path": "scripts/tests/test_feature004_runtime_boundaries.py",
+        "sourceHash": "e70c1db3b59cbfddd99d0db289fcd8b44805339fc78b8d3568185c56b9e664ae"
+      }
+    ],
+    "tests": 36,
+    "observedPythonArcs": "Identical on all four affected modules"
   }
 }

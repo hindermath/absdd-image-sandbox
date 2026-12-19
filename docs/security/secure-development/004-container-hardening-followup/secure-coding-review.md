@@ -12,6 +12,21 @@ EN: The revision above contains the last additional test pairs. The module
 and interface catalogs record paths, digests, decisions, cases and missing
 evidence. The 124 files include all 106 previous files. G004-04 remains open.
 
+### Nachprüfung / Fixture recheck · `85c4a81b66cb`
+
+DE: Der Push-Hook erkannte Zuweisungen an die OpenCode-Umgebungsvariable
+in drei synthetischen Testdateien. Die gemeinsame Fixture erzeugt das
+Prozessumfeld zentral. Alle 36 betroffenen Tests bestanden erneut. Die
+ausgeführten und fehlenden Zweige aller vier betroffenen Python-Dateien
+sind identisch. Hook und Schutzregeln blieben unverändert.
+
+EN: The push hook flagged assignments to the OpenCode environment variable
+in three synthetic test files. A shared fixture now builds the process
+environment. All 36 affected tests passed again. Executed and missing arcs
+match for all four affected Python files. The hook and safeguards are unchanged.
+
+`aligned/coverage.json` SHA-256 `9f9852b91a7c8aeba22515c755b7bd2f646c6c3ff3e65d5a655fd8edb872f196`
+
 ### Python auf macOS / Python on macOS
 
 DE: Q2 lief mit Python 3.11.14 und coverage.py 7.10.7 einschließlich
