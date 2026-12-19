@@ -1,0 +1,226 @@
+[
+  {
+    "path": ".specify/scripts/bash/check-prerequisites.sh",
+    "sha256": "9e494525d24a8a7d99ac012ff9ea8d640fcd3664f4dc2285ea5dad940c6ff797"
+  },
+  {
+    "path": ".specify/scripts/bash/common.sh",
+    "sha256": "7be3fdf0c81fa4607716bb17f1cf9b2441758f856d5e32965b59daccb49d6634"
+  },
+  {
+    "path": ".specify/scripts/bash/create-new-feature.sh",
+    "sha256": "9af6ea9129c8dc126d01be4b2605182f52fe28ae77cd833a1eb73f20e64b4476"
+  },
+  {
+    "path": ".specify/scripts/bash/setup-plan.sh",
+    "sha256": "de18f6b69272676578d3dc223de1e739d392c733dc7cf5aadfeb46b259c570d7"
+  },
+  {
+    "path": "dotnet/dotnet-wrapper.sh",
+    "sha256": "062f1e02da1c7af7a8a20c6a87a73c9576b2eebebdd8c1407b21bbaf0b5c00b8"
+  },
+  {
+    "path": "scripts/agent-prompt.sh",
+    "sha256": "bb2f6b67a4f04f272aaf992f8d063bfc6667dff25576c6fc131d3746084fce94"
+  },
+  {
+    "path": "scripts/analyze-sbom.sh",
+    "sha256": "d1d6f85090cd89591a5ed23e06388bff2ff8611f560ede6681027d21b6ed8973"
+  },
+  {
+    "path": "scripts/audit-export.sh",
+    "sha256": "a69d9af94d328ddab4c68226a14ab50968a8313b9504518631effc9c6e5feacf"
+  },
+  {
+    "path": "scripts/build-and-sbom.sh",
+    "sha256": "7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b"
+  },
+  {
+    "path": "scripts/build-secure-development-docs.sh",
+    "sha256": "073b192df34e696a6727dbf5aa249f93231ee8f02e512bb59c50fa1c84373f78"
+  },
+  {
+    "path": "scripts/check-container-architecture.sh",
+    "sha256": "d6905abf1c436512049f1bc559c9dedd62f92b264c8867ddaaf1c6988d640259"
+  },
+  {
+    "path": "scripts/check-gsdb-self-assessment.sh",
+    "sha256": "8b01e5e85d2f1a2a03bebc706153351c900a999629fc37a9ada56dd38255d2e5"
+  },
+  {
+    "path": "scripts/check-homogeneity.sh",
+    "sha256": "edf3a32fe8d3629375185aa439747bb92afa4246976c41dc651fa8f23126b367"
+  },
+  {
+    "path": "scripts/codex-bwrap-wrapper.sh",
+    "sha256": "a498d6054f64fff81aa92e41469dcad4d925ceed5051b469f718060f3522b40c"
+  },
+  {
+    "path": "scripts/compose-down-with-audit.sh",
+    "sha256": "505919baf30060276a13e1f1e23f3effdc1ddb3b485a8ba1bb4ff659f876a8ff"
+  },
+  {
+    "path": "scripts/container-entrypoint.sh",
+    "sha256": "cbeacc63948ca31c50b2563cb0085c15a474690ba7503aaccfefae6eb775b942"
+  },
+  {
+    "path": "scripts/hooks/pre-push",
+    "sha256": "99267c4a91d11f37a1aab57a730f3ba516508be4e5f2568e12abbc954be9c2ec"
+  },
+  {
+    "path": "scripts/init-stats.sh",
+    "sha256": "42ff23f3c517e857725bc0377153ff5ec0d0cbaf05574a322aeca8e2af65ab11"
+  },
+  {
+    "path": "scripts/install-home-baseline-reference.sh",
+    "sha256": "71040410aff766017b3bb17d02582d1098a04267e794d4bdf2507f3611fbec65"
+  },
+  {
+    "path": "scripts/install-hooks.sh",
+    "sha256": "deca91c0346c5a6989a031ff6ac259ff9af39dc24738f58acf240251cd9990d0"
+  },
+  {
+    "path": "scripts/install-spec-kit-governance-presets.sh",
+    "sha256": "c1a08c158ad1923f47b98b7745c5cd9fc8aab71c9bfa038d2809709b6c984607"
+  },
+  {
+    "path": "scripts/lib/hg-a11y.sh",
+    "sha256": "dfb740d0ea870ea0f7e22d924d83ddf3d9d0f7c5f67abbe4cb0ed8a55a2a5e98"
+  },
+  {
+    "path": "scripts/lib/hg-bilingual.sh",
+    "sha256": "b46c4f587f337b504cf0b9a2a4b952e376880047a4f365ec1db5696e7d726f87"
+  },
+  {
+    "path": "scripts/lib/hg-deps.sh",
+    "sha256": "e313e742253b9e53946fdaed6c5bd4dca3b269f42a04c0f44983dae551fd83eb"
+  },
+  {
+    "path": "scripts/lib/hg-forgejo.sh",
+    "sha256": "7fc791037a2d2ba53d198d9b6447a81838021a82f52b0097af5be5a0e9c19848"
+  },
+  {
+    "path": "scripts/lib/hg-git-scope.sh",
+    "sha256": "720af240a2b7b4e608d63662d1d5c64c860f3846a99322dd6e1cee4450d41a32"
+  },
+  {
+    "path": "scripts/lib/hg-hook.sh",
+    "sha256": "c66b2b1685d43f9a194138f44900b4ecc152201112330d128d2044687c6ae641"
+  },
+  {
+    "path": "scripts/lib/hg-patch.sh",
+    "sha256": "00734e2f6fdef33f8d00cf67eb41dcf18a37a8e41b5d82aaf805bb5d27fac8cc"
+  },
+  {
+    "path": "scripts/lib/hg-scan.sh",
+    "sha256": "2446fcdb80eccbd52beb33e443dcd5ec117b237abb0083c80c4b5a6065d9b9cc"
+  },
+  {
+    "path": "scripts/lib/hg-secrets.sh",
+    "sha256": "73f190b90f9af254228378132ab9ce102089a765ae400f8565f8dc6d00e4fe25"
+  },
+  {
+    "path": "scripts/lib/hg-speckit.sh",
+    "sha256": "095d7805ea10554da214dd22ed788e00d65d93772725faa8a3364f95d08bdf37"
+  },
+  {
+    "path": "scripts/lib/hg-stats.sh",
+    "sha256": "faa699c2eed3539ed0443a9e7ff8d4e4d2d3882e089ae048de6041130c587d28"
+  },
+  {
+    "path": "scripts/lib/resolve-home-baseline-source.sh",
+    "sha256": "1c6828fc41040dc66123a7a62d6bc6a732ccb126c96d899f3387088c4a201bad"
+  },
+  {
+    "path": "scripts/lib/secure-development-hardening.sh",
+    "sha256": "e88ca3a40a96b932031467a13fc2bb81e0dafe773067228584bf9586813b5959"
+  },
+  {
+    "path": "scripts/maintain-agentic-brew-apps.sh",
+    "sha256": "9a56443206e64dc9f6afe232d5e310ac753518dbccfb0838468e16128eaf8300"
+  },
+  {
+    "path": "scripts/maintain-agentic-workspace.sh",
+    "sha256": "8e838efdfc9bbba211222196594438f5dc3dee62861248b750d0c6d185a93b81"
+  },
+  {
+    "path": "scripts/maintain-workspace-storage.sh",
+    "sha256": "f938098ece6f41158e45ad55947671502ef2dd9b36e568968475229c15346e89"
+  },
+  {
+    "path": "scripts/opencode-tui-mini.sh",
+    "sha256": "2dcd51e0c76bd14dd72dffa81c7404370ee4f454ed330ef2f3da5434b2a58be1"
+  },
+  {
+    "path": "scripts/opencode-tui.sh",
+    "sha256": "07b9ce0903a030ed1aa56b5e182c84c4ec77bab0f7e70fbaa836ff8b630818b0"
+  },
+  {
+    "path": "scripts/opencode-web.sh",
+    "sha256": "578e7feeb219340fc5a1599525ed30799eabc20a532fd4120de76ef3e5acdfaf"
+  },
+  {
+    "path": "scripts/rename-lastenheft.sh",
+    "sha256": "e925051b2ca4fdb7b4f12348a8bc9f8792e3adc6db88ec7b7998828339575741"
+  },
+  {
+    "path": "scripts/render-project-statistics.sh",
+    "sha256": "2abd9614be59dd36d0635a1de4226b3f71f83fdc4012e0e6e315a5fdd889899e"
+  },
+  {
+    "path": "scripts/render-requirements-intake-governance.sh",
+    "sha256": "564f7331e3d1244031b5976325f66ced0fc32fb60e876ddc3f26d0513a9f3ef4"
+  },
+  {
+    "path": "scripts/resolve-model-routing.sh",
+    "sha256": "3dec790ee7a48a92d0ca7b116c5d30841bf7215f93f1915bb37578a6b44bf86c"
+  },
+  {
+    "path": "scripts/sandbox-lifecycle.sh",
+    "sha256": "e8632c5630ae60af8eea113a3c94e6834c816252530c29756f388f74707b3f71"
+  },
+  {
+    "path": "scripts/scan-agent-secrets.sh",
+    "sha256": "47df3ba6f31038487de8e1ac52e2b79b8dca84ba6d0f5a60c4a9fde941a73b96"
+  },
+  {
+    "path": "scripts/setup-antigravity-settings.sh",
+    "sha256": "7acecda96bc188fc2d530cacbb54b16e440fb1f9d4729d563744dd418fa7e625"
+  },
+  {
+    "path": "scripts/smoke-test-documentation.sh",
+    "sha256": "63878daeb7b82f0c9f040d8d7e88165f4217cf29c0ea6fe89235ba24a154f1fc"
+  },
+  {
+    "path": "scripts/smoke-test-toolchains.sh",
+    "sha256": "1f2d679c5369c39ac476448b6a14f072a7a4b4cb7279f76894c7c5acc8ae87f9"
+  },
+  {
+    "path": "scripts/sync-home-baseline-runtime.sh",
+    "sha256": "8f7e8d199c6297d5099cd6a1c55d04966bbca21d5cc3897faf7a2ac395364f65"
+  },
+  {
+    "path": "scripts/templates/antigravity-statusline.sh",
+    "sha256": "1809bf1e12f3328ed82c8b51ec00d9871f618bddc738910bc0b0673fbefff9a8"
+  },
+  {
+    "path": "scripts/test-ade-sandbox-hardening.sh",
+    "sha256": "0020221ef3a93a5c1e5af9c889e3bf49e5a67bf82b4cfed32e876e92aa4776f3"
+  },
+  {
+    "path": "scripts/test-documentation-impact.sh",
+    "sha256": "b5ae90e59749b01230890c157757b3ded55233e55808d869606c65f93b092f4a"
+  },
+  {
+    "path": "scripts/test-requirements-intake-governance.sh",
+    "sha256": "f0f81a4ad0b0cc84697d559ed5f1b668dc5de615674f228e85532236a7dbbf58"
+  },
+  {
+    "path": "scripts/update-toolchain-pins.sh",
+    "sha256": "1c284579411a9cc111712336474c89afc2cecbbc8c1bbea27797b0b6d33e3f30"
+  },
+  {
+    "path": "scripts/validate-documentation-impact.sh",
+    "sha256": "fee32782674d0d2f37c147c46b8f1d8bc2ef9446f618b839ed89956246a02fe5"
+  }
+]
