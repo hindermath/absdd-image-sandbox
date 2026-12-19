@@ -2,7 +2,7 @@
 
 Use the standard library for the original-script regression suite. For an
 exploratory outcome report (never an acceptance result), run this file with
---report NEW_FILE under Python 3.11, tree-sitter==0.25.2 and
+--report (JSON to standard output) under Python 3.11, tree-sitter==0.25.2 and
 tree-sitter-bash==0.25.0. No production script or runtime is modified.
 """
 from __future__ import annotations
@@ -264,12 +264,10 @@ class BashTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--report":
+    if sys.argv[1:] == ["--report"]:
         if not bash_ready():
             raise SystemExit("Bash 5 on POSIX required")
-        report = explore()
-        with Path(sys.argv[2]).open("x", encoding="utf-8") as destination:
-            json.dump(report, destination, indent=2)
-            destination.write("\n")
+        json.dump(explore(), sys.stdout, indent=2)
+        print()
     else:
         unittest.main()

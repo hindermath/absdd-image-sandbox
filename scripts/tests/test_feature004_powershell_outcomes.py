@@ -1,7 +1,7 @@
 """T043: source-bound PowerShell decisions, isolated differential fixtures.
 
 DE: Synthetischer Lauf in ein privates Verzeichnis / EN: Synthetic run into a private directory.
-    python3 scripts/tests/test_feature004_powershell_outcomes.py --evidence-dir DIRECTORY
+    python3 scripts/tests/test_feature004_powershell_outcomes.py --report (JSON to standard output)
 
 DE: Das Inventar ist vorläufig. Nur identische Ausgaben und Rückgabecodes
     zählen. Kein Ausführungsbeleg für Windows, WSL2 oder Kindprogramme.
@@ -630,12 +630,10 @@ def checked_inventory(temp):
     return inv
 
 
-def record(directory):
+def record():
     """Emit synthetic observations only. Never set or infer a review or gate result."""
     if not PWSH or os.name != "posix":
         raise RuntimeError("Requires PowerShell 7 and POSIX process doubles")
-    if not directory.is_dir() or directory.is_symlink():
-        raise ValueError("Provide a private evidence directory")
     runtime = Path(PWSH).resolve()
     fixture_hash = digest(Path(__file__).read_bytes())
     parser_hash = digest(PARSER.read_bytes())
@@ -676,11 +674,8 @@ def record(directory):
                   platform=sys.platform, powerShell=version, powerShellHash=pin,
                   fixtureHash=fixture_hash, parserHash=parser_hash,
                   modules=modules, cases=records, traceHash=digest(raw))
-    with (directory / "trace.jsonl").open("xb") as stream:
-        stream.write(raw)
-    with (directory / "results.json").open("x", encoding="utf-8") as stream:
-        json.dump(report, stream, indent=2)
-        stream.write("\n")
+    report["trace"] = trace
+    return report
 
 
 @unittest.skipUnless(PWSH and os.name == "posix", "POSIX PowerShell fixture runner required")
@@ -732,7 +727,8 @@ foreach ($x in @($null, 'literal')) { $x ?? 'fallback' }
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--evidence-dir":
-        record(Path(sys.argv[2]))
+    if sys.argv[1:] == ["--report"]:
+        json.dump(record(), sys.stdout, indent=2)
+        print()
     else:
         unittest.main()
