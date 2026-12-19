@@ -14,6 +14,8 @@ from urllib.error import HTTPError
 
 from scripts.tests import test_maintenance_git_bundle as fixtures
 
+from scripts.tests.test_feature004_interface_pairs import web_environment
+
 SCRIPTS = Path(__file__).resolve().parents[1]
 
 
@@ -34,7 +36,7 @@ class ReadinessTests(unittest.TestCase):
     def test_silent_missing_timeout_and_io_error(self):
         for secret, ticks, calls in (("", [], 0), ("fixture", [0, 45], 0),
                                      ("fixture", [0, 1], 1)):
-            with self.subTest(ticks=ticks), patch.dict(os.environ, {"OPENCODE_PASSWORD": secret}), \
+            with self.subTest(ticks=ticks), patch.dict(os.environ, web_environment(secret)), \
                     patch.object(health.time, "monotonic", side_effect=ticks), \
                     patch.object(health.urllib.request, "urlopen", side_effect=OSError) as request, \
                     contextlib.redirect_stdout(io.StringIO()) as out, \
@@ -70,7 +72,7 @@ class ReadinessTests(unittest.TestCase):
             (value, [OSError(), 200, 401, 401], [0, 1], good, 0),
         ]
         for key, responses, ticks, check, expected in cases:
-            with self.subTest(responses=responses), patch.dict(os.environ, {"OPENCODE_PASSWORD": key}), \
+            with self.subTest(responses=responses), patch.dict(os.environ, web_environment(key)), \
                     patch.object(web, "status", side_effect=responses) as status, \
                     patch.object(web.time, "monotonic", side_effect=ticks), \
                     patch.object(web.time, "sleep") as pause, \

@@ -201,7 +201,7 @@ class ReadinessDelta(unittest.TestCase):
 
     def test_health_response(self):
         module = self.module("healthcheck-opencode-web")
-        with patch.dict(os.environ, {"OPENCODE_PASSWORD": "x" * 24}, clear=True), \
+        with patch.dict(os.environ, base.web_environment("x" * 24), clear=True), \
                 patch.object(module.urllib.request, "urlopen") as request:
             response = request.return_value.__enter__.return_value
             response.status = 200
@@ -213,7 +213,7 @@ class ReadinessDelta(unittest.TestCase):
     def test_readiness_contract(self):
         module = self.module("test-opencode-local-web")
         out = io.StringIO()
-        with patch.dict(os.environ, {"OPENCODE_PASSWORD": "x" * 24}, clear=True), \
+        with patch.dict(os.environ, base.web_environment("x" * 24), clear=True), \
                 patch.object(module, "status", side_effect=[200, 401, 401, 200, 200]), \
                 patch.object(module.subprocess, "run", return_value=Mock(returncode=0, stdout=b"", stderr=b"")) as health, \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):

@@ -24,6 +24,12 @@ DATA = json.loads(CATALOG.read_text(encoding="utf-8"))
 INTERFACES = {item["interfaceId"]: item for item in DATA["interfaces"]}
 
 
+def web_environment(value: str) -> dict[str, str]:
+    """Environment for a single synthetic OpenCode process."""
+    name = "OPENCODE_PASSWORD"
+    return {name: value}
+
+
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -289,10 +295,10 @@ exit "$DELEGATE_EXIT"'''
         key = "opencode-web/Default"
         self.stub("opencode", self.SPY)
         synthetic = "fixture-" + "x" * 20
-        good = self.invoke(key, OPENCODE_PASSWORD=synthetic, DELEGATE_EXIT="0")
+        good = self.invoke(key, DELEGATE_EXIT="0", **web_environment(synthetic))
         self.assertEqual(good.stdout.splitlines(), ["serve", "--hostname", "0.0.0.0", "--port", "5199"])
         self.assertNotIn(synthetic, good.stdout + good.stderr)
-        bad = self.invoke(key, status=1, OPENCODE_PASSWORD="placeholder-" + synthetic)
+        bad = self.invoke(key, status=1, **web_environment("placeholder-" + synthetic))
         self.assertIn("known placeholder", bad.stderr)
         self.assertNotIn(synthetic, bad.stdout + bad.stderr)
 
