@@ -66,15 +66,22 @@ Ubuntu/WSL2 evidence remain open. No feature or image approval is implied.
 
 ## Fleet-Messung wiederholen / Repeat the Fleet measurement
 
-DE: Auf dem macOS-Host im Projektverzeichnis mit Bash, Git, CPython 3.11.14
+DE: Unter macOS ARM64 im Projektverzeichnis mit Bash, Git, CPython 3.11.14
 und coverage.py 7.10.7 in einer isolierten Python-Umgebung ausführen.
-Erwartet werden 171 erfolgreiche Tests und 1.204 von 1.382 Zweigausgängen.
-Bei Abweichungen die Python-Version und die Messung der Kindprozesse prüfen.
+Die frühere Messung oben bezieht sich auf den Stand vor PR #430.
+Am aktualisierten Stand bestanden alle 171 Tests. Mit dem systemeigenen
+Verweis `/tmp` auf `/private/tmp` als `TMPDIR` wurden 1.202 von 1.380
+Zweigausgängen erreicht (87,10 %). Beim direkten Pfad `/private/tmp`
+entfallen drei Zweigausgänge für das Auflösen eines vertrauenswürdigen
+Systemlinks (1.199 von 1.380, 86,88 %). Beide Läufe erfüllen das Ziel von 85 %.
 
-EN: Run in the project directory on macOS with Bash, Git, CPython 3.11.14
-and coverage.py 7.10.7 in an isolated Python environment. Expect 171 passing
-tests and 1,204 of 1,382 branch outcomes. If the results differ, check the
-Python version and subprocess tracing.
+EN: Run in the project directory on macOS ARM64 with Bash, Git, CPython 3.11.14
+and coverage.py 7.10.7 in an isolated Python environment. The earlier result
+above predates PR #430. All 171 tests passed on the updated revision.
+Using the system link `/tmp` to `/private/tmp` for `TMPDIR` covered 1,202
+of 1,380 branch outcomes (87.10%). With the direct path `/private/tmp`,
+three outcomes for resolving a trusted system link remain unexercised
+(1,199 of 1,380, 86.88%). Both runs meet the 85% threshold.
 
 ```bash
 (
@@ -97,3 +104,13 @@ sys.exit(0 if covered * 100 >= 85 * total else 1)
 PY
 )
 ```
+
+### PR #430 · Home Baseline
+
+DE: Nach der Übernahme von Level 0 (`259eb5e7`) bestanden auf macOS ARM64
+alle 171 Fleet-Tests. Das Modul erreicht 1.202 von 1.380 Zweigausgängen
+(87,10 %). Die frühere Messung oben bleibt dem ursprünglichen Stand zugeordnet.
+
+EN: With Level 0 revision `259eb5e7`, all 171 Fleet tests passed on macOS
+ARM64. The module covers 1,202 of 1,380 branch outcomes (87.10%).
+The earlier measurement above refers to the previous revision.

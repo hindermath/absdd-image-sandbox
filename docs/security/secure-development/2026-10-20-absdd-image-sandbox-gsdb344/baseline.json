@@ -39,7 +39,7 @@
       {
         "path": "Checklistensammelband_Sichere-Entwicklung.md",
         "version": "2.4.4",
-        "normalizedSha256": "9f4eda3b2774b90318d838870b67e7ac10dafb8470e495e808bcca534a8b1699"
+        "normalizedSha256": "55f48da11d9f7f4ad530a0960e21575c620884d75d9fc6e98cf9f007758dd2a3"
       },
       {
         "path": "checklisten/CL_01_Standards-Anwendbarkeit.md",
@@ -84,7 +84,7 @@
       {
         "path": "checklisten/CL_09_KI-Codeerzeugung.md",
         "version": "2.2.4",
-        "normalizedSha256": "1a1c97d69b74026d76c76e620b4160e54a4f3bfb2c09d6b5f60f891e2a8b7c62"
+        "normalizedSha256": "0744dda0e89c8b07b5e35cd306c2871d2f2feff9755b5d34e094ac462e2191fb"
       },
       {
         "path": "checklisten/CL_10_Sichere-Entwicklungsumgebung.md",
@@ -134,7 +134,7 @@
       {
         "path": "mitgeltende-dokumente/Leitlinie_Sichere-Programmierung.md",
         "version": "1.0.2",
-        "normalizedSha256": "f5e049b8e63595606ff5f8246c55e2dd21217e06c222032ee6230a9483ab030a"
+        "normalizedSha256": "67af99f62dc0a6b2dd2a5da36c1d5093a541503f4e8f65516b0aecb324b85c40"
       },
       {
         "path": "mitgeltende-dokumente/Leitlinie_Sicheres-Softwaredesign.md",
@@ -174,7 +174,7 @@
       {
         "path": "mitgeltende-dokumente/Verzahnung_Richtlinie_Checklisten_Spec-Kit-Presets.md",
         "version": "1.5.3",
-        "normalizedSha256": "702e93704405090c3daa785495fc19b676fe3a63c85d576acf0861ed9206d58a"
+        "normalizedSha256": "6e821702dac79bb7a172f1fb5552bba2ac01d57da08bb8f39c669965c417c847"
       },
       {
         "path": "Lernpfad_Sichere-Entwicklung_Lehrjahr-1-bis-3.md",
