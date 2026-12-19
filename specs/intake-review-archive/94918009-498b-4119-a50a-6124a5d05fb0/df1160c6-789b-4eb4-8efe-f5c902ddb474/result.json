@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.1",
+  "documentType": "IntakeReviewResult",
+  "reviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
+  "mode": "Series",
+  "status": "Ready",
+  "policy": "learner-a11y-bilingual-series",
+  "reviewedAt": "2026-12-06T22:05:07Z",
+  "repository": {
+    "root": ".",
+    "head": "159de814f7749787c705bbd37fe97b7b22839c03",
+    "targetBlobBasis": "Working-tree bytes following locally authorized remediation; head identifies source base."
+  },
+  "reviewer": {
+    "name": "Codex review_arm64",
+    "type": "Agent",
+    "independence": "Separate delegated read-only reviewer; no authoring or candidate edits. The author transcribed the independently adjudicated verdict.",
+    "scope": "Full semantic and provenance review of the five-member series"
+  },
+  "requestEvidence": {
+    "path": "specs/intake-review-requests/sandbox-development-lifecycle.json",
+    "normalizedSha256": "a6f57391166b4b79cad56597248738c9adc0e79addd5b6e190596bd8be141590"
+  },
+  "targets": [
+    {
+      "role": "Primary",
+      "path": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+      "normalizedSha256": "9b1963a5cc1e4f074e8fc918455f0285a0e1138334451523bd957ff21e72026a",
+      "gitBlob": "68efb8d13f8635ef9994b37c771298f70019ed80"
+    },
+    {
+      "role": "OrderedMember",
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "normalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145",
+      "gitBlob": "cabc1e618dd6ce051cd83183e0a2b351a16267d0"
+    },
+    {
+      "role": "OrderedMember",
+      "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "normalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b",
+      "gitBlob": "2515057d7e6ffc4f6f73f2016a6edeca3699d599"
+    },
+    {
+      "role": "OrderedMember",
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "normalizedSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f",
+      "gitBlob": "921c8f76a6a6bf79319e460bf77adca27aa00261"
+    },
+    {
+      "role": "OrderedMember",
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "normalizedSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c",
+      "gitBlob": "c44c86c35950345d0c3e952036160528e63b09e2"
+    }
+  ],
+  "series": {
+    "orderedTargetPaths": [
+      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+      "Lastenheft_Secure-Development-Container-Hardening.md",
+      "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "intakes/learner-fork-self-build-sandbox.md"
+    ],
+    "dependencies": [
+      {
+        "from": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "kind": "AssessmentBaseline"
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "kind": "SandboxBaseline"
+      },
+      {
+        "from": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "to": "intakes/learner-fork-self-build-sandbox.md",
+        "kind": "HardCompletionGate"
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "kind": "SandboxBaseline"
+      },
+      {
+        "from": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "kind": "SandboxBaseline"
+      }
+    ],
+    "roots": [
+      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md"
+    ]
+  },
+  "findings": [],
+  "questions": [],
+  "acceptedRisks": [],
+  "operatorExceptions": [],
+  "coverage": {
+    "individual": [
+      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+      "Lastenheft_Secure-Development-Container-Hardening.md",
+      "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "intakes/learner-fork-self-build-sandbox.md"
+    ],
+    "series": [
+      "The independent reviewer checked all five intake texts and the series against the full checklist after addressing IR1001, IR1002, and IR1003.",
+      "All four active receipts contain current hashes, preserve the original source order after the new predecessor source, and introduce no live receipt hash cycles. The counts are 91, 25, 97, and 92 repository sources.",
+      "Four sets of old targets, receipts and predecessor input copies, both series archive artifacts and all three previous review artifacts were checked byte for byte against the prior local state.",
+      "All five targets, IDs, paths, lifecycle states, root and five binding edges remain intact. The four changed target hashes match the manifest and review request. Governance and intake validators passed.",
+      "The reviewer confirmed matched bilingual requirements, acceptance criteria and prepared prompts, unchanged control IDs, thresholds and human decisions, and the separation between future technical evidence and intake readiness.",
+      "Final review after the historical-reference correction rechecked all 305 active source bindings, all predecessor archives and the five UTF-8 targets including local Markdown links. Active H-344-08, A-344-02, L-AC-015 and future prompts align with the installed preset."
+    ],
+    "workers": []
+  },
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "supersedes": "specs/intake-review-archive/79db3590-5ee2-45a4-b24e-3c66c5b861ab/fdc50ae2-880f-4f01-a620-52f9cbdccb19/result.json",
+  "seriesBinding": {
+    "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "manifestNormalizedSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c",
+    "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "receiptNormalizedSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d"
+  },
+  "authoringOperation": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/operation.json",
+  "priorFindings": [
+    {
+      "id": "IR1001",
+      "disposition": "Resolved",
+      "evidence": "Verified all 19 refreshed learner self-build source hashes and all four authoring receipts against current repository files and Git provenance."
+    },
+    {
+      "id": "IR1002",
+      "disposition": "Resolved",
+      "evidence": "Checked all four bilingual intake texts and both prompts per intake against the bound Assurance 0.1.10 preset. Versions 0.1.8 and 0.1.9 are historical."
+    },
+    {
+      "id": "IR1003",
+      "disposition": "Resolved",
+      "evidence": "FU-003 and FA-001 now specify a single pinned .NET 11 SDK, both shared runtimes at majors 10 and 11, and separate candidate-bound acceptance. Technical FA-001 remains open."
+    }
+  ],
+  "nextAction": "Inspect the current series status read-only. Further execution requires separately granted authority and existing dependency gates."
+}

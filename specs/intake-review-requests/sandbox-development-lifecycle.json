@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "reviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
+  "reviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
   "mode": "Series",
   "policy": "learner-a11y-bilingual-series",
   "targets": [
@@ -12,22 +12,22 @@
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-      "normalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145"
+      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f"
     },
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-      "normalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b"
+      "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
     },
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-      "normalizedSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f"
+      "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e"
     },
     {
       "role": "OrderedMember",
       "path": "intakes/learner-fork-self-build-sandbox.md",
-      "normalizedSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c"
+      "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784"
     }
   ],
   "series": {
@@ -171,21 +171,22 @@
     "specs/intake-authoring-operations/accd0841-0f3a-4274-a55e-ceed4f19bd8c/operation.json",
     "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/proposal.json",
     "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/operation.json",
-    ".specify/presets/secure-development-assurance-governance/preset.yml"
+    ".specify/presets/secure-development-assurance-governance/preset.yml",
+    "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/operation.json"
   ],
-  "authorityEvidence": "Explicit owner request on 2026-12-06: resolve IR1001 and IR1002, clarify FU-003 for .NET 11 SDK and .NET 10 runtime, and repeat independent full-series review. Local documentation only. No build, runtime tests or baseline approval. Home Baseline position 8 stays Blocked.",
-  "operationId": "fdc50ae2-880f-4f01-a620-52f9cbdccb19",
-  "reviewScope": "Independent full review of all five targets after IR1001/IR1002 and FU-003/FA-001 remediations, including provenance, series, and authority.",
+  "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
+  "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
+  "reviewScope": "Independent full review of all five members including sources, profile, order, handoffs and authority.",
   "seriesManifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c"
+    "normalizedSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023"
   },
   "seriesReceipt": {
-    "normalizedSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d",
+    "normalizedSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce",
     "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptId": "a95ee3cc-ee46-491c-8a5a-17630ee829d4"
+    "receiptId": "f002082f-cc8a-518a-a710-ecb0d683d493"
   },
-  "supersedesReviewId": "79db3590-5ee2-45a4-b24e-3c66c5b861ab",
+  "supersedesReviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
   "admissionEvidence": {
     "requestedNotExecuted": false,
     "priorSeriesReviewPath": "specs/intake-review-archive/5c452360-9bf7-44d9-84e0-10cae34e72ea/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json",
@@ -193,9 +194,9 @@
   },
   "preparedState": "PreparedForIndependentReview",
   "supersededReview": {
-    "reviewId": "79db3590-5ee2-45a4-b24e-3c66c5b861ab",
-    "archiveResultPath": "specs/intake-review-archive/79db3590-5ee2-45a4-b24e-3c66c5b861ab/fdc50ae2-880f-4f01-a620-52f9cbdccb19/result.json",
-    "archiveResultRawSha256": "a4a13f37b8faf4f1983dfad090dc544fccad0041967a706d2610999786074e38",
-    "reason": "Superseded by full review after authorized IR1001–IR1003 remediation."
+    "reviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
+    "archiveResultPath": "specs/intake-review-archive/94918009-498b-4119-a50a-6124a5d05fb0/df1160c6-789b-4eb4-8efe-f5c902ddb474/result.json",
+    "archiveResultRawSha256": "0656c336abd08a459e625d3f1dd8f1d6aa03325ba2e7adb48a9cfe64ca65b734",
+    "reason": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates."
   }
 }

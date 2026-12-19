@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeUpdateProposal",
+  "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
+  "repositoryHead": "6640ce4b3fe98854c291d460f28cc7a4fe1f27a8",
+  "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
+  "scope": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "intakeId": "a92a7ced-bbf3-4408-9754-7b739be19a41",
+      "receiptPath": "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+      "receiptId": "e8db3bca-90c2-507a-8e07-52104ce2857d",
+      "newTargetSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
+      "newReceiptSha256": "7d96be74e67024cd4278ec388099b403dc7b48b55a1bc0ce90f290909fcd95a8",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/predecessor-inputs/secure-development-container-hardening.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/df1160c6-789b-4eb4-8efe-f5c902ddb474/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/df1160c6-789b-4eb4-8efe-f5c902ddb474/receipt.json",
+        "targetNormalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145",
+        "priorReceiptId": "89388159-4830-4413-87f3-6d3635aa405c",
+        "receiptRawSha256": "5333bb5ea06635571822f5f30d0ea2f78d3bea69f8b40b8e147eceb94c779191",
+        "targetRawSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145"
+      },
+      "sourceChanges": [
+        {
+          "path": "AGENTS.md",
+          "prior": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "current": "e2fb849d9056261653afd93d5dd968ae13af7defa6ff616bdd22463ab44b82aa"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.md",
+          "prior": "654f7583b50959d71edf1d065c44a3449505fc572b797813ad904ffb8e95796c",
+          "current": "7c3dfaa6796501767a8e101524d60c62785de469eacba44e25ca013fcc7c3f1e"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.EN.md",
+          "prior": "db1729f69d30571dcc71d2f20cdaae3154b77832ce83002eafc09d49f0e8d757",
+          "current": "6f418149aaa457383770f322173d5a219b933be3eff9a964c8113c1595b89d96"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+          "current": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9"
+        },
+        {
+          "path": "README.md",
+          "prior": "5cdfbe8eaf35304929d360ba1bb86205f6fab2d4fb831869b92a515d6517ca66",
+          "current": "675bb850ef2a92c79c0aa376a12cfc74e769787754fa67991b93e7f89337940a"
+        },
+        {
+          "path": "CLAUDE.md",
+          "prior": "a2c87e924b943ba5b4d995c851795578c3c19174f11f702c4088e82342f54a8b",
+          "current": "29b2180f8d2af583f128168e17cad66e1aa53fef22884efc7e95ee23f48d1bcc"
+        },
+        {
+          "path": "GEMINI.md",
+          "prior": "43a5460c134f7b9432683870ab844eb00e498f8434f949ec416e6fea57934c87",
+          "current": "2ea78ba989b6fa7d03f26f845439a59fc249fe97029796bee67c6f521021c840"
+        },
+        {
+          "path": ".github/copilot-instructions.md",
+          "prior": "4f361b9af371a73ddca26e6c2dd6443ac3b81be95ff35abcc575952d1bf0cecb",
+          "current": "f14aa391c9d1d59921159c723b75c8067759de6c3a4c16c5ba780e0d88ab82d8"
+        },
+        {
+          "path": ".github/agents/copilot-instructions.md",
+          "prior": "ae2d5f5d4420b617e018eb04d43070f9a9f412673156262cf0bbf7087903e27e",
+          "current": "26ad9a8352efa65fcb699c5a7fc27ae03c34af91acfa532a524f536a64c18c98"
+        },
+        {
+          "path": "docs/fuer-lernende/installation.md",
+          "prior": "ce1d111399a36567afe2de8b8fa2f7edc5fb591b6d39afdff4fc3f4ee262d256",
+          "current": "5263e66de474f3ca3ebc3771468023fbc242041be9cf93ef30453bac98025bef"
+        },
+        {
+          "path": "docs/fuer-lernende/README.md",
+          "prior": "a75b72611b849f6d576589d75c8ebca35a3ea47e2c09bb434824fbcf90c99241",
+          "current": "08b22f638f49c8a63171287f7652fb2319019797ed2803fe91c2d245e9659efc"
+        },
+        {
+          "path": ".github/workflows/gsdb-pilot-contracts.yml",
+          "prior": "680046d33bb22fec738df148607e888347be61780b86247b067a44e95d297563",
+          "current": "32163f238f052370bcc2670cc103a048cd5542875e7957b55a1869646a5739c2"
+        },
+        {
+          "path": "scripts/tests/test_template_profile.py",
+          "prior": "1700bda98186aec0ee0e76d95969008f6f124c9ccda8619a5e90150ba7f26a91",
+          "current": "8cb2cd76ee5860a4661b8439103485e5faf4d7fd48eb4299d5a82e283eff855c"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/preset.yml",
+          "prior": "2d79cc9d2b1fa8f9b925966f495e9f2ee58f45d664803bc130228f20449f9de8",
+          "current": "4c7fa7287f2ce16ffa549215d2f44465a4a2a4d7d3cbb10cd07c666a8e7c2df4"
+        }
+      ]
+    },
+    {
+      "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "intakeId": "0c9292bb-f43b-4f7b-905e-f602b5b229f5",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+      "receiptId": "d2ef7100-c150-57f4-9958-a845a7025425",
+      "newTargetSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
+      "newReceiptSha256": "cae86bccee3dc194e5bcacddd1d4f6ed73dd20cc6b89421e900d6523a8a02965",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/predecessor-inputs/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/df1160c6-789b-4eb4-8efe-f5c902ddb474/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/df1160c6-789b-4eb4-8efe-f5c902ddb474/receipt.json",
+        "targetNormalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b",
+        "priorReceiptId": "89f7c587-f2aa-4ccc-8a63-336e417084fe",
+        "receiptRawSha256": "98e43f89e619ba1ad598ab6732939b0a7bd3bb4689d750b7e0a33eb570ea9bef",
+        "targetRawSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b"
+      },
+      "sourceChanges": [
+        {
+          "path": "AGENTS.md",
+          "prior": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "current": "e2fb849d9056261653afd93d5dd968ae13af7defa6ff616bdd22463ab44b82aa"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/preset.yml",
+          "prior": "2d79cc9d2b1fa8f9b925966f495e9f2ee58f45d664803bc130228f20449f9de8",
+          "current": "4c7fa7287f2ce16ffa549215d2f44465a4a2a4d7d3cbb10cd07c666a8e7c2df4"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+          "current": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9"
+        }
+      ]
+    },
+    {
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "intakeId": "51d24064-dfa6-4375-9bcd-58cccc545167",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json",
+      "receiptId": "7d2b5319-1386-5a2d-9906-945f1f0a65e0",
+      "newTargetSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e",
+      "newReceiptSha256": "6a9ce35d5690d5e59e94625c7b13bd9f086e3c3df0c108119213f6b51458c0e6",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/df1160c6-789b-4eb4-8efe-f5c902ddb474/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/df1160c6-789b-4eb4-8efe-f5c902ddb474/receipt.json",
+        "targetNormalizedSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f",
+        "priorReceiptId": "f37944c1-56b8-4f18-b854-e092b2560f06",
+        "receiptRawSha256": "3da321cacf5693d2fe6efd0b19079664c39416ce2dad747cabf3ba9df84f3d0a",
+        "targetRawSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f"
+      },
+      "sourceChanges": [
+        {
+          "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+          "prior": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b",
+          "current": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
+        },
+        {
+          "path": "AGENTS.md",
+          "prior": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "current": "e2fb849d9056261653afd93d5dd968ae13af7defa6ff616bdd22463ab44b82aa"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.md",
+          "prior": "654f7583b50959d71edf1d065c44a3449505fc572b797813ad904ffb8e95796c",
+          "current": "7c3dfaa6796501767a8e101524d60c62785de469eacba44e25ca013fcc7c3f1e"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.EN.md",
+          "prior": "db1729f69d30571dcc71d2f20cdaae3154b77832ce83002eafc09d49f0e8d757",
+          "current": "6f418149aaa457383770f322173d5a219b933be3eff9a964c8113c1595b89d96"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+          "current": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9"
+        },
+        {
+          "path": "README.md",
+          "prior": "5cdfbe8eaf35304929d360ba1bb86205f6fab2d4fb831869b92a515d6517ca66",
+          "current": "675bb850ef2a92c79c0aa376a12cfc74e769787754fa67991b93e7f89337940a"
+        },
+        {
+          "path": "CLAUDE.md",
+          "prior": "a2c87e924b943ba5b4d995c851795578c3c19174f11f702c4088e82342f54a8b",
+          "current": "29b2180f8d2af583f128168e17cad66e1aa53fef22884efc7e95ee23f48d1bcc"
+        },
+        {
+          "path": "GEMINI.md",
+          "prior": "43a5460c134f7b9432683870ab844eb00e498f8434f949ec416e6fea57934c87",
+          "current": "2ea78ba989b6fa7d03f26f845439a59fc249fe97029796bee67c6f521021c840"
+        },
+        {
+          "path": ".github/copilot-instructions.md",
+          "prior": "4f361b9af371a73ddca26e6c2dd6443ac3b81be95ff35abcc575952d1bf0cecb",
+          "current": "f14aa391c9d1d59921159c723b75c8067759de6c3a4c16c5ba780e0d88ab82d8"
+        },
+        {
+          "path": ".github/agents/copilot-instructions.md",
+          "prior": "ae2d5f5d4420b617e018eb04d43070f9a9f412673156262cf0bbf7087903e27e",
+          "current": "26ad9a8352efa65fcb699c5a7fc27ae03c34af91acfa532a524f536a64c18c98"
+        },
+        {
+          "path": "docs/fuer-lernende/installation.md",
+          "prior": "ce1d111399a36567afe2de8b8fa2f7edc5fb591b6d39afdff4fc3f4ee262d256",
+          "current": "5263e66de474f3ca3ebc3771468023fbc242041be9cf93ef30453bac98025bef"
+        },
+        {
+          "path": "docs/fuer-lernende/README.md",
+          "prior": "a75b72611b849f6d576589d75c8ebca35a3ea47e2c09bb434824fbcf90c99241",
+          "current": "08b22f638f49c8a63171287f7652fb2319019797ed2803fe91c2d245e9659efc"
+        },
+        {
+          "path": ".github/workflows/gsdb-pilot-contracts.yml",
+          "prior": "680046d33bb22fec738df148607e888347be61780b86247b067a44e95d297563",
+          "current": "32163f238f052370bcc2670cc103a048cd5542875e7957b55a1869646a5739c2"
+        },
+        {
+          "path": "scripts/tests/test_template_profile.py",
+          "prior": "1700bda98186aec0ee0e76d95969008f6f124c9ccda8619a5e90150ba7f26a91",
+          "current": "8cb2cd76ee5860a4661b8439103485e5faf4d7fd48eb4299d5a82e283eff855c"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/preset.yml",
+          "prior": "2d79cc9d2b1fa8f9b925966f495e9f2ee58f45d664803bc130228f20449f9de8",
+          "current": "4c7fa7287f2ce16ffa549215d2f44465a4a2a4d7d3cbb10cd07c666a8e7c2df4"
+        }
+      ]
+    },
+    {
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "intakeId": "5926e53e-39b7-475f-8a6b-e2ec08b0a803",
+      "receiptPath": "specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json",
+      "receiptId": "cb9b3fd0-1ad4-50ac-8e11-7b9b26081efe",
+      "newTargetSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784",
+      "newReceiptSha256": "651c3bf37d4054b597225d86deec61f65afd4cfc124a8ee7dca35f3e87ff761f",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/predecessor-inputs/learner-fork-self-build-sandbox.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/df1160c6-789b-4eb4-8efe-f5c902ddb474/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/df1160c6-789b-4eb4-8efe-f5c902ddb474/receipt.json",
+        "targetNormalizedSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c",
+        "priorReceiptId": "0d0c3e0e-ffb5-49a5-86c6-48986f24d471",
+        "receiptRawSha256": "b72cfea2dbebdb1bdcb5f6044c9db468554b25b5003c4aac628f68d69c0a3570",
+        "targetRawSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c"
+      },
+      "sourceChanges": [
+        {
+          "path": "AGENTS.md",
+          "prior": "a7a8dd26111216a554843fd031fa04e93e03bbe7dfa93e6dbdcea2ced368c5d6",
+          "current": "e2fb849d9056261653afd93d5dd968ae13af7defa6ff616bdd22463ab44b82aa"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.md",
+          "prior": "654f7583b50959d71edf1d065c44a3449505fc572b797813ad904ffb8e95796c",
+          "current": "7c3dfaa6796501767a8e101524d60c62785de469eacba44e25ca013fcc7c3f1e"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.EN.md",
+          "prior": "db1729f69d30571dcc71d2f20cdaae3154b77832ce83002eafc09d49f0e8d757",
+          "current": "6f418149aaa457383770f322173d5a219b933be3eff9a964c8113c1595b89d96"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "8cd297bc0739e364f520c211bad958b3d2c3522ef063c53eb72b8df7bbebf6e4",
+          "current": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9"
+        },
+        {
+          "path": "README.md",
+          "prior": "5cdfbe8eaf35304929d360ba1bb86205f6fab2d4fb831869b92a515d6517ca66",
+          "current": "675bb850ef2a92c79c0aa376a12cfc74e769787754fa67991b93e7f89337940a"
+        },
+        {
+          "path": "CLAUDE.md",
+          "prior": "a2c87e924b943ba5b4d995c851795578c3c19174f11f702c4088e82342f54a8b",
+          "current": "29b2180f8d2af583f128168e17cad66e1aa53fef22884efc7e95ee23f48d1bcc"
+        },
+        {
+          "path": "GEMINI.md",
+          "prior": "43a5460c134f7b9432683870ab844eb00e498f8434f949ec416e6fea57934c87",
+          "current": "2ea78ba989b6fa7d03f26f845439a59fc249fe97029796bee67c6f521021c840"
+        },
+        {
+          "path": ".github/copilot-instructions.md",
+          "prior": "4f361b9af371a73ddca26e6c2dd6443ac3b81be95ff35abcc575952d1bf0cecb",
+          "current": "f14aa391c9d1d59921159c723b75c8067759de6c3a4c16c5ba780e0d88ab82d8"
+        },
+        {
+          "path": ".github/agents/copilot-instructions.md",
+          "prior": "ae2d5f5d4420b617e018eb04d43070f9a9f412673156262cf0bbf7087903e27e",
+          "current": "26ad9a8352efa65fcb699c5a7fc27ae03c34af91acfa532a524f536a64c18c98"
+        },
+        {
+          "path": "docs/fuer-lernende/installation.md",
+          "prior": "ce1d111399a36567afe2de8b8fa2f7edc5fb591b6d39afdff4fc3f4ee262d256",
+          "current": "5263e66de474f3ca3ebc3771468023fbc242041be9cf93ef30453bac98025bef"
+        },
+        {
+          "path": "docs/fuer-lernende/README.md",
+          "prior": "a75b72611b849f6d576589d75c8ebca35a3ea47e2c09bb434824fbcf90c99241",
+          "current": "08b22f638f49c8a63171287f7652fb2319019797ed2803fe91c2d245e9659efc"
+        },
+        {
+          "path": ".github/workflows/gsdb-pilot-contracts.yml",
+          "prior": "680046d33bb22fec738df148607e888347be61780b86247b067a44e95d297563",
+          "current": "32163f238f052370bcc2670cc103a048cd5542875e7957b55a1869646a5739c2"
+        },
+        {
+          "path": "scripts/tests/test_template_profile.py",
+          "prior": "1700bda98186aec0ee0e76d95969008f6f124c9ccda8619a5e90150ba7f26a91",
+          "current": "8cb2cd76ee5860a4661b8439103485e5faf4d7fd48eb4299d5a82e283eff855c"
+        },
+        {
+          "path": ".specify/presets/secure-development-assurance-governance/preset.yml",
+          "prior": "2d79cc9d2b1fa8f9b925966f495e9f2ee58f45d664803bc130228f20449f9de8",
+          "current": "4c7fa7287f2ce16ffa549215d2f44465a4a2a4d7d3cbb10cd07c666a8e7c2df4"
+        }
+      ]
+    }
+  ],
+  "series": {
+    "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
+    "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "archivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/df1160c6-789b-4eb4-8efe-f5c902ddb474",
+    "oldManifestSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c",
+    "newManifestSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023",
+    "oldReceiptSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d",
+    "newReceiptSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce",
+    "targets": [
+      {
+        "path": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "role": "Primary",
+        "normalizedSha256": "9b1963a5cc1e4f074e8fc918455f0285a0e1138334451523bd957ff21e72026a",
+        "status": "Completed"
+      },
+      {
+        "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
+        "status": "Eligible"
+      },
+      {
+        "role": "OrderedMember",
+        "status": "Blocked",
+        "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
+      },
+      {
+        "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e",
+        "status": "Blocked"
+      },
+      {
+        "path": "intakes/learner-fork-self-build-sandbox.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784",
+        "status": "Blocked"
+      }
+    ],
+    "roots": 1,
+    "dependencies": 5,
+    "routingAndStatesUnchanged": true
+  }
+}

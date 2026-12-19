@@ -12,18 +12,16 @@ independent acceptance and self-build. The archived root remains completed;
 hardening is the sole Eligible target, the remaining three are Blocked.
 This does not start work.
 
-## Reviewstand / Review state — 2026-11-08
+## Reviewstand / Review state
 
-DE: IR901–IR903 sind behoben. Das vollständige fünfgliedrige Nachreview ist Ready.
-Der [aktuelle vollständige Prüfbericht](specs/intake-review-reports/sandbox-development-lifecycle.md) und das JSON-Ergebnis sind
-maßgeblich; vorbereitete Aufträge und ältere Ready-Ergebnisse sind keine
-aktuelle Abnahme. Review-ID: `796186b3-1508-4e81-8dd4-8cf8ac968bfa`. Status und Implementierungsautorität
-bleiben getrennt. Alle bisherigen Reviewstände sind bytegleich archiviert.
+DE: Der [aktuelle Vollreview](specs/intake-review-reports/sandbox-development-lifecycle.md)
+und das [JSON-Ergebnis](specs/intake-review-results/sandbox-development-lifecycle.json)
+geben den verbindlichen Prüfstand an. Frühere Ergebnisse bleiben archiviert.
+Die Prüfung erteilt keine Start-, Liefer- oder Baseline-Freigabe.
 
-EN: IR901–IR903 are resolved; the complete five-member re-review is Ready. The current full
-report and JSON result govern; prepared requests and older Ready results do
-not establish current acceptance. The review ID is shown above. Review status
-and implementation authority remain separate; prior evidence is archived exactly.
+EN: The full review and JSON result linked above give the current intake review
+status. Earlier results remain archived. Review status grants no execution,
+delivery or baseline approval.
 
 - Reihenfolge / Order: [Lastenheft_Abarbeitungsreihenfolge.md](Lastenheft_Abarbeitungsreihenfolge.md)
 - Serie / Series: [manifest.json](specs/intake-series/sandbox-development-lifecycle/manifest.json)

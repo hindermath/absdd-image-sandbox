@@ -15,25 +15,25 @@
     {
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
       "role": "OrderedMember",
-      "normalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145",
+      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
       "status": "Eligible"
     },
     {
       "role": "OrderedMember",
       "status": "Blocked",
       "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-      "normalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b"
+      "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
     },
     {
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
       "role": "OrderedMember",
-      "normalizedSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f",
+      "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e",
       "status": "Blocked"
     },
     {
       "path": "intakes/learner-fork-self-build-sandbox.md",
       "role": "OrderedMember",
-      "normalizedSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c",
+      "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784",
       "status": "Blocked"
     }
   ],

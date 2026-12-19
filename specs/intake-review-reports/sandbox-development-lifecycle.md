@@ -1,74 +1,98 @@
-# Unabhängiger Intake-Vollreview / Independent full intake review
-
-**2026-12-06 23:05 CET · `Ready` · `94918009-498b-4119-a50a-6124a5d05fb0`**
+# Unabhängige Prüfung der fünf Lastenhefte / Independent review of five intakes
 
 ## Deutsch
 
-Ein separater Codex-Reviewer hat alle fünf Lastenhefte und die Reihenbindungen
-nach dem Abgleich geprüft. Basis war `159de814f7749787c705bbd37fe97b7b22839c03` mit den lokalen Fassungen,
-deren Hashes der neue Reviewauftrag bindet. Der Reviewer hat die Kandidaten
-gelesen und das Urteil unabhängig vom Quellenautor getroffen. Der frühere
-Review, sein Auftrag und sein Bericht bleiben bytegleich archiviert.
+**Ready** am 19. Dezember 2026. Der [Auftrag](../intake-review-requests/sandbox-development-lifecycle.json)
+und das [Ergebnis](../intake-review-results/sandbox-development-lifecycle.json)
+tragen die ID `5b82cdb3-237f-5d68-8a1c-7f5e70207f8e`. Eine getrennte
+Prüfinstanz hat die Texte gelesen und die Korrekturen des Autors nachgeprüft.
+Die Reihe hat fünf Ziele und keine Kampagnenaufträge. Beide Befunde sind
+behoben. Es gibt keine kritischen oder hohen Befunde, akzeptierten Risiken
+oder offenen Fragen zum Auftrag.
 
-| Intake | Neue Quittung | Quellen |
-| --- | --- | ---: |
-| Lastenheft_Secure-Development-Container-Hardening.md | `89388159-4830-4413-87f3-6d3635aa405c` | 91 |
-| Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md | `89f7c587-f2aa-4ccc-8a63-336e417084fe` | 25 |
-| Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md | `f37944c1-56b8-4f18-b854-e092b2560f06` | 97 |
-| intakes/learner-fork-self-build-sandbox.md | `0d0c3e0e-ffb5-49a5-86c6-48986f24d471` | 92 |
+1. Die archivierte GSDB-Bestandsprüfung bleibt abgeschlossen. Sie liefert
+   die Lückenliste aus zwölf Checklisten. Die damaligen Befehle sind historisch.
+2. Nur die Härtung ist als nächster Kandidat zulässig. Die zehn Paare
+   H-344 und AC-H-344 binden die 50 Änderungen der Sicherheitsbasis.
+   85 % Zweigabdeckung je kritischem Modul und 80 % Schnittstellenabdeckung
+   mit positiven und negativen Fällen sind weiter nachzuweisen.
+3. Das gemeinsame Update wartet auf die Härtung. 23 Anforderungen und
+   zwölf Abnahmekriterien umfassen sieben Profile, beide nativen
+   Architekturen und den geschützten Webzugang. FU-003 und FA-001 trennen
+   das einzelne .NET-11-SDK von den Laufzeiten 10 und 11.
+4. Die Selbstprüfung wartet auf Härtung und Update. A-344 und A-FU verlangen
+   unabhängige Prüfende sowie Nachweise für den konkreten Quellstand und
+   das konkrete Image. Offene anwendbare Prüfungen verhindern den Abschluss.
+5. Der Selbstbau setzt erfolgreiche unabhängige Abnahme voraus. Der persönliche
+   Fork bleibt Standard. Es gibt kein fertiges Projekt-Image. Rechte, sichere
+   Datenhaltung und der Start ohne Konto bleiben eigene Prüfpunkte.
 
-- **IR1001.** Die 19 veralteten Quellenbindungen der Quittung zum Selbstbau
-  durch Lernende wurden gegen den aktuellen Quellstand und den Git-Verlauf
-  abgeglichen. In der Selbstprüfung wurde zusätzlich der Verweis auf das
-  geänderte Ubuntu/OpenCode-Lastenheft neu gebunden.
-- **IR1002.** Vier Lastenhefte und ihre vorbereiteten Prompts verweisen für
-  spätere beauftragte Prüfungen auf das installierte Assurance-Preset 0.1.10.
-  Die früheren Werkzeugstände 0.1.8 und 0.1.9 bleiben historische Nachweise.
-- **IR1003.** FU-003 verlangt in allen Profilen das gepinnte .NET-11-SDK
-  und die gepinnten Shared Runtimes. Der Kompatibilitätsumfang für .NET 10
-  umfasst `Microsoft.NETCore.App` und `Microsoft.AspNetCore.App` als Laufzeit.
-  FA-001 fordert für den späteren Nachweis getrennte Listen für SDK und
-  Laufzeiten, die passenden Pins und eine Bindung an das geprüfte Image.
+Die vier aktiven Texte erklären Vorkenntnisse, Begriffe und Reihenfolge
+auf Deutsch und Englisch. Die Abhängigkeiten sind ohne Diagramm verständlich.
+Die Prüfung der vorbereiteten Befehle und Quellen ergab keine eingebetteten
+Zugangsdaten oder unnötigen persönlichen Daten. Dies ist keine praktische
+Prüfung der Barrierefreiheit, der Plattformen oder der Lieferkette.
 
-Der Vollreview meldet keine offenen Intake-Befunde. Der Reviewer hat die Quellen aller vier Quittungen sowie die neuen Ziel- und Serienbindungen geprüft. Für FA-001 bleibt der technische Nachweis am vorgesehenen Image offen. Es wurde kein Risiko akzeptiert.
+**Nachprüfung.** IR1101 (mittel) betraf die Zuordnung zum Oktober. Die
+[Quelle zu Issue 101](../../requirements/baseline/sandbox-feature-update-2026-10-28/issue-101.md)
+nennt damals 14 Presets. FU-016 verlangt heute in beiden Sprachen 15.
+IR1102 (niedrig) betraf den alten Verweis im [Index](../../Pflichtenheft.md).
+Index und Reihenansicht verweisen auf das aktuelle Ergebnis. Alle vier
+Prüfwerkzeugabschnitte binden Assurance 0.1.11 mit dem neuen Datum.
+Der Owner prüft zum Quartalsbeginn, am 3. Oktober sowie bei Profil- oder
+Quelländerungen.
 
-Die Vorgängertexte und Quittungen sowie Manifest, Reihenquittung und
-Reihenfolgeansicht wurden bytegleich archiviert. Die vier Intake-IDs sowie
-die fünf Ziele, eine Wurzel, fünf bindenden Kanten und Statusfolge
-`Completed → Eligible → Blocked → Blocked → Blocked` bleiben erhalten.
-
-Dokumentationsauswirkung `UpdateRequired` für Lastenhefte, Bindungen,
-Archive und Review. NIST SSDF und CWE Top 25 bleiben die Prüfbasis.
-SBOM und bei Bedarf VEX gehören zur separaten technischen Prüfung.
-FA-001 und T068 werden durch diesen Intake-Review nicht abgenommen.
-Home Baseline Position 8 bleibt `Blocked`. Build, Laufzeittests und
-Baseline-Freigabe waren nicht Teil des Auftrags.
+Gegen `6640ce4` wurden die Vorgänger, die Reihenansicht und die archivierte
+Prüfung bytegenau verglichen. Alle 313 aktiven Quellenbindungen, 51
+Markdown-Verweise, eine Wurzel und fünf gerichtete Abhängigkeiten stimmen.
+Die erste Position bleibt unverändert. Die Prüfung gibt keinen Start,
+keine Lieferung und keine menschliche Abnahme frei. Als Nächstes den
+Reihenstatus mit dem unten genannten Befehl nur lesen.
 
 ## English
 
-A separate read-only Codex reviewer reviewed all five intake texts and the
-series bindings after remediation. The new review request binds the working-tree
-target hashes on the source base shown above. The previous request, result and
-report were archived byte for byte.
+**Ready** on 19 December 2026. The linked request and result carry the same
+review ID above. A separate reviewer assessed the texts and rechecked the
+author's corrections. This series has five targets and no campaign workers.
+Both findings are resolved. There are no critical or high findings, accepted
+risks or open intake questions.
 
-- **IR1001.** The 19 stale learner self-build bindings were reconciled with
-  the current sources and Git history. The self-assessment receipt was also
-  rebound to the revised Ubuntu/OpenCode text.
-- **IR1002.** Four intakes and their prompts reference installed Assurance
-  preset 0.1.10 for later authorized verification. Versions 0.1.8 and 0.1.9
-  remain part of the historical evidence.
-- **IR1003.** FU-003 requires the pinned .NET 11 SDK and pinned shared runtimes
-  in every profile. .NET 10 compatibility covers the `Microsoft.NETCore.App`
-  and `Microsoft.AspNetCore.App` runtimes. FA-001 requires later separate
-  SDK and runtime inventories, matching pins and candidate image binding.
+1. The archived GSDB assessment remains complete. Its twelve checklists
+   supply the gap list. Its commands are historical.
+2. Only hardening is eligible. Ten H-344 and AC-H-344 pairs cover the 50
+   security baseline changes. Evidence is still required for 85% branch
+   coverage per critical module and 80% interface coverage with positive
+   and negative cases.
+3. The combined update depends on hardening. Its 23 requirements and twelve
+   acceptance criteria cover seven profiles, both native architectures and
+   protected web access. FU-003 and FA-001 distinguish the single .NET 11 SDK
+   from the two runtime majors 10 and 11.
+4. Independent acceptance depends on both hardening and the update. A-344
+   and A-FU require independent reviewers and evidence for the specific
+   revision and image. Open applicable checks prevent completion.
+5. Self-build requires successful independent acceptance. A personal fork
+   remains the default. No ready-made project image is provided. Rights,
+   safe storage and an account-free start require separate checks.
 
-The full review reports no open intake findings. The reviewer verified all four receipts and the new target and series bindings. Candidate-specific technical proof for FA-001 remains open. No risks were accepted.
+The four active texts explain prerequisites, terms and order in German and
+English. Dependencies are understandable without a diagram. Review of the
+prepared commands and sources identified no embedded credentials or
+unnecessary personal data. This does not establish practical accessibility,
+platform or supply-chain acceptance.
 
-The table lists the renewed receipts. Predecessor texts, receipts, manifest,
-series receipt and order view were archived byte for byte. Four intake
-identities, five targets, one root, five binding edges and the lifecycle above
-remain intact. Documentation impact is `UpdateRequired`. NIST SSDF and
-CWE Top 25 remain applicable. SBOM and any VEX belong to separate technical
-verification. This intake review does not satisfy FA-001 or T068. Build,
-runtime tests and baseline approval were outside scope. Home Baseline
-position 8 remains `Blocked`.
+**Recheck.** IR1101 (medium) concerned October attribution. The linked
+issue 101 snapshot records 14 presets then. FU-016 now requires 15 in both
+languages. IR1102 (low) concerned an old reference in the linked index.
+The index and order view now point to the current result. The four verification
+tool sections bind Assurance 0.1.11 with the new date. The owner reviews at
+the start of each quarter, every 3 October and on profile or source changes.
+
+The predecessor copies, series view and archived review matched the bytes
+at `6640ce4`. All 313 active source bindings, 51 Markdown references, the
+single root and five directed edges agree. Position one remains unchanged.
+This review grants no execution, delivery or human approval. The next step
+is to inspect series status read-only.
+
+```text
+$speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json
+```

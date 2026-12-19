@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "a95ee3cc-ee46-491c-8a5a-17630ee829d4",
+  "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.14"
+  },
+  "createdAt": "2026-12-06T22:04:04Z",
+  "operation": {
+    "operationId": "fdc50ae2-880f-4f01-a620-52f9cbdccb19",
+    "type": "Update",
+    "authorityEvidence": "Explicit owner request on 2026-12-06: resolve IR1001 and IR1002, clarify FU-003 for .NET 11 SDK and .NET 10 runtime, and repeat independent full-series review. Local documentation only. No build, runtime tests or baseline approval. Home Baseline position 8 stays Blocked."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "normalizedSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c"
+  },
+  "supersedes": {
+    "receiptPath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fdc50ae2-880f-4f01-a620-52f9cbdccb19/receipt.json",
+    "receiptNormalizedSha256": "9515626e2a6a4be5e016a672ed414dafa1550030a141797fa56c606ee22bfd06",
+    "manifestArchivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fdc50ae2-880f-4f01-a620-52f9cbdccb19/manifest.json",
+    "manifestArchiveSha256": "5dd6b930a55bea2d3e8dcdc3f9c0a0ba9b61664897aa1fd18dfa2e11383c298c"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json"
+}

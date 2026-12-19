@@ -13,18 +13,16 @@ hardening and before acceptance. The manifest is authoritative. The five
 states are Completed, Eligible, Blocked, Blocked, Blocked. Eligible selects
 a candidate only; it grants no implementation or delivery authority.
 
-## Reviewstand / Review state — 2026-12-06
+## Reviewstand / Review state
 
 DE: Der [aktuelle Vollreview](specs/intake-review-reports/sandbox-development-lifecycle.md)
 und das [JSON-Ergebnis](specs/intake-review-results/sandbox-development-lifecycle.json)
-geben den verbindlichen Intake-Reviewstand an. Der Review vom 8. November und
-`NeedsRemediation` nach dem ersten Quellenabgleich bleiben archiviert. Eine
-Reviewbewertung verleiht keine Start-, Liefer- oder Baseline-Freigabe.
+geben den verbindlichen Prüfstand an. Frühere Ergebnisse bleiben archiviert.
+Die Prüfung erteilt keine Start-, Liefer- oder Baseline-Freigabe.
 
 EN: The full review and JSON result linked above give the current intake review
-status. The 8 November review and the NeedsRemediation result after the first
-source refresh remain archived. Review status grants no execution, delivery or
-baseline approval.
+status. Earlier results remain archived. Review status grants no execution,
+delivery or baseline approval.
 
 <!-- secure-development-hardening-order:start -->
 ## Verlinkte Lastenheft-Reihenfolge / Linked Requirements Order

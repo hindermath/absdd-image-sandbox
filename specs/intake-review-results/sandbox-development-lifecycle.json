@@ -1,25 +1,25 @@
 {
   "schemaVersion": "1.1",
   "documentType": "IntakeReviewResult",
-  "reviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
+  "reviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
   "mode": "Series",
   "status": "Ready",
   "policy": "learner-a11y-bilingual-series",
-  "reviewedAt": "2026-12-06T22:05:07Z",
+  "reviewedAt": "2026-12-19T18:01:49Z",
   "repository": {
     "root": ".",
-    "head": "159de814f7749787c705bbd37fe97b7b22839c03",
-    "targetBlobBasis": "Working-tree bytes following locally authorized remediation; head identifies source base."
+    "head": "6640ce4b3fe98854c291d460f28cc7a4fe1f27a8",
+    "targetBlobBasis": "Staged candidate bytes. The base revision identifies the predecessor for independent archive comparison."
   },
   "reviewer": {
-    "name": "Codex review_arm64",
+    "name": "Codex review004",
     "type": "Agent",
-    "independence": "Separate delegated read-only reviewer; no authoring or candidate edits. The author transcribed the independently adjudicated verdict.",
-    "scope": "Full semantic and provenance review of the five-member series"
+    "independence": "Independent reviewer of the staged series. The author corrected source references. The reviewer wrote only this result and report.",
+    "scope": "Series review under intake-review-governance 0.2.9. No implementation or platform acceptance."
   },
   "requestEvidence": {
     "path": "specs/intake-review-requests/sandbox-development-lifecycle.json",
-    "normalizedSha256": "a6f57391166b4b79cad56597248738c9adc0e79addd5b6e190596bd8be141590"
+    "normalizedSha256": "eb2ebcd4a66629c347a802f751e14ea14a2d8f4943b7346c7466448b8b289dce"
   },
   "targets": [
     {
@@ -31,26 +31,26 @@
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-      "normalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145",
-      "gitBlob": "cabc1e618dd6ce051cd83183e0a2b351a16267d0"
+      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
+      "gitBlob": "04abd7d8cb998c472246750b9343c0b61bf54125"
     },
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-      "normalizedSha256": "32bbcc1309e4ac759ffb590872cb016512a209b795bd1618339ea6fdf34fdc5b",
-      "gitBlob": "2515057d7e6ffc4f6f73f2016a6edeca3699d599"
+      "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
+      "gitBlob": "9d75dc9ef930006c8a4e7d3cd65690b3d8bebbd8"
     },
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-      "normalizedSha256": "43eb00545f07ea846064709093f71543a9b311b13e636d0fa93e891711fb1b2f",
-      "gitBlob": "921c8f76a6a6bf79319e460bf77adca27aa00261"
+      "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e",
+      "gitBlob": "9d43f41b8d6719d6b94beb49f76ad683a328b0f7"
     },
     {
       "role": "OrderedMember",
       "path": "intakes/learner-fork-self-build-sandbox.md",
-      "normalizedSha256": "d94bcf60c23fdb481423d0c0e5fb779caee1d4fa2bd77e666f49f8ba357af27c",
-      "gitBlob": "c44c86c35950345d0c3e952036160528e63b09e2"
+      "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784",
+      "gitBlob": "3e092222de3740492d80531a34c3f2c5cdb8cab4"
     }
   ],
   "series": {
@@ -92,7 +92,28 @@
       "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md"
     ]
   },
-  "findings": [],
+  "findings": [
+    {
+      "id": "IR1101",
+      "severity": "Medium",
+      "category": "Source attribution",
+      "target": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "disposition": "Remediated",
+      "owner": "Intake author",
+      "evidence": "The first candidate attributed 15 presets to October. Checked lines 113 and 538 against requirements/baseline/sandbox-feature-update-2026-10-28/issue-101.md lines 27 and 83. Both languages now retain 14 in October and require 15 in FU-016.",
+      "reevaluationTrigger": "Change to FU-016, profile, issue baseline or translation."
+    },
+    {
+      "id": "IR1102",
+      "severity": "Low",
+      "category": "Review provenance",
+      "target": "Pflichtenheft.md",
+      "disposition": "Remediated",
+      "owner": "Intake author",
+      "evidence": "The previous index mixed November review ID 796186b3 with a current report link. The index and order view now link the live report and result without an obsolete ID. All four verification tool sections date the new binding to 2026-12-19.",
+      "reevaluationTrigger": "Review replacement, index or verification tool update."
+    }
+  ],
   "questions": [],
   "acceptedRisks": [],
   "operatorExceptions": [],
@@ -105,45 +126,26 @@
       "intakes/learner-fork-self-build-sandbox.md"
     ],
     "series": [
-      "The independent reviewer checked all five intake texts and the series against the full checklist after addressing IR1001, IR1002, and IR1003.",
-      "All four active receipts contain current hashes, preserve the original source order after the new predecessor source, and introduce no live receipt hash cycles. The counts are 91, 25, 97, and 92 repository sources.",
-      "Four sets of old targets, receipts and predecessor input copies, both series archive artifacts and all three previous review artifacts were checked byte for byte against the prior local state.",
-      "All five targets, IDs, paths, lifecycle states, root and five binding edges remain intact. The four changed target hashes match the manifest and review request. Governance and intake validators passed.",
-      "The reviewer confirmed matched bilingual requirements, acceptance criteria and prepared prompts, unchanged control IDs, thresholds and human decisions, and the separation between future technical evidence and intake readiness.",
-      "Final review after the historical-reference correction rechecked all 305 active source bindings, all predecessor archives and the five UTF-8 targets including local Markdown links. Active H-344-08, A-344-02, L-AC-015 and future prompts align with the installed preset."
+      "Validated schema 2.0 de-DE configuration, four roles, six collections, SeriesManifest inventory and single legacy alias. One archived root, one eligible hardening candidate, three blocked members, five distinct forward edges.",
+      "Recomputed UTF-8 normalized target hashes, request and series bindings. Compared exact predecessor targets and receipts, predecessor inputs, series manifest/receipt/order and prior request/result/report with the source base. Position one is unchanged.",
+      "Rechecked the 93, 27, 99 and 94 current source bindings and their order. Checked 51 inline link references, prompt targets, current metadata and historical context. All 15 versions and priorities match the assigned configuration.",
+      "Reviewed goals, exclusions, requirements and acceptance, learner prerequisites, bilingual text, safety, privacy, accessibility, platforms, supply chain and independent handoffs. The archived root is historical. Future commands remain separately gated."
     ],
     "workers": []
   },
   "summary": {
     "critical": 0,
     "high": 0,
-    "medium": 0,
-    "low": 0
+    "medium": 1,
+    "low": 1
   },
-  "supersedes": "specs/intake-review-archive/79db3590-5ee2-45a4-b24e-3c66c5b861ab/fdc50ae2-880f-4f01-a620-52f9cbdccb19/result.json",
+  "supersedes": "specs/intake-review-archive/94918009-498b-4119-a50a-6124a5d05fb0/df1160c6-789b-4eb4-8efe-f5c902ddb474/result.json",
   "seriesBinding": {
     "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "manifestNormalizedSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c",
+    "manifestNormalizedSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023",
     "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptNormalizedSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d"
+    "receiptNormalizedSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce"
   },
-  "authoringOperation": "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/operation.json",
-  "priorFindings": [
-    {
-      "id": "IR1001",
-      "disposition": "Resolved",
-      "evidence": "Verified all 19 refreshed learner self-build source hashes and all four authoring receipts against current repository files and Git provenance."
-    },
-    {
-      "id": "IR1002",
-      "disposition": "Resolved",
-      "evidence": "Checked all four bilingual intake texts and both prompts per intake against the bound Assurance 0.1.10 preset. Versions 0.1.8 and 0.1.9 are historical."
-    },
-    {
-      "id": "IR1003",
-      "disposition": "Resolved",
-      "evidence": "FU-003 and FA-001 now specify a single pinned .NET 11 SDK, both shared runtimes at majors 10 and 11, and separate candidate-bound acceptance. Technical FA-001 remains open."
-    }
-  ],
-  "nextAction": "Inspect the current series status read-only. Further execution requires separately granted authority and existing dependency gates."
+  "authoringOperation": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/operation.json",
+  "nextAction": "$speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json"
 }

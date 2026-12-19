@@ -1,28 +1,28 @@
 {
   "schemaVersion": "1.0",
   "documentType": "IntakeSeriesReceipt",
-  "receiptId": "a95ee3cc-ee46-491c-8a5a-17630ee829d4",
+  "receiptId": "f002082f-cc8a-518a-a710-ecb0d683d493",
   "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
   "generator": {
     "preset": "intake-sequencing-governance",
     "version": "0.2.14"
   },
-  "createdAt": "2026-12-06T22:04:04Z",
+  "createdAt": "2026-12-19T18:00:21Z",
   "operation": {
-    "operationId": "fdc50ae2-880f-4f01-a620-52f9cbdccb19",
+    "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
     "type": "Update",
-    "authorityEvidence": "Explicit owner request on 2026-12-06: resolve IR1001 and IR1002, clarify FU-003 for .NET 11 SDK and .NET 10 runtime, and repeat independent full-series review. Local documentation only. No build, runtime tests or baseline approval. Home Baseline position 8 stays Blocked."
+    "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates."
   },
   "status": "Ready",
   "manifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c"
+    "normalizedSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023"
   },
   "supersedes": {
-    "receiptPath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fdc50ae2-880f-4f01-a620-52f9cbdccb19/receipt.json",
-    "receiptNormalizedSha256": "9515626e2a6a4be5e016a672ed414dafa1550030a141797fa56c606ee22bfd06",
-    "manifestArchivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fdc50ae2-880f-4f01-a620-52f9cbdccb19/manifest.json",
-    "manifestArchiveSha256": "5dd6b930a55bea2d3e8dcdc3f9c0a0ba9b61664897aa1fd18dfa2e11383c298c"
+    "receiptPath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/df1160c6-789b-4eb4-8efe-f5c902ddb474/receipt.json",
+    "receiptNormalizedSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d",
+    "manifestArchivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/df1160c6-789b-4eb4-8efe-f5c902ddb474/manifest.json",
+    "manifestArchiveSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c"
   },
   "tombstone": {
     "path": "N/A",

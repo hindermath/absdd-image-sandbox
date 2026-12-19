@@ -110,7 +110,7 @@ Noble-spezifische Swift-Prüfungen, Java 25, CPython 3.15 unter
 Die Warteschleife hält den Container am Leben; eine Loopback-Portfreigabe
 5100–5199 besteht. Die .NET-Ausgabeumleitung gilt nur unter
 `/rider-projects/` und flacht Pfade mit Unterstrichen ab.
-Dokumentationswerkzeuge und 14 Presets sind bereits vorhanden.
+Damals waren Dokumentationswerkzeuge und 14 Presets vorhanden. Für FU-016 gilt heute das Profil mit 15 Presets.
 
 Die Issues binden den ADE-Quellkandidaten
 `4a9eb43a8a11f0f5b30e7ec1ffd97064e1dd1e30` mit implementierten
@@ -234,7 +234,7 @@ dürfen auch nicht indirekt hineingelangen. Java- und Python-Entwicklung
 verwenden den Zielrepo-Versionsbestand aus FU-003.
 
 **FU-016 – Infrastruktur:** System-`python3`, Node/npm, PowerShell, uv,
-alle vorhandenen Agenten einschließlich Gemini/Copilot, Spec Kit, 14 Presets,
+alle vorhandenen Agenten einschließlich Gemini/Copilot, Spec Kit, 15 Presets,
 Dokumentationswerkzeuge und Home-Baseline-/Runtime-Verträge MÜSSEN in jedem
 Profil funktionieren. Infrastruktur-Python ist kein zugesagtes
 Python-Entwicklungsprofil; `/opt/cpython` bleibt davon getrennt.
@@ -419,11 +419,15 @@ requirements, thresholds, platform evidence, independence and human decisions.
 This alignment grants no complete technical acceptance, lifecycle change,
 implementation or delivery authority.
 
-## Prüfwerkzeug / Verification Tool — 2026-12-06
+## Prüfwerkzeug / Verification Tool — 2026-12-19
 
-DE: Für einen später beauftragten Nachweis gilt das im [Preset-Manifest](.specify/presets/secure-development-assurance-governance/preset.yml) gebundene Secure-Development-Assurance-Preset. Im hier geprüften Quellstand ist das Version 0.1.10. Die Stände 0.1.8 und 0.1.9 bleiben Teil der historischen Nachweiskette. Bei Versionswechsel die Nachweisbindung erneut prüfen. Kontroll-IDs, Schwellenwerte und menschliche Entscheidungen gelten weiter.
+DE: Seit dem Profilabgleich gilt `constitution-fifteen-governance-presets` mit 15 Presets. Die früheren Angaben zu 14 Presets und Assurance 0.1.10 dokumentieren den Verlauf. Der Owner prüft das Profil zum Quartalsbeginn, jährlich am 3. Oktober und bei Profil- oder Quelländerungen. Ein Prüftermin löst keine Installation aus.
 
-EN: A separately authorized verification uses the Secure Development Assurance preset pinned in the [preset manifest](.specify/presets/secure-development-assurance-governance/preset.yml). The reviewed source pins version 0.1.10. Versions 0.1.8 and 0.1.9 remain part of the historical evidence. Recheck evidence bindings after a version change. Control IDs, thresholds and human decisions still apply.
+EN: The assigned profile is now `constitution-fifteen-governance-presets` with 15 presets. Earlier references to 14 presets and Assurance 0.1.10 document the history. The owner reviews the profile at the start of each quarter, every 3 October and whenever the profile or its sources change. Reviews do not trigger installation.
+
+DE: Für einen später beauftragten Nachweis gilt das im [Preset-Manifest](.specify/presets/secure-development-assurance-governance/preset.yml) gebundene Secure-Development-Assurance-Preset. Im hier geprüften Quellstand ist das Version 0.1.11. Die Stände 0.1.8 und 0.1.9 bleiben Teil der historischen Nachweiskette. Bei Versionswechsel die Nachweisbindung erneut prüfen. Kontroll-IDs, Schwellenwerte und menschliche Entscheidungen gelten weiter.
+
+EN: A separately authorized verification uses the Secure Development Assurance preset pinned in the [preset manifest](.specify/presets/secure-development-assurance-governance/preset.yml). The reviewed source pins version 0.1.11. Versions 0.1.8 and 0.1.9 remain part of the historical evidence. Recheck evidence bindings after a version change. Control IDs, thresholds and human decisions still apply.
 
 <!-- intake-authoring:prompts -->
 ## Vorbereitete spätere Spec-Kit-Prompts / Prepared Future Spec Kit Prompts
@@ -442,7 +446,7 @@ Enabled means copy-ready syntax rather than permission.
 
 ```text
 $speckit-specify Erstelle nur nach gesondertem Auftrag eine Spezifikation aus Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md. Bewahre FU-001 bis FU-023, FA-001 bis FA-012 und die Quellen #101/#102/#104 als einen gemeinsamen Feature-Update-Block. Beachte Hardening-Erhalt, DE/EN-Leserpfade, A11Y, Plattform- und Daten-/Audit-Grenzen. Die Serienposition ist genehmigt. Prüfe vor einem späteren Start das aktuelle Serienreview. Keine Implementierung, kein Build, Containerstart, Commit, Push, Pull Request, Merge oder sonstige Remote-Schreiboperation.
-Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.10) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
+Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.11) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
 ```
 
 <!-- spec-kit-command-id: speckit.autonomous -->
@@ -450,7 +454,7 @@ Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhan
 
 ```text
 $speckit-autonomous Starte einen Lauf für Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md ausschließlich nach gesonderter ausdrücklicher Startfreigabe, aktuellem Intake-Review, geklärter Serienaufnahme und Abschluss der genehmigten Vorgänger. Delivery Authority LocalImplementation ist die maximale lokale Obergrenze; dieser vorbereitete Prompt erteilt selbst keine Startautorität. Bewahre sämtliche FU-/FA-Verträge und bestehende Sicherheits-/Human-Gates. Keine bestehenden Läufe automatisch fortsetzen. Stoppe vor Commit, Push, Pull Request, Merge, Veröffentlichung, Provider-/Secret- oder Plattformänderungen.
-Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.10) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
+Berücksichtige docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md: vorhandene Umsetzung bewerten, die aktuelle Pin-Governance und das im Abschnitt Prüfwerkzeug gebundene Assurance-Preset (hier 0.1.11) berücksichtigen; Kontroll-IDs, Schwellen und menschliche Gates erhalten. Keine neue Start- oder Lieferautorität.
 ```
 
 ## English
@@ -531,7 +535,7 @@ source chain with IR701 evidence and unchanged issue snapshots in original order
 and reports are dated context from 2026-10-27, not freshly checked upstream
 status. Recheck actual target/source versions before implementation.
 Source Java 21/OpenCode 2.1.3 and historical test results do not replace
-this repo's Java 25/CPython 3.15/OpenCode 2.1.4 or fresh acceptance.
+this repo's Java 25/CPython 3.15/OpenCode 2.1.4 or fresh acceptance. The October baseline had documentation tools and 14 presets. FU-016 now requires the profile with 15 presets.
 
 Keep all six toolchains in default profile all. Other profiles contain .NET
 plus no or one selected additional language. Browser, TUI and CLI share the
@@ -559,7 +563,7 @@ secret rotation, platform rules, template activation and unrelated intakes.
 | FU-013 | Local ADE_MSL_PROFILE selects ade-<profile>; reject invalid values before build. Switching requires rebuild/recreation while preserving volumes. |
 | FU-014 | Keep generic project label, runtime variable and /usr/local/share/ade/msl-profile.json consistent, distinguishing development and infrastructure. |
 | FU-015 | Install selected development tools/LSP/analysis only, without indirect excluded toolchains; preserve target versions. |
-| FU-016 | Retain system python3, Node/npm, PowerShell, uv, all agents including Gemini/Copilot, Spec Kit, 14 presets, documentation tools and Home Baseline/runtime contracts in every profile; distinguish /opt/cpython development from infrastructure and keep web/health in the shared core. |
+| FU-016 | Retain system python3, Node/npm, PowerShell, uv, all agents including Gemini/Copilot, Spec Kit, 15 presets, documentation tools and Home Baseline/runtime contracts in every profile; distinguish /opt/cpython development from infrastructure and keep web/health in the shared core. |
 | FU-017 | Give Bash/PowerShell matching profile options, environment/default behavior and documented precedence; verify actual image profile even with SkipBuild; distinguish profile/architecture in SBOM filenames. |
 | FU-018 | Keep Podman, integrated or exactly pinned host Syft without moving fallback; align version pins, toolchain-pin ARG markers, scripts/config/toolchain-pins.json and dependency guidance; use approved Dependabot/toolchain-pins.yml without automatic merges. |
 | FU-019 | Preserve data across restart/profile changes and use audited normal shutdown; do not bypass export failure. Export permitted metadata only; retain session_coverage=not-exported and never export database/prompt/response/secret contents. |
