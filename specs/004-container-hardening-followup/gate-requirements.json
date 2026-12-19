@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "feature": "004-container-hardening-followup",
-  "gitHead": "bef1c6736bb3bd4cb5a2fcbbf133bf615364ebf8",
+  "gitHead": "712f94de98664ebe7ac91baa118d0448ce9449ed",
   "sourceBindings": [
     {
       "path": "specs/004-container-hardening-followup/spec.md",
@@ -66,8 +66,8 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/interface-catalog.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "afcaecc74566d123799a263ccfef84e84e305ff6165fc035af885a804c269f31",
-      "normalizedSha256": "afcaecc74566d123799a263ccfef84e84e305ff6165fc035af885a804c269f31"
+      "rawSha256": "c3f4e666a29bdcc89e85a8de794b9665bcf843855d5a6c074d5ed48f3c99f4de",
+      "normalizedSha256": "c3f4e666a29bdcc89e85a8de794b9665bcf843855d5a6c074d5ed48f3c99f4de"
     },
     {
       "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
@@ -90,8 +90,8 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "2b3b402fbfeec9ae9903f4fc5c9a9761bf4223d07fb6ea4067a3ac90c3705a4b",
-      "normalizedSha256": "2b3b402fbfeec9ae9903f4fc5c9a9761bf4223d07fb6ea4067a3ac90c3705a4b"
+      "rawSha256": "ec338f08e0a9dd8a5a723af7869c623e13738d0a148a2a98c9d570bb3dd1291f",
+      "normalizedSha256": "ec338f08e0a9dd8a5a723af7869c623e13738d0a148a2a98c9d570bb3dd1291f"
     },
     {
       "path": "scripts/tests/fixtures/hardening-followup/security-cases.json",
@@ -137,7 +137,7 @@
     }
   ],
   "contractReview": {
-    "reviewedAtUtc": "2026-12-19T18:22:42Z",
+    "reviewedAtUtc": "2026-12-19T18:26:03Z",
     "reviewer": "Codex",
     "status": "ReviewedForScopedImplementation",
     "checked": [
