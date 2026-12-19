@@ -1,5 +1,37 @@
 # Crypto/TLS Inventory — Feature 004
 
+## T047 / T053 · 2026-12-19
+
+DE: Der erneute Quellabgleich erfasst ASP.NET 10.0.15 und SDK 11.0.100
+mit Digest, Python 3.15.2 (20261124), PowerShell 7.7.0 und Swift 6.4.2.
+Der Swift-Signaturtest verwendet weiterhin den festgelegten Signierer.
+Rustup lädt Archiv und Prüfsumme über dieselbe Herkunft. Die Trennung von
+Quelle und Prüfstelle bleibt offen. Der Maintainer prüft bei jedem Pinwechsel
+erneut. Vor Verteilung sind Laufzeittest, SBOM, VEX-Bewertung bei Befunden
+und Provenienzprüfung separat nötig.
+
+EN: The source check covers digest-bound ASP.NET 10.0.15 and SDK 11.0.100,
+Python 3.15.2 (20261124), PowerShell 7.7.0 and Swift 6.4.2. Swift still checks
+the pinned signer. Rustup obtains the archive and checksum from the same
+origin. Independent verification remains open. The maintainer rechecks each
+pin change. Runtime tests, SBOM, VEX disposition for findings and provenance
+review remain separate pre-distribution work.
+
+| Quelle / Source | SHA-256 |
+|---|---|
+| `Dockerfile` | `81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9` |
+| `compose.yml` | `76397948e4bafcecf369c1ade8dadc21a2414c0ba8ef009ce3faee51bfc8750e` |
+| `opencode.jsonc` | `1cd156854ace81701659b603a9d257e924bc0d9f1d39978740f5da609cf31dfc` |
+| `codex/config.toml` | `243b581505a1180d4ef7719ceabb04aed59eb777a09498abd31c435a2b61188d` |
+| `codex/requirements.toml` | `fdebbf6e192a355f0d3f504a3736c245832e41d36761765a23fb478ad934e0cc` |
+| `scripts/build-and-sbom.sh` | `7946ee873a25a541dcef0749c26ef7b8d42bfa6b3d7625f405112517b372f95b` |
+| `scripts/build-and-sbom.ps1` | `480d9db28ed136284c8189b4d6a522785892bc81cfac33a28cb4e3b5ab23a21c` |
+| `scripts/analyze-sbom.sh` | `d1d6f85090cd89591a5ed23e06388bff2ff8611f560ede6681027d21b6ed8973` |
+| `scripts/analyze-sbom.ps1` | `716ba6c2c98626ea9e6870e94d8eb26062a1c249673f0a459a5b2526cae4b267` |
+
+## Historie / History
+
+
 Stand: 2026-10-31; US2-Zwischenstand vor T049/T052 und finaler T053-Neubindung.
 Quellen: `Dockerfile`, `compose.yml`, `opencode.jsonc`,
 `codex/{config,requirements}.toml`, `scripts/build-and-sbom.{sh,ps1}`.

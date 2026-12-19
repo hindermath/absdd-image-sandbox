@@ -1,19 +1,17 @@
 # Coverage Scope: Namentlicher Nenner / Named Denominator
 
-**Snapshot**: 2026-10-31, Git `51757c98f6a872419be6b9ae4d33685fe0782b67`.
-**Requirement**: Spec FR-003, Clarification 2026-10-25, AC-H-344-02.
+**Snapshot** 2026-12-19 · Git `2e0330c574ce61ed6dbc7c6ccea300307b7c1042`
+**Requirement** Spec FR-003, Clarification 2026-10-25, AC-H-344-02.
 
-DE: 106 aktuell vorhandene Dateien als konservativer Messumfang. Nicht nur
-geänderte Helfer betrachten. Erfasst werden Argument-/Pfad-/Mount-/Netzwerk- /
-Download-/Integritäts-/Audit-/Dispatchgrenzen sowie ihre ausführbaren Wrapper.
-Die Liste schließt vorsorglich lokale Spec-Kit-Core-Skripte und zusätzliche
-Prüfeinstiege ein; keine bequeme Verkleinerung auf die geänderten Module.
-Der neue Retention-Kern ist jetzt enthalten. Zahlen sind eine
-Dateiliste, keine Anzahl von Zweigen oder bestandenen Tests.
-EN: Use 106 current files as a conservative scope, including unchanged
-boundary helpers, local Spec Kit core and additional check entrypoints.
-The new retention core is included. This counts files, not branches
-or successful tests; never reduce scope to edited modules only.
+DE: Alle 106 früheren Dateien bleiben im Umfang. Neu sind vier Python-,
+vier Bash- und zehn PowerShell-Dateien. Die 124 Pfade betreffen insbesondere
+Argumente, Pfade, Mounts, Netzwerk, Downloads, Integrität, Audit und Dispatch.
+Die Anzahl der Dateien sagt nichts über die erreichte Abdeckung aus.
+
+EN: All 106 prior files remain in scope. Four Python, four Bash and ten
+PowerShell files were added. These 124 paths cover argument, path, mount,
+network, download, integrity, audit and dispatch boundaries. File counts do
+not measure coverage.
 
 ## Module Inventory
 
@@ -23,6 +21,8 @@ or successful tests; never reduce scope to edited modules only.
 .specify/scripts/bash/create-new-feature.sh
 .specify/scripts/bash/setup-plan.sh
 dotnet/dotnet-wrapper.sh
+scripts/adapters/invoke-harness-with-result.ps1
+scripts/adapters/new-harnesses.ps1
 scripts/agent-prompt.ps1
 scripts/agent-prompt.sh
 scripts/analyze-sbom.ps1
@@ -36,16 +36,18 @@ scripts/build-secure-development-docs.sh
 scripts/check-archived-markdown-links.ps1
 scripts/check-container-architecture.ps1
 scripts/check-container-architecture.sh
-scripts/check-toolchain-pins.py
 scripts/check-gsdb-self-assessment.ps1
 scripts/check-gsdb-self-assessment.sh
 scripts/check-home-baseline-lock.py
 scripts/check-homogeneity.ps1
 scripts/check-homogeneity.sh
+scripts/check-toolchain-pins.py
 scripts/codex-bwrap-wrapper.sh
 scripts/compose-down-with-audit.ps1
 scripts/compose-down-with-audit.sh
+scripts/compress-wsl-vhdx.ps1
 scripts/container-entrypoint.sh
+scripts/healthcheck-opencode-web.py
 scripts/hooks/pre-push
 scripts/init-stats.ps1
 scripts/init-stats.sh
@@ -57,6 +59,7 @@ scripts/install-spec-kit-governance-presets.sh
 scripts/invoke-psscriptanalyzer.ps1
 scripts/lib/agentic_workspace_fleet.py
 scripts/lib/audit_retention.py
+scripts/lib/codex_session_smoke.py
 scripts/lib/hg-a11y.ps1
 scripts/lib/hg-a11y.sh
 scripts/lib/hg-bilingual.ps1
@@ -78,15 +81,20 @@ scripts/lib/hg-speckit.ps1
 scripts/lib/hg-speckit.sh
 scripts/lib/hg-stats.ps1
 scripts/lib/hg-stats.sh
+scripts/lib/invoke-msl-toolchains.ps1
 scripts/lib/linux-maintenance-hardening.py
 scripts/lib/maintenance_container_worker.py
 scripts/lib/maintenance_execution_context.py
+scripts/lib/maintenance_git_bundle.py
+scripts/lib/managed-file-hardening.psm1
+scripts/lib/msl-toolchains.psm1
 scripts/lib/resolve-home-baseline-source.ps1
 scripts/lib/resolve-home-baseline-source.sh
 scripts/lib/secure-development-hardening.ps1
 scripts/lib/secure-development-hardening.sh
 scripts/lib/secure_development_hardening.py
 scripts/lib/statistics-ci-evidence.ps1
+scripts/lib/toolchain-pins.psm1
 scripts/lib/windows-maintenance-hardening.psm1
 scripts/lib/workspace_storage_maintenance.py
 scripts/maintain-agentic-brew-apps.sh
@@ -96,12 +104,16 @@ scripts/maintain-agentic-workspace.sh
 scripts/maintain-powershell-modules.ps1
 scripts/maintain-workspace-storage.ps1
 scripts/maintain-workspace-storage.sh
+scripts/opencode-tui-mini.sh
+scripts/opencode-tui.sh
+scripts/opencode-web.sh
 scripts/rename-lastenheft.ps1
 scripts/rename-lastenheft.sh
 scripts/render-project-statistics.ps1
 scripts/render-project-statistics.sh
 scripts/render-requirements-intake-governance.ps1
 scripts/render-requirements-intake-governance.sh
+scripts/resolve-model-routing-runner.ps1
 scripts/resolve-model-routing.ps1
 scripts/resolve-model-routing.sh
 scripts/sandbox-lifecycle.ps1
@@ -112,6 +124,7 @@ scripts/setup-antigravity-settings.ps1
 scripts/setup-antigravity-settings.sh
 scripts/smoke-test-documentation.sh
 scripts/smoke-test-toolchains.sh
+scripts/start-wsl-after-compaction.ps1
 scripts/sync-home-baseline-runtime.sh
 scripts/templates/antigravity-statusline.ps1
 scripts/templates/antigravity-statusline.sh
@@ -119,8 +132,11 @@ scripts/test-ade-sandbox-hardening.ps1
 scripts/test-ade-sandbox-hardening.sh
 scripts/test-documentation-impact.ps1
 scripts/test-documentation-impact.sh
+scripts/test-opencode-local-web.py
 scripts/test-requirements-intake-governance.ps1
 scripts/test-requirements-intake-governance.sh
+scripts/update-toolchain-pins.ps1
+scripts/update-toolchain-pins.sh
 scripts/validate-documentation-impact.ps1
 scripts/validate-documentation-impact.sh
 spec-kit/patch-specify-cli.py
@@ -171,11 +187,11 @@ short-circuit, loops, error/signal paths and embedded/generated child code.
 Review catalog completeness before execution; no omissions to improve ratios.
 
 DE: Python: coverage.py mit Branchmessung und expliziter Include-Liste aller
-neun Python-Dateien; späterer Retention-Helfer und Inline-Programme zusätzlich.
+14 Python-Dateien einschließlich Retention. Inline-Programme getrennt prüfen.
 Aus JSON `covered_branches / num_branches` je Datei berechnen. Mindestens
 85 % je sicherheitskritischem Modul; unbekannter Nenner blockiert die
 Erfüllungsbehauptung. Fehlende/gar nicht geladene Dateien bleiben sichtbar.
-EN: Include all nine named Python files plus later/embedded code; compute
+EN: Include all 14 named Python files and review embedded code separately, compute
 per-file branch ratios from JSON, retaining unexecuted files and unknowns.
 
 DE: Shell/PowerShell: vollständiges Entscheidungsregister mit sourceHash,

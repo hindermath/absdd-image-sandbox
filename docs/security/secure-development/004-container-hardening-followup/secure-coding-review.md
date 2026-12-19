@@ -1,5 +1,140 @@
 # Secure-Coding-Prüfung / Secure coding review
 
+## T045, T046, T053 · 2026-12-19
+
+DE: Der Quellstand `2e0330c574ce61ed6dbc7c6ccea300307b7c1042` enthält die letzten
+zusätzlichen Testpaare. [Module](coverage-modules.json) und
+[Schnittstellen](interface-catalog.json) binden Pfade, Prüfsummen,
+Entscheidungen, Fälle und offene Nachweise. Alle 106 früheren Dateien
+sind enthalten. Der neue Umfang zählt 124. G004-04 bleibt offen.
+
+EN: The revision above contains the last additional test pairs. The module
+and interface catalogs record paths, digests, decisions, cases and missing
+evidence. The 124 files include all 106 previous files. G004-04 remains open.
+
+### Python auf macOS / Python on macOS
+
+DE: Q2 lief mit Python 3.11.14 und coverage.py 7.10.7 einschließlich
+instrumentierter Unterprozesse. Drei getrennte Gruppen mit 72, 155 und
+308 Tests ergaben 525 bestandene und zehn übersprungene Tests. Zwei
+betreffen Swift unter Linux, sieben die kanonische Level-0-Umgebung und
+einer die getrennte Assurance-Matrix. Der Einzellauf der Assurance-Matrix bestand beim dritten Versuch mit unverändertem 300-Sekunden-Limit. Zwei vorherige Zeitüberschreitungen bleiben dokumentiert.
+Eine zuvor fehlgeschlagene Katalogprüfung wies auf den neu erfassten
+Präsentationsexport hin. Nach Korrektur des Katalogs bestand die gesamte
+Gruppe. Die Zwischenmessung nutzte die 19 Q2- und Begleitmodule und die
+13 bestehenden Feature-Testmodule vor den neuen Fällen. Ein Strich steht
+für fehlende Messung.
+
+EN: Three groups ran 72, 155 and 308 tests under Python 3.11.14 and
+coverage.py 7.10.7 with subprocess instrumentation. 525 passed and ten
+were skipped. Two require Linux Swift, seven require canonical Level 0 and
+one is the separate Assurance matrix. The separate Assurance run passed on the third attempt at the unchanged 300-second limit. Two earlier timeouts remain on record.
+An earlier catalog check detected the newly counted presentation exporter.
+The entire group passed after correcting the inventory. The intermediate
+measurement used 19 Q2 and companion modules and 13 previous feature suites
+before adding cases. A dash means no measurement.
+
+| Datei / File | T045 | T053 |
+|---|---:|---:|
+| `check-home-baseline-lock.py` | 19/22 (86.36 %) | 19/22 (86.36 %) |
+| `check-toolchain-pins.py` | 79/84 (94.05 %) | 79/84 (94.05 %) |
+| `healthcheck-opencode-web.py` | 7/10 (70.00 %) | 9/10 (90.00 %) |
+| `agentic_workspace_fleet.py` | 1203/1380 (87.17 %) | 1203/1380 (87.17 %) |
+| `audit_retention.py` | 48/50 (96.00 %) | 48/50 (96.00 %) |
+| `codex_session_smoke.py` | 16/22 (72.73 %) | 21/22 (95.45 %) |
+| `linux-maintenance-hardening.py` | 151/168 (89.88 %) | 151/168 (89.88 %) |
+| `maintenance_container_worker.py` | 56/58 (96.55 %) | 56/58 (96.55 %) |
+| `maintenance_execution_context.py` | 87/90 (96.67 %) | 87/90 (96.67 %) |
+| `maintenance_git_bundle.py` | 71/96 (73.96 %) | 86/96 (89.58 %) |
+| `secure_development_hardening.py` | 382/432 (88.43 %) | 382/432 (88.43 %) |
+| `workspace_storage_maintenance.py` | 295/342 (86.26 %) | 295/342 (86.26 %) |
+| `test-opencode-local-web.py` | – | 13/14 (92.86 %) |
+| `patch-specify-cli.py` | 14/14 (100.00 %) | 14/14 (100.00 %) |
+
+DE: Alle 14 Dateiquoten erreichen 85 %. Gemessen wurden eindeutige
+Zweigausgänge der Originalpfade, getrennt von generiertem oder injiziertem
+Code. Neue Fälle behandeln ungültige Bundle-Metadaten, lokale Übergaben,
+fehlerhafte Sitzungen, Anmeldedaten und stille Bereitschaftsprüfungen.
+EN: All 14 file ratios meet 85%. Results count distinct branch arcs on
+original paths. Generated and injected code needs separate proof. New cases
+cover invalid bundle metadata, local handoffs, failed sessions, authentication
+and silent readiness checks.
+
+### Bash und PowerShell / Bash and PowerShell
+
+DE: Die drei Bash- und drei PowerShell-Regressionsprüfungen bestanden
+getrennt. Der erste Bash-Vergleich (253 Ausführungen, ein Skip) erfasste
+697 Ausgänge. Der erneute Vergleich mit simulierter Prozessumleitung
+bestand für 275 Fälle ohne Skip. 731 von 6.299 Kandidaten wurden beobachtet.
+Zwei von 56 Dateien erreichen rechnerisch 85 %. Für drei Wrapper ohne
+erkannte Entscheidung gibt es keine Quote. 50 von 53 eingebetteten
+Python-Bereichen sind ohne Treffer. Dynamische Aufrufe in
+`check-prerequisites.sh` und `setup-plan.sh` bleiben offen.
+PowerShell vergleicht Original und instrumentierte Kopie in 135 Fällen
+gegenüber zunächst 117. 658 von 7.091 Kandidaten wurden beobachtet.
+Zehn von 54 Dateien erreichen rechnerisch 85 %, 30 ohne Laufzeitbeleg.
+Ein Prozessersatz prüft nur die Übergabe. Diese vorläufigen Nenner liefern
+keine native Abnahme.
+
+EN: Three Bash and three PowerShell regression tests passed separately.
+The first Bash comparison (253 executions, one skip) observed 697 outcomes.
+The repeat using an isolated process double ran 275 cases without skips.
+731 of 6,299 candidates were observed. Two of 56 files reach 85% numerically.
+Three wrappers have no detected decisions and no percentage. 50 of 53 embedded
+Python regions lack hits. Dynamic evaluation in the two named scripts is open.
+PowerShell compared original and instrumented copies in 135 cases, up from
+117. It observed 658 of 7,091 candidates. Ten of 54 files reach 85% numerically
+and 30 lack execution evidence. Doubles only check handoffs. Candidate counts
+do not establish native acceptance.
+
+### Schnittstellen / Interfaces
+
+DE: Von 111 IDs sind 95 öffentliche Modi, neun interne Grenzen und sieben
+kritische UI-Abläufe. 79 öffentliche und acht interne IDs haben lokale
+synthetische Fallpaare. Dazu gehören die 38 neu gebundenen und die 16
+zunächst ergänzten IDs. Die Prüfung identifizierte zusätzlich den bisherigen
+Präsentationsexport. Dafür fehlt die lokale Autorenabhängigkeit. Für WSL
+bestanden 26 simulierte Szenarien. Der zusätzliche Lauf mit 22 Tests zu
+Hook, bwrap und Toolchain bestand ebenfalls und überlappt mit Q2. Die
+80-%-Grenze gilt über 102 öffentliche Modi und kritische UI-Abläufe mit
+allen Varianten. Interne IDs erhöhen diesen Zähler nicht. Der Maintainer
+muss vor der Abnahme die fehlenden Varianten einschließlich Windows und
+WSL2, die UI-Abläufe und die Kindprozesse prüfen lassen. Nach jeder
+Quelländerung die betroffenen Messungen erneuern.
+
+EN: The 111 IDs comprise 95 public modes, nine internal boundaries and seven
+critical UI flows. Local synthetic pairs cover 79 public and eight internal
+IDs, including the 38 rebound and 16 initially added IDs. The review also
+identified the existing presentation exporter, which lacks its local
+authoring dependency. 26 simulated WSL scenarios passed. The extra 22 hook,
+bwrap and toolchain tests passed and overlap Q2. The 80% target requires
+all variants across 102 public modes and critical UI flows. Internal IDs
+cannot raise this count. Before acceptance the maintainer must arrange tests
+for missing variants including Windows and WSL2, UI flows and child processes.
+Repeat affected measurements on source changes.
+
+### Prüfsummen der Messungen / Measurement digests
+
+DE: Die beiden Shell-Messungen stammen aus `26adab4`. Der Folgestand
+ergänzt nur drei getrennte Python-Testdateien. Alle Shell-Quellen und
+Messwerkzeuge sind bytegleich. Die [Anleitung](../../../../specs/004-container-hardening-followup/quickstart.md)
+beschreibt die Wiederholung. Rohdaten liegen außerhalb von Git.
+EN: Both shell measurements used `26adab4`. The successor adds only three
+separate Python tests. All shell sources and measuring tools are byte-identical.
+The linked guide explains reproduction. Raw data stays outside Git.
+
+| Datei / File | SHA-256 |
+|---|---|
+| `freezeA/coverage.json` | `76c343105555db8f9296c349c2b04a5fee6a43932363a883729d33861a43e150` |
+| `freezeB/coverage.json` | `66573f76d5abb5c2ddc65b87fa576296cde89868b79652ca23c741a1216b2aee` |
+| `freezeC2/coverage.json` | `281cb7d67f40205fcb748a20d62040be5be9c71fb09af1389c6ec81838c66096` |
+| `finalbash.json` | `ec00d199f08fcb7f8be9b81959b8da366540b58530a43744ea5bf9c0972a4c10` |
+| `finalps/results.json` | `0b2f0a2eda58581947e2cc2f9b8a9693aa2e555955b7c9182c291add9e70298b` |
+| `finalps/trace.jsonl` | `ad5a6229e4edd5ad3b7d2aab641f000a84124474579006f40beb1ac150812e18` |
+
+## Historie / History
+
+
 ## Deutsch
 
 **Zwischenstand 2026-10-31: Open.** Dieses Dokument legt die Prüfmethode vor Codeänderungen fest. Es enthält noch keine gemessene Quote. Der namentliche Quellumfang steht in `coverage-modules.json`; öffentliche Modi und Varianten stehen in `interface-catalog.json`. Nach jeder Quell- oder Katalogänderung werden Hash, Nenner, Fälle und Messung erneut gebunden. Ein fehlender Zweig oder eine fehlende Plattform bleibt sichtbar.

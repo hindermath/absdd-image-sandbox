@@ -9,17 +9,32 @@ Die historische Liste ist ein offener Ausgangsbefund, kein heutiger Wirksamkeits
 | Gruppe | Aktuelle Beobachtung und Folge |
 | --- | --- |
 | G01 | Standardsbasis auf GSDB 3.4.4 aktualisiert; konkrete Kontrollwirksamkeit noch nicht bewertet. / Standards baseline updated; effectiveness not yet assessed. |
-| G02 | Der partielle Security Scan meldet Make-, Symlink-, Registry- und TUI-Pfade; vollständige Zweig-/Interfacebelege fehlen. / Partial scan found path and execution issues; full coverage evidence remains open. |
+| G02 | [Q2/Q4](secure-coding-review.md) belegt 14 Python-Dateien. Shell-, UI- und Plattformabdeckung bleiben offen. / Python file targets met. Shell, UI and platform evidence is incomplete. |
 | G03 | [Agentenreview](agent-security-review.md) bindet sechs Sollversionen und neue Update-Schalter; effektive Overrides, `UPD-V2-LOOP` und native Wirkung bleiben offen. / Six intended client versions and update controls are mapped; effective overrides, loops and native behavior remain open. |
 | G04 | [Dependency Audit](dependency-audit.md) bindet Herkunft, Versionen, Installer und Prüfsummen; Syft/uv nutzen feste Digests. Paketlizenzen, OpenSSF Scorecard und finales Image bleiben offen. H-344-04/AC-H-344-04 ist nicht pauschal erfüllt. / Provenance and fixed digests are mapped; rights, Scorecards and final image remain open. |
-| G05 | Der Scan meldet zwei Audit-Gate-Befunde; Export/Retention/Down sind nicht abgenommen. / Two audit-gate findings; export/retention/down are not accepted. |
+| G05 | Audit-Stopps und Retention sind synthetisch geprüft. Der Laufzeitnachweis fehlt. / Audit stops and retention have synthetic tests. Runtime proof is pending. |
 | G06 | Produkt-, Rollen- und Rechtsanwendbarkeit benötigt qualifizierten menschlichen Review. / Product, role and legal applicability need qualified human review. |
 | G07 | `gpg --assert-signer` bindet den Swift-Fingerprint im Quellstand; [Krypto-/TLS-Inventar](crypto-tls-inventory.md) dokumentiert Transport, Restgrenzen und Reviewfragen. Native Wirkung und H-344-07/AC-H-344-07 bleiben offen. / Swift's signer is source-bound; transport, residuals and review remain open. |
-| G08 | 15 Presets und Assurance-Wirksamkeit noch nicht versionsgebunden geprüft. / Fifteen presets and assurance effectiveness not yet version-bound reviewed. |
+| G08 | [Alle 15 Presets](preset-assurance-review.md) und vier Vorlagenketten sind geprüft. G004-11 bleibt bis zur fachlichen Prüfung offen. / All 15 presets and four template chains were checked. G004-11 awaits context-specific review. |
 | G09 | Cloud-/Registry-Anwendbarkeit und C3A/C5-Entscheidung offen. / Cloud/registry applicability and C3A/C5 decision open. |
 | G10 | Lern-/Dokumentations- und SAMM-Belege noch nicht bewertet. / Learning, documentation and SAMM evidence not yet assessed. |
 
 Der Codex-Security-Scan prüfte Quellcode nur teilweise und ist kein Abschlussbeleg. Seine Scan-ID ist `4af7bffe-c319-4f8a-86b1-3a3623e50c5e`; der Bericht liegt in der lokalen Codex-Security-Ablage. Vor einer positiven Disposition je Kontrolle sind aktuelle Tests, Versions-/Plattformgrenzen und erforderliche menschliche Entscheidungen einzeln zu prüfen.
+
+### T053 · 2026-12-19
+
+DE: Für jede Gruppe G01 bis G10 gilt die gleiche Endnummer für H-344 und
+AC-H-344. Die Tabelle darunter bindet die einzelnen Kontroll-IDs. G01, G02,
+G03, G04, G05, G07 und G08 haben technische Teilnachweise. G06 und G09
+brauchen eine qualifizierte Entscheidung. Bei G10 fehlen Nutzertests.
+Der Maintainer legt die offenen Nachweise vor der jeweiligen Abnahme dem
+unabhängigen Review vor. Keine Sammelfreigabe.
+
+EN: Each group G01 through G10 shares its numeric suffix with H-344 and
+AC-H-344. The table below maps individual controls. G01, G02, G03, G04,
+G05, G07 and G08 have partial technical evidence. G06 and G09 require
+qualified decisions. G10 lacks user tests. The maintainer submits remaining
+evidence for independent review before each acceptance. No blanket approval.
 
 ## 50 Delta-Kontrollen / Fifty delta controls
 
