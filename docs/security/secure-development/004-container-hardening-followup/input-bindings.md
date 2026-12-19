@@ -1,5 +1,42 @@
 # Eingabebindungen für Feature 004 / Feature 004 input bindings
 
+## T001 · 2026-12-19
+
+DE: Der Owner genehmigte das Update der vier aktiven Lastenhefte und die
+unabhängige Prüfung der ganzen Reihe. Die [Operation](../../../../specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/proposal.json)
+bindet die alten und neuen Hashwerte samt Archivpfaden. Die erste Position
+blieb unverändert. Alle 313 Quellbindungen der vier aktiven Aufträge stimmen.
+Bash und PowerShell bestätigten Konfiguration, fünf Receipts, Manifest,
+Serienreceipt und [Vollreview](../../../../specs/intake-review-reports/sandbox-development-lifecycle.md).
+Beide Reihenansichten verweisen auf dieselben fünf Ziele. Eine Wurzel und
+fünf Abhängigkeiten ergeben Completed, Eligible und dreimal Blocked.
+Der Review schließt IR1101 und IR1102. Er erlaubt keine Laufzeitfreigabe.
+
+EN: The owner authorized four active updates and an independent full review.
+The operation records both sets of hashes and byte-preserving archives.
+Position one is unchanged. All 313 active source bindings match. Both shells
+validated the configuration, five receipts, manifest, series receipt and full
+review. Both order views resolve to the same targets. One root and five edges
+retain Completed, Eligible and three Blocked members. IR1101 and IR1102 were
+resolved. This review grants no runtime approval.
+
+| Datei / File | ID | Quellen / Sources | SHA-256 |
+|---|---|---:|---|
+| `specs/intake-authoring-receipts/gsdb-spec-kit-intensivpruefung.json` | 45ec1d16-8b48-4883-87a0-b57da62824d8 | 3 | `ff23faf347a2353bf223700d3aa40edc5cf424af75403bffc5fe9ca61f7cefb7` |
+| `specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json` | cb9b3fd0-1ad4-50ac-8e11-7b9b26081efe | 94 | `651c3bf37d4054b597225d86deec61f65afd4cfc124a8ee7dca35f3e87ff761f` |
+| `specs/intake-authoring-receipts/sandbox-feature-update-ubuntu2604-opencode-web-msl.json` | d2ef7100-c150-57f4-9958-a845a7025425 | 27 | `cae86bccee3dc194e5bcacddd1d4f6ed73dd20cc6b89421e900d6523a8a02965` |
+| `specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json` | 7d2b5319-1386-5a2d-9906-945f1f0a65e0 | 99 | `6a9ce35d5690d5e59e94625c7b13bd9f086e3c3df0c108119213f6b51458c0e6` |
+| `specs/intake-authoring-receipts/secure-development-container-hardening.json` | e8db3bca-90c2-507a-8e07-52104ce2857d | 93 | `7d96be74e67024cd4278ec388099b403dc7b48b55a1bc0ce90f290909fcd95a8` |
+| `specs/intake-series/sandbox-development-lifecycle/manifest.json` | 65371068-4b1d-4465-9ce7-120e6b15b926 | – | `f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023` |
+| `specs/intake-series/sandbox-development-lifecycle/receipt.json` | f002082f-cc8a-518a-a710-ecb0d683d493 | – | `db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce` |
+| `specs/intake-review-requests/sandbox-development-lifecycle.json` | 5b82cdb3-237f-5d68-8a1c-7f5e70207f8e | – | `eb2ebcd4a66629c347a802f751e14ea14a2d8f4943b7346c7466448b8b289dce` |
+| `specs/intake-review-results/sandbox-development-lifecycle.json` | 5b82cdb3-237f-5d68-8a1c-7f5e70207f8e | – | `27ac1ec43a84425e7171606617227fabd78e9e0e7fb7b02f4f7551addbd15c92` |
+| `specs/004-container-hardening-followup/spec.md` | – | – | `b56f191d211d2d2fb7f2457734d05499b4c61bd88b90b9c9e61c0de773b2ad45` |
+| `specs/004-container-hardening-followup/plan.md` | – | – | `a7c8d8d67a59ba881a8a2c361687cbb33502dabe48de36387887340c30624479` |
+
+## Historie / History
+
+
 ## Deutsch
 
 **Prüfzeit:** 2026-10-31 13:44 UTC. **Git-Head:** `51757c98f6a872419be6b9ae4d33685fe0782b67` auf `codex/004-container-hardening-followup`. Die drei älteren, unversionierten Agent-Sitzungslogs waren bereits vor dieser Prüfung vorhanden; sie sind keine Intake-Quelle. Diese Prüfung ist T001 und ersetzt weder Intake-Autorenschaft noch einen unabhängigen Review.

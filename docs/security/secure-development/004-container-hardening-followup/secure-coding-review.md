@@ -1,5 +1,177 @@
 # Secure-Coding-Prüfung / Secure coding review
 
+## T045, T046, T053 · 2026-12-19
+
+DE: Der Quellstand `2e0330c574ce61ed6dbc7c6ccea300307b7c1042` enthält die letzten
+zusätzlichen Testpaare. [Module](coverage-modules.json) und
+[Schnittstellen](interface-catalog.json) binden Pfade, Prüfsummen,
+Entscheidungen, Fälle und offene Nachweise. Alle 106 früheren Dateien
+sind enthalten. Der neue Umfang zählt 124. G004-04 bleibt offen.
+
+EN: The revision above contains the last additional test pairs. The module
+and interface catalogs record paths, digests, decisions, cases and missing
+evidence. The 124 files include all 106 previous files. G004-04 remains open.
+
+### Ausgabe und UI-Prüfung / Output and UI verification · `e1511d1f2526`
+
+DE: Beide Messwerkzeuge geben JSON ausschließlich auf der Standardausgabe
+aus. Die Shell legt die Dateien in einem neuen privaten Verzeichnis ab.
+PowerShell bettet die Trace-Einträge im Bericht ein. Die erneute Ausführung
+bestätigte alle 275 Bash- und 135 PowerShell-Fälle. Quelldaten, Zweige
+und Fallzuordnungen sind unverändert. Die sechs Unittests bestanden.
+Der isolierte .NET-10-Lauf bestand alle 68 Tests der Wartungsoberfläche.
+Interaktive Nutzbarkeit und native Plattformvarianten bleiben offen.
+
+EN: Both tools emit JSON to standard output only. The shell saves files in
+a new private directory. The PowerShell report embeds trace events. All
+275 Bash and 135 PowerShell cases reproduced the same sources, branches
+and case mappings. Six unit tests passed. The isolated .NET 10 run passed
+all 68 maintenance UI tests. Interactive usability and native platform
+variants remain open.
+
+| Bericht / Report | SHA-256 |
+|---|---|
+| `bash.json` | `8cf454ef0850f153136eb8d726ca676e22ba6028ace4f67103238b5e0a49a2c4` |
+| `ps.json` | `d8b9e3fc1c63016b9b7722c7f7176c082448988dda650dc4d39918383aa78be8` |
+
+### Nachprüfung / Fixture recheck · `85c4a81b66cb`
+
+DE: Der Push-Hook erkannte Zuweisungen an die OpenCode-Umgebungsvariable
+in drei synthetischen Testdateien. Die gemeinsame Fixture erzeugt das
+Prozessumfeld zentral. Alle 36 betroffenen Tests bestanden erneut. Die
+ausgeführten und fehlenden Zweige aller vier betroffenen Python-Dateien
+sind identisch. Hook und Schutzregeln blieben unverändert.
+
+EN: The push hook flagged assignments to the OpenCode environment variable
+in three synthetic test files. A shared fixture now builds the process
+environment. All 36 affected tests passed again. Executed and missing arcs
+match for all four affected Python files. The hook and safeguards are unchanged.
+
+`aligned/coverage.json` SHA-256 `9f9852b91a7c8aeba22515c755b7bd2f646c6c3ff3e65d5a655fd8edb872f196`
+
+### Python auf macOS / Python on macOS
+
+DE: Q2 lief mit Python 3.11.14 und coverage.py 7.10.7 einschließlich
+instrumentierter Unterprozesse. Drei getrennte Gruppen mit 72, 155 und
+308 Tests ergaben 525 bestandene und zehn übersprungene Tests. Zwei
+betreffen Swift unter Linux, sieben die kanonische Level-0-Umgebung und
+einer die getrennte Assurance-Matrix. Der Einzellauf der Assurance-Matrix bestand beim dritten Versuch mit unverändertem 300-Sekunden-Limit. Zwei vorherige Zeitüberschreitungen bleiben dokumentiert.
+Eine zuvor fehlgeschlagene Katalogprüfung wies auf den neu erfassten
+Präsentationsexport hin. Nach Korrektur des Katalogs bestand die gesamte
+Gruppe. Die Zwischenmessung nutzte die 19 Q2- und Begleitmodule und die
+13 bestehenden Feature-Testmodule vor den neuen Fällen. Ein Strich steht
+für fehlende Messung.
+
+EN: Three groups ran 72, 155 and 308 tests under Python 3.11.14 and
+coverage.py 7.10.7 with subprocess instrumentation. 525 passed and ten
+were skipped. Two require Linux Swift, seven require canonical Level 0 and
+one is the separate Assurance matrix. The separate Assurance run passed on the third attempt at the unchanged 300-second limit. Two earlier timeouts remain on record.
+An earlier catalog check detected the newly counted presentation exporter.
+The entire group passed after correcting the inventory. The intermediate
+measurement used 19 Q2 and companion modules and 13 previous feature suites
+before adding cases. A dash means no measurement.
+
+| Datei / File | T045 | T053 |
+|---|---:|---:|
+| `check-home-baseline-lock.py` | 19/22 (86.36 %) | 19/22 (86.36 %) |
+| `check-toolchain-pins.py` | 79/84 (94.05 %) | 79/84 (94.05 %) |
+| `healthcheck-opencode-web.py` | 7/10 (70.00 %) | 9/10 (90.00 %) |
+| `agentic_workspace_fleet.py` | 1203/1380 (87.17 %) | 1203/1380 (87.17 %) |
+| `audit_retention.py` | 48/50 (96.00 %) | 48/50 (96.00 %) |
+| `codex_session_smoke.py` | 16/22 (72.73 %) | 21/22 (95.45 %) |
+| `linux-maintenance-hardening.py` | 151/168 (89.88 %) | 151/168 (89.88 %) |
+| `maintenance_container_worker.py` | 56/58 (96.55 %) | 56/58 (96.55 %) |
+| `maintenance_execution_context.py` | 87/90 (96.67 %) | 87/90 (96.67 %) |
+| `maintenance_git_bundle.py` | 71/96 (73.96 %) | 86/96 (89.58 %) |
+| `secure_development_hardening.py` | 382/432 (88.43 %) | 382/432 (88.43 %) |
+| `workspace_storage_maintenance.py` | 295/342 (86.26 %) | 295/342 (86.26 %) |
+| `test-opencode-local-web.py` | – | 13/14 (92.86 %) |
+| `patch-specify-cli.py` | 14/14 (100.00 %) | 14/14 (100.00 %) |
+
+DE: Alle 14 Dateiquoten erreichen 85 %. Gemessen wurden eindeutige
+Zweigausgänge der Originalpfade, getrennt von generiertem oder injiziertem
+Code. Neue Fälle behandeln ungültige Bundle-Metadaten, lokale Übergaben,
+fehlerhafte Sitzungen, Anmeldedaten und stille Bereitschaftsprüfungen.
+EN: All 14 file ratios meet 85%. Results count distinct branch arcs on
+original paths. Generated and injected code needs separate proof. New cases
+cover invalid bundle metadata, local handoffs, failed sessions, authentication
+and silent readiness checks.
+
+### Bash und PowerShell / Bash and PowerShell
+
+DE: Die drei Bash- und drei PowerShell-Regressionsprüfungen bestanden
+getrennt. Der erste Bash-Vergleich (253 Ausführungen, ein Skip) erfasste
+697 Ausgänge. Der erneute Vergleich mit simulierter Prozessumleitung
+bestand für 275 Fälle ohne Skip. 731 von 6.299 Kandidaten wurden beobachtet.
+Zwei von 56 Dateien erreichen rechnerisch 85 %. Für drei Wrapper ohne
+erkannte Entscheidung gibt es keine Quote. 50 von 53 eingebetteten
+Python-Bereichen sind ohne Treffer. Dynamische Aufrufe in
+`check-prerequisites.sh` und `setup-plan.sh` bleiben offen.
+PowerShell vergleicht Original und instrumentierte Kopie in 135 Fällen
+gegenüber zunächst 117. 658 von 7.091 Kandidaten wurden beobachtet.
+Zehn von 54 Dateien erreichen rechnerisch 85 %, 30 ohne Laufzeitbeleg.
+Ein Prozessersatz prüft nur die Übergabe. Diese vorläufigen Nenner liefern
+keine native Abnahme.
+
+EN: Three Bash and three PowerShell regression tests passed separately.
+The first Bash comparison (253 executions, one skip) observed 697 outcomes.
+The repeat using an isolated process double ran 275 cases without skips.
+731 of 6,299 candidates were observed. Two of 56 files reach 85% numerically.
+Three wrappers have no detected decisions and no percentage. 50 of 53 embedded
+Python regions lack hits. Dynamic evaluation in the two named scripts is open.
+PowerShell compared original and instrumented copies in 135 cases, up from
+117. It observed 658 of 7,091 candidates. Ten of 54 files reach 85% numerically
+and 30 lack execution evidence. Doubles only check handoffs. Candidate counts
+do not establish native acceptance.
+
+### Schnittstellen / Interfaces
+
+DE: Von 111 IDs sind 95 öffentliche Modi, neun interne Grenzen und sieben
+kritische UI-Abläufe. 79 öffentliche und acht interne IDs haben lokale
+synthetische Fallpaare. Dazu gehören die 38 neu gebundenen und die 16
+zunächst ergänzten IDs. Die Prüfung identifizierte zusätzlich den bisherigen
+Präsentationsexport. Dafür fehlt die lokale Autorenabhängigkeit. Für WSL
+bestanden 26 simulierte Szenarien. Der zusätzliche Lauf mit 22 Tests zu
+Hook, bwrap und Toolchain bestand ebenfalls und überlappt mit Q2. Die
+80-%-Grenze gilt über 102 öffentliche Modi und kritische UI-Abläufe mit
+allen Varianten. Interne IDs erhöhen diesen Zähler nicht. Der Maintainer
+muss vor der Abnahme die fehlenden Varianten einschließlich Windows und
+WSL2, die UI-Abläufe und die Kindprozesse prüfen lassen. Nach jeder
+Quelländerung die betroffenen Messungen erneuern.
+
+EN: The 111 IDs comprise 95 public modes, nine internal boundaries and seven
+critical UI flows. Local synthetic pairs cover 79 public and eight internal
+IDs, including the 38 rebound and 16 initially added IDs. The review also
+identified the existing presentation exporter, which lacks its local
+authoring dependency. 26 simulated WSL scenarios passed. The extra 22 hook,
+bwrap and toolchain tests passed and overlap Q2. The 80% target requires
+all variants across 102 public modes and critical UI flows. Internal IDs
+cannot raise this count. Before acceptance the maintainer must arrange tests
+for missing variants including Windows and WSL2, UI flows and child processes.
+Repeat affected measurements on source changes.
+
+### Prüfsummen der Messungen / Measurement digests
+
+DE: Die beiden Shell-Messungen stammen aus `26adab4`. Der Folgestand
+ergänzt nur drei getrennte Python-Testdateien. Alle Shell-Quellen und
+Messwerkzeuge sind bytegleich. Die [Anleitung](../../../../specs/004-container-hardening-followup/quickstart.md)
+beschreibt die Wiederholung. Rohdaten liegen außerhalb von Git.
+EN: Both shell measurements used `26adab4`. The successor adds only three
+separate Python tests. All shell sources and measuring tools are byte-identical.
+The linked guide explains reproduction. Raw data stays outside Git.
+
+| Datei / File | SHA-256 |
+|---|---|
+| `freezeA/coverage.json` | `76c343105555db8f9296c349c2b04a5fee6a43932363a883729d33861a43e150` |
+| `freezeB/coverage.json` | `66573f76d5abb5c2ddc65b87fa576296cde89868b79652ca23c741a1216b2aee` |
+| `freezeC2/coverage.json` | `281cb7d67f40205fcb748a20d62040be5be9c71fb09af1389c6ec81838c66096` |
+| `finalbash.json` | `ec00d199f08fcb7f8be9b81959b8da366540b58530a43744ea5bf9c0972a4c10` |
+| `finalps/results.json` | `0b2f0a2eda58581947e2cc2f9b8a9693aa2e555955b7c9182c291add9e70298b` |
+| `finalps/trace.jsonl` | `ad5a6229e4edd5ad3b7d2aab641f000a84124474579006f40beb1ac150812e18` |
+
+## Historie / History
+
+
 ## Deutsch
 
 **Zwischenstand 2026-10-31: Open.** Dieses Dokument legt die Prüfmethode vor Codeänderungen fest. Es enthält noch keine gemessene Quote. Der namentliche Quellumfang steht in `coverage-modules.json`; öffentliche Modi und Varianten stehen in `interface-catalog.json`. Nach jeder Quell- oder Katalogänderung werden Hash, Nenner, Fälle und Messung erneut gebunden. Ein fehlender Zweig oder eine fehlende Plattform bleibt sichtbar.
@@ -160,3 +332,250 @@ Preserve all denominators, thresholds and 52/80 checkboxes. T041-T046/T053/
 G004-04 remain Open. Maintainer/Security Review owns 998 remaining fleet
 outcomes, nested/import/child attribution and complete shell/interface cases
 before T053; reevaluate on source/test/catalog changes.
+
+## Assurance-Vertrag und T053-Zwischenmessung / Assurance Contract and T053 Interim Measurement — 2026-12-07
+
+### Deutsch
+
+**T053 und G004-04 bleiben Open.** Geprüfte Quellbasis
+`3e452f7935fd403ba351f978163bbf3845089f16` mit dokumentarischer Arbeitsfassungsänderung.
+Messumgebung macOS/ARM64, CPython 3.11.14, coverage.py 7.10.7.
+Q2 plus Feature-004-Fixtures erfassten 306 Tests: 296 bestanden,
+zehn übersprungen (zwei Linux-Swiftly-Fälle, sieben Level-0-Integrationen
+und die separat erfolgreiche Assurance-Matrix). Exit 0.
+Die Assurance-Suite bestand mit 47 geänderten Metadaten-Negativfällen je
+Shell, historischen und narrativen Positivfällen sowie Vertragstests.
+Alle 19 Roh- und LF-Bindungen sind aktuell. Die Bash- und PowerShell-Gate-
+Einstiege geben mit einem synthetischen Open-Dokument wie erwartet Exit 3
+aus; das belegt ausschließlich Vertragsverhalten.
+
+Der Abgleich fand 25 abweichende oder fehlende Pfade im
+106er-Modulkatalog. Im Interface-Katalog weichen 16 verschiedene
+Quellpfade in 33 der 94 Einträge ab. Der historische
+Renovate-Checker fehlt. Git weist `scripts/check-toolchain-pins.py`
+als überarbeiteten Nachfolger aus (`9f663ef`); vor der Neubindung
+sind Aufrufvertrag, Positiv-/Negativfälle und Abdeckung neu zu prüfen.
+Die Bestandskataloge behalten ihre vorläufigen Nenner. Die aktuelle
+Quellzuordnung für alle Einträge liegt als `catalogue-audit.json` vor.
+
+| Python-Modul / Python module | Gemessene Zweige / Measured branches |
+| --- | ---: |
+| `scripts/check-dockerfile-arg-renovate.py` | Open |
+| `scripts/check-home-baseline-lock.py` | 10/22 (45.45 %) |
+| `scripts/lib/agentic_workspace_fleet.py` | 250/1372 (18.22 %) |
+| `scripts/lib/audit_retention.py` | 47/50 (94.00 %) |
+| `scripts/lib/linux-maintenance-hardening.py` | 128/168 (76.19 %) |
+| `scripts/lib/maintenance_container_worker.py` | 56/58 (96.55 %) |
+| `scripts/lib/maintenance_execution_context.py` | 87/90 (96.67 %) |
+| `scripts/lib/secure_development_hardening.py` | 365/432 (84.49 %) |
+| `scripts/lib/workspace_storage_maintenance.py` | 293/342 (85.67 %) |
+| `spec-kit/patch-specify-cli.py` | 13/14 (92.86 %) |
+| `scripts/check-toolchain-pins.py` (Ersatzkandidat / proposed successor) | 51/84 (60.71 %) |
+
+Die Zusatzmessung erfasste beide tatsächlich gestarteten Pin-Prüfskripte
+auf demselben Quellstand. Für 52 Shell- und 44
+PowerShell-Module fehlt ein vollständiges gemessenes Entscheidungsregister.
+Prozessgrenzen, eingebettete Programme und native Windows-/WSL2-Varianten
+sind nur teilweise oder nicht erfasst. Eine belastbare Quote für die
+Interfaces mit beiden Fallarten liegt nicht vor. Die Grenzwerte 85/80/100
+und die 52/80 Aufgabenmarkierungen bleiben erhalten.
+
+Die neun Pflichtbelege für das bestehende ARM64-Image bleiben Open.
+Die vorhandene SBOM ist erneut inhaltsgleich verifiziert. Ihr fehlen
+weiterhin die vollständige Image-ID, der Digest und die Quellbindung.
+Der heutige Dockerfile verwendet andere .NET-Basis-Digests. Vor T058
+sind die Kataloge fachlich neu zu binden, die offenen Q4-Pflichtfälle
+zu schließen und die Kandidatenwahl am bestätigten Stand festzuhalten.
+Kein Image-Build, keine Sandbox-Laufzeittests und keine Baseline-Freigabe
+in dieser Sitzung. Position 8 bleibt Blocked.
+
+### English
+
+**T053 and G004-04 remain Open.** The source base above and its local
+documentation overlay were checked on macOS/ARM64 with CPython 3.11.14
+and coverage.py 7.10.7. Q2 plus Feature 004 fixtures collected 306 tests.
+296 passed and ten were skipped (two Linux Swiftly cases, seven Level 0
+integrations and the separately passing Assurance matrix). Exit 0.
+Assurance passed 47 active-metadata negative cases per shell, historical
+and narrative positive cases and contract checks. All 19 raw and LF
+bindings are current. Bash and PowerShell both blocked a synthetic Open
+evidence document as expected.
+
+The catalogue audit found 25 changed or missing source paths
+in the 106-module inventory and 16 distinct changed paths
+across 33 of 94 interface entries. The proposed replacement
+for the removed Renovate checker is identified above. It needs a reviewed
+call contract and case mapping before rebinding. The module table includes
+two additional measured pin checker invocations on the same sources.
+Full shell/PowerShell decision and native variant evidence is missing.
+No interface coverage ratio or final freeze is established. Thresholds
+and task dispositions remain in force.
+
+The nine existing ARM64 evidence items remain Open. The existing SBOM
+matches its recorded hash. Full image and provenance binding remain Open.
+Current .NET base digests differ. Review the catalogues and close Q4 gaps
+before T058, then confirm the candidate. No sandbox build, runtime tests or
+baseline approval took place. Position 8 remains Blocked.
+
+Dokumentationsauswirkung / Documentation impact: `UpdateRequired`.
+NIST SSDF und CWE Top 25 bleiben die Grundlage. SBOM, VEX und Provenienz
+gehören zur separaten, imagegebundenen Prüfung. / NIST SSDF and CWE Top 25
+remain the baseline. SBOM, VEX and provenance belong to separate image-bound
+verification.
+
+### Ausführung und Revisionsbindung / Execution and Revision Binding
+
+DE: `gitHead=ae2b552…` und das Reviewdatum 31. Oktober im Gate-Vertrag
+gehören zur bisherigen Vertragsfreigabe. Die aktuellen Quellenhashes und
+die Teilmessung beziehen sich auf `3e452f7…` mit der lokalen
+Dokumentationsänderung. Die synthetische Prüfung bestätigt Struktur und
+das Sperrverhalten. Der endgültige Revisionsstand bleibt offen.
+
+EN: The gate contract retains the historical `gitHead=ae2b552…` and
+31 October contract review date. Current source hashes and partial
+measurement use `3e452f7…` with the local documentation overlay. The
+synthetic check verifies structure and blocked behaviour. The final
+revision remains open.
+
+| Ausgeführter Befehl / Executed command | Exit |
+| --- | ---: |
+| `python3 -m coverage run --append --branch --source=scripts,spec-kit scripts/check-home-baseline-lock.py` | 0 |
+| `python3 -m coverage run --append --branch --source=scripts,spec-kit scripts/check-toolchain-pins.py` | 0 |
+| `python3 scripts/lib/secure_development_hardening.py validate-feature-004 --repo . --evidence .t053-contract-fixture.json` | 0 |
+| `bash scripts/test-ade-sandbox-hardening.sh --feature-directory specs/004-container-hardening-followup --mode All --evidence .t053-contract-fixture.json` | 3 |
+| `pwsh -NoLogo -NoProfile -File scripts/test-ade-sandbox-hardening.ps1 -FeatureDirectory specs/004-container-hardening-followup -Mode All -EvidencePath .t053-contract-fixture.json` | 3 |
+
+### Temporäre Rohdaten / Temporary raw evidence
+
+- `assurance-parity.log` · SHA-256 `4ccdf6be243918ae10b310873ce910ea8e895fc6b874512f42c6ae781e604511`
+- `q2-q4.log` · SHA-256 `641ea51ce04130669b55241202f5ac7ead42821ef4883096aa4cbc571ff78e68`
+- `python-coverage.json` · SHA-256 `3691ac451210352bd11faa922e8d2276fc7df23839377e915ce3ea7e0bda3545`
+- `python-coverage-with-cli.json` · SHA-256 `63b16e6d4a5870ef6c822a287b767da32b9112ce61c122b6f88433470a6c405c`
+- `gate-contract-core.log` · SHA-256 `33e1565f78c718aa55735fd2f12cc552d30dee78a8bc18c4dd76f4be45ee834d`
+- `gate-bash.log` · SHA-256 `3db69ea54ce06b7bed2103686bb08585f3a085b0e2d2b319796f139e45eadffb`
+- `gate-powershell.log` · SHA-256 `3db69ea54ce06b7bed2103686bb08585f3a085b0e2d2b319796f139e45eadffb`
+- `catalogue-audit.json` · SHA-256 `382bd3100ba7b22d6e6aae35e9cda69aabfffc67aa168501f738b006bc53b4ce`
+
+## T053-Nachmessung und Katalogabgleich / T053 Remeasurement and Catalogue Reconciliation — 2026-12-07
+
+### Deutsch
+
+**T053 und G004-04 bleiben Open.** Gemessen auf macOS/ARM64 an Quellbasis
+`3e452f7935fd403ba351f978163bbf3845089f16` mit isolierten Tests und dem unten gebundenen Testpatch.
+CPython 3.11.14 mit coverage.py 7.10.7 zeichnet Zweige im Testprozess und
+in den erreichbaren Python-Kindprozessen auf. Die Q2/Q4-Suite sammelte
+309 Tests, 299 bestanden und zehn wurden übersprungen (zwei nur auf Linux,
+sieben Level-0-Integrationen, eine separat dokumentierte Assurance-Matrix).
+Der anschließende Fleet-Fixture-Lauf bestand mit 14 Tests, darunter der neue
+Test für den Zustand der Ziel-Checkouts. Beide Läufe hatten Exit 0.
+Die kombinierte Messung enthält zusätzlich den erfolgreichen direkten
+Aufruf des Pin-Checkers im isolierten Repository. Wiederholte Tests
+zählen zur Abdeckung nur über ihre tatsächlich erfassten Zweig-Outcomes.
+
+| Python-Modul / Python module | Gemessene Zweige / Measured branches |
+| --- | ---: |
+| `scripts/check-home-baseline-lock.py` | 19/22 (86.36 %) |
+| `scripts/lib/linux-maintenance-hardening.py` | 151/168 (89.88 %) |
+| `scripts/lib/secure_development_hardening.py` | 382/432 (88.43 %) |
+| `scripts/check-toolchain-pins.py` | 80/84 (95.24 %) |
+| `scripts/lib/agentic_workspace_fleet.py` | 285/1372 (20.77 %) |
+
+Der Modul- und Interface-Katalog bindet jetzt `check-toolchain-pins.py`
+als Nachfolger des historischen Renovate-Checkers. Positiv- und Negativfälle
+wurden auf macOS ausgeführt. Die bisherigen Nenner von 106 Modulen und
+94 Interface-Einträgen bleiben bestehen. Die verbleibenden 24 geänderten
+Modulpfade und 32 betroffenen Interface-Einträge sind mit aktuellen und
+vorherigen Hashes als `Open` protokolliert. Eine Hashabweichung braucht
+eine fachliche Prüfung der Entscheidungsstellen und Varianten vor Neubindung.
+
+Für das Fleet-Modul fehlen beim gemessenen Nenner 882 Zweig-Outcomes bis
+85 %. Die vollständigen Entscheidungsnachweise für Bash und PowerShell
+sowie die erforderlichen nativen Windows- und Ubuntu/WSL2-Varianten fehlen.
+Der benutzte macOS-Host liefert dafür keine native Evidenz. Am Repository
+waren keine selbstgehosteten Runner registriert. Die Interface-Quote mit
+beiden Fallarten ist daher offen. T053 wurde nicht abgehakt. Der
+ARM64-Build und die Sandbox-Laufzeittests bleiben bis T053 gesperrt.
+
+### English
+
+**T053 and G004-04 remain Open.** This macOS ARM64 run measured the source
+base above and the isolated test patch bound below. CPython 3.11.14 and
+coverage.py 7.10.7 instrumented the main test process and supported Python
+children. The Q2/Q4 suite collected 309 tests. 299 passed and ten were
+skipped as described above. The follow-up fleet fixture run passed all 14
+tests, including the new target-checkout precondition test. The combined
+coverage also includes the successful direct pin check on the same sources.
+Coverage counts observed branch outcomes.
+
+The catalogue now binds the pin checker as the reviewed successor of the
+historical Renovate checker for the documented invocation. Positive and
+negative observations are macOS-bound. The catalogues retain 106 modules
+and 94 interfaces. The remaining 24 module paths and 32 interface entries
+carry explicit pending source bindings. Changed decision sites and platform
+variants still need review before being rebound. The fleet module needs 882
+more outcomes at the measured denominator to reach 85 percent. Complete
+Bash/PowerShell decision evidence and required native Windows/Ubuntu WSL2
+observations are still open. No sandbox build, runtime tests or baseline
+approval took place. Home Baseline position 8 remains Blocked.
+
+Dokumentationsauswirkung / Documentation impact: `UpdateRequired`.
+Prüfbasis / Review basis: NIST SSDF, CWE Top 25. Evidence for the image
+remains separate from this source-level report.
+
+### Rohdaten / Raw evidence
+
+- `test-changes.patch` · SHA-256 `5f4b180d0ee7fac2e342fa7a9399c383bb333fe6993da942def6ebb65851722d`
+- `full/unittest.log` · SHA-256 `bb94fc2d049dfad0a12eac519e8ba77f1b63343ac7551c2e2739b9ac16b812c5`
+- `full/python-coverage.json` · SHA-256 `0556b1e6c3b6326dd00bb90454d4704167ec173ce6a993a00205843ecbdb69cd`
+- `fleet/unittest.log` · SHA-256 `9757789de35f39aff8f61d096376fe0fd6466fd303f77d498f6b2f8150779d83`
+- `pin-positive/validator.log` · SHA-256 `75e923622c18aa853f635d11c0709dca233232c09c33359f46b9d10b58826e28`
+- `combined/python-coverage.json` · SHA-256 `ad3cb0a1c59e7088ea420370f53d9d3d212d2c665c913bb124532d11bf3c1ea9`
+
+## 2026-12-18 · Q2/Q4 Zwischenstand / Interim results
+
+**Offen.** Auf macOS ARM64 liefen die Q2-Tests und die neun
+`test_feature004_*.py`-Module mit CPython 3.11.14 und coverage.py 7.10.7.
+302 von 312 Tests bestanden, zehn wurden übersprungen. Die neuen
+Fleet-Fixtures prüfen Profilabweichungen, ausgeschlossene Ziele, Sprachstatus
+und ungültige Matrizen ohne externe Prozesse. Bei gleichbleibendem Nenner
+fehlen dem Fleet-Modul 846 Zweigausgänge bis zur Schwelle von 85 %.
+
+**Open.** On macOS ARM64 the Q2 suite and nine Feature 004 test modules ran
+with CPython 3.11.14 and coverage.py 7.10.7. Of 312 tests, 302 passed and
+ten were skipped. New fleet fixtures cover profile drift, excluded targets,
+language status and invalid matrices without external processes. With the
+same denominator the fleet module requires 846 more branch outcomes for 85%.
+
+| Modul / Module | Erreicht / Total branches | Anteil / Share | Fehlend bis 85 % / Gap |
+| --- | ---: | ---: | ---: |
+| `scripts/check-home-baseline-lock.py` | 19 / 22 | 86.4 % | 0 |
+| `scripts/check-toolchain-pins.py` | 79 / 84 | 94.0 % | 0 |
+| `scripts/lib/agentic_workspace_fleet.py` | 329 / 1382 | 23.8 % | 846 |
+| `scripts/lib/audit_retention.py` | 48 / 50 | 96.0 % | 0 |
+| `scripts/lib/linux-maintenance-hardening.py` | 151 / 168 | 89.9 % | 0 |
+| `scripts/lib/maintenance_container_worker.py` | 56 / 58 | 96.6 % | 0 |
+| `scripts/lib/maintenance_execution_context.py` | 87 / 90 | 96.7 % | 0 |
+| `scripts/lib/secure_development_hardening.py` | 382 / 432 | 88.4 % | 0 |
+| `scripts/lib/workspace_storage_maintenance.py` | 295 / 342 | 86.3 % | 0 |
+| `spec-kit/patch-specify-cli.py` | 14 / 14 | 100.0 % | 0 |
+
+DE: Messung mit Branch- und Subprozessunterstützung. Die Auswertung zählt
+nur die zehn physischen Python-Quellen im Arbeitsbaum. Temporäre Kopien,
+Inline-Code und nicht zugeordnete Kindprozesse bleiben außerhalb der Quote.
+29 Module und 38 Schnittstellen haben offene Quelländerungen gegenüber
+dem früheren Katalog. Native Windows- und Ubuntu/WSL2-Nachweise, Shell-
+Entscheidungen und die vollständige Schnittstellenquote bleiben offen.
+Das Fleet-Wartungsimage ist kein Feature-004-Laufzeitnachweis.
+
+EN: Branch and subprocess tracing were enabled. Only the ten physical Python
+sources in the checkout count. Temporary copies, inline programs and
+unattributed children remain outside these ratios. Changes to 29 modules
+and 38 interfaces await review against the earlier catalog. Native Windows
+and Ubuntu/WSL2 evidence, shell outcomes and the full interface ratio remain
+open. The fleet maintenance image provides no Feature 004 runtime evidence.
+
+- Quellbasis / Source base: `a388a080223311ef5f18860e979aba00e8765d45`
+- Fleet-Fixture SHA-256: `8e401ae899931b5777b1d605643522e5675e190d72326cc44a9b5d05995faaf0`
+- Testlog / Test log SHA-256: `9fce7412178c31784c4199ae405c763106fe0938b5c221fa1cd51afcae15d864`
+- Coverage JSON SHA-256: `8211eb113c39db15ea9c022b4ab8db5787d378018ebe2b875331a44650dbf948`
+- T041–T046, T053, G004-04: Open. NIST SSDF, CWE Top 25.

@@ -532,6 +532,67 @@ if(Test-Path -LiteralPath $env:HB_TEST_MODULE_MARKER){throw 'module auto-loaded'
                     self.assertEqual(output["failureClass"], failure_class)
                     self.assertNotIn(str(root), completed.stdout)
 
+    def test_summary_classifies_required_and_optional_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows = root / "items.tsv"
+            result = root / "result.json"
+            cases = (
+                ("required", "Present", 0, "SUCCESS", [], []),
+                ("optional", "StillMissing", 0, "SUCCESS_WITH_WARNINGS", [], ["fixture"]),
+                ("required", "StillMissing", 1, "PARTIAL", ["fixture"], []),
+            )
+            for scope, status, code, overall, required, optional in cases:
+                with self.subTest(scope=scope, status=status):
+                    rows.write_text(
+                        "\t".join(("1", "cli", "fixture", scope, "false", status,
+                                   "N/A", "synthetic evidence", "review")) + "\n",
+                        encoding="utf-8",
+                    )
+                    completed = run_helper(
+                        "summarize-results", "--input", str(rows),
+                        "--output", str(result), "--platform", "Darwin",
+                        "--mode", "compare-only",
+                    )
+                    self.assertEqual(completed.returncode, code, completed.stdout)
+                    report = json.loads(result.read_text(encoding="utf-8"))
+                    self.assertEqual(report["overallStatus"], overall)
+                    self.assertEqual(report["exitCode"], code)
+                    self.assertEqual(report["remainingRequired"], required)
+                    self.assertEqual(report["optionalDrift"], optional)
+
+    def test_summary_rejects_invalid_rows_and_preserves_previous_result(self) -> None:
+        valid = ["1", "cli", "fixture", "required", "false", "Present",
+                 "Available", "synthetic evidence", "review"]
+        cases = (
+            (0, "invalid", "invalid sequence"),
+            (0, "2", "sequences must be consecutive"),
+            (1, "CLI", "invalid kind"),
+            (2, "contains a space", "invalid item id"),
+            (3, "unknown", "invalid scope or status"),
+            (4, "unknown", "invalid attempted flag"),
+            (6, "unknown", "invalid probe status"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows = root / "items.tsv"
+            result = root / "result.json"
+            previous = b"previous evidence\n"
+            result.write_bytes(previous)
+            for column, value, expected in cases:
+                with self.subTest(column=column, expected=expected):
+                    changed = valid.copy()
+                    changed[column] = value
+                    rows.write_text("\t".join(changed) + "\n", encoding="utf-8")
+                    completed = run_helper(
+                        "summarize-results", "--input", str(rows),
+                        "--output", str(result), "--platform", "Linux",
+                        "--mode", "compare-only",
+                    )
+                    self.assertEqual(completed.returncode, 2, completed.stdout)
+                    self.assertIn(expected, completed.stdout)
+                    self.assertEqual(result.read_bytes(), previous)
+
     def test_failure_result_is_atomic_and_valid(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

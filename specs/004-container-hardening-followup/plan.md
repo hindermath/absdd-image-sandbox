@@ -3,7 +3,7 @@
 **Branch**: `codex/004-container-hardening-followup` | **Date**: 2026-10-26 | **Spec**: [spec.md](spec.md)
 **Input**: aktueller Intake samt autorisiert erneuertem Receipt und sieben Clarifications; vormals 67 Quellen / current renewed receipt and seven clarifications; formerly 67 sources.
 **Requirements Review**: 2026-10-27, base commit `88ade20`; see [review record](checklists/requirements-quality-review.md).
-**Planning revision**: `5e60e21` (historischer Entwurfsstand / historical design basis); usability amendment after `596b4ca`, current Spec raw SHA-256: `2b4c407f2900e1cb97e8c373804e4f66dfb32a5eef2b7ec25b238811801cdf25`.
+**Planning revision**: `5e60e21` (historischer Entwurfsstand / historical design basis); usability amendment after `596b4ca`, Spec raw SHA-256 at that usability amendment: `2b4c407f2900e1cb97e8c373804e4f66dfb32a5eef2b7ec25b238811801cdf25`.
 
 ## Zusammenfassung / Summary
 
@@ -46,14 +46,14 @@ commit/push, hardening implementation, builds or runtime actions.
 | Feld / Field | Entscheidung / Decision |
 | --- | --- |
 | Language/Version | Python 3: Standardbibliothek für gemeinsame Logik; Image-Pin CPython 3.15.1. Bash und PowerShell 7 als bestehende Prozessgrenzen. Host-Python nicht durch Image-Python ersetzen. / Standard-library core with existing shell/PowerShell entrypoints; retain host interpreter separation. |
-| Primary Dependencies | Podman, podman-compose, jq, Git, gepinnte MCR-.NET-Basis, Syft 1.55.0, vorhandener Grype-Pin aus `scripts/analyze-sbom.*`, 14 Presets, Assurance 0.1.8. Keine Upgrades allein aus diesem Plan. / Reuse pinned inputs without incidental upgrades. |
+| Primary Dependencies | Podman, podman-compose, jq, Git, gepinnte MCR-.NET-Basis, Syft 1.55.0, vorhandener Grype-Pin aus `scripts/analyze-sbom.*`, 15 Presets, Assurance 0.1.11. Keine Upgrades allein aus diesem Plan. / Reuse pinned inputs without incidental upgrades. |
 | Storage | Sechs benannte Daten-/Build-Volumes, Projekt-Bind-Mounts, Metadaten-JSONL im Audit-Mount. Kein neuer DB-Dienst; OpenCode-DB nicht öffnen/exportieren. / Persistent volumes, mounts and metadata JSONL; no new database. |
 | Testing | Vorhandene Python-unittest-Suiten und native Bash-/PowerShell-Prozesse mit isolierten Fixtures; Coverage-/Grenzfallmatrix ergänzen, nichts hier ausführen. / Reuse isolated tests; add measurement rather than execute now. |
 | Target Platform | macOS/Apple Silicon → linux/arm64; Windows-Host PowerShell 7/Podman-Machine und Ubuntu/WSL2-rootless → linux/amd64. Keine Rosetta-Abhängigkeit. / Separate native paths. |
 | Project Type | Entwicklungs-Container plus lokale CLI-/Build-Automation, keine neue Produktanwendung. / Development container with local automation, not a new application. |
 | Performance Goals | Vorhandene Prozess-/Timeoutgrenzen erhalten; keine Erhöhung zur Testberuhigung. JSON-/Argumentverarbeitung begrenzt, keine geheimen Inhalte in Reports. / Preserve bounded process budgets and redacted reporting. |
 | Constraints | Default-Egress und beschreibbare Schicht bleiben; Ports nur `127.0.0.1:5100-5199`; Read-only-Variante ausdrücklich optional. Keine Anmeldung/echten Secrets für Tests. / Preserve clarified defaults and safe fixtures. |
-| Scale/Scope | 15 FR, acht SC, 157 historische Kontrollbezüge als Eingabe, genau 50 Delta-Zuordnungen und 14 Presets; namentlicher Coverage-Nenner in [coverage-scope.md](coverage-scope.md). / Fixed requirement and evidence scope. |
+| Scale/Scope | 15 FR, acht SC, 157 historische Kontrollbezüge als Eingabe, genau 50 Delta-Zuordnungen und 15 Presets; namentlicher Coverage-Nenner in [coverage-scope.md](coverage-scope.md). / Fixed requirement and evidence scope. |
 
 ## Verfassungsprüfung / Constitution Check
 
@@ -366,7 +366,7 @@ independent checklist self-review.
 | FR-007 | US2/US3 | Finale SBOM und Scan-/Rechte-Disposition, G004-08 | SC-004 |
 | FR-008 | US3 | Rollen-/Anwendbarkeitsregister und Human-Review, G004-09 | SC-005/008 |
 | FR-009 | US2/US3 | TLS-/Krypto-/Migrationsinventar, G004-10 | SC-004 |
-| FR-010 | US2/US3 | 14er-Profil, Metadaten-Mutationsfälle, G004-11 | SC-005 |
+| FR-010 | US2/US3 | 15er-Profil, Metadaten-Mutationsfälle, G004-11 | SC-005 |
 | FR-011 | US3 | Cloud-Screening und menschliche Follow-ups, G004-12 | SC-005/008 |
 | FR-012 | US1/US3 | Bilinguale Leserpfade und Human-A11Y, G004-13/14 | SC-006 |
 | FR-013 | US2/US3 | Drei getrennte Plattformpfade, G004-15/16/17 | SC-007 |
@@ -407,29 +407,30 @@ write scope, exits, time, runner/architecture and residual risk. Missing
 platforms are Open/Blocked, not N/A. Quickstart defines command groups.
 
 DE: Versions-/Prioritätsbasis ist die vorhandene Datei
-`scripts/config/spec-kit-project-statistics-governance-presets.json`, kein
+`scripts/config/spec-kit-constitution-governance-presets.json`, kein
 neues Installationsprofil. Die später geprüfte Ist-Installation muss dazu
 passen; hier wird kein Installations- oder Funktionsnachweis behauptet.
-EN: The existing fourteen-preset registry supplies exact versions/priorities,
+EN: The existing fifteen-preset registry supplies exact versions/priorities,
 not a new installation profile. Later validate actual installed payloads;
 this plan claims neither installation nor successful execution.
 
 | Preset | Version | Priority |
 | --- | --- | --- |
-| security-governance | 0.7.4 | 10 |
-| secure-development-assurance-governance | 0.1.8 | 15 |
-| architecture-governance | 0.6.5 | 20 |
-| isaqb-architecture-governance | 0.2.5 | 30 |
-| a11y-governance | 0.4.6 | 40 |
-| cross-platform-governance | 0.2.5 | 50 |
-| agent-parity-governance | 0.4.5 | 60 |
-| model-routing-governance | 0.1.7 | 61 |
-| intake-authoring-governance | 0.3.10 | 64 |
-| intake-review-governance | 0.2.7 | 65 |
-| intake-sequencing-governance | 0.2.11 | 66 |
-| autonomous-run-governance | 0.4.8 | 70 |
-| parallel-autonomous-run-governance | 0.2.9 | 80 |
-| project-statistics-governance | 0.1.3 | 90 |
+| constitution-governance | 0.1.5 | 5 |
+| security-governance | 0.7.5 | 10 |
+| secure-development-assurance-governance | 0.1.11 | 15 |
+| architecture-governance | 0.6.6 | 20 |
+| isaqb-architecture-governance | 0.2.6 | 30 |
+| a11y-governance | 0.4.7 | 40 |
+| cross-platform-governance | 0.2.6 | 50 |
+| agent-parity-governance | 0.4.6 | 60 |
+| model-routing-governance | 0.2.9 | 61 |
+| intake-authoring-governance | 0.3.14 | 64 |
+| intake-review-governance | 0.2.9 | 65 |
+| intake-sequencing-governance | 0.2.14 | 66 |
+| autonomous-run-governance | 0.4.12 | 70 |
+| parallel-autonomous-run-governance | 0.2.13 | 80 |
+| project-statistics-governance | 0.1.5 | 90 |
 
 | Gate | Applicability | Scope/Befehlsgruppe / Scope/commands | Markdown-Evidenz / Evidence | Trigger / Owner-Abweichung |
 | --- | --- | --- | --- | --- |
@@ -443,7 +444,7 @@ this plan claims neither installation nor successful execution.
 | G004-08 | Applicable | SBOM, CVE-Schwelle, VEX/SLSA/Lizenzen; Q6 | E/supply-chain-evidence.md | finales Image/Scan-/Lizenzwechsel / rights review |
 | G004-09 | Open | Produkt/Werkzeug/Organisation; Dokumentenreview | E/regulatory-applicability.md und fünf Rechtsdetaildateien / legal detail records | O-344-HUMAN; Owner + qualifizierter Review vor betroffener Nutzung / before affected use |
 | G004-10 | Applicable | vorhandene Kryptografie und Konflikte; Review | E/crypto-tls-inventory.md | Krypto-/TLS-Profilwechsel / profile change |
-| G004-11 | Applicable | 14 Presets + Assurance positive/negative; Q1/Q2/Q7 | E/preset-assurance-review.md, A/evidence-matrix.md | Quartal/Anlass + 3. Oktober / assigned Maintainer |
+| G004-11 | Applicable | 15 Presets + Assurance positive/negative; Q1/Q2/Q7 | E/preset-assurance-review.md, A/evidence-matrix.md | Quartal/Anlass + 3. Oktober / assigned Maintainer |
 | G004-12 | Open | C3A/C5-/Provider-/Registry-Screening | E/cloud-autonomy-applicability.md, E/cloud-compliance-assurance.md | O-344-CLOUD; Owner + Architecture Review vor Erweiterung / before extension |
 | G004-13 | Applicable | fünf Agentenflächen, Sprache/Lesepfade; Q2/Q8 | E/agent-parity-review.md, E/documentation-review.md | gemeinsame Regel-/Textänderung / shared guidance |
 | G004-14 | Applicable | manueller A11Y-/Erstnutzungsreview | docs/accessibility/004-container-hardening-followup.md, E/learner-usability-review.md | DOC-A11Y; Learning/A11Y Review vor Konformitäts-/Erstnutzungsclaim / before conformance or independent-first-use claim |

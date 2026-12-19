@@ -1,6 +1,6 @@
 # Abarbeitungsreihenfolge der Sandbox-Intakes / Sandbox Intake Order
 
-## Aktueller Stand / Current state — 2026-10-28
+## Aufnahme / Admission — 2026-10-28
 
 DE: Der Nutzer hat den gemeinsamen Feature-Update-Block #101/#102/#104
 nach dem Container-Hardening und vor der Selbstprüfung aufgenommen.
@@ -13,18 +13,17 @@ hardening and before acceptance. The manifest is authoritative. The five
 states are Completed, Eligible, Blocked, Blocked, Blocked. Eligible selects
 a candidate only; it grants no implementation or delivery authority.
 
-## Reviewstand / Review state — 2026-11-08
+## Prüfung der Reihe / Series review — 2026-12-19
 
-DE: IR901–IR903 sind behoben. Das vollständige fünfgliedrige Nachreview ist Ready.
-Der [aktuelle vollständige Prüfbericht](../../intake-review-reports/sandbox-development-lifecycle.md) und das JSON-Ergebnis sind
-maßgeblich; vorbereitete Aufträge und ältere Ready-Ergebnisse sind keine
-aktuelle Abnahme. Review-ID: `796186b3-1508-4e81-8dd4-8cf8ac968bfa`. Status und Implementierungsautorität
-bleiben getrennt. Alle bisherigen Reviewstände sind bytegleich archiviert.
+DE: Der [Prüfbericht](../../intake-review-reports/sandbox-development-lifecycle.md)
+zum Auftrag `5b82cdb3-237f-5d68-8a1c-7f5e70207f8e` ersetzt die frühere Bewertung.
+Die [Änderung](../../intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/proposal.json)
+dokumentiert die Quellstände der vier aktiven Lastenhefte.
 
-EN: IR901–IR903 are resolved; the complete five-member re-review is Ready. The current full
-report and JSON result govern; prepared requests and older Ready results do
-not establish current acceptance. The review ID is shown above. Review status
-and implementation authority remain separate; prior evidence is archived exactly.
+EN: The [report](../../intake-review-reports/sandbox-development-lifecycle.md)
+for request `5b82cdb3-237f-5d68-8a1c-7f5e70207f8e` replaces the previous assessment.
+The [change record](../../intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/proposal.json)
+identifies the sources of the four active intakes.
 
 <!-- secure-development-hardening-order:start -->
 ## Verlinkte Lastenheft-Reihenfolge / Linked Requirements Order
@@ -82,13 +81,10 @@ archived. Historical detail notes remain there; no new result is inferred.
 The GSDB root stays completed, with all existing human gates retained.
 No formal, product, accessibility or platform approval or autonomous run.
 
-## Nächste fachliche Aktion / Next substantive action
+## Nächster Schritt / Next step
 
-DE: Das vollständige fünfgliedrige Nachreview ist Ready. Als Nächstes ist die
-schreibfreie Serienstatusprüfung vorgesehen; keine Implementierung wird gestartet.
-
-EN: The complete five-member re-review is Ready. Next inspect series status
-read-only; no implementation is started.
+DE: Nach der unabhängigen Prüfung den Serienstatus schreibfrei prüfen.
+EN: Inspect the series status read-only after the independent review.
 
 ```text
 $speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json

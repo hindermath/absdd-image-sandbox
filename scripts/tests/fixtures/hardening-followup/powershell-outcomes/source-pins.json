@@ -1,0 +1,98 @@
+[
+  {
+    "path": "scripts/agent-prompt.ps1",
+    "sha256": "85f5fd344a37ad203105790b4ef3a3a13da2166c2112da013e49bb19b9152fc6"
+  },
+  {
+    "path": "scripts/analyze-sbom.ps1",
+    "sha256": "716ba6c2c98626ea9e6870e94d8eb26062a1c249673f0a459a5b2526cae4b267"
+  },
+  {
+    "path": "scripts/audit-export.ps1",
+    "sha256": "579e8f1e4e20f399dd75203c99b0207dc7b391d3abecf2ceade4c7b50095e64c"
+  },
+  {
+    "path": "scripts/build-and-sbom.ps1",
+    "sha256": "480d9db28ed136284c8189b4d6a522785892bc81cfac33a28cb4e3b5ab23a21c"
+  },
+  {
+    "path": "scripts/check-container-architecture.ps1",
+    "sha256": "c6490dbddde8042ea79589288e6c26eccfb8cf30a22c0b82d032b88fd33759b5"
+  },
+  {
+    "path": "scripts/compose-down-with-audit.ps1",
+    "sha256": "a01ae9944197f66c24323eedf033bf7de8c144d50337c43cddc02f39dc68ff33"
+  },
+  {
+    "path": "scripts/install-hooks.ps1",
+    "sha256": "57cd6a6e995da611fef2c0ce7ec9b8529e6383bbf78f8768f0dca3be6b9c87d4"
+  },
+  {
+    "path": "scripts/lib/hg-a11y.ps1",
+    "sha256": "556436f282d1301d9a45ddf72326d34ae9241130e86a3ba167d094972e4bef85"
+  },
+  {
+    "path": "scripts/lib/hg-bilingual.ps1",
+    "sha256": "2ce4e72aae481246d767f974e02eaf6100c2d750283a86013eba3048866ed3c2"
+  },
+  {
+    "path": "scripts/lib/hg-deps.ps1",
+    "sha256": "50d19484342f9f2693c41120ad2164c9d7579b6bcd3a70e5ef33e6424e2c89b6"
+  },
+  {
+    "path": "scripts/lib/hg-forgejo.ps1",
+    "sha256": "fd6b425c3f85de68c0d994183e90f2ee8d0db670ad8e7b1d47fccd17d36604ab"
+  },
+  {
+    "path": "scripts/lib/hg-hook.ps1",
+    "sha256": "b98a19bab0ef47ad4d9780abe4d0acf11ec3e48d229033882bddd9dde511a96b"
+  },
+  {
+    "path": "scripts/lib/hg-patch.ps1",
+    "sha256": "6db43ac6bc0f313251568762774a9dcb39a436d05e45c979b8303ed98a5df322"
+  },
+  {
+    "path": "scripts/lib/hg-scan.ps1",
+    "sha256": "6ecfbbe65f57da8c2823f7a158751fc27d2ebda210e0488e863a70ce23ead195"
+  },
+  {
+    "path": "scripts/lib/hg-secrets.ps1",
+    "sha256": "371d59ccc2f68bf406d29e2f16c146eadf4eeb667a3c19ffe03d1d1d397c3cbe"
+  },
+  {
+    "path": "scripts/lib/hg-speckit.ps1",
+    "sha256": "737f9110fbd5684187aee1c5887e974fdd7d0eea02efdbfb8ba70346a701ba53"
+  },
+  {
+    "path": "scripts/lib/hg-stats.ps1",
+    "sha256": "24a9066190ead3b3836a96094ccaa7186ccfa05dd0cca0eb87772a209a67e4af"
+  },
+  {
+    "path": "scripts/lib/statistics-ci-evidence.ps1",
+    "sha256": "badabd767e5c09b909a9818f251bfab8fe63bb6b1deddf1547bb473d81f43779"
+  },
+  {
+    "path": "scripts/lib/windows-maintenance-hardening.psm1",
+    "sha256": "d7d313eba748de13f656c7469b89692baf51c61bf9333ef90538def285ad203a"
+  },
+  {
+    "path": "scripts/sandbox-lifecycle.ps1",
+    "sha256": "4191e5583a40a3ff8817027e6069c0843903c31fe37ccbd9e43d3ec799fa0602"
+  },
+  {
+    "path": "scripts/setup-antigravity-settings.ps1",
+    "sha256": "2acce584b522374a7d0044e87e9f558afa5f4b448a07f393cbd43835708ce468"
+  },
+  {
+    "path": "scripts/templates/antigravity-statusline.ps1",
+    "sha256": "3c9568e0258d67f39e97c30d1e3e1fa3573c284da1a944f689ae9fa4b9fb1bfe"
+  },
+  {
+    "path": "scripts/test-ade-sandbox-hardening.ps1",
+    "sha256": "27968761ad1206812bc5fc980ad4088e9d116e36cf65f3178979093f5ee73ab3"
+  },
+  {
+    "path": "scripts/validate-documentation-impact.ps1",
+    "sha256": "afeea486d8b2899889dc0c2fbb94f02d03daa3c37e9629201ec14c7cde9bf645"
+  }
+]

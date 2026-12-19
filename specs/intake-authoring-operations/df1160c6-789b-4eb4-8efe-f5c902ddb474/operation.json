@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-19T18:00:21Z",
+  "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
+  "proposalPath": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/proposal.json",
+  "proposalNormalizedSha256": "eb5c0c4cf4e8ee1d4163fc9c7fe5dd0a76f3864a5abf2a6eff7c6ef47dc3bb06",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Repository owner",
+    "approvedAt": "2026-12-19T18:00:21Z",
+    "evidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/staging",
+  "intendedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "rollbackBoundary": "Isolated validation before local publication; restore exact working-tree preimages on failure.",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "$speckit-intake-review specs/intake-review-requests/sandbox-development-lifecycle.json"
+}

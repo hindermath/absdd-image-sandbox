@@ -30,7 +30,7 @@ Planned CLI extensions must exist before their commands can be used.
 ## Q1: Eingabefrische / Input Freshness
 
 DE: Host, Bash aus Repo-Wurzel; kein Container nötig. Bestehende Validatoren
-lesen Ziele, Quellen und Review. Erwartung: Exit 0, 71 aktuelle Quellen und
+lesen Ziele, Quellen und Review. Erwartung: Exit 0, 313 aktuelle Quellbindungen der vier aktiven Intakes und
 Ready-Reihenreview. Fehler: stoppen, Drift benennen; nicht eigenmächtig
 Receipts erneuern. Auch Spec-/Plan-Hash und Clarifications beim Übergang zu
 Tasks/Implementierung neu binden.
@@ -146,8 +146,40 @@ COVERAGE_FILE="$measure_dir/.coverage" python3 -m coverage run --branch --source
 COVERAGE_FILE="$measure_dir/.coverage" python3 -m coverage json -o "$measure_dir/python-coverage.json"
 ```
 
-DE: Das ist ein messbarer Einstieg, nicht allein die Vollabnahme der 104
-Dateien. Fixtures weiterer Helfer müssen im selben gebundenen Messkontext
+### T045 / T053 · 2026-12-19
+
+DE: Für die vollständige Python-Dateimessung Python 3.11.14 mit
+coverage.py 7.10.7 verwenden. Aus dem Modulregister genau die 14
+Python-Pfade unter `[run] include` mit Präfix `*/` aufnehmen.
+`branch = true`, `parallel = true` und `patch = subprocess` setzen.
+Für jede Gruppe ein neues privates Verzeichnis mit eigener
+`COVERAGE_RCFILE` und `COVERAGE_FILE` verwenden. Die fünf Q2-Zeilen,
+alle Feature-004-Tests sowie Codex-, Bundle- und OpenCode-Tests ausführen.
+Bash und PowerShell separat wie unten messen. Pro Gruppe mit
+`python -m coverage combine` zusammenführen, beim JSON-Export auf die
+echten Quellpfade unter `$PWD/scripts` und `$PWD/spec-kit` einschränken.
+Je Datei die eindeutigen ausgeführten Kanten durch die Vereinigung aller
+ausgeführten und fehlenden Kanten teilen. Keine Prozentwerte mitteln.
+
+EN: Use Python 3.11.14 and coverage.py 7.10.7 for all 14 registered Python
+paths. Prefix each include pattern with `*/`. Enable branches, parallel data
+files and the subprocess patch. Use a fresh private directory and separate
+configuration and data files per group. Run Q2, the Feature 004 tests and
+the extra Codex, bundle and OpenCode cases. Measure shells separately.
+Combine each group and restrict JSON reporting to the original source tree.
+Divide distinct executed arcs by the union of executed and missing arcs per
+file. Never average percentages.
+
+```bash
+python3 -m unittest scripts.tests.test_codex_session_smoke scripts.tests.test_maintenance_git_bundle scripts.tests.test_opencode_web_entrypoints
+python3 -m unittest discover -s scripts/tests -p 'test_feature004_*.py'
+proof="$(mktemp -d)"
+python3 scripts/tests/test_feature004_powershell_outcomes.py --report > "$proof/ps.json"
+uv run --offline --no-project --python 3.11 --with tree-sitter==0.25.2 --with tree-sitter-bash==0.25.0 python scripts/tests/test_feature004_bash_outcomes.py --report > "$proof/bash.json"
+```
+
+DE: Der erste Beispielaufruf oben ist ein Einstieg. Für alle 124
+Dateien müssen die Fixtures im selben gebundenen Messkontext
 ergänzt werden; Rohdaten zusammenführen ohne unterschiedliche Revisionen zu
 mischen. Je Python-Modul mindestens 85 % Zweig-Outcomes; alle ungemessenen
 Dateien/Grenzen explizit zeigen. Shell-/PS-Branchregister mit Fixture-/Trace-

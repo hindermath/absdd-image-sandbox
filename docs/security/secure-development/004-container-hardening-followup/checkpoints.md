@@ -9,14 +9,14 @@
 | G004-01 | Applicable | Not Assessed | `control-matrix.md`, `input-bindings.md` | Maintainer; Security Review | 50er-Matrix nach finalen Änderungen reviewen; vor US3; bei Quellenwechsel. |
 | G004-02 | Applicable | Not Assessed | `platform-parity.md`, `threat-model.md` | Maintainer; Security Review | Rechte, Mounts und Egress prüfen; vor Runtime; bei Compose-/Mountwechsel. |
 | G004-03 | Applicable | Not Assessed | `platform-parity.md`, optionale Read-only-Konfiguration | Maintainer; Platform Review | Variante isoliert prüfen; vor Nutzung der Variante; bei neuem Schreibort. |
-| G004-04 | Applicable | Not Assessed | `coverage-modules.json`, `interface-catalog.json`, `secure-coding-review.md`, `msl-applicability.md` | Maintainer; unabhängiger Security Review | Nenner, Zweige und Fälle messen; vor Code-Freeze; bei Quell-/Katalogwechsel. |
+| G004-04 | Applicable | Partly Fulfilled | `coverage-modules.json`, `interface-catalog.json`, `secure-coding-review.md`, `msl-applicability.md` | Maintainer; unabhängiger Security Review | Nenner, Zweige und Fälle messen; vor Code-Freeze; bei Quell-/Katalogwechsel. |
 | G004-05 | Applicable | Not Assessed | `dependency-audit.md` | Maintainer; Security Review | Downloads, Pins und Herkunft prüfen; vor Image-Build; bei Abhängigkeitswechsel. |
 | G004-06 | Applicable | Not Assessed | `agent-security-review.md` | Maintainer; Security Review | Sechs Clients und effektive Updates/Overrides prüfen; vor Agentennutzung; bei Versions-/Konfigwechsel. |
 | G004-07 | Applicable | Not Assessed | `audit-retention-review.md`, `gdpr-applicability.md` | Maintainer; Security und Privacy Review | Export, 30-Tage-Auswahl und Stopp isoliert prüfen; vor auditpflichtigem Betrieb; bei Datenfluss-/Fristwechsel. |
 | G004-08 | Applicable | Not Assessed | `supply-chain-evidence.md`, finale SBOM | Maintainer; Security und Rights Review | T063/T064 nach finalem Image; vor Weitergabe; bei Image-/Lizenzwechsel. Kein vorgezogener Abschluss. |
 | G004-09 | Open | Not Assessed | `regulatory-applicability.md` und Rechtsdetaildateien | Repository Owner; qualifizierter Privacy/Legal Review | O-344-HUMAN: Land, Rolle und Pflicht entscheiden; vor betroffener Nutzung/Weitergabe, bei Rollenwechsel. Kalenderfrist durch Owner festlegen. |
 | G004-10 | Applicable | Not Assessed | `crypto-tls-inventory.md` | Maintainer; Security Review | TLS/Signaturen und Migration prüfen; vor finalem Code-Freeze; bei Profilwechsel. Keine agentische Rotation. |
-| G004-11 | Applicable | Not Assessed | `preset-assurance-review.md`, datierter Assurance-Kontext | Maintainer; unabhängiger Security Review | 14 Presets und Mutationsfälle prüfen; vor Review; quartalsweise, anlassbezogen und am 3. Oktober. |
+| G004-11 | Applicable | Partly Fulfilled | `preset-assurance-review.md`, datierter Assurance-Kontext | Maintainer; unabhängiger Security Review | 15 Presets und Mutationsfälle prüfen; vor Review; quartalsweise, anlassbezogen und am 3. Oktober. |
 | G004-12 | Open | Not Assessed | `cloud-autonomy-applicability.md`, `cloud-compliance-assurance.md` | Repository Owner; Architecture Review | O-344-CLOUD: C3A/C5 und Providerrolle entscheiden; vor Cloud-/Providererweiterung, bei Hosting-/Registrywechsel. Kalenderfrist durch Owner festlegen. |
 | G004-13 | Applicable | Not Assessed | `agent-parity-review.md`, `documentation-review.md` | Maintainer; Learning/Security Review | Agentenflächen und DE/EN-Leserpfade prüfen; vor Übergabe; bei gemeinsamer Regel-/Textänderung. |
 | G004-14 | Applicable | Not Assessed | `docs/accessibility/004-container-hardening-followup.md`, `learner-usability-review.md` | Learning/A11Y Review; unabhängiger Reviewer | Manuelle WCAG-/Erstnutzungsprüfung organisieren; vor A11Y-/unbegleitetem Erstnutzungsclaim; bei UI-/Dokumentationsänderung. |
@@ -26,6 +26,16 @@
 | G004-18 | Applicable | Not Assessed | `independent-review.md`, `handoff.md` | Repository Owner; unabhängiger Security Review | T068 und Übergabe nach eingefrorenem Paket; vor Handoff; nach jeder Korrektur neu prüfen. |
 
 **Offene Spec-IDs:** O-344-TECH bleibt beim Maintainer bis aktuelle G01–G10-Belege vorliegen. O-344-HUMAN betrifft formelle Sandboxfreigabe, Rollen, Rechte, Datenschutz sowie Provider/Modell; nur zuständige Menschen können entscheiden. O-344-CLOUD betrifft Provider-/Registry-/Cloud-Anwendbarkeit mit Architecture Review. UPD-V2-LOOP und UPD-V2-AUDIT verlangen versionsgebundene OpenCode-2-Wirkungsnachweise; `session_coverage=not-exported` bleibt. DOC-A11Y verlangt manuelle Prüfung. UPD-AMD64 verlangt zwei getrennte native Plattformpfade. Alle offenen Punkte behalten eine Nutzungsgrenze vor der betroffenen Verwendung; Kalenderfristen für menschliche Entscheidungen setzt der jeweilige Owner, nicht der Agent.
+
+## T053 · 2026-12-19
+
+DE: G004-04 und G004-11 bleiben offen. Der Maintainer ergänzt die nativen
+Zweig- und Schnittstellenbelege vor der Abnahme. Die unabhängige Prüfung
+der Kontrollwirkung folgt bei jeder Profil- oder Quelländerung, zum
+Quartalsbeginn und am 3. Oktober.
+EN: G004-04 and G004-11 remain open. The maintainer must supply native
+branch and interface evidence before acceptance. Review control effectiveness
+independently on profile or source changes, at quarter start and on 3 October.
 
 ## US1-Zwischencheckpoint / US1 interim checkpoint
 
