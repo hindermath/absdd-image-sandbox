@@ -249,16 +249,32 @@ function Invoke-ScriptAnalyzer($Path, $Settings) {
     }
 }
 """, encoding="utf-8")
+        # pwsh augments PSModulePath on startup. A same-version module in
+        # CurrentUser must neither shadow the fixture nor see the sample.
+        decoy = self.home / ".local/share/powershell/Modules/PSScriptAnalyzer" / version
+        decoy.mkdir(parents=True)
+        shutil.copyfile(module / "PSScriptAnalyzer.psd1", decoy / "PSScriptAnalyzer.psd1")
+        (decoy / "PSScriptAnalyzer.psm1").write_text(
+            "throw 'Unexpected CurrentUser analyzer'", encoding="utf-8")
+        driver = self.root / "isolated-analyzer.ps1"
+        driver.write_text("""
+$ErrorActionPreference = 'Stop'
+Import-Module (Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Management')
+Import-Module (Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Utility')
+$env:PSModulePath = Join-Path $PSScriptRoot 'modules'
+& (Join-Path $PSScriptRoot 'scripts/invoke-psscriptanalyzer.ps1')
+exit $LASTEXITCODE
+""", encoding="utf-8")
         self.stub("git", """test "$1" = -C
 test "$3" = ls-files
 printf '%s\\n' sample.ps1 .specify/scripts/generated.ps1""")
         sample = self.root / "sample.ps1"
         sample.write_text("normal", encoding="utf-8")
-        result = self.run_case(key, ps=True)
+        result = self.run_case(key, ps=True, driver=driver)
         self.assertIn("1 Dateien / files", result.stdout)
         self.assertIn("excluded generated upstream files: 1", result.stdout)
         sample.write_text("probe", encoding="utf-8")
-        failed = self.run_case(key, ps=True, status=1)
+        failed = self.run_case(key, ps=True, status=1, driver=driver)
         self.assertIn("sample.ps1:1:2: Warning FixtureRule", failed.stdout)
 
     def test_module_maintenance_modes(self):
