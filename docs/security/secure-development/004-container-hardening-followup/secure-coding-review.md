@@ -1,5 +1,23 @@
 # Secure-Coding-Prüfung / Secure coding review
 
+## T044 · Nachprüfung / Fixture recheck · 2026-12-20 UTC
+
+DE: Im ersten [Ubuntu-Lauf](https://github.com/hindermath/absdd-image-sandbox/actions/runs/50634376303)
+fehlte der erwartete synthetische Analysebefund. Eine gleichnamige
+Modulversion im Test-Home zeigte, dass PowerShell den Suchpfad beim Start
+ergänzen kann. Der Test begrenzt den Pfad deshalb im Kindprozess nach
+dem Start. Ohne diese Begrenzung wurde das konkurrierende Modul geladen.
+Mit ihr bestanden der Test auf macOS und in einem separaten Linux-ARM64-
+Container sowie alle zehn Mac-Tests. Der Produktivscanner ist unverändert.
+
+EN: The first Ubuntu run missed the synthetic finding. A same-version
+module in the test home reproduced competing module resolution. Setting
+the module path inside the child after startup isolated the probe. It
+passed on macOS and separately on Linux ARM64. All ten Mac tests passed.
+Production scanner and measured module sources are unchanged.
+
+Git `898d7fe5d026dc4656365b204b3f0f576f808001` · Mac SHA-256 `9d6920aaaeb4c4c9726bee8c6c5397ddee9c7419e18c306b089b108a5cb5a201`
+
 ## T043, T044, T053 · Mac C · 2026-12-20 UTC
 
 DE: Der Prüfstand `a752ab1333ce9c40b5d0df532ff519cf4bb10595` umfasst LP1–LP6.
@@ -94,15 +112,17 @@ review remain open.
 
 DE: Zehn Linux-Prüfungen liefen im lokalen Wegwerfimage-Kontext
 `sha256:432b0091feedbd8d8d47c1d169db602424361537090e64940e391aa09e49ba7c`
-ohne Netzwerk, Host-Mounts oder zusätzliche Rechte. Nur der Container
-verwendete UID 0 für die Installationsprobe. Das Git-Testziel war lokal.
+ohne Netzwerk, Host-Mounts oder zusätzliche Rechte. Alle zehn Fälle liefen im Container
+mit UID 0, da die Installationsprobe diese Kennung benötigt. Für den
+Benutzer `adedev` fehlt ein separater Nachweis. Das Git-Testziel war lokal.
 Der Sync-Test verwendete umgeleitete Pfade und einen Befehlsrekorder.
 Die aktive Sandbox, das Home-Verzeichnis und Volumes blieben unverändert.
 Der Prüflauf belegt weder T059 noch T060/T061.
 
 EN: Ten Linux cases ran in a disposable container using the local image
 above with no network or host mounts and all capabilities dropped.
-UID 0 was confined to the container for the installation test. Git used
+All ten cases ran as UID 0 inside the container because the installation
+probe requires it. This provides no separate evidence for `adedev`. Git used
 a local fixture. The sync probe used relocated paths and an argument
 recorder. The active sandbox, home runtime and volumes were unchanged.
 This run does not satisfy T059, T060 or T061.

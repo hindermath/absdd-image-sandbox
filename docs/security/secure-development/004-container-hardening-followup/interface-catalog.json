@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "feature": "004-container-hardening-followup",
-  "sourceRevision": "a752ab1333ce9c40b5d0df532ff519cf4bb10595",
+  "sourceRevision": "898d7fe5d026dc4656365b204b3f0f576f808001",
   "catalogStatus": "Source inventory reconciled for T053. Variant and acceptance evidence open.",
   "independentReview": "2026-12-20. Verified 111 unique IDs, 200 source bindings across 84 files and 30 documentation paths. All 94 previous IDs or replacements retained. Full native execution remains open.",
   "publicEntrypointPaths": 64,
@@ -505,7 +505,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -557,7 +557,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -1864,7 +1864,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -1995,7 +1995,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -7139,7 +7139,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -8674,7 +8674,7 @@
   ],
   "sourceReconciliation": {
     "observedOn": "2026-12-20",
-    "sourceBase": "a752ab1333ce9c40b5d0df532ff519cf4bb10595",
+    "sourceBase": "898d7fe5d026dc4656365b204b3f0f576f808001",
     "status": "Rebound, execution gaps remain",
     "supersession": {
       "previousInterfaceId": "check-dockerfile-arg-renovate/Default",
@@ -10426,7 +10426,7 @@
     }
   ],
   "measurementScope": {
-    "revision": "a752ab1333ce9c40b5d0df532ff519cf4bb10595",
+    "revision": "898d7fe5d026dc4656365b204b3f0f576f808001",
     "localSyntheticPairs": [
       "agent-prompt/Dispatch",
       "agent-prompt/Preview",
@@ -10563,12 +10563,12 @@
     "observedPythonArcs": "Identical on all four affected modules"
   },
   "macEvidence": {
-    "revision": "a752ab1333ce9c40b5d0df532ff519cf4bb10595",
+    "revision": "898d7fe5d026dc4656365b204b3f0f576f808001",
     "review": "Local boundaries only. Includes synthetic, child and isolated container pairs. Platform acceptance remains open.",
     "fixtures": [
       {
         "path": "scripts/tests/test_feature004_interface_mac.py",
-        "sha256": "1399083775823c3f96a1148716f3fe9cebcc91b5c853233b98095bf6b2ef8419",
+        "sha256": "7fac884ce18c876949be345ef8a7259176d1a5064726fcfa2d0640636409a9df",
         "additionalPairIds": [
           "check-archived-markdown-links/Default",
           "check-gsdb-self-assessment/CheckOnly",
