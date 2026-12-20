@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "feature": "004-container-hardening-followup",
-  "sourceRevision": "2e0330c574ce61ed6dbc7c6ccea300307b7c1042",
+  "sourceRevision": "898d7fe5d026dc4656365b204b3f0f576f808001",
   "catalogStatus": "Source inventory reconciled for T053. Variant and acceptance evidence open.",
-  "independentReview": "2026-12-19. Reviewed 110 IDs and 199 source bindings. Added the documented host presentation exporter, TUI choices and mandatory routing action following review. Native variants remain open.",
+  "independentReview": "2026-12-20. Verified 111 unique IDs, 200 source bindings across 84 files and 30 documentation paths. All 94 previous IDs or replacements retained. Full native execution remains open.",
   "publicEntrypointPaths": 64,
   "publicLogicalInterfaceCount": 95,
   "internalBoundaryInterfaceCount": 9,
@@ -505,7 +505,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -557,7 +557,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -1022,9 +1022,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "check-container-architecture/Default",
@@ -1227,9 +1229,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "check-gsdb-self-assessment/CheckOnly",
@@ -1312,9 +1316,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "check-gsdb-self-assessment/DryRun",
@@ -1397,9 +1403,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "check-home-baseline-lock/Default",
@@ -1856,7 +1864,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -1936,9 +1944,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "container-entrypoint/Default",
@@ -1985,7 +1995,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -2092,9 +2102,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "install-hooks/Default",
@@ -2525,9 +2537,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintain-agentic-brew-apps/CheckOnly",
@@ -4360,9 +4374,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintain-powershell-modules/DryRun",
@@ -4422,9 +4438,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintain-powershell-modules/Update",
@@ -4484,9 +4502,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintain-workspace-storage/CheckOnly",
@@ -5399,9 +5419,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "render-requirements-intake-governance/Write",
@@ -5485,9 +5507,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "resolve-model-routing/Default",
@@ -5853,9 +5877,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "setup-antigravity-settings/Apply",
@@ -6096,9 +6122,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "smoke-test-toolchains/Default",
@@ -6991,9 +7019,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "test-requirements-intake-governance/Default",
@@ -7046,9 +7076,11 @@
           "expected": "Nonzero/fail-closed result without protected state change"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "validate-documentation-impact/Default",
@@ -7107,7 +7139,7 @@
         }
       },
       "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
+      "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
       "unmeasuredReason": "Initial conservative candidate; README/man/help mode and variant coverage still require review."
     },
     {
@@ -7117,7 +7149,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs"
       ],
       "sourceHashes": {
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7159,9 +7191,11 @@
           "expected": "Invalid choice or unconfirmed deep cleanup cannot start a destructive run"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintenance-tui/UpdateConfirmation",
@@ -7170,7 +7204,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs"
       ],
       "sourceHashes": {
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7207,9 +7241,11 @@
           "expected": "default No starts no engine"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintenance-tui/DeepUpdateConfirmation",
@@ -7218,7 +7254,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs"
       ],
       "sourceHashes": {
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7255,9 +7291,11 @@
           "expected": "default No starts no deep cleanup"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintenance-tui/LiveStatus",
@@ -7276,7 +7314,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Contracts/MaintenanceEvent.cs": "1795deb08e93bd75bac163cf791b38b3a44ac48e3dfe47aa46a6ffc96c94a9b9",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Application/MaintenanceTuiApplication.cs": "397be6976cde396b5f569c675331e53fd0ba3e1e8db0d77b1ad409b6408fce3a",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/LiveMaintenanceView.cs": "b57f5f007f2e46ddbbe59aac43ad837a707895ae31739e231252641db3c40521",
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7315,9 +7353,11 @@
           "expected": "malformed or wrong-run event degrades display"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintenance-tui/ResultReconciliation",
@@ -7372,9 +7412,11 @@
           "expected": "mismatch returns RESULT_MISMATCH"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintenance-tui/Cancellation",
@@ -7385,7 +7427,7 @@
       ],
       "sourceHashes": {
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Infrastructure/MaintenanceProcessRunner.cs": "991dfbbb28bc906f9df5049ce61e83fd689ef6a2409cdc6e053a5ec641e3f7c2",
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7423,9 +7465,11 @@
           "expected": "repeated Ctrl+C starts no second engine or cleanup"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "maintenance-tui/PlainFallback",
@@ -7438,7 +7482,7 @@
       "sourceHashes": {
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Application/InvocationRouter.cs": "e119a6c75e707076b7ddcf288bfd1eeaa3aea202d93f3a5d87f675026941e69e",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Infrastructure/TerminalContext.cs": "afdbc8cefb61d780eb04da9a63b326c6718202c6d119417958ef4650e5590a2a",
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7476,9 +7520,11 @@
           "expected": "no fallback switch after engine starts"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "ReviewedCatalog; execution evidence pending",
-      "unmeasuredReason": "Critical UI flow requires source and documented behavior review."
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     },
     {
       "interfaceId": "compress-wsl-vhdx/Compact",
@@ -8619,14 +8665,16 @@
           "expected": "Fail before loading authoring modules"
         }
       },
-      "executedEvidence": [],
-      "reviewStatus": "Additional public mode identified in the independent scope review",
-      "unmeasuredReason": "Authoring dependencies and isolated render destination required"
+      "executedEvidence": [
+        "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md"
+      ],
+      "reviewStatus": "Local pair exercised. Full platform evidence pending.",
+      "unmeasuredReason": "Remaining platform, integration or acceptance evidence is listed in the T053 review."
     }
   ],
   "sourceReconciliation": {
-    "observedOn": "2026-12-19",
-    "sourceBase": "2e0330c574ce61ed6dbc7c6ccea300307b7c1042",
+    "observedOn": "2026-12-20",
+    "sourceBase": "898d7fe5d026dc4656365b204b3f0f576f808001",
     "status": "Rebound, execution gaps remain",
     "supersession": {
       "previousInterfaceId": "check-dockerfile-arg-renovate/Default",
@@ -9188,6 +9236,72 @@
             "reviewStatus": "Open"
           }
         ]
+      },
+      {
+        "interfaceId": "maintenance-tui/ModeSelection",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/UpdateConfirmation",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/DeepUpdateConfirmation",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/LiveStatus",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/Cancellation",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/PlainFallback",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
       }
     ],
     "priorCatalog": {
@@ -9236,7 +9350,13 @@
       "smoke-test-toolchains/Default",
       "sync-home-baseline-runtime/DryRun",
       "sync-home-baseline-runtime/CheckOnly",
-      "sync-home-baseline-runtime/Apply"
+      "sync-home-baseline-runtime/Apply",
+      "maintenance-tui/ModeSelection",
+      "maintenance-tui/UpdateConfirmation",
+      "maintenance-tui/DeepUpdateConfirmation",
+      "maintenance-tui/LiveStatus",
+      "maintenance-tui/Cancellation",
+      "maintenance-tui/PlainFallback"
     ],
     "newInterfaceIds": [
       "compress-wsl-vhdx/Compact",
@@ -9919,6 +10039,52 @@
       ]
     },
     {
+      "interfaceId": "check-archived-markdown-links/Default",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "archive-valid"
+      ],
+      "negative": [
+        "archive-syntax",
+        "archive-context",
+        "archive-hash",
+        "archive-workflow",
+        "archive-duplicate",
+        "archive-path-0",
+        "archive-path-1",
+        "archive-path-2"
+      ]
+    },
+    {
+      "interfaceId": "maintain-powershell-modules/CheckOnly",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "modules-compare"
+      ],
+      "negative": [
+        "modules-missing"
+      ]
+    },
+    {
+      "interfaceId": "maintain-powershell-modules/DryRun",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "modules-preview"
+      ],
+      "negative": [
+        "modules-invalid"
+      ]
+    },
+    {
+      "interfaceId": "invoke-psscriptanalyzer/Default",
+      "variant": "macOS/PowerShell",
+      "positive": [],
+      "negative": [
+        "analyzer-missing",
+        "analyzer-registry"
+      ]
+    },
+    {
       "interfaceId": "agent-prompt/Preview",
       "variant": "macOS/PowerShell",
       "positive": [
@@ -10247,10 +10413,20 @@
         "doc-missing-decision",
         "doc-unsafe-defer"
       ]
+    },
+    {
+      "interfaceId": "scan-agent-secrets/Default",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "scan-clean"
+      ],
+      "negative": [
+        "scan-secret"
+      ]
     }
   ],
   "measurementScope": {
-    "revision": "2e0330c574ce61ed6dbc7c6ccea300307b7c1042",
+    "revision": "898d7fe5d026dc4656365b204b3f0f576f808001",
     "localSyntheticPairs": [
       "agent-prompt/Dispatch",
       "agent-prompt/Preview",
@@ -10264,7 +10440,11 @@
       "build-and-sbom/SkipBuild",
       "build-secure-development-docs/Build",
       "build-secure-development-docs/Check",
+      "check-archived-markdown-links/Default",
       "check-container-architecture/Default",
+      "check-gsdb-self-assessment/CheckOnly",
+      "check-gsdb-self-assessment/DryRun",
+      "check-gsdb-self-assessment/Write",
       "check-home-baseline-lock/Default",
       "check-homogeneity/ApplyPatch",
       "check-homogeneity/Check",
@@ -10272,16 +10452,20 @@
       "check-toolchain-pins/Default",
       "codex-bwrap-wrapper/Default",
       "compose-down-with-audit/AuditedStop",
+      "compose-down-with-audit/Preview",
       "compress-wsl-vhdx/Compact",
       "compress-wsl-vhdx/Preview",
       "container-entrypoint/Default",
+      "export-workshop-presentations/Export",
       "healthcheck-opencode-web/Default",
       "init-stats/Default",
+      "install-home-baseline-reference/Default",
       "install-hooks/Default",
       "install-spec-kit-governance-presets/CheckOnly",
       "install-spec-kit-governance-presets/DryRun",
       "install-spec-kit-governance-presets/Force",
       "install-spec-kit-governance-presets/Install",
+      "invoke-psscriptanalyzer/Default",
       "maintain-agentic-brew-apps/CheckOnly",
       "maintain-agentic-brew-apps/DryRun",
       "maintain-agentic-brew-apps/Update",
@@ -10298,10 +10482,20 @@
       "maintain-agentic-workspace/StageBValidate",
       "maintain-agentic-workspace/StageBVerify",
       "maintain-agentic-workspace/Update",
+      "maintain-powershell-modules/CheckOnly",
+      "maintain-powershell-modules/DryRun",
+      "maintain-powershell-modules/Update",
       "maintain-workspace-storage/CheckOnly",
       "maintain-workspace-storage/DeepUpdate",
       "maintain-workspace-storage/DryRun",
       "maintain-workspace-storage/Update",
+      "maintenance-tui/Cancellation",
+      "maintenance-tui/DeepUpdateConfirmation",
+      "maintenance-tui/LiveStatus",
+      "maintenance-tui/ModeSelection",
+      "maintenance-tui/PlainFallback",
+      "maintenance-tui/ResultReconciliation",
+      "maintenance-tui/UpdateConfirmation",
       "opencode-tui-mini/Default",
       "opencode-tui/Default",
       "opencode-web/Default",
@@ -10309,15 +10503,19 @@
       "render-project-statistics/CheckOnly",
       "render-project-statistics/DryRun",
       "render-project-statistics/Render",
+      "render-requirements-intake-governance/Check",
+      "render-requirements-intake-governance/Write",
       "resolve-model-routing-runner/Default",
       "resolve-model-routing/Default",
       "resolve-model-routing/Refresh",
       "sandbox-lifecycle/Build",
       "sandbox-lifecycle/Recreate",
       "sandbox-lifecycle/Up",
+      "scan-agent-secrets/Default",
       "setup-antigravity-settings/Apply",
       "setup-antigravity-settings/CheckOnly",
       "setup-antigravity-settings/DryRun",
+      "smoke-test-documentation/Default",
       "smoke-test-toolchains/Default",
       "start-wsl-after-compaction/Preview",
       "start-wsl-after-compaction/Start",
@@ -10332,7 +10530,9 @@
       "test-ade-sandbox-hardening/Runtime",
       "test-ade-sandbox-hardening/Static",
       "test-ade-sandbox-hardening/SupplyChain",
+      "test-documentation-impact/Default",
       "test-opencode-local-web/Default",
+      "test-requirements-intake-governance/Default",
       "update-toolchain-pins/Apply",
       "update-toolchain-pins/Check",
       "update-toolchain-pins/Prepare",
@@ -10340,32 +10540,7 @@
       "update-toolchain-pins/Verify",
       "validate-documentation-impact/Default"
     ],
-    "untestedOrUnpaired": [
-      "check-archived-markdown-links/Default",
-      "check-gsdb-self-assessment/CheckOnly",
-      "check-gsdb-self-assessment/DryRun",
-      "check-gsdb-self-assessment/Write",
-      "compose-down-with-audit/Preview",
-      "export-workshop-presentations/Export",
-      "install-home-baseline-reference/Default",
-      "invoke-psscriptanalyzer/Default",
-      "maintain-powershell-modules/CheckOnly",
-      "maintain-powershell-modules/DryRun",
-      "maintain-powershell-modules/Update",
-      "maintenance-tui/Cancellation",
-      "maintenance-tui/DeepUpdateConfirmation",
-      "maintenance-tui/LiveStatus",
-      "maintenance-tui/ModeSelection",
-      "maintenance-tui/PlainFallback",
-      "maintenance-tui/ResultReconciliation",
-      "maintenance-tui/UpdateConfirmation",
-      "render-requirements-intake-governance/Check",
-      "render-requirements-intake-governance/Write",
-      "scan-agent-secrets/Default",
-      "smoke-test-documentation/Default",
-      "test-documentation-impact/Default",
-      "test-requirements-intake-governance/Default"
-    ],
+    "untestedOrUnpaired": [],
     "nativeAcceptance": "Open. No credit for missing variants, substitutes or partial traces."
   },
   "fixtureRecheck": {
@@ -10386,5 +10561,81 @@
     ],
     "tests": 36,
     "observedPythonArcs": "Identical on all four affected modules"
+  },
+  "macEvidence": {
+    "revision": "898d7fe5d026dc4656365b204b3f0f576f808001",
+    "review": "Local boundaries only. Includes synthetic, child and isolated container pairs. Platform acceptance remains open.",
+    "fixtures": [
+      {
+        "path": "scripts/tests/test_feature004_interface_mac.py",
+        "sha256": "7fac884ce18c876949be345ef8a7259176d1a5064726fcfa2d0640636409a9df",
+        "additionalPairIds": [
+          "check-archived-markdown-links/Default",
+          "check-gsdb-self-assessment/CheckOnly",
+          "check-gsdb-self-assessment/DryRun",
+          "check-gsdb-self-assessment/Write",
+          "compose-down-with-audit/Preview",
+          "invoke-psscriptanalyzer/Default",
+          "maintain-powershell-modules/CheckOnly",
+          "maintain-powershell-modules/DryRun",
+          "maintain-powershell-modules/Update",
+          "render-requirements-intake-governance/Check",
+          "render-requirements-intake-governance/Write",
+          "scan-agent-secrets/Default",
+          "smoke-test-documentation/Default",
+          "test-documentation-impact/Default",
+          "test-requirements-intake-governance/Default"
+        ]
+      },
+      {
+        "path": "scripts/tests/test_feature004_arm64.py",
+        "sha256": "a57fe8e3f719508c8c70ef3de27012c79745bd32868621a7a0e06a457bf82b57",
+        "additionalPairIds": [
+          "install-home-baseline-reference/Default"
+        ]
+      },
+      {
+        "path": "scripts/tests/test_feature004_workshop.py",
+        "sha256": "f8dc032b6396ded9e436e3b14ea73023d504ca9cf652d29647b84234caa786bb",
+        "additionalPairIds": [
+          "export-workshop-presentations/Export"
+        ]
+      },
+      {
+        "path": "scripts/tests/test_feature004_tui_process.py",
+        "sha256": "f7d7d8dd9cb68084ecdb1a3551cc0d505f7ece1ea9bd7b3db6c281a3ccaaeea8",
+        "additionalPairIds": [
+          "maintenance-tui/ModeSelection",
+          "maintenance-tui/UpdateConfirmation",
+          "maintenance-tui/DeepUpdateConfirmation",
+          "maintenance-tui/Cancellation",
+          "maintenance-tui/PlainFallback"
+        ]
+      },
+      {
+        "path": "scripts/tests/test_feature004_bash_outcomes.py",
+        "sha256": "6454b92ce58c4f771419aee0b95430423d059455743b6e6b69624a7781f1a421",
+        "additionalPairIds": []
+      },
+      {
+        "path": "scripts/tests/test_feature004_powershell_outcomes.py",
+        "sha256": "74c9df63811e75a5a25935b344ab4c0a6fe83f57b797491d3e4528e9265a8e7e",
+        "additionalPairIds": []
+      },
+      {
+        "path": "scripts/lib/maintenance-tui/tests/HomeBaseline.MaintenanceTui.Tests/Integration/Feature004FlowTests.cs",
+        "sha256": "3c4059927b25395ed32b246b639702293e3762274679b9040eecbf84da688e4f",
+        "additionalPairIds": [
+          "maintenance-tui/Cancellation",
+          "maintenance-tui/DeepUpdateConfirmation",
+          "maintenance-tui/LiveStatus",
+          "maintenance-tui/ModeSelection",
+          "maintenance-tui/PlainFallback",
+          "maintenance-tui/ResultReconciliation",
+          "maintenance-tui/UpdateConfirmation"
+        ]
+      }
+    ],
+    "report": "secure-coding-review.md"
   }
 }

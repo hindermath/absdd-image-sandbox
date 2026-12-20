@@ -16,6 +16,10 @@
     "sha256": "480d9db28ed136284c8189b4d6a522785892bc81cfac33a28cb4e3b5ab23a21c"
   },
   {
+    "path": "scripts/check-archived-markdown-links.ps1",
+    "sha256": "94a8cda20f9357a10c446273746cf617ce76927cbc53111dfffabe1340dd6850"
+  },
+  {
     "path": "scripts/check-container-architecture.ps1",
     "sha256": "c6490dbddde8042ea79589288e6c26eccfb8cf30a22c0b82d032b88fd33759b5"
   },
@@ -26,6 +30,10 @@
   {
     "path": "scripts/install-hooks.ps1",
     "sha256": "57cd6a6e995da611fef2c0ce7ec9b8529e6383bbf78f8768f0dca3be6b9c87d4"
+  },
+  {
+    "path": "scripts/invoke-psscriptanalyzer.ps1",
+    "sha256": "ab38fe33e9d654659a67dfb2edce625bee4466641df610bbb418c8e534163711"
   },
   {
     "path": "scripts/lib/hg-a11y.ps1",
@@ -68,16 +76,64 @@
     "sha256": "24a9066190ead3b3836a96094ccaa7186ccfa05dd0cca0eb87772a209a67e4af"
   },
   {
+    "path": "scripts/lib/managed-file-hardening.psm1",
+    "sha256": "0fe095e209553c8aace909ebe75c0e01def5c61bebb2f1636152779627803076"
+  },
+  {
+    "path": "scripts/lib/msl-toolchains.psm1",
+    "sha256": "2717767a4c76f75b4d89c580069b9c4dea561e534e70d7aedd4e762f7d81f58a"
+  },
+  {
+    "path": "scripts/lib/resolve-home-baseline-source.ps1",
+    "sha256": "11c46fddf6b73bd91fe8a6f0ffbfbdf63dffd20b40d64081f31aee548d6c08bb"
+  },
+  {
+    "path": "scripts/lib/secure-development-hardening.ps1",
+    "sha256": "b5512c5fcdabd1d39cf3bb154794fc764939c4f7440d297af228b543048355fb"
+  },
+  {
     "path": "scripts/lib/statistics-ci-evidence.ps1",
     "sha256": "badabd767e5c09b909a9818f251bfab8fe63bb6b1deddf1547bb473d81f43779"
+  },
+  {
+    "path": "scripts/lib/toolchain-pins.psm1",
+    "sha256": "cd3a7f9317eb4b886477bf726691e7b6f29dc9aa06854c4aef89fe638286e22e"
   },
   {
     "path": "scripts/lib/windows-maintenance-hardening.psm1",
     "sha256": "d7d313eba748de13f656c7469b89692baf51c61bf9333ef90538def285ad203a"
   },
   {
+    "path": "scripts/maintain-agentic-workspace.ps1",
+    "sha256": "3050d772d631007679352e50825966e11717225d059040a4389b155d7002fab3"
+  },
+  {
+    "path": "scripts/maintain-powershell-modules.ps1",
+    "sha256": "e601b534f4fe559b51a5c315f7939723366063e00d8fc745868a28c6caf6eaae"
+  },
+  {
+    "path": "scripts/maintain-workspace-storage.ps1",
+    "sha256": "aaa13bf37bbdb3d486dbd242a518dd15acc2d6b1b49a4dcd78270f2957facd16"
+  },
+  {
+    "path": "scripts/rename-lastenheft.ps1",
+    "sha256": "5e25b6cb0095085b7378ecc3483b674c0e1d78936bf16284b6ff056cc52b8f4d"
+  },
+  {
+    "path": "scripts/render-requirements-intake-governance.ps1",
+    "sha256": "06c55cd408352d4a6fd10395421b58b8c2a744c3263b6af0dc6c79a47c4edc39"
+  },
+  {
+    "path": "scripts/resolve-model-routing-runner.ps1",
+    "sha256": "bd8d86beeedcf94c1a32aa0cab7c4fa3227fe8943a5f288d4544f764e01b7ca6"
+  },
+  {
     "path": "scripts/sandbox-lifecycle.ps1",
     "sha256": "4191e5583a40a3ff8817027e6069c0843903c31fe37ccbd9e43d3ec799fa0602"
+  },
+  {
+    "path": "scripts/scan-agent-secrets.ps1",
+    "sha256": "0e8b8035b2b94b41cef29989fc373561650ece571f5ba42a16e07ef984aac0c9"
   },
   {
     "path": "scripts/setup-antigravity-settings.ps1",
@@ -90,6 +146,10 @@
   {
     "path": "scripts/test-ade-sandbox-hardening.ps1",
     "sha256": "27968761ad1206812bc5fc980ad4088e9d116e36cf65f3178979093f5ee73ab3"
+  },
+  {
+    "path": "scripts/tests/test-toolchain-pin-updates.ps1",
+    "sha256": "175ef05f85afec4b23dca4692ae105f294f0286959f3b4c9939645f1b2c4c248"
   },
   {
     "path": "scripts/validate-documentation-impact.ps1",

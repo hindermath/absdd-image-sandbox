@@ -81,7 +81,7 @@ def parser_input(path, source):
     return source
 
 
-def collect(path, source, bash):
+def collect(path, source, bash, child_sources=None):
     """Return inventory, synthetic-only copy and trace-index-to-outcome map."""
     masked = parser_input(path, source)
     if len(masked) != len(source) or source.count(b"\n") != masked.count(b"\n"):
@@ -146,6 +146,12 @@ def collect(path, source, bash):
                       "Python source inventory only. Runtime outcomes remain open.")
         if form == "Heredoc":
             record["closingLine"] = end + 1
+        if child_sources is not None:
+            key = path, launch
+            offset = node.start_byte + int(form == "Literal")
+            if key in child_sources or source[offset:offset + len(data)] != data:
+                raise ValueError("Ambiguous inline Python source")
+            child_sources[key] = (record, data)
         regions.append(record)
 
     for node in walk(tree.root_node):
@@ -173,6 +179,10 @@ def collect(path, source, bash):
             supported = left.type in ("command", "test_command", "negated_command", "subshell")
             if left.type == "redirected_statement" and left.children[0].type == "command":
                 supported = b"<<" not in left.text
+            if left.type == "variable_assignment" and left.text == b"_paths_output=$(get_feature_paths)":
+                # Single reviewed assignment. The enclosing group preserves the
+                # exit status of the path resolver before the eval boundary.
+                supported = True
             if op and supported and not left.has_error:
                 insert[left.start_byte].append(b"{ ")
                 choices = ("taken", "other-or-failure")

@@ -146,6 +146,37 @@ COVERAGE_FILE="$measure_dir/.coverage" python3 -m coverage run --branch --source
 COVERAGE_FILE="$measure_dir/.coverage" python3 -m coverage json -o "$measure_dir/python-coverage.json"
 ```
 
+### T053 · Mac C · 2026-12-20
+
+DE: Im Repository auf dem Host mit Bash ausführen. Für die opt-in Tests
+zuerst die Herkunft prüfen. `ADE_TEST_TUI_APP` ist der absolute Pfad
+zur separat mit .NET 10 gebauten TUI. `ARTIFACT_TOOL_MODULES` zeigt
+auf die vertrauenswürdigen Node-Module mit artifact-tool. Der Export
+braucht Pandoc, Arial und Courier New. Der letzte Test startet ein
+temporäres, netzloses ARM64-Testsystem mit Podman. Er benötigt das
+lokale, im Test festgelegte Image. Bei fehlendem Image auslassen und
+als offen dokumentieren. Keinen Ersatz automatisch aktivieren.
+
+EN: Run in Bash at the repository root on the host. Check the provenance
+of all opt-in inputs. Provide the absolute path of the separately built
+.NET 10 TUI and the trusted Node module directory with artifact-tool.
+The export needs Pandoc, Arial and Courier New. The final test starts a
+temporary offline ARM64 Podman container from the local pinned image.
+If absent, record the missing evidence. Never activate a substitute.
+
+~~~bash
+python3 -B -m unittest -v scripts.tests.test_feature004_interface_mac
+ADE_TEST_TUI_APP="${ADE_TEST_TUI_APP:?}" python3 -B -m unittest -v scripts.tests.test_feature004_tui_process
+ARTIFACT_TOOL_MODULES="${ARTIFACT_TOOL_MODULES:?}" ADE_TEST_WORKSHOP_EXPORT=1 python3 -B -m unittest -v scripts.tests.test_feature004_workshop
+ADE_TEST_ARM64_CONTRACTS=1 python3 -B -m unittest -v scripts.tests.test_feature004_arm64.Arm64Contracts
+~~~
+
+DE: Erwartet werden 10, 3, 2 und 1 erfolgreiche Tests ohne Skips. Der
+letzte prüft zehn Fälle im Container. Bei Fehlern zuerst die fehlende
+Abhängigkeit oder den abweichenden Hash ermitteln.
+EN: Expect 10, 3, 2 and 1 successful tests without skips. The last checks
+ten cases in the container. On failure check dependencies and hashes first.
+
 ### T045 / T053 · 2026-12-19
 
 DE: Für die vollständige Python-Dateimessung Python 3.11.14 mit

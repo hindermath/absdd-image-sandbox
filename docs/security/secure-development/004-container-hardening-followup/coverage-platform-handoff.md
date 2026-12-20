@@ -1,5 +1,49 @@
 # Mac-A-Coverage und Plattformuebergabe / Mac-A coverage and platform handoff
 
+## Mac C · 2026-12-20 · T043 / T044 / T053
+
+DE: Verwende auf beiden Systemen denselben geprüften Quellstand aus
+[LP7](secure-coding-review.md), einen sauberen Checkout mit LF-Zeilenenden
+und getrennte private Ausgabeordner. Die älteren Zahlen unten sind historisch.
+Prüfe zuerst die 124 Modul- und 200 Schnittstellenbindungen.
+Der portable Lauf braucht Python ab 3.11 und PowerShell 7. Prüfe je Fall
+Original und instrumentierte Kopie, Prozessende, Hash und Plattform.
+Fehlende native Prüfungen bleiben offen. Bei Abweichungen die Messung stoppen,
+den betroffenen Quellstand abgleichen und neu messen.
+
+EN: Use the same reviewed revision on both systems, clean LF checkouts
+and separate private output directories. Older counts below are historical.
+Check the 124 modules and 200 interface bindings first. The portable runner
+requires Python 3.11 or newer and PowerShell 7. Compare original and traced
+runs, process exit, digest and platform. Keep missing native checks open.
+Stop on disagreement, reconcile sources and remeasure affected paths.
+
+**Windows-Host / Windows host** · PowerShell 7
+
+~~~powershell
+python scripts/tests/test_feature004_powershell_outcomes.py --portable-report
+~~~
+
+**Ubuntu unter WSL2 / Ubuntu on WSL2** · Bash
+
+~~~bash
+python3 scripts/tests/test_feature004_powershell_outcomes.py --portable-report
+~~~
+
+DE: Beide Läufe müssen JSON auf der Standardausgabe liefern. Windows prüft
+zusätzlich ACLs, Reparse Points, WinGet, VHDX und WSL-Start. Ubuntu prüft
+Linux-Dateirechte, Symlinks und Prozessgrenzen im Linux-Dateisystem.
+T060 und T061 führen ihre Terminal-, Image- und IDE-Prüfungen getrennt aus.
+Vor T068 Zähler, Varianten und Restpunkte konsolidieren.
+
+EN: Both runs must emit JSON on standard output. Add Windows ACL, reparse
+point, WinGet, VHDX and WSL startup cases. On Ubuntu add Linux permissions,
+symlinks and process tests on the Linux filesystem. Perform terminal, image
+and IDE checks separately under T060 and T061. Reconcile counts, variants
+and gaps before T068.
+
+## Historischer Auftrag vom 2. November / Historical instructions from November 2
+
 ## Deutsch
 
 ### Status und Ausfuehrungsgrenze
