@@ -3,6 +3,8 @@
 DE: Synthetischer Lauf in ein privates Verzeichnis / EN: Synthetic run into a private directory.
     python3 scripts/tests/test_feature004_powershell_outcomes.py --report (JSON to standard output)
 
+    --portable-report : Native isolierte Fälle auch unter Windows / Native isolated cases including Windows.
+    Use a clean LF checkout, Python 3.11+ and PowerShell 7. Host process evidence only for explicit probes.
 DE: Das Inventar ist vorläufig. Nur identische Ausgaben und Rückgabecodes
     zählen. Kein Ausführungsbeleg für Windows, WSL2 oder Kindprogramme.
 EN: Inventory remains provisional. Count only matching output and exit
@@ -12,7 +14,7 @@ from __future__ import annotations
 
 import collections
 import concurrent.futures
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import os
@@ -50,7 +52,7 @@ def parse(paths, temp):
     request = temp / "files.json"
     request.write_text(json.dumps(list(map(str, paths))), encoding="utf-8")
     run = subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-File", PARSER, request],
-                         capture_output=True, text=True, timeout=100, check=True)
+                         capture_output=True, encoding="utf-8", timeout=100, check=True)
     parsed = [json.loads(line) for line in run.stdout.splitlines()]
     if [Path(item["file"]) for item in parsed] != paths:
         raise ValueError("Incomplete parser results")
@@ -163,6 +165,8 @@ class Case:
     env: tuple = ()
     absent: tuple = ()
     contents: tuple = ()
+    native: bool = False
+    installed: bool = False
 
 
 def prompts():
@@ -267,7 +271,7 @@ def execute(case, path, source, trace):
     """Run a trusted test command in a disposable tree. No host PATH or inherited credentials."""
     with tempfile.TemporaryDirectory() as name:
         base = Path(name).resolve()
-        target = base / path
+        target = base / ("antigravity/statusline.ps1" if case.installed else path)
         target.parent.mkdir(parents=True)
         target.write_bytes(source)
         (base / "bin").mkdir()
@@ -279,7 +283,7 @@ def execute(case, path, source, trace):
                 p.write_text("#!/bin/sh\nset -eu\n" + body + "\n", encoding="utf-8")
                 p.chmod(0o700)
             else:
-                p.write_text(body, encoding="utf-8")
+                p.write_bytes(body.encode("utf-8"))
         env = dict(PATH=str(base / "bin"), HOME=str(base / "home"), USERPROFILE=str(base / "home"),
                    TMPDIR=str(base), F004_TARGET=str(target), F004TRACE=str(base / "hits"),
                    POWERSHELL_TELEMETRY_OPTOUT="1", POWERSHELL_UPDATECHECK="Off",
@@ -287,11 +291,17 @@ def execute(case, path, source, trace):
                    OPENCODE_DATA_DIR=str(base / "opencode"), CODEX_DATA_DIR=str(base / "codex"),
                    CLAUDE_DATA_DIR=str(base / "claude"), COPILOT_HOME=str(base / "copilot"),
                    AUDIT_DIR=str(base / "audit"))
+        env.update(TEMP=str(base), TMP=str(base), F004_PWSH=str(Path(PWSH).resolve()),
+                   PSModulePath=str(Path(PWSH).resolve().parent / "Modules"),
+                   PSModuleAnalysisCachePath=str(base / "modules.cache"))
+        if os.name == "nt":
+            env.update(SystemRoot=os.environ["SystemRoot"], PATHEXT=".EXE;.COM",
+                       APPDATA=str(base / "home/Roaming"), LOCALAPPDATA=str(base / "home/Local"))
         env.update(case.env)
         runner = base / "fixture.ps1"
         runner.write_text(RUNNER.replace("#CASE", case.command), encoding="utf-8")
         result = subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-File", runner],
-                                cwd=base, env=env, input=case.stdin, text=True, capture_output=True, timeout=30)
+                                cwd=base, env=env, input=case.stdin, encoding="utf-8", capture_output=True, timeout=30)
         stdout, stderr = (s.replace(str(base), "<root>") for s in (result.stdout, result.stderr))
         if (result.returncode != case.code or case.expected not in stdout + stderr
                 or CANARY in stdout + stderr):
@@ -330,7 +340,8 @@ def compare(case, inv):
                 instrumentedHash=digest(marked), outputHash=digest(json.dumps(baseline).encode()),
                 interfaceId=f"{case.script}/{case.mode}" if case.mode else None,
                 polarity="negative" if case.code or case.rejected else "positive",
-                exitCode=case.code, observedOutcomes=sorted(hits)), hits
+                exitCode=case.code, nativeChild=case.native, installedTemplate=case.installed,
+                observedOutcomes=sorted(hits)), hits
 
 
 def libraries():
@@ -610,6 +621,289 @@ def local_checks():
                criteria + "$item.changed=$true; Assert-HistoricalStatisticsReplay $item 1 $snapshot", "reproduce exactly", 1)
 
 
+def portable_cases():
+    """No executable PATH doubles, external maintenance or real user files."""
+    module = "lib/windows-maintenance-hardening.psm1"
+    for name, result, code, body in (
+        ("success", "Succeeded", 0, "Write-Output 'child-ok'"),
+        ("failure", "Failed", 7, "[Console]::Error.WriteLine('child-error'); exit 7"),
+        ("limit", "OutputLimitExceeded", 125, "Write-Output ('x' * 4096)"),
+        ("timeout", "TimedOut", 124, "Start-Sleep -Seconds 10"),
+    ):
+        # The child has a real executable, a private script and an argument containing spaces.
+        probe = IMPORT + """
+            $child = Join-Path $PWD 'child process.ps1'
+            $vector = @('-NoProfile','-NonInteractive','-File',$child,'space and ü')
+            $r = Invoke-HBBoundedProcess -FilePath $env:F004_PWSH -Arguments $vector -MaximumOutputBytes 1024 """ + (
+                "-TimeoutMilliseconds 1000" if code == 124 else "-TimeoutMilliseconds 15000"
+            ) + """
+            if (-not $r.ProcessTreeCleaned) {throw 'unreaped child'}
+            if ($r.Succeeded -and $r.StandardOutput -cne 'child-ok') {throw 'output'}
+            if ($r.ExitCode -eq 7 -and $r.StandardError -cne 'child-error') {throw 'stderr'}
+            if ($r.ExitCode -eq 125 -and (-not $r.OutputTruncated -or $r.StandardOutput.Length -ne 1024)) {throw 'limit'}
+            "$($r.Status)/$($r.ExitCode)"
+        """
+        yield Case("native-" + name, module, None, probe, f"{result}/{code}", native=True,
+                   files=(("child process.ps1", "if ($args[0] -cne 'space and ü') {exit 23}\n" + body),),
+                   rejected=bool(code))
+
+    for item in settings():
+        if item.name in ("status-0", "status-malformed"):
+            label = "status-installed" + ("-invalid" if item.rejected else "")
+            yield Case(label, item.script, None, item.command, item.expected, stdin=item.stdin,
+                       installed=True, rejected=item.rejected)
+
+    managed = "lib/managed-file-hardening.psm1"
+    yield Case("managed", managed, None, IMPORT + """
+        Write-HBManagedTextAtomic home sub/a 'original' -CreateParent
+        Copy-HBManagedFileAtomic home sub/a home backup/a -CreateParent
+        Write-HBManagedTextSetAtomic home @{'sub/a'='changed'; 'sub/b'='new'}
+        $null = Get-HBManagedDirectoryPath home sub
+        if ((Read-HBManagedText home sub/a) -cne 'changed') {throw 'not published'}
+        $null = Get-HBManagedPath home nested/missing -AllowMissingParent
+        'published'
+    """, "published", contents=(("home/backup/a", "original"), ("home/sub/b", "new")),
+               absent=("home/nested",))
+    yield Case("managed-rejected", managed, None, IMPORT + r"""
+        foreach ($path in @(' ','/root','C:/root','\\share','../out','sub/-option','sub\x',"a`tx")) {
+            foreach ($cmd in 'Get-HBManagedPath','Get-HBManagedDirectoryPath') {
+                try { & $cmd home $path; throw 'accepted unsafe path' }
+                catch { if ($_.Exception.Message -notlike 'Unsafe managed*') { throw } }
+            }
+        }
+        foreach ($path in 'missing/file','x/y','dir') {
+            try { Get-HBManagedPath home $path; throw 'accepted invalid parent' }
+            catch { if ($_.Exception.Message -notlike 'Managed *') { throw } }
+        }
+        'refused'
+    """, "refused", files=(("home/x", ""), ("home/dir/a", "")), rejected=True)
+    # A directory junction has reparse semantics without requiring symlink privileges on Windows.
+    yield Case("managed-redirect", managed, None, IMPORT + """
+        $type = if ($IsWindows) {'Junction'} else {'SymbolicLink'}
+        $null = New-Item -ItemType $type -Path home/link -Target (Resolve-Path bin).Path
+        Write-HBManagedTextAtomic home link/out 'forbidden'
+    """, "link or reparse point", 1, absent=("bin/out",))
+
+    msl = "lib/msl-toolchains.psm1"
+    yield Case("msl-releases", msl, None, IMPORT + r"""
+        if ((Get-HBMslReleaseVersion dotnet @{'releases-index'=@(
+            @{'support-phase'='active';'latest-sdk'='10.1.1'},@{'support-phase'='expired'},
+            @{'support-phase'='maintenance';'latest-sdk'='11.0.0-beta'})}) -ne '10.1.1') {throw 'sdk'}
+        if ((Get-HBMslReleaseVersion go @(@{stable=$false},@{stable=$true;version='go1.27'})) -ne '1.27') {throw 'go'}
+        if ((Get-HBMslReleaseVersion java @{most_recent_feature_release=27}) -ne '27') {throw 'java'}
+        if ((Get-HBMslReleaseVersion java-patch @(@{version=@{semver='bad'}},
+            @{version_data=@{semver='27.1.3+4'}})) -ne '27.1.3') {throw 'patch'}
+        if ((Get-HBMslReleaseVersion rust "[pkg.rust]`nversion = `"1.99.0`"") -ne '1.99.0') {throw 'rust'}
+        if ((Get-HBMslReleaseVersion swift @(@{name='Swift 6.3'},@{name='beta'})) -ne '6.3') {throw 'swift'}
+        if ((Get-HBMslReleaseVersion python @(@{is_published=$false},
+            @{is_published=$true;pre_release=$true},
+            @{is_published=$true;pre_release=$false;name='Python 3.14.1';release_date='2025-01-01'},
+            @{is_published=$true;pre_release=$false;name='Python 3.19.1';release_date='2099-01-01'})) -ne '3.14.1') {throw 'python'}
+        $statuses = @(
+            Get-HBMslStatus '' '' '' 'bad'
+            Get-HBMslStatus 1 2 2 2
+            Get-HBMslStatus 2 2 2 2
+            Get-HBMslStatus 1 1 1 2
+            Get-HBMslStatus '' '' 2 2
+            Get-HBMslStatus 1 1 2 2
+        )
+        $statuses -join ','
+    """, "Unknown,PathMismatch,Current,SourceBehind,Missing,UpdateAvailable")
+    yield Case("msl-unstable", msl, None, IMPORT + "Get-HBMslReleaseVersion rust 'preview'", "no stable release", 1)
+    yield Case("msl-provider", msl, None, IMPORT + "Get-HBMslReleaseVersion other 'x'", "unknown release provider", 1)
+    yield Case("msl-executable", msl, None, IMPORT + """
+        & (Get-Module msl-toolchains) {
+            $r = Invoke-HBMslProcess $env:F004_PWSH @('-NoProfile','-NonInteractive','-Command','exit 9') $PWD.Path
+            if ($r.TimedOut -or $r.ExitCode -ne 9) {throw 'child exit'}
+            $missing = Invoke-HBMslProcess no-such-fixture @() $PWD.Path
+            if ($missing.ExitCode -ne 127) {throw 'missing executable'}
+            'native-msl'
+        }
+    """, "native-msl", native=True)
+
+    # Reuse only the audited offline provider tests before the git/payload phase.
+    suite = "scripts/tests/test-toolchain-pin-updates.ps1"
+    raw = (ROOT / suite).read_bytes()
+    if digest(raw) != PINS[suite]:
+        raise ValueError("Recheck offline fixture boundary")
+    offline, boundary, _ = raw.decode("utf-8").partition("$tempBase=if(")
+    if not boundary:
+        raise ValueError("Missing offline fixture boundary")
+    files = tuple((path, (ROOT / path).read_text(encoding="utf-8")) for path in
+                  ("Dockerfile", "scripts/config/toolchain-pins.json", "docs/fuer-lernende/sandbox-profil.md"))
+    yield Case("pin-providers", "lib/toolchain-pins.psm1", None, "& ./scripts/tests/test-toolchain-pin-updates.ps1",
+               "offline-pin-checks", files=files + ((suite, offline + "'offline-pin-checks'"),))
+
+    for case in intake_cases():
+        yield case
+        if case.name in {"intake-repository", "intake-nul", "intake-wrong-type"}:
+            yield replace(case, name="render-" + case.name, script="render-requirements-intake-governance")
+    for index, (args, error) in enumerate((
+        ("-PlainUi -NoTui", "mutually exclusive"),
+        ("-Tui -CheckOnly", "interactive UI selectors"),
+        ("-CheckOnly -WhatIf", "cannot be combined"),
+        ("-RepairDrift -CheckOnly", "only allowed in an actual run"),
+        ("-ScriptsOnly -IncludeOptional", "cannot be combined"),
+        ("-ScriptsOnly -CleanupProfile Deep -CheckOnly", "only allows profile None"),
+    )):
+        # Empty module stub. These conflicts must be rejected before maintenance starts.
+        yield Case(f"workspace-conflict-{index}", "maintain-agentic-workspace", None,
+                   CALL + args, error, 2, files=(("scripts/lib/windows-maintenance-hardening.psm1", "# empty"),))
+    yield from entry_cases()
+
+
+def intake_cases():
+    script = "lib/secure-development-hardening"
+    files = (("home/constitution.md", "# fixture\n| X | Rust |\n| Y | .NET |\n| Z | JavaScript |"),
+             ("home/dir/item a.md", "**Order:** Position 9"), ("home/dir/go.mod", ""))
+    yield Case("intake-language", script, None, DOT + """
+        if ((Get-SdhPrimaryLanguage home X Python) -ne 'Python') {throw 'explicit'}
+        if ((Get-SdhPrimaryLanguage home X '') -ne 'Rust') {throw 'constitution'}
+        if ((Get-SdhPrimaryLanguage home Z '') -ne 'TypeScript') {throw 'script'}
+        if ((Get-SdhPrimaryLanguage home Y '') -ne 'C#') {throw 'dotnet'}
+        foreach ($name in 'Rust','Swift','Kotlin','JavaScript','Java','Go','Python','TypeScript','C#','F#') {
+            if ((Get-SdhPrimaryLanguage home "app-$name" '') -ne $name) {throw 'project'}
+        }
+        if ((Get-SdhPrimaryLanguage home app '') -ne 'Go') {throw 'files'}
+        if ((Get-SdhPrimaryLanguage bin app '') -ne '') {throw 'missing'}
+        if (-not (Test-SdhMslLanguage 'c-sharp') -or -not (Test-SdhKnownNonMslLanguage 'cpp')) {throw 'classification'}
+        if (Test-SdhMslLanguage '') {throw 'empty'}
+        'resolved'
+    """, "resolved", files=files)
+    yield Case("intake-repository", script, None, DOT + r"""
+        $repo = $PWD.Path
+        if ((Get-SdhMarkdownLink $repo 'order.md' 'home/dir/item a.md' File) -notlike '*item%20a.md*') {throw 'file'}
+        if ((Get-SdhMarkdownLink $repo 'specs/order.md' 'home/dir' Directory) -notlike '*../home/dir/*') {throw 'dir'}
+        if ((Get-SdhDisplayPosition 'home/dir/item a.md' 0) -ne 9) {throw 'position'}
+        if ((Read-SdhStrictUtf8File 'home/dir/item a.md' item) -notlike '*Position 9') {throw 'read'}
+        foreach ($path in @(' ','/root','C:/root','\\share','../out','sub/-option','sub\x',"a`tx")) {
+            try { Assert-SdhSafeRepositoryPath $repo $path File; throw 'unsafe' }
+            catch {if ($_.Exception.Message -notlike 'LIE003:*redacted*') {throw}}
+        }
+        foreach ($number in 1..16) {
+            $code = 'LIE{0:D3}' -f $number
+            $safe = ConvertTo-SdhPublicDiagnostic "${code}: $repo token=fixture-message-004" @('',$repo)
+            if ($safe.Contains($repo) -or $safe.Contains('fixture-message-004') -or $safe -notlike '*remediation*') {
+                throw 'unredacted'
+            }
+        }
+        if ((ConvertTo-SdhPublicDiagnostic 'clean') -ne 'clean') {throw 'modified'}
+        'repository-checked'
+    """, "repository-checked", files=files)
+    yield Case("intake-nul", script, None, DOT + "Read-SdhStrictUtf8File bad item",
+               "LIE001", 1, files=(("bad", "one\0two"),))
+    yield Case("intake-wrong-type", script, None, DOT + "Assert-SdhSafeRepositoryPath $PWD.Path home File",
+               "LIE004", 1)
+
+    module = "lib/windows-maintenance-hardening.psm1"
+    yield Case("resume-hashes", module, None, IMPORT + """
+        if ((Test-HBResumeEvidence absent home).Reason -ne 'EvidenceMissing') {throw 'missing'}
+        if ((Test-HBResumeEvidence bad home).Reason -ne 'EvidenceInvalidJson') {throw 'malformed'}
+        $id = [guid]::NewGuid().ToString()
+        $sha = (Get-FileHash home/file).Hash
+        $file = @{Path='file';BeforeSha256=$sha;AfterSha256=$sha}
+        $null = Write-HBResumeEvidence evidence $id phase @($file) Prepared next
+        if ((Test-HBResumeEvidence evidence home).Reason -ne 'EvidenceStateInvalid') {throw 'premature'}
+        $null = Write-HBResumeEvidence evidence $id phase @($file) Applied next
+        if (-not (Test-HBResumeEvidence evidence home file).Valid) {throw 'valid'}
+        if ((Test-HBResumeEvidence evidence home).Reason -ne 'DirtyPathCountMismatch') {throw 'count'}
+        if ((Test-HBResumeEvidence evidence home other).Reason -ne 'UnknownDirtyPath:other') {throw 'path'}
+        Set-Content home/file 'changed'
+        if ((Test-HBResumeEvidence evidence home file).Reason -ne 'HashMismatch:file') {throw 'hash'}
+        'resume-checked'
+    """, "resume-checked", files=(("bad", "{"), ("home/file", "before")))
+
+    yield from archive_cases()
+
+
+def archive_cases():
+    script = "check-archived-markdown-links"
+    workflow = ".github/workflows/documentation-and-sandbox.yml"
+    for issue, error in (("valid", ""), ("syntax", "AL006"), ("context", "AL007"),
+                         ("hash", "AL004"), ("workflow", "AL005"), ("duplicate", "AL003")):
+        body = "[a](a.md) [b](b.md) [c](c.md)" if issue != "syntax" else "[x](x.md#top)"
+        paths = ["specs/intake-series-archive/aa/bb/" + n + ".md" for n in "abc"]
+        exclusions = [r"--exclude-path '^" + p.replace(".", r"\.") + "$'" for p in paths]
+        targets = ["docs/" + n + ".md" for n in "abc"]
+        entries = [dict(archivePath=p, originalPath="docs/source.md", rawSha256=digest(body.encode()),
+                        targets=targets) for p in paths]
+        if issue == "duplicate":
+            entries[1] = entries[0]
+        if issue == "hash":
+            entries[0]["rawSha256"] = "0" * 64
+        if issue == "context":
+            entries[1]["targets"] = targets[::-1]
+        manifest = json.dumps(dict(schemaVersion="1.0", files=entries))
+        files = [(workflow, "empty" if issue == "workflow" else "\n".join(exclusions)),
+                 ("scripts/config/archived-markdown-links.json", manifest), ("docs/source.md", "")]
+        files.extend((path, body) for path in paths)
+        files.extend((path, "") for path in targets)
+        yield Case("archive-" + issue, script, "Default", CALL, error or "9 original-context", int(bool(error)),
+                   files=tuple(files))
+    for index, path in enumerate(("/absolute", "../outside", r"a\b")):
+        yield Case(f"archive-path-{index}", script, "Default", CALL + f"-Manifest '{path}'", "AL001", 1)
+
+
+def entry_cases():
+    module = "maintain-powershell-modules"
+    registry = "scripts/config/powershell-modules-registry.json"
+    data = json.dumps(dict(schemaVersion=1, repository="none", modules=[
+        dict(name="NoSuchModule004", version="1.0.0", scope=scope, platforms=["Windows", "Darwin", "Linux"])
+        for scope in ("optional", "required")]))
+    yield Case("modules-missing", module, "CheckOnly", CALL + "-CompareOnly", "not found", 1)
+    yield Case("modules-invalid", module, "DryRun", CALL + "-WhatIf", "Unsupported registry schema", 1,
+               files=((registry, '{"schemaVersion":0}'),))
+    yield Case("modules-compare", module, "CheckOnly", CALL + "-CompareOnly", "MISSING powershell",
+               files=((registry, data),))
+    yield Case("modules-preview", module, "DryRun", CALL + "-WhatIf -IncludeOptional",
+               "WHATIF: Install-PSResource", files=((registry, data),))
+
+    yield Case("analyzer-missing", "invoke-psscriptanalyzer", "Default", CALL, "Required file missing", 1)
+    yield Case("analyzer-registry", "invoke-psscriptanalyzer", "Default",
+               CALL + "-RepositoryRoot . -Settings settings -Registry modules", "is missing from the module", 1,
+               files=(("settings", ""), ("modules", data)))
+    for filename, problem, files in (
+        ("missing", "File not found", ()), ("text.txt", "must be Markdown", (("text.txt", ""),)),
+        ("req.md", "Target file already exists", (("req.md", ""), ("req.004-demo.md", ""))),
+        ("requests/req.md", "", (("requests/req.md", ""),)),
+    ):
+        yield Case("rename-" + Path(filename).stem + ("-reject" if problem else "-preview"), "rename-lastenheft",
+                   None, CALL + f"-WhatIf -File {filename} -BranchName 004-demo", problem or "git mv",
+                   int(bool(problem)), files=files, absent=("requests/req.004-demo.md",))
+
+    registry = ("home/.home-baseline/level2-repository-registry.json", "{}")
+    policy = ("scripts/config/workspace-storage-maintenance.json", "{}")
+    for args, expected, files in (("missing", "home directory", ()), ("home", "registry is missing", ()),
+                                  ("home", "policy is missing", (registry,)),
+                                  ("home", "engine is missing", (registry, policy))):
+        yield Case("storage-" + expected.split()[0], "maintain-workspace-storage", None,
+                   CALL + "-CheckOnly -HomeDir " + args, expected, 1, files=files)
+
+    for repo, gate, error in (("bin", "gate", "hash mismatch"), ("home", "home/gate", "external file required"),
+                              ("config", "gate", "missing directory")):
+        yield Case("runner-" + repo, "resolve-model-routing-runner", None,
+                   CALL + f"-ConfigPath config -RoutingRoot bin -Worktree {repo} -PostflightPath {gate} "
+                   "-PostflightSha256 ('0'*64)", error, 1, files=(("config", ""), (gate, "")))
+
+
+def posix_cases():
+    for label, args, expected, code, files in (
+        ("clean", "", "Keine Secrets in git", 0, (("readme", "ok"),)),
+        ("secret", "-WorkspaceRoot . -FailOnHigh", "PUSH ABGEBROCHEN", 2, (("auth.json", "{}"),)),
+    ):
+        yield Case("scan-" + label, "scan-agent-secrets", "Default", CALL + args, expected, code,
+                   files=files + (("bin/git", "echo 'readme'; echo auth.json; echo .env.example" if code else
+                                   "echo readme; echo .env.example"),))
+    source = "lib/resolve-home-baseline-source"
+    common = (("home/project/.git/keep", ""), ("home/project/scripts/sync-home.ps1", ""))
+    yield Case("source-checkout", source, None, DOT +
+               "if ((Resolve-HBSourceRepository home/project/scripts/sync-home.ps1) -ne "
+               "(Resolve-Path home/project).Path) {throw 'wrong root'}; 'checkout-found'", "checkout-found",
+               files=common + (("bin/git", 'case "$*" in *remote*) echo origin;; esac'),))
+    yield Case("source-noremote", source, None, DOT + "if (Test-HBSourceRepository home/project) {throw 'invalid'}; "
+               "$global:LASTEXITCODE=0; 'ignored'", "ignored", rejected=True, files=common + (("bin/git", "exit 1"),))
+
+
 def cases():
     for suite in (prompts, settings, sbom, libraries, audits, wrappers, images, local_checks):
         yield from suite()
@@ -630,10 +924,12 @@ def checked_inventory(temp):
     return inv
 
 
-def record():
+def record(portable=False):
     """Emit synthetic observations only. Never set or infer a review or gate result."""
-    if not PWSH or os.name != "posix":
-        raise RuntimeError("Requires PowerShell 7 and POSIX process doubles")
+    if not PWSH:
+        raise RuntimeError("Requires PowerShell 7")
+    portable = portable or os.name != "posix"
+    source_pin_hash = digest((FIXTURES / "source-pins.json").read_bytes())
     runtime = Path(PWSH).resolve()
     fixture_hash = digest(Path(__file__).read_bytes())
     parser_hash = digest(PARSER.read_bytes())
@@ -641,7 +937,12 @@ def record():
     version = subprocess.check_output([PWSH, "-NoProfile", "-Version"], text=True, timeout=15).strip()
     with tempfile.TemporaryDirectory() as name:
         inv = checked_inventory(Path(name).resolve())
-    fixtures = list(cases())
+    fixtures = list(portable_cases())
+    if not portable:
+        fixtures.extend(cases())
+        fixtures.extend(posix_cases())
+    if portable and any(path.startswith("bin/") for case in fixtures for path, _ in case.files):
+        raise ValueError("Portable fixture attempted to install a POSIX double")
     if not fixtures or len(fixtures) != len({c.name for c in fixtures}):
         raise ValueError("Missing or repeated fixture id")
     records, trace = [], []
@@ -661,6 +962,8 @@ def record():
         raise ValueError("PowerShell changed during fixture replay")
     if fixture_hash != digest(Path(__file__).read_bytes()) or parser_hash != digest(PARSER.read_bytes()):
         raise ValueError("Harness changed during fixture replay")
+    if digest((FIXTURES / "source-pins.json").read_bytes()) != source_pin_hash:
+        raise ValueError("Source pins changed during fixture replay")
     modules = []
     for path, (module, _) in inv.items():
         if digest((ROOT / path).read_bytes()) != module["sourceHash"]:
@@ -670,7 +973,8 @@ def record():
                       missingOutcomes=sorted(set(module["possibleOutcomes"]) - hits))
         modules.append(module)
     raw = "".join(json.dumps(row) + "\n" for row in trace).encode()
-    report = dict(scope="Synthetic PowerShell fixtures only. No acceptance, native child or platform proof.",
+    report = dict(scope="Synthetic only. Native child proof restricted to flagged cases. No platform acceptance.",
+                  portableOnly=portable, sourcePinHash=source_pin_hash,
                   platform=sys.platform, powerShell=version, powerShellHash=pin,
                   fixtureHash=fixture_hash, parserHash=parser_hash,
                   modules=modules, cases=records, traceHash=digest(raw))
@@ -678,15 +982,19 @@ def record():
     return report
 
 
-@unittest.skipUnless(PWSH and os.name == "posix", "POSIX PowerShell fixture runner required")
+@unittest.skipUnless(PWSH, "PowerShell 7 required")
 class TestPowerShellDecisions(unittest.TestCase):
     def test_inventory_and_fixture_replay(self):
         with tempfile.TemporaryDirectory() as name:
             inv = checked_inventory(Path(name).resolve())
         self.assertIn("scripts/lib/windows-maintenance-hardening.psm1", inv)
         self.assertIn("scripts/templates/antigravity-statusline.ps1", inv)
-        samples = {"status-malformed", "maintenance", "missing-cli", "local-pipe"}
-        for case in cases():
+        samples = {"native-success", "native-failure", "status-installed", "managed", "msl-releases"}
+        fixtures = list(portable_cases())
+        if os.name == "posix":
+            samples.update(("status-malformed", "maintenance", "missing-cli", "local-pipe"))
+            fixtures.extend(cases())
+        for case in fixtures:
             if case.name in samples:
                 with self.subTest(case=case.name):
                     record_case, hits = compare(case, inv)
@@ -727,8 +1035,8 @@ foreach ($x in @($null, 'literal')) { $x ?? 'fallback' }
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--report"]:
-        json.dump(record(), sys.stdout, indent=2)
+    if sys.argv[1:] in (["--report"], ["--portable-report"]):
+        json.dump(record(portable=sys.argv[1] == "--portable-report"), sys.stdout, indent=2)
         print()
     else:
         unittest.main()

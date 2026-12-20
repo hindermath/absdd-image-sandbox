@@ -25,7 +25,7 @@ FIXTURES = Path(__file__).parent / "fixtures/hardening-followup/bash"
 SOURCES = {item["path"]: item["sha256"] for item in
         json.loads((FIXTURES / "reviewed-sources.json").read_bytes())}
 BASH = shutil.which("bash")
-UTILITIES = "dirname basename grep cut tr sed awk head tail cat wc sort cp chmod find mktemp rm mkdir rmdir"
+UTILITIES = "dirname basename grep cut tr sed awk head tail cat wc sort cp chmod find mktemp rm mkdir rmdir touch ls realpath"
 DOUBLES = "opencode codex agy claude podman podman-compose uname sysctl pwsh id python3"
 
 
@@ -38,6 +38,7 @@ def load(name):
 
 
 CASES = load("cases")
+NESTED = load("nested")
 
 
 def reviewed(path):
@@ -55,7 +56,10 @@ def bash_ready():
 
 
 def missing_prerequisite(case):
-    if case.name == "dotnet/dotnet-wrapper":
+    tool = case.environment.get("TEST_TOOL")
+    if tool and not shutil.which(tool):
+        return f"Missing optional test utility: {tool}"
+    if case.name == "dotnet/dotnet-wrapper" or (case.name == "lib/hg-deps" and tool == "rg"):
         # Some file sandboxes block process substitution even when Bash starts.
         if subprocess.run([BASH, "--noprofile", "--norc", "-c", ": 2> >(:)"],
                           env={}, timeout=10, capture_output=True).returncode:
@@ -79,6 +83,10 @@ def invoke(case, source, prelude=None):
         (tools / "bash").symlink_to(BASH)
         for tool in UTILITIES.split():
             (tools / tool).symlink_to(shutil.which(tool, path="/usr/bin:/bin"))
+        if tool := case.environment.get("TEST_TOOL"):
+            if tool not in {"rg", "jq", "sha256sum", "shasum"}:
+                raise ValueError("Unexpected test tool")
+            (tools / tool).symlink_to(shutil.which(tool))
         doubles = DOUBLES.split()
         if case.name == "hooks/pre-push":
             doubles.extend(["git", "gitleaks"])
@@ -131,11 +139,38 @@ def invoke(case, source, prelude=None):
             (root / ".git/hooks").mkdir(parents=True)
             (root / "scripts/hooks").mkdir()
             (root / "scripts/hooks/example").write_bytes(b"exit 0\n")
+        if case.name == "lib/secure-development-hardening":
+            (home / "outside").symlink_to(root / "sample.md")
+            (home / "redirect").symlink_to(root)
+        if env.get("LAYOUT"):
+            (target.parent / "common.sh").write_bytes(reviewed(".specify/scripts/bash/common.sh"))
+            layout = env["LAYOUT"]
+            if layout == "absent":
+                # Ambiguous prefix forces resolution to fail before eval.
+                for folder in ("004-a", "004-b"):
+                    (root / "specs" / folder).mkdir(parents=True)
+            else:
+                feature = root / env["SPECIFY_FEATURE_DIRECTORY"]
+                if layout == "pin" and env.get("TEST_TOOL") == "jq":
+                    (root / ".specify/feature.json").write_text(json.dumps({
+                        "feature_directory": env["SPECIFY_FEATURE_DIRECTORY"]}))
+                if layout != "empty":
+                    feature.mkdir(parents=True)
+                if layout == "template":
+                    templates = root / ".specify/templates"
+                    templates.mkdir()
+                    (templates / "plan-template.md").write_text("plan")
+                if layout == "full":
+                    (feature / "contracts").mkdir()
+                    for name in ("research.md", "data-model.md", "quickstart.md", "tasks.md", "contracts/spec"):
+                        (feature / name).touch()
+                if layout not in {"empty", "no-plan"} and case.name.endswith("/check-prerequisites"):
+                    (feature / "plan.md").touch()
         args = [BASH, "--noprofile", "--norc"]
         if case.name == "dotnet/dotnet-wrapper":
             # The reviewed wrapper uses an absolute path. Fail before sourcing if
             # Bash cannot resolve the test function ahead of that executable.
-            args.extend(["-c", 'function /usr/bin/dotnet { echo synthetic dotnet; }\n'
+            args.extend(["-c", 'function /usr/bin/dotnet { echo synthetic dotnet; return "${BACKEND:-0}"; }\n'
                          '[[ $(type -t /usr/bin/dotnet) == function ]] || exit 81\n'
                          'file=$1; shift; source "$file"', "fixture"])
         elif case.function:
@@ -152,6 +187,13 @@ def invoke(case, source, prelude=None):
                                     capture_output=True, timeout=15, check=False)
             trace.seek(0)
             events = trace.read().splitlines()
+        if env.get("LAYOUT"):
+            if (root / "sentinel").exists():
+                raise AssertionError("Feature directory was evaluated as a command")
+            if case.name.endswith("/setup-plan") and not case.expected:
+                plan = root / env["SPECIFY_FEATURE_DIRECTORY"] / "plan.md"
+                if plan.read_text() != ("plan" if env["LAYOUT"] == "template" else ""):
+                    raise AssertionError("Incorrect plan output")
         if result.returncode != case.expected:
             raise AssertionError(f"{case.path}: expected {case.expected}, received {result.returncode}")
         text = result.stdout + result.stderr
@@ -183,8 +225,9 @@ def decode(rows, index):
 def explore():
     decisions = load("decisions")
     modules, fixtures, subjects, seen = {}, [], {}, {}
+    children = {}
     for path in SOURCES:
-        record, traced, index = decisions.collect(path, reviewed(path), BASH)
+        record, traced, index = decisions.collect(path, reviewed(path), BASH, children)
         subjects[path] = traced, index
         modules[path] = dict(record, observedOutcomes=[], observedCount=0)
         seen[path] = set()
@@ -202,12 +245,24 @@ def explore():
             raise AssertionError(f"{key}: instrumentation changed output for {case.path}")
         return key, case, list(decode(raw, index)), None
 
+    def exercise_child(entry):
+        number, sample = entry
+        region, source = children[sample.path, sample.line]
+        traced, index = NESTED.instrument(source, region, decisions.CHILD_PROBE)
+        normal, _ = NESTED.run(sample, source, False)
+        actual, raw = NESTED.run(sample, traced, True)
+        if normal != actual:
+            raise AssertionError(f"Child instrumentation changed output for {sample.path}:{sample.line}")
+        return f"inline-{number:03}", sample, list(decode(raw, index)), None
+
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(exercise, enumerate(CASES.cases(), 1)))
+        results.extend(pool.map(exercise_child, enumerate(NESTED.samples(), 1)))
     interfaces = {}
     variant = "macOS/Bash" if sys.platform == "darwin" else sys.platform + "/Bash"
     for key, case, events, missing in results:
-        boundary = CASES.boundary(case)
+        inline = isinstance(case, NESTED.Sample)
+        boundary = None if inline else CASES.boundary(case)
         if boundary and not missing:
             entry = interfaces.setdefault(boundary, dict(interfaceId=boundary, variant=variant,
                                                          positive=[], negative=[]))
@@ -215,6 +270,11 @@ def explore():
         record = modules[case.path]
         fixtures.append(dict(fixtureId=key, path=case.path, exitCode=None if missing else case.expected, skip=missing,
                              sourceHash=record["sourceHash"], trace=events))
+        if inline:
+            region, _ = children[case.path, case.line]
+            fixtures[-1].update(kind="IsolatedInlinePython", launcherLine=case.line,
+                                childHash=region["normalizedChildSha256"])
+            region["extractionStatus"] = "Compared isolated child copies. Parent dispatch separate."
         for event in events:
             identifier = event["decisionId"] + ":" + event["outcome"]
             if identifier not in record["possibleOutcomes"]:
@@ -224,12 +284,18 @@ def explore():
                 record["observedOutcomes"].append(dict(event, fixtureId=key))
                 record["observedCount"] += 1
     for record in modules.values():
+        if not record["candidateOutcomeCount"]:
+            # Source-pinned single exec / process-substitution wrappers. Track
+            # exit propagation without inventing branches or a 100% ratio.
+            record["wrapperEvidence"] = [
+                {"fixtureId": f["fixtureId"], "exitCode": f["exitCode"]}
+                for f in fixtures if f["path"] == record["path"] and not f["skip"]]
         hits = {item["decisionId"] for item in record["observedOutcomes"]}
         record["unmeasuredNestedRegionCount"] = sum(
             not any(site["id"] in hits for site in region["decisionSites"])
             for region in record["nestedExecutableRegions"]
         )
-    return dict(scope="Synthetic Bash copies only. No platform or backend acceptance.",
+    return dict(scope="Synthetic Bash copies and isolated inline Python. No platform or backend acceptance.",
                 modules=list(modules.values()), fixtures=fixtures, interfaces=list(interfaces.values()),
                 fixtureHashes={path.name: decisions.digest(path.read_bytes())
                                for path in [Path(__file__), *sorted(FIXTURES.iterdir())] if path.is_file()})
@@ -243,6 +309,16 @@ class BashTests(unittest.TestCase):
         for bad in (b"3 0 -1", b"3 1 1", b"0 1 0", b"90 0 9", b"1 0 1 leaked"):
             with self.assertRaises(ValueError):
                 list(decode([bad], index))
+
+    def test_inline_identity_and_rejected_unreviewed_code(self):
+        for sample in NESTED.samples():
+            self.assertIn(sample.path, SOURCES)
+            self.assertIn("python", reviewed(sample.path).splitlines()[sample.line - 1].decode())
+        with self.assertRaises(ValueError):
+            NESTED.instrument(b'print("$HOME")', {"sourceForm": "Literal"}, b"")
+        with self.assertRaises(ValueError):
+            NESTED.instrument(b"if True: pass", {"sourceForm": "Heredoc", "firstChildLine": 1,
+                                               "decisionSites": [{"line": 2}]}, b"")
 
     def test_inventory_and_fixture_identity(self):
         cases = list(CASES.cases())

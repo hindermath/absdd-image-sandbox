@@ -209,6 +209,7 @@ def cases():
     yield from maintenance()
     yield from scanning()
     yield from boundary_pairs()
+    yield from mac_regression()
 
 
 def maintenance():
@@ -354,3 +355,159 @@ def boundary(case):
         if "--check-only" in args and "--dry-run" not in args:
             return name + "/CheckOnly"
     return None
+
+
+def mac_regression():
+    # Keep command substitution literal through both reviewed eval sites.
+    prefix = ".specify/scripts/bash/"
+    directory = "specs/004 quoted $(touch sentinel)"
+    for script in ("setup-plan", "check-prerequisites"):
+        for layout, args, code, marker in [
+            ("absent", (), 1, "Failed to resolve feature paths"),
+            ("pin", ("--json",), 0, directory),
+            ("template", (), 0, "Copied plan template" if script == "setup-plan" else "AVAILABLE_DOCS"),
+        ]:
+            env = dict(SPECIFY_FEATURE="004-fixture", LAYOUT=layout)
+            if layout != "absent":
+                env["SPECIFY_FEATURE_DIRECTORY"] = directory
+            yield Case(prefix + script, args, code, marker, env)
+    for args, layout, code, marker in [
+        (("--paths-only",), "empty", 0, "FEATURE_DIR:"),
+        (("--paths-only", "--json"), "empty", 0, '"IMPL_PLAN"'),
+        ((), "empty", 1, "Feature directory not found"),
+        ((), "no-plan", 1, "plan.md not found"),
+        (("--require-tasks",), "pin", 1, "tasks.md not found"),
+        (("--include-tasks", "--require-tasks", "--json"), "full", 0, '"tasks.md"'),
+        (("--include-tasks",), "full", 0, "contracts/"),
+    ]:
+        yield Case(prefix + "check-prerequisites", args, code, marker,
+                   dict(SPECIFY_FEATURE="004-fixture", SPECIFY_FEATURE_DIRECTORY=directory, LAYOUT=layout))
+
+    for args, marker in [
+        (("--plain-ui", "--no-tui"), "mutually exclusive"),
+        (("--tui", "--dry-run"), "interactive UI selectors"),
+        (("--run-id", "id"), "internal event parameters"),
+        (("--check-only", "--dry-run"), "cannot be combined"),
+        (("--repair-drift", "--dry-run"), "only allowed"),
+        (("--include-optional", "--scripts-only"), "cannot be combined"),
+        (("--cleanup-profile", "bad"), "unknown storage profile"),
+        (("--scripts-only", "--cleanup-profile", "safe"), "only allows profile none"),
+        (("--cleanup-profile", "deep"), "deep cleanup requires confirmation"),
+        (("--scripts-only", "--check-only"), "git ist erforderlich"),
+    ]:
+        yield Case("maintain-agentic-workspace", args, 2, marker)
+
+    name = "lib/secure-development-hardening"
+    for index in range(1, 14):
+        yield Case(name, marker="=[redacted]", function=f"sdh_log 'LIE{index:03}: token=private-fixture'")
+    for language in ("Rust", "C#", "Swift", "Java", "Kotlin", "Go", "Python", "TypeScript", "C89"):
+        yield Case(name, marker=language, function=(
+            f"echo '| demo | {language} | x |' > home/constitution.md; "
+            "sdh_detect_language_from_constitution home demo"))
+    for language in ("csharp", "fsharp", "Rust", "Swift", "Java", "Kotlin", "Go", "Python",
+                     "TypeScript", "JavaScript", "unknown"):
+        marker = {"csharp": "C#", "fsharp": "F#", "unknown": ""}.get(language, language)
+        yield Case(name, expected=int(not marker), marker=marker,
+                   function=f"sdh_detect_language_from_project_name demo-{language}")
+    for path, rejection in [("", "empty"), ("/tmp", "absolute"), ("../bad", "traversal"),
+                            ("-a", "option-component"), ("a\\b", "backslash"), ("a\tb", "control-byte")]:
+        yield Case(name, expected=1, marker="class: " + rejection,
+                   function=f"sdh_assert_safe_repository_path . '{path}' file")
+    for command, code, marker in [
+        ("sdh_assert_safe_repository_path . sample.md file", 0, ""),
+        ("sdh_assert_safe_repository_path . home directory", 0, ""),
+        ("sdh_assert_safe_repository_path . home file", 1, "LIE004"),
+        ("sdh_assert_safe_repository_path . sample.md directory", 1, "LIE004"),
+        ("sdh_assert_safe_repository_path . sample.md other", 1, ""),
+        ("sdh_assert_safe_repository_path home outside file", 1, "LIE005"),
+        ("sdh_assert_safe_output_path home outside", 1, "LIE005"),
+        ("sdh_assert_safe_output_path home redirect/out", 1, "LIE005"),
+        ("sdh_assert_safe_output_path . home", 1, "LIE004"),
+        ("sdh_assert_safe_output_path . missing/out", 1, "LIE004"),
+        ("sdh_assert_safe_output_path . ../out", 1, "LIE003"),
+        ("sdh_assert_safe_output_path . sample.md", 0, ""),
+        ("sdh_assert_safe_output_path home out", 0, ""),
+        ("sdh_display_position sample.md 9", 0, "9"),
+        ("echo 'Position 2 now' > sample.md; sdh_display_position sample.md 9", 0, "2"),
+    ]:
+        yield Case(name, expected=code, marker=marker, function=command)
+    yield Case("dotnet/dotnet-wrapper", ("--version",), 3, "synthetic dotnet", dict(BACKEND="3"))
+
+    for file, language in [("demo.csproj", "C#"), ("Cargo.toml", "Rust"), ("go.mod", "Go"),
+                           ("Package.swift", "Swift"), ("tsconfig.json", "TypeScript"),
+                           ("package.json", "JavaScript"), ("pyproject.toml", "Python"), ("pom.xml", "Java")]:
+        yield Case(name, marker=language, function=f"mkdir demo; touch demo/{file}; sdh_detect_language demo demo")
+    for command, code, marker in [
+        ("sdh_detect_language home demo", 1, ""),
+        ("sdh_detect_language home demo C", 0, "C"),
+        ("sdh_detect_language home demo-go", 0, "Go"),
+        ("echo '| demo | C# | x |' > home/constitution.md; sdh_detect_language home demo", 0, "C#"),
+    ]:
+        yield Case(name, expected=code, marker=marker, function=command)
+    for rank, group in [(10, "Governance"), (20, "Migration"), (30, "Runtime"), (40, "UI"), (45, "RL-SE"),
+                        (48, "GSDB"), (50, "Hardening"), (60, "Weitere")]:
+        yield Case(name, marker=group, function=f"sdh_order_group {rank}")
+
+    yield Case(prefix + "check-prerequisites", ("--bogus",), 1, "Unknown option")
+    for script, args, layout, marker in [
+        ("check-prerequisites", ("--json", "--paths-only"), "pin", '"TASKS"'),
+        ("check-prerequisites", ("--json",), "pin", '"AVAILABLE_DOCS":[]'),
+        ("check-prerequisites", ("--json", "--include-tasks"), "full", "tasks.md"),
+        ("setup-plan", ("--json", "extra"), "pin", '"FEATURE_SPEC"'),
+    ]:
+        yield Case(prefix + script, args, marker=marker, environment=dict(
+            SPECIFY_FEATURE="004-fixture", SPECIFY_FEATURE_DIRECTORY=directory, LAYOUT=layout, TEST_TOOL="jq"))
+
+    paired = "echo '(sample.en.md)' > sample.md; echo '(sample.md)' > sample.en.md; "
+    for module, command, status, marker in [
+        ("deps", """echo '<PackageReference Include="Telerik.Demo"/>' > home/fixture.csproj; hg_check_deps home""",
+         0, "paid-dependency-detected: Telerik.Demo"),
+        ("a11y", "hg_check_a11y absent", 0, ""),
+        ("a11y", "hg_check_a11y sample.md", 1, "heading-gap"),
+        ("a11y", """printf '%s\n' '```' '# skip' '```' '![](x) [hier](x) <span style="color: red">' > doc.md
+hg_check_a11y doc.md""", 0, "colour-only-styling"),
+        ("bilingual", "hg_check_bilingual absent", 0, ""),
+        ("bilingual", "echo '# Zweck' > doc.md; echo '# Purpose' >> doc.md; hg_check_bilingual doc.md",
+         0, "bilingual-ok"),
+        ("bilingual", paired + "hg_check_bilingual sample.md", 0, "language-pair"),
+        ("bilingual", paired + "hg_check_bilingual sample.en.md", 0, "language-pair"),
+    ]:
+        yield Case("lib/hg-" + module, expected=status, marker=marker, function=command,
+                   environment=dict(TEST_TOOL="rg"))
+
+    hooks = 'mkdir -p "$HOME/scripts/hooks" .git/hooks; : > "$HOME/scripts/hooks/pre-push"; '
+    for tool in ("sha256sum", "shasum"):
+        for prefix_command, marker in [(": > ", "sha256-match"), ("echo changed > ", "hook-outdated")]:
+            yield Case("lib/hg-hook", marker=marker, environment=dict(TEST_TOOL=tool),
+                       function=hooks + prefix_command + ".git/hooks/pre-push; hg_check_hook .")
+    yield Case("lib/hg-hook", expected=1, marker="no sha256 utility",
+               function=hooks + ": > .git/hooks/pre-push; hg_check_hook .")
+
+    common = prefix + "common"
+    for branch in ("004-candidate", "codex/004-pilot", "20261220-090000-late", "main", "20261220-090000"):
+        fail = branch in {"main", "20261220-090000"}
+        yield Case(common, expected=int(fail), marker="Not on a feature branch" if fail else "",
+                   function=f"check_feature_branch {branch} true")
+    for command, status, marker in [
+        ("find_specify_root home", 0, "ade004 bash"),
+        ("get_current_branch", 0, "main"),
+        ("mkdir -p specs/{001-a,004-b}; get_current_branch", 0, "004-b"),
+        ("mkdir -p specs/{001-a,20261220-100000-demo,20261220-090000-b}; get_current_branch",
+         0, "20261220-100000-demo"),
+        ("mkdir -p specs/004-demo; find_feature_dir_by_prefix . codex/004-branch", 0, "004-demo"),
+        ("mkdir -p specs/{004-a,004-b}; find_feature_dir_by_prefix . 004-test", 1, "Multiple spec"),
+        ("find_feature_dir_by_prefix . 20261220-090000-b", 0, "090000-b"),
+        ("find_feature_dir_by_prefix . other", 0, "other"),
+        ("get_feature_paths | grep '^CURRENT_BRANCH='", 0, "CURRENT_BRANCH=main"),
+        ("check_file sample.md sample", 0, "sample"),
+        ("check_file absent missing", 0, "missing"),
+        ("check_dir home empty", 0, "empty"),
+        ("check_dir . complete", 0, "complete"),
+        ("resolve_template demo .", 1, ""),
+        ("resolve_template_content demo .", 1, ""),
+    ]:
+        yield Case(common, expected=status, marker=marker, function=command)
+    for folder in ("templates", "templates/overrides", "presets/local/templates", "extensions/local/templates"):
+        setup = f"mkdir -p .specify/{folder}; echo result > .specify/{folder}/demo.md; "
+        yield Case(common, marker="demo.md", function=setup + "resolve_template demo .")
+        yield Case(common, marker="result", function=setup + "resolve_template_content demo .")

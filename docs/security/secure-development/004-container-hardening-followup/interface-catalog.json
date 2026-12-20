@@ -7117,7 +7117,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs"
       ],
       "sourceHashes": {
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7170,7 +7170,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs"
       ],
       "sourceHashes": {
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7218,7 +7218,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs"
       ],
       "sourceHashes": {
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7276,7 +7276,7 @@
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Contracts/MaintenanceEvent.cs": "1795deb08e93bd75bac163cf791b38b3a44ac48e3dfe47aa46a6ffc96c94a9b9",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Application/MaintenanceTuiApplication.cs": "397be6976cde396b5f569c675331e53fd0ba3e1e8db0d77b1ad409b6408fce3a",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/LiveMaintenanceView.cs": "b57f5f007f2e46ddbbe59aac43ad837a707895ae31739e231252641db3c40521",
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7385,7 +7385,7 @@
       ],
       "sourceHashes": {
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Infrastructure/MaintenanceProcessRunner.cs": "991dfbbb28bc906f9df5049ce61e83fd689ef6a2409cdc6e053a5ec641e3f7c2",
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -7438,7 +7438,7 @@
       "sourceHashes": {
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Application/InvocationRouter.cs": "e119a6c75e707076b7ddcf288bfd1eeaa3aea202d93f3a5d87f675026941e69e",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Infrastructure/TerminalContext.cs": "afdbc8cefb61d780eb04da9a63b326c6718202c6d119417958ef4650e5590a2a",
-        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+        "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
         "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/EnhancedMaintenancePrompt.cs": "d618161b012064201ec76cd1ca033e0f71f7df588eb97c603d68084c2e9085b0"
       },
       "documentationPaths": [
@@ -9188,6 +9188,72 @@
             "reviewStatus": "Open"
           }
         ]
+      },
+      {
+        "interfaceId": "maintenance-tui/ModeSelection",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/UpdateConfirmation",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/DeepUpdateConfirmation",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/LiveStatus",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/Cancellation",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
+      },
+      {
+        "interfaceId": "maintenance-tui/PlainFallback",
+        "sources": [
+          {
+            "path": "scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/Presentation/PlainMaintenancePrompt.cs",
+            "previousSourceSha256": "e35504a5639e52fd1c2eed89bb87e904bfbf425145a68c3c8055e459cedb4f10",
+            "observedSourceSha256": "6aff30a7d69768430a8c4fdad4dde7db73a5e4f349f76dc2a93f3fa88a5fa2a7",
+            "reviewStatus": "Open"
+          }
+        ]
       }
     ],
     "priorCatalog": {
@@ -9236,7 +9302,13 @@
       "smoke-test-toolchains/Default",
       "sync-home-baseline-runtime/DryRun",
       "sync-home-baseline-runtime/CheckOnly",
-      "sync-home-baseline-runtime/Apply"
+      "sync-home-baseline-runtime/Apply",
+      "maintenance-tui/ModeSelection",
+      "maintenance-tui/UpdateConfirmation",
+      "maintenance-tui/DeepUpdateConfirmation",
+      "maintenance-tui/LiveStatus",
+      "maintenance-tui/Cancellation",
+      "maintenance-tui/PlainFallback"
     ],
     "newInterfaceIds": [
       "compress-wsl-vhdx/Compact",
