@@ -464,25 +464,25 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 712608 lines |
+| Textbasis / Text base | 712644 lines |
 | Textdateien / Text files | 2897 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-28..2026-12-20 |
 | Aktivtage / Active days | 115 |
-| Relevante Commits / Relevant commits | 419 |
-| Zeilen je Aktivtag / Lines per active day | 6196.6 |
+| Relevante Commits / Relevant commits | 422 |
+| Zeilen je Aktivtag / Lines per active day | 6196.9 |
 | Peak-Tag im Fenster / Peak day in window | 2026-12-19 / 157682 |
 | Peak-Woche im Fenster / Peak week in window | 2026-10-25 / 266277 |
 | Laengste Serie / Longest streak | 8 days |
 | Speedup vs. 80 lines/day | 77.5x |
 | Speedup vs. 100 lines/day | 62.0x |
-| Methodik / Methodology | v2; source `0d38c1a0327a` |
+| Methodik / Methodology | v2; source `a1388b141b80` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.0% | 97
-Tests                           [#...................]   3.9% | 27696
-Dokumentation / Documentation   [############........]  60.3% | 430024
+Tests                           [#...................]   3.9% | 27712
+Dokumentation / Documentation   [############........]  60.3% | 430044
 Skripte / Scripts               [#...................]   6.5% | 46118
 Konfiguration / Configuration   [####................]  21.3% | 151655
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -617,7 +617,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [############........] 6196.6
+Visible repository [############........] 6196.9
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -643,6 +643,6 @@ DE: Das Fenster beginnt am 2025-12-28 und endet am 2026-12-20. Es enthaelt 115 a
 | 2026-09 | 61410 |
 | 2026-10 | 325107 |
 | 2026-11 | 82872 |
-| 2026-12 | 227565 |
+| 2026-12 | 227641 |
 
 <!-- project-statistics-v2:end -->
