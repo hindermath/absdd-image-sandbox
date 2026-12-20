@@ -1,5 +1,147 @@
 # Secure-Coding-Prüfung / Secure coding review
 
+## T043, T044, T053 · Mac C · 2026-12-20 UTC
+
+DE: Der Prüfstand `a752ab1333ce9c40b5d0df532ff519cf4bb10595` umfasst LP1–LP6.
+LP7 vergleicht die unveränderten 124 Modulquellen und aktualisiert die
+[Messwerte](coverage-modules.json) und den [Schnittstellenkatalog](interface-catalog.json).
+Die unabhängige Bestandsprüfung bestätigte 200 Quellbindungen in 84 Dateien,
+30 Dokumentationspfade und alle 111 IDs. Die Klartextoberfläche verwirft
+ungültige Modusnummern und ein Eingabeende vor der Auswahl. Eine leere
+Eingabe startet weiter die Vorschau. Sechs betroffene Bindungen erhöhen
+die Pflichtmenge auf 44 geänderte und 17 neue IDs.
+
+EN: LP7 compares 124 unchanged module sources at the LP1–LP6 revision above.
+The independent inventory check confirmed 200 source bindings across 84
+files, 30 documentation paths and all 111 IDs. The plain prompt rejects
+invalid mode numbers and end of input before selection. A blank line still
+selects dry-run. Six affected bindings bring the mandatory set to 44 changed
+and 17 new IDs.
+
+| Sprache / Language | Beobachtete Ausgänge / Observed outcomes | ≥85 % je Datei / per file | Unter 85 % mit Treffern / Below with hits | Ohne Treffer oder Nenner / No hits or denominator |
+|---|---:|---:|---:|---:|
+| Python | 2463/2782 | 14/14 | 0 | 0 |
+| Bash | 1395/6299 | 5/56 | 48 | 3 |
+| PowerShell | 1440/7091 | 11/54 | 27 | 16 |
+
+DE: Q2 lief mit Python 3.11.14 und coverage.py 7.10.7 mit Zweigen und
+Unterprozessen. Die drei Gruppen mit 72, 155 und 308 Tests bestanden mit
+525 Erfolgen und zehn Skips (zweimal Linux Swift, siebenmal Level 0,
+einmal Assurance). Der separate Assurance-Lauf bestand in 287,533 s.
+Für Q4 zählen nur die Originalpfade. Der erste JSON-Export der Gruppe C
+traf auf eine gelöschte temporäre Arbeitskopie. Der Export mit dem Filter
+`--include="$PWD/*"` aus denselben Rohdaten bestätigt alle 14 bisherigen
+Zweigmengen einschließlich Fleet 1203/1380. Keine Kopie wurde angerechnet.
+
+EN: Q2 measured branches and subprocesses using Python 3.11.14 and
+coverage.py 7.10.7. Groups of 72, 155 and 308 tests yielded 525 passes
+and ten skips (two Linux Swift, seven Level 0 and one Assurance). The
+separate Assurance test passed in 287.533 seconds. Group C initially
+encountered a removed temporary copy during JSON export. Restricting the
+same data to repository paths confirmed all 14 original branch sets,
+including Fleet at 1203/1380. Copies received no credit.
+
+DE: Bash bestand vier Regressionstests und 506 Vergleiche (419 Shell,
+87 direkte Python-Proben). 38 von 53 eingebetteten Bereichen haben Treffer.
+14 haben keine erkannten Entscheidungen. Den absoluten Profilpfad prüfte
+der ARM64-Lauf getrennt. Dieser Test fließt nicht in den Bash-Zähler ein.
+Die beiden dynamischen Aufrufe sind mit Testdaten geprüft. Die Abdeckung
+beliebiger dynamischer Inhalte bleibt offen. Drei Wrapper haben trotz
+geprüfter Weiterleitung keinen Nenner. PowerShell 7.7.1 bestand drei
+Regressionstests und 193 Vergleiche, davon 54 portabel. Fünf echte
+Kindprozessfälle und zwei Vorlagenfälle sind enthalten. Der portable
+Teillauf wiederholte dieselben 763 Ausgänge. Keine Doppelzählung.
+Für 94 Dateien ist die Schwelle noch offen. Die größten Lücken betreffen
+`maintain-agentic-workspace` (PS 33/890, Bash 126/858) und den
+Intake-Renderer (PS 73/664, Bash 24/560).
+
+EN: Four Bash regressions and 506 comparisons passed (419 shell cases,
+87 direct Python probes). Of 53 embedded regions, 38 had hits and 14 had
+no detected decisions. The separate ARM64 absolute profile probe receives
+no Bash credit. Both dynamic calls have fixture evidence. Arbitrary dynamic
+content remains open. Three wrappers have no denominator despite dispatch
+tests. PowerShell 7.7.1 passed three regressions and 193 comparisons,
+including 54 portable cases, five real child probes and two template cases.
+The portable repeat confirmed 763 outcomes without double counting.
+94 files still lack threshold proof. Workspace maintenance and intake
+rendering have the largest outstanding gaps. Both shell models remain
+provisional.
+
+### Fallpaare und Grenzen / Case pairs and limits
+
+DE: Alle 24 lokalen Lücken des vorherigen Katalogs haben nun ein Positiv-
+und Negativpaar. Zehn Tests decken 15 Mac-Modi ab. Installer, Scanner-
+Abhängigkeiten und Konverter verwenden isolierte Testdaten oder Ersatzprogramme.
+Beide Shells erzeugten aus den vorhandenen Workshop-Quellen je zwei gültige
+PPTX-Archive mit 39 Folien pro Sprache und wiesen einen fehlenden Zielpfad ab.
+89 .NET-10-Tests bestanden, davon 21 neu. Drei zusätzliche Prozesstests
+prüften die Aufrufzahl, die fehlende Wiederholung bei Ergebnisabweichung
+und ein oder zwei SIGINT-Signale am echten Konsolenprozess. Der inerte
+Wrapper lief je bestätigter Wahl einmal, sonst gar nicht. Der Abbruch
+wartete auf den Kindprozess und lieferte 130. Die Tests ersetzen keine
+Prüfung mit assistiver Technik oder Menschen nach WCAG 2.2 AA.
+
+EN: All 24 previously unpaired local IDs now have positive and negative
+cases. Ten tests cover 15 Mac modes. Installer, scanner dependencies
+and converters use fixtures or doubles. Each shell produced two valid
+39-slide workshop archives and rejected a missing output argument.
+89 .NET 10 tests passed, including 21 new cases. Three process tests
+verified invocation counts, no retry after a result mismatch and one
+or two SIGINT signals to the real console process. The inert wrapper ran
+once per confirmed choice and otherwise stayed idle. Cancellation waited
+for the child and returned 130. Human WCAG 2.2 AA and assistive technology
+review remain open.
+
+DE: Zehn Linux-Prüfungen liefen im lokalen Wegwerfimage-Kontext
+`sha256:432b0091feedbd8d8d47c1d169db602424361537090e64940e391aa09e49ba7c`
+ohne Netzwerk, Host-Mounts oder zusätzliche Rechte. Nur der Container
+verwendete UID 0 für die Installationsprobe. Das Git-Testziel war lokal.
+Der Sync-Test verwendete umgeleitete Pfade und einen Befehlsrekorder.
+Die aktive Sandbox, das Home-Verzeichnis und Volumes blieben unverändert.
+Der Prüflauf belegt weder T059 noch T060/T061.
+
+EN: Ten Linux cases ran in a disposable container using the local image
+above with no network or host mounts and all capabilities dropped.
+UID 0 was confined to the container for the installation test. Git used
+a local fixture. The sync probe used relocated paths and an argument
+recorder. The active sandbox, home runtime and volumes were unchanged.
+This run does not satisfy T059, T060 or T061.
+
+DE: 111 lokale Paare umfassen 95 öffentliche Modi, sieben UI-Abläufe und
+neun interne Grenzen. Die Abnahme erfordert mindestens 82/102 vollständige
+öffentliche Modi und UI-Abläufe sowie alle 61 Pflicht-IDs. Windows und
+Ubuntu unter WSL2 bleiben offen. G004-04 bleibt teilweise erfüllt.
+Die neun Hashwerte im [T047-Inventar](crypto-tls-inventory.md) stimmen.
+NIST SSDF, CWE Top 25 und CL_12 gelten für die Eingabe- und Prozessgrenzen.
+Diese Änderung führt keine Dienste, Cloud-Auswahl, KI-Laufzeit oder
+Auslieferung ein. Neue ASVS-, C3A/C5-, AI-SBOM-, SBOM-, VEX- und
+SLSA-Freigaben entfallen für diesen Testumfang. Bestehende Bewertungen
+bleiben bestehen. Keine formelle Freigabe.
+
+EN: 111 local pairs cover 95 public modes, seven UI flows and nine internal
+boundaries. Acceptance requires at least 82/102 complete public modes and
+UI flows plus all 61 mandatory IDs. Windows and Ubuntu on WSL2 remain
+open. G004-04 is partially fulfilled. All nine T047 source hashes match.
+NIST SSDF, CWE Top 25 and CL_12 apply to input and process boundaries.
+No new services, cloud choice, AI runtime or distribution are introduced.
+New ASVS, C3A/C5, AI-SBOM, SBOM, VEX and SLSA approvals are outside this
+test scope. Existing assessments stand. No formal approval is claimed.
+
+### Private Rohdaten / Private raw data · SHA-256
+
+| Lauf / Run | SHA-256 |
+|---|---|
+| Bash | `baa92becdbab02eed203dd69524e6fc8257824bde4af86b4ba9336049020ef65` |
+| PowerShell | `98798be51e3c6d80041dc791d6302ff81ffc436be15119ceb3beb8eaeeb3f6d5` |
+| Q2 A | `ae77f1099206920ff52df6406c37d7c7e5cb1f18fa8516c769472dd1f6940365` |
+| Q2 B | `f9e0d74665b99637cfc126957779735173f5a44cbccf109e3a104422c7b8410c` |
+| Q2 C | `5e6f318e6da3755bd07cab3100a0ddea559618b90b8b1a8d3a1c0d5255d33e53` |
+| TUI | `dd4b35a0961940f523a917112c1ffdb4c361dcad28121ceb6e8ae78facc11d3e` |
+| Mac interfaces | `3238ec5d9b0e7e0b755ceecfa8d353a941efb8098a7454f9ac9627b34d61796f` |
+| Process + workshop | `c64bbb78d4f387c1d69ad7a1cfddff63c8a8a1ece2f4b56c649ff1f91557d782` |
+| ARM64 | `069d67dcfc0626be472b273dd9cf66e5947077aac5f8ae766f712729b195c225` |
+| Assurance | `e7c89389acc1e8e58b135a9b36cf2809814262bab65f54858b1a7a8f68939f1d` |
+
 ## T045, T046, T053 · 2026-12-19
 
 DE: Der Quellstand `2e0330c574ce61ed6dbc7c6ccea300307b7c1042` enthält die letzten

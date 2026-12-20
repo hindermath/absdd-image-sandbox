@@ -223,22 +223,22 @@ T051 and T052 were checked with the new profile. T050 remains open.
 - [X] T052 [US2] Integriere die geprüften Feature-004-/Assurance-Bindungen in `scripts/lib/secure_development_hardening.py` und `scripts/test-ade-sandbox-hardening.{sh,ps1}`; gültige JSON-Struktur schließt keine Human-only-/Open-Gates, falsche Metadaten liefern Fehler ohne Evidenzumschreibung, historische Defaults weiter schützen. / Apply contract-aware validation with honest status and no schema fork. [FR-010, FR-014; SC-005, SC-008]
 - [ ] T053 [US2] Stelle erst nach T049–T052 und sämtlichen nötigen Korrekturen den finalen US2-Code-/Katalogstand fest: aktualisiere/reviewe `docs/security/secure-development/004-container-hardening-followup/{coverage-modules,interface-catalog}.json`, gleiche T047-Inventar und übrige Versions-/Konfigurationsbelege erneut ab und führe Q2/Q4-Schlussmessung samt Quellen-/Nenner-/Skipsbericht in `secure-coding-review.md` desselben Verzeichnisses durch. Bei weiterer Code-/Katalogkorrektur Freeze aufheben, betroffene Kataloge/Prüfungen/Messungen wiederholen und erst danach neu einfrieren; unerfüllte 85-/80-%-Gates bleiben Open. Konsolidiere anschließend alle G01–G10-/H-/AC-H-344-Zuordnungen in `control-matrix.md`. / Freeze only after all remaining production changes and reviewed catalogs, rerun final regression/coverage and current evidence, and reopen the freeze on further changes; map findings without blanket fulfillment. [FR-001, FR-003, FR-014; SC-001, SC-003, SC-004, SC-005]
 
-### Zwischenstand bis T053 / Progress through T053 · 2026-12-19
+### Zwischenstand bis T053 / Progress through T053 · 2026-12-20
 
 DE: [Messbericht](../../docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md)
 und [Kontrollmatrix](../../docs/security/secure-development/004-container-hardening-followup/control-matrix.md)
-binden den geprüften Stand `2e0330c574ce61ed6dbc7c6ccea300307b7c1042`. Die Häkchen für
-T041/T042 und T045/T046 stehen für Fixtures, Messung und gezielte Korrekturen.
-T043 bleibt wegen fehlender nativer PowerShell-Belege offen, T044 wegen
-fehlender Varianten und UI-Paare. T053 enthält einen reproduzierbaren
-Messstand. Die vollständige Abnahme bleibt bis zum Nachweis der offenen
-Prüfungen aus. Der folgende Abschnitt ist nicht gestartet.
+binden den lokalen Stand `a752ab1333ce9c40b5d0df532ff519cf4bb10595`.
+T043 enthält einen portablen Messlauf. T044 hat lokale Fallpaare für
+alle 111 IDs. T053 enthält die Mac-C-Schlussmessung. Für 94 Shell-Dateien
+fehlt der Schwellennachweis. Windows und Ubuntu unter WSL2 müssen die
+beanspruchten Varianten noch prüfen. T043, T044 und T053 bleiben offen.
+Jede Änderung an Quellcode oder Katalog erfordert eine neue betroffene Messung.
 
-EN: The measurement report and control matrix bind the tested revision.
-T041/T042 and T045/T046 record fixtures, measurement and targeted fixes.
-T043 lacks native PowerShell evidence. T044 lacks platform variants and UI
-pairs. T053 records a reproducible snapshot. Final acceptance awaits the
-remaining checks. The next phase has not started.
+EN: T043 has a portable measurement path. T044 has local pairs for all
+111 IDs. T053 includes the Mac C measurement at the revision above.
+94 shell files lack threshold proof. Windows and Ubuntu on WSL2 still
+need their native variants. T043, T044 and T053 remain open. Remeasure
+affected paths whenever code or catalogs change.
 
 ## Phase 5: US3 — Nachweise unabhängig beurteilen / Review Evidence Independently (P3)
 

@@ -1,5 +1,19 @@
 # Kontrollmatrix Feature 004 / Feature 004 control matrix
 
+## Mac C · T053 · 2026-12-20
+
+DE: Die [Schlussmessung](secure-coding-review.md) ergänzt G02, G03, G04,
+G05 und G10 um Prozess-, Pfad-, Abbruch- und Tastaturtests. Die neun
+G07-Quellen stimmen. Die 50 Kontroll-IDs und ihre Zuordnung zu G01–G10,
+H-344 und AC-H-344 bleiben unverändert. Die Prüftermine für G08 bleiben
+bestehen. Kein Statuswechsel für G01, G06 oder G09. Die technischen
+Belege bewirken keine Freigabe durch eine zuständige Rolle.
+
+EN: The measurement adds process, path, cancellation and keyboard tests
+for G02, G03, G04, G05 and G10. The nine G07 sources match. All 50 control
+IDs retain their G01–G10, H-344 and AC-H-344 assignments. G08 review dates
+stand. G01, G06 and G09 retain their status. No role approval is implied.
+
 ## Deutsch
 
 **Stand:** 2026-10-31; Git-Ausgangsrevision `51757c98f6a872419be6b9ae4d33685fe0782b67`. Historische Quelle: [prioritized-gap-list.md](../2026-08-30-gsdb-baseline-assessment/prioritized-gap-list.md), 157 offene GAP-Einträge. Aktueller Delta-Umfang: [intake-gsdb344-delta-2026-10-21.md](../../../maintenance/intake-gsdb344-delta-2026-10-21.md), exakt 50 eindeutige CL-IDs. Die zugehörigen Anforderungen sind `H-344-NN` und `AC-H-344-NN` mit gleichem `NN` wie die Gruppe `GNN`. Die aktuelle Quellen- und Review-Autorität steht in [input-bindings.md](input-bindings.md).
