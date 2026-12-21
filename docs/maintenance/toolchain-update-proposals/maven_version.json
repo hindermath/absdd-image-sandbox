@@ -2,48 +2,48 @@
   "schemaVersion": 1,
   "documentationImpact": [
     {
-      "scope": "Reader guidance; versions remain canonical in Dockerfile",
-      "reevaluation": "Changed update source, channel, trust boundary or install mechanism",
       "decision": "NoUpdateRequired",
-      "owner": "Repository Maintainer"
+      "owner": "Repository Maintainer",
+      "scope": "Reader guidance; versions remain canonical in Dockerfile",
+      "reevaluation": "Changed update source, channel, trust boundary or install mechanism"
     },
     {
-      "owner": "Repository Maintainer",
-      "scope": "Configured statistics outputs and any derived Go/Rust learner version row",
-      "source": "Committed Dockerfile and Git history",
+      "homeSyncRequired": false,
       "decision": "GeneratedUpdate",
+      "owner": "Repository Maintainer",
       "distributionClass": "sourceOnly",
-      "homeSyncRequired": false
+      "source": "Committed Dockerfile and Git history",
+      "scope": "Configured statistics outputs and any derived Go/Rust learner version row"
     }
   ],
-  "proof": {
-    "arm64Execution": "NotPerformed",
-    "sbomExit": 0,
-    "runtime": "podman",
-    "sourceRevision": "abe3f1006952dfdd7ddd165f373726f505d7a02c",
-    "imageId": "sha256:d908d6ff81e9466e7c1a21377fc5e69325046ea9673be68d377c1fcb3234010b",
-    "platform": "linux/amd64",
-    "run": "https://github.com/hindermath/absdd-image-sandbox/actions/runs/45126178167",
-    "sbomSha256": "7cea95846b20eea4254db51de8237889f8a49d4360d9256f925ae22e12fecfaf",
-    "dockerfileSha256": "593a5f5dc1e2e8f9122cb1a599191689b6ca2d2d71c672aaa2640525a8539820",
-    "humanReview": "Pending",
-    "schemaVersion": 1,
-    "buildExit": 0,
-    "documentationSmokeExit": 0,
-    "toolchainSmokeExit": 0
-  },
   "proposal": {
     "group": "MAVEN_VERSION",
+    "baseHead": "c15117e11a5ad62aeea81f336a8bfa38ee7903af",
+    "updates": {
+      "MAVEN_VERSION": "3.10.3"
+    },
+    "schemaVersion": 1,
+    "resultSha256": "8eb7f2e3b7557489df98d1ee6cdcf65dc878c44dc8d10b94dcba268f376323db",
     "source": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml",
     "hashes": {
-      "all": "57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
+      "all": "7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
     },
-    "updates": {
-      "MAVEN_VERSION": "3.10.2"
-    },
-    "resultSha256": "593a5f5dc1e2e8f9122cb1a599191689b6ca2d2d71c672aaa2640525a8539820",
-    "baseHead": "abe3f1006952dfdd7ddd165f373726f505d7a02c",
-    "baseSha256": "a7dfedeed1df88460dfa82e9bd4638d9a3f82a1d7448119b06f7a57991a1115e",
-    "schemaVersion": 1
+    "baseSha256": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9"
+  },
+  "proof": {
+    "run": "https://github.com/hindermath/absdd-image-sandbox/actions/runs/50744975139",
+    "dockerfileSha256": "8eb7f2e3b7557489df98d1ee6cdcf65dc878c44dc8d10b94dcba268f376323db",
+    "arm64Execution": "NotPerformed",
+    "toolchainSmokeExit": 0,
+    "sbomSha256": "68eb89dd0498ae47d8f13ab4e968d1df5e988bf4f1b8de14848413bbd3203af3",
+    "runtime": "podman",
+    "sourceRevision": "c15117e11a5ad62aeea81f336a8bfa38ee7903af",
+    "imageId": "sha256:d8bf0d79762c126edd785d6a1689227ec5b00196c224e37c604e94d8d33bcfba",
+    "humanReview": "Pending",
+    "schemaVersion": 1,
+    "platform": "linux/amd64",
+    "sbomExit": 0,
+    "buildExit": 0,
+    "documentationSmokeExit": 0
   }
 }
