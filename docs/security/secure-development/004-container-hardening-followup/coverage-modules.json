@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "feature": "004-container-hardening-followup",
-  "sourceRevision": "a752ab1333ce9c40b5d0df532ff519cf4bb10595",
+  "sourceRevision": "ed0c2782cd4defef986e4aafa2b9894113064e28",
   "scopePath": "specs/004-container-hardening-followup/coverage-scope.md",
   "scopeSourceHash": "f736f28c5c3fb9aa672d06d4565d22b84db4d41cfb2f41248031608d898094ee",
   "inventoryStatus": "T053 measurement, incomplete shell and platform proof",
@@ -106260,7 +106260,7 @@
     },
     {
       "path": "scripts/render-project-statistics.ps1",
-      "sourceHash": "c3a54f3d6d84e84332d8d24e32f188204e332a85ca207aa497eeeb19d5317a87",
+      "sourceHash": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af",
       "decisionSites": [
         {
           "id": "scripts/render-project-statistics.ps1:49:if",
@@ -107863,8 +107863,8 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1229:pipeline-filter-or-loop",
-          "line": 1229,
+          "id": "scripts/render-project-statistics.ps1:1230:pipeline-filter-or-loop",
+          "line": 1230,
           "construct": "pipeline-filter-or-loop",
           "candidateOutcomes": [
             "taken",
@@ -107873,8 +107873,8 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1230:and",
-          "line": 1230,
+          "id": "scripts/render-project-statistics.ps1:1231:and",
+          "line": 1231,
           "construct": "and",
           "candidateOutcomes": [
             "taken",
@@ -107883,19 +107883,9 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1231:pipeline-filter-or-loop",
-          "line": 1231,
+          "id": "scripts/render-project-statistics.ps1:1232:pipeline-filter-or-loop",
+          "line": 1232,
           "construct": "pipeline-filter-or-loop",
-          "candidateOutcomes": [
-            "taken",
-            "other-or-failure"
-          ],
-          "reviewStatus": "StaticCandidate"
-        },
-        {
-          "id": "scripts/render-project-statistics.ps1:1233:if",
-          "line": 1233,
-          "construct": "if",
           "candidateOutcomes": [
             "taken",
             "other-or-failure"
@@ -107913,8 +107903,8 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1246:if",
-          "line": 1246,
+          "id": "scripts/render-project-statistics.ps1:1235:if",
+          "line": 1235,
           "construct": "if",
           "candidateOutcomes": [
             "taken",
@@ -107933,8 +107923,8 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1256:if",
-          "line": 1256,
+          "id": "scripts/render-project-statistics.ps1:1248:if",
+          "line": 1248,
           "construct": "if",
           "candidateOutcomes": [
             "taken",
@@ -107943,8 +107933,8 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1266:if",
-          "line": 1266,
+          "id": "scripts/render-project-statistics.ps1:1257:if",
+          "line": 1257,
           "construct": "if",
           "candidateOutcomes": [
             "taken",
@@ -107953,8 +107943,8 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1270:if",
-          "line": 1270,
+          "id": "scripts/render-project-statistics.ps1:1267:if",
+          "line": 1267,
           "construct": "if",
           "candidateOutcomes": [
             "taken",
@@ -107963,8 +107953,18 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1277:catch",
-          "line": 1277,
+          "id": "scripts/render-project-statistics.ps1:1271:if",
+          "line": 1271,
+          "construct": "if",
+          "candidateOutcomes": [
+            "taken",
+            "other-or-failure"
+          ],
+          "reviewStatus": "StaticCandidate"
+        },
+        {
+          "id": "scripts/render-project-statistics.ps1:1278:catch",
+          "line": 1278,
           "construct": "catch",
           "candidateOutcomes": [
             "taken",
@@ -107973,8 +107973,8 @@
           "reviewStatus": "StaticCandidate"
         },
         {
-          "id": "scripts/render-project-statistics.ps1:1278:if",
-          "line": 1278,
+          "id": "scripts/render-project-statistics.ps1:1279:if",
+          "line": 1279,
           "construct": "if",
           "candidateOutcomes": [
             "taken",
@@ -108304,30 +108304,30 @@
         "scripts/render-project-statistics.ps1:1197:if:other-or-failure",
         "scripts/render-project-statistics.ps1:1205:if:taken",
         "scripts/render-project-statistics.ps1:1205:if:other-or-failure",
-        "scripts/render-project-statistics.ps1:1229:pipeline-filter-or-loop:taken",
-        "scripts/render-project-statistics.ps1:1229:pipeline-filter-or-loop:other-or-failure",
-        "scripts/render-project-statistics.ps1:1230:and:taken",
-        "scripts/render-project-statistics.ps1:1230:and:other-or-failure",
-        "scripts/render-project-statistics.ps1:1231:pipeline-filter-or-loop:taken",
-        "scripts/render-project-statistics.ps1:1231:pipeline-filter-or-loop:other-or-failure",
-        "scripts/render-project-statistics.ps1:1233:if:taken",
-        "scripts/render-project-statistics.ps1:1233:if:other-or-failure",
+        "scripts/render-project-statistics.ps1:1230:pipeline-filter-or-loop:taken",
+        "scripts/render-project-statistics.ps1:1230:pipeline-filter-or-loop:other-or-failure",
+        "scripts/render-project-statistics.ps1:1231:and:taken",
+        "scripts/render-project-statistics.ps1:1231:and:other-or-failure",
+        "scripts/render-project-statistics.ps1:1232:pipeline-filter-or-loop:taken",
+        "scripts/render-project-statistics.ps1:1232:pipeline-filter-or-loop:other-or-failure",
         "scripts/render-project-statistics.ps1:1234:if:taken",
         "scripts/render-project-statistics.ps1:1234:if:other-or-failure",
-        "scripts/render-project-statistics.ps1:1246:if:taken",
-        "scripts/render-project-statistics.ps1:1246:if:other-or-failure",
+        "scripts/render-project-statistics.ps1:1235:if:taken",
+        "scripts/render-project-statistics.ps1:1235:if:other-or-failure",
         "scripts/render-project-statistics.ps1:1247:if:taken",
         "scripts/render-project-statistics.ps1:1247:if:other-or-failure",
-        "scripts/render-project-statistics.ps1:1256:if:taken",
-        "scripts/render-project-statistics.ps1:1256:if:other-or-failure",
-        "scripts/render-project-statistics.ps1:1266:if:taken",
-        "scripts/render-project-statistics.ps1:1266:if:other-or-failure",
-        "scripts/render-project-statistics.ps1:1270:if:taken",
-        "scripts/render-project-statistics.ps1:1270:if:other-or-failure",
-        "scripts/render-project-statistics.ps1:1277:catch:taken",
-        "scripts/render-project-statistics.ps1:1277:catch:other-or-failure",
-        "scripts/render-project-statistics.ps1:1278:if:taken",
-        "scripts/render-project-statistics.ps1:1278:if:other-or-failure"
+        "scripts/render-project-statistics.ps1:1248:if:taken",
+        "scripts/render-project-statistics.ps1:1248:if:other-or-failure",
+        "scripts/render-project-statistics.ps1:1257:if:taken",
+        "scripts/render-project-statistics.ps1:1257:if:other-or-failure",
+        "scripts/render-project-statistics.ps1:1267:if:taken",
+        "scripts/render-project-statistics.ps1:1267:if:other-or-failure",
+        "scripts/render-project-statistics.ps1:1271:if:taken",
+        "scripts/render-project-statistics.ps1:1271:if:other-or-failure",
+        "scripts/render-project-statistics.ps1:1278:catch:taken",
+        "scripts/render-project-statistics.ps1:1278:catch:other-or-failure",
+        "scripts/render-project-statistics.ps1:1279:if:taken",
+        "scripts/render-project-statistics.ps1:1279:if:other-or-failure"
       ],
       "observedOutcomes": [],
       "candidateOutcomeCount": 344,
@@ -128551,8 +128551,8 @@
     }
   ],
   "sourceReconciliation": {
-    "sourceBase": "a752ab1333ce9c40b5d0df532ff519cf4bb10595",
-    "observedOn": "2026-12-20",
+    "sourceBase": "ed0c2782cd4defef986e4aafa2b9894113064e28",
+    "observedOn": "2026-12-22",
     "priorCatalog": {
       "revision": "26adab403cb6548c928400ca6e66686572d2a119",
       "sha256": "1082ae13661a0c7209aeb42b2c9cb18d2700b947aa229708aac3c606ca5f908a"
