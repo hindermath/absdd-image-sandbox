@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "feature": "004-container-hardening-followup",
-  "sourceRevision": "898d7fe5d026dc4656365b204b3f0f576f808001",
+  "sourceRevision": "ed0c2782cd4defef986e4aafa2b9894113064e28",
   "catalogStatus": "Source inventory reconciled for T053. Variant and acceptance evidence open.",
   "independentReview": "2026-12-20. Verified 111 unique IDs, 200 source bindings across 84 files and 30 documentation paths. All 94 previous IDs or replacements retained. Full native execution remains open.",
   "publicEntrypointPaths": 64,
@@ -4975,7 +4975,7 @@
         "scripts/render-project-statistics.sh"
       ],
       "sourceHashes": {
-        "scripts/render-project-statistics.ps1": "c3a54f3d6d84e84332d8d24e32f188204e332a85ca207aa497eeeb19d5317a87",
+        "scripts/render-project-statistics.ps1": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af",
         "scripts/render-project-statistics.sh": "2abd9614be59dd36d0635a1de4226b3f71f83fdc4012e0e6e315a5fdd889899e"
       },
       "documentationPaths": [
@@ -5098,7 +5098,7 @@
         "scripts/render-project-statistics.sh"
       ],
       "sourceHashes": {
-        "scripts/render-project-statistics.ps1": "c3a54f3d6d84e84332d8d24e32f188204e332a85ca207aa497eeeb19d5317a87",
+        "scripts/render-project-statistics.ps1": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af",
         "scripts/render-project-statistics.sh": "2abd9614be59dd36d0635a1de4226b3f71f83fdc4012e0e6e315a5fdd889899e"
       },
       "documentationPaths": [
@@ -5221,7 +5221,7 @@
         "scripts/render-project-statistics.sh"
       ],
       "sourceHashes": {
-        "scripts/render-project-statistics.ps1": "c3a54f3d6d84e84332d8d24e32f188204e332a85ca207aa497eeeb19d5317a87",
+        "scripts/render-project-statistics.ps1": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af",
         "scripts/render-project-statistics.sh": "2abd9614be59dd36d0635a1de4226b3f71f83fdc4012e0e6e315a5fdd889899e"
       },
       "documentationPaths": [
@@ -8673,8 +8673,8 @@
     }
   ],
   "sourceReconciliation": {
-    "observedOn": "2026-12-20",
-    "sourceBase": "898d7fe5d026dc4656365b204b3f0f576f808001",
+    "observedOn": "2026-12-22",
+    "sourceBase": "ed0c2782cd4defef986e4aafa2b9894113064e28",
     "status": "Rebound, execution gaps remain",
     "supersession": {
       "previousInterfaceId": "check-dockerfile-arg-renovate/Default",
@@ -9155,7 +9155,7 @@
           {
             "path": "scripts/render-project-statistics.ps1",
             "previousSourceSha256": "53bef2515ad48ce13db2b8792ccb506cbf72c367e0eb4e4c3a935ded41048b3a",
-            "observedSourceSha256": "c3a54f3d6d84e84332d8d24e32f188204e332a85ca207aa497eeeb19d5317a87",
+            "observedSourceSha256": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af",
             "reviewStatus": "Open"
           }
         ]
@@ -9166,7 +9166,7 @@
           {
             "path": "scripts/render-project-statistics.ps1",
             "previousSourceSha256": "53bef2515ad48ce13db2b8792ccb506cbf72c367e0eb4e4c3a935ded41048b3a",
-            "observedSourceSha256": "c3a54f3d6d84e84332d8d24e32f188204e332a85ca207aa497eeeb19d5317a87",
+            "observedSourceSha256": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af",
             "reviewStatus": "Open"
           }
         ]
@@ -9177,7 +9177,7 @@
           {
             "path": "scripts/render-project-statistics.ps1",
             "previousSourceSha256": "53bef2515ad48ce13db2b8792ccb506cbf72c367e0eb4e4c3a935ded41048b3a",
-            "observedSourceSha256": "c3a54f3d6d84e84332d8d24e32f188204e332a85ca207aa497eeeb19d5317a87",
+            "observedSourceSha256": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af",
             "reviewStatus": "Open"
           }
         ]
