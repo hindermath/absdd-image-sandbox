@@ -120,7 +120,7 @@ explains the boundary between source and Home Runtime.
 | 5 | [git-und-hosting.md](git-und-hosting.md) | `origin`, `upstream`, Branch und Review providerneutral verstehen. / Understand `origin`, `upstream`, branches, and review without provider lock-in. |
 | 6 | [toolchains/README.md](toolchains/README.md) | Die passende Sprache im vorgesehenen Projekt-Mount verwenden. / Use the selected language in its intended project mount. |
 | 7 | [agenten-und-spec-kit.md](agenten-und-spec-kit.md) | Agenten, sichere Auftraege und Spec-Kit-Artefakte verstehen. / Understand agents, safe tasks, and Spec Kit artifacts. |
-| 8 (optional) | [vscode-dev-containers.md](vscode-dev-containers.md) | Mit VS Code direkt im Container arbeiten. / Work directly in the container with VS Code. |
+| 8 | [Zugangsgrenzen / Access limits](vscode-dev-containers.md) | OpenCode Web und lokale Verwaltung / OpenCode Web and local administration |
 | 9 | [troubleshooting.md](troubleshooting.md) | Hilfe bei typischen Fehlern. / Help with common errors. |
 
 **DE:** Die Kurzfassung des Starts steht weiter unten unter „Schnellstart". Die
@@ -224,7 +224,7 @@ tools and stop cleanly — both explained step by step in
 | [warum-sandbox.md](warum-sandbox.md) | Container-First-Gate, vier Schutzziele, ISO 27001, Anfängerfehler / Container-first gate, four protection goals, ISO 27001 and beginner mistakes |
 | [installation.md](installation.md) | Podman installieren je Betriebssystem, Schritt für Schritt / Install Podman for your OS, step by step |
 | [erste-schritte.md](erste-schritte.md) | Erster Tag: starten, erstes Programm, sauber stoppen / First day: start, first program and safe shutdown |
-| [vscode-dev-containers.md](vscode-dev-containers.md) | Host-VS-Code an den Container hängen; `code`-Befehl richtig verstehen / Attach host VS Code; understand the code command |
+| [Sandbox-Zugang / Sandbox access](vscode-dev-containers.md) | OpenCode Web, kein SSH- oder Editorzugang / OpenCode Web, no SSH login or editor attachment |
 | [agent-prompt.md](agent-prompt.md) | Einen einzelnen Agenten-Prompt aus Bash oder PowerShell sicher an den Container uebergeben / Send one agent prompt safely from Bash or PowerShell |
 | [agenten-und-spec-kit.md](agenten-und-spec-kit.md) | Alle installierten Agenten, Anmeldungsgrenzen, sicherer Arbeitsablauf und Spec Kit / Installed agents, sign-in boundaries, safe workflow and Spec Kit |
 | [git-und-hosting.md](git-und-hosting.md) | Providerneutraler Fork-, `origin`-/`upstream`-, Branch- und Review-Ablauf / Provider-neutral fork, origin/upstream, branch and review workflow |

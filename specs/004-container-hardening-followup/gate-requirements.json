@@ -6,32 +6,32 @@
     {
       "path": "specs/004-container-hardening-followup/spec.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "b56f191d211d2d2fb7f2457734d05499b4c61bd88b90b9c9e61c0de773b2ad45",
-      "normalizedSha256": "b56f191d211d2d2fb7f2457734d05499b4c61bd88b90b9c9e61c0de773b2ad45"
+      "rawSha256": "5cf9e92c834b721b45840b555e694695328d960bafdb6ae4d86a2ee7bb086333",
+      "normalizedSha256": "5cf9e92c834b721b45840b555e694695328d960bafdb6ae4d86a2ee7bb086333"
     },
     {
       "path": "specs/004-container-hardening-followup/plan.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "a7c8d8d67a59ba881a8a2c361687cbb33502dabe48de36387887340c30624479",
-      "normalizedSha256": "a7c8d8d67a59ba881a8a2c361687cbb33502dabe48de36387887340c30624479"
+      "rawSha256": "fbf7627be65b2d20d894af070a92d20d886747282e4233dba306b11a48387e5d",
+      "normalizedSha256": "fbf7627be65b2d20d894af070a92d20d886747282e4233dba306b11a48387e5d"
     },
     {
       "path": "specs/004-container-hardening-followup/tasks.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "ba6e11e39e08785135eadff5f477542731b28c7414869b1dbdb0986280d8ebd6",
-      "normalizedSha256": "ba6e11e39e08785135eadff5f477542731b28c7414869b1dbdb0986280d8ebd6"
+      "rawSha256": "d33e981706cb8444ce10bb4e60d0aeaa2c9bc1378157fa1ac66f6e1b6f46a2f8",
+      "normalizedSha256": "d33e981706cb8444ce10bb4e60d0aeaa2c9bc1378157fa1ac66f6e1b6f46a2f8"
     },
     {
       "path": "specs/004-container-hardening-followup/data-model.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "c5fcdf6152e3b384e7442eae9e7afbef498ea0406997bb7479353ec3c50c2c31",
-      "normalizedSha256": "c5fcdf6152e3b384e7442eae9e7afbef498ea0406997bb7479353ec3c50c2c31"
+      "rawSha256": "93c244aa82baadb38477086936a22a25612323c5824e6c11a3d282ac1e40b535",
+      "normalizedSha256": "93c244aa82baadb38477086936a22a25612323c5824e6c11a3d282ac1e40b535"
     },
     {
       "path": "specs/004-container-hardening-followup/quickstart.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "76bf85a94980fc74027ec5539eb3a049e7e8a209cf685d4f36037421a042468c",
-      "normalizedSha256": "76bf85a94980fc74027ec5539eb3a049e7e8a209cf685d4f36037421a042468c"
+      "rawSha256": "e0f05cf33b3e0685ba34a2b9c5d04e7ee78c2a8ce3700ef57c1ebfd8b5bfc8a5",
+      "normalizedSha256": "e0f05cf33b3e0685ba34a2b9c5d04e7ee78c2a8ce3700ef57c1ebfd8b5bfc8a5"
     },
     {
       "path": "specs/004-container-hardening-followup/coverage-scope.md",
@@ -42,8 +42,8 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/input-bindings.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "2b68bea377821a4959ac1ef5de53e43a5cdba36e313d199e439a9c42d6679621",
-      "normalizedSha256": "2b68bea377821a4959ac1ef5de53e43a5cdba36e313d199e439a9c42d6679621"
+      "rawSha256": "96ac0502f5535fd126abe123e546a4c9cc32c2fb4503c8e9b8ba53d0689ca79e",
+      "normalizedSha256": "96ac0502f5535fd126abe123e546a4c9cc32c2fb4503c8e9b8ba53d0689ca79e"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/control-matrix.md",
@@ -54,8 +54,8 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "022ce33da86e1f64f0fd3556075582ca063128271da7f76af777cbec54c9e5a2",
-      "normalizedSha256": "022ce33da86e1f64f0fd3556075582ca063128271da7f76af777cbec54c9e5a2"
+      "rawSha256": "6fd7649d36ed8eedbb5806ff78b62382cc23396740f711ff51f72b9c0873940c",
+      "normalizedSha256": "6fd7649d36ed8eedbb5806ff78b62382cc23396740f711ff51f72b9c0873940c"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/coverage-modules.json",
@@ -72,14 +72,14 @@
     {
       "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "fd3f94fcc8368d1520e135f176cd8ece625dd593fa254c31c8aa07278c9f79f9",
-      "normalizedSha256": "fd3f94fcc8368d1520e135f176cd8ece625dd593fa254c31c8aa07278c9f79f9"
+      "rawSha256": "ff2b937a76f2d2bbffdfab8938500d276de8ac5df96bfa45b1a8e46c29f78f1e",
+      "normalizedSha256": "ff2b937a76f2d2bbffdfab8938500d276de8ac5df96bfa45b1a8e46c29f78f1e"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/threat-model.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "692e35f0bf8ebc0a7c48643721e4393b4a4078715b09445b2367128b01da9296",
-      "normalizedSha256": "692e35f0bf8ebc0a7c48643721e4393b4a4078715b09445b2367128b01da9296"
+      "rawSha256": "6836090d3d3fd27a684adf85253c38ec675c9877c096f29f2c5ded8ed2b08388",
+      "normalizedSha256": "6836090d3d3fd27a684adf85253c38ec675c9877c096f29f2c5ded8ed2b08388"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/msl-applicability.md",
@@ -423,7 +423,7 @@
       "evidenceRequirement": "`platform-macos.md`",
       "owner": "Maintainer",
       "reviewer": "Platform Review",
-      "nextActionDueTrigger": "Nativen ARM64-Kandidaten getrennt prüfen; vor begrenzter technischer Übergabe; bei Head-/Imagewechsel.",
+      "nextActionDueTrigger": "ARM64-Kandidaten und OpenCode Web getrennt nach Q5 prüfen, vor begrenzter technischer Übergabe; bei Head-/Imagewechsel.",
       "quickstartChecks": [
         "Q5"
       ],
@@ -437,7 +437,7 @@
       "evidenceRequirement": "`platform-windows.md`",
       "owner": "Windows Platform Review",
       "reviewer": "unabhängiger Reviewer",
-      "nextActionDueTrigger": "UPD-AMD64: echten Windows-Host/Podman-Lauf nachweisen; vor AMD64-Nutzungsclaim; bei Head-/Imagewechsel. Fehlender Runner bleibt Open/Blocked.",
+      "nextActionDueTrigger": "UPD-AMD64: Windows-Host/Podman und OpenCode Web getrennt nach Q5 prüfen, vor AMD64-Nutzungsclaim; bei Head-/Imagewechsel. Fehlender Runner bleibt Open/Blocked.",
       "quickstartChecks": [
         "Q5"
       ],
@@ -451,7 +451,7 @@
       "evidenceRequirement": "`platform-wsl2.md`",
       "owner": "Ubuntu/WSL2 Platform Review",
       "reviewer": "unabhängiger Reviewer",
-      "nextActionDueTrigger": "UPD-AMD64: getrennten rootless WSL2-Lauf nachweisen; vor AMD64-Nutzungsclaim; bei Head-/Imagewechsel. Fehlender Runner bleibt Open/Blocked.",
+      "nextActionDueTrigger": "UPD-AMD64: rootless WSL2 und OpenCode Web getrennt nach Q5 prüfen, vor AMD64-Nutzungsclaim; bei Head-/Imagewechsel. Fehlender Runner bleibt Open/Blocked.",
       "quickstartChecks": [
         "Q5"
       ],

@@ -138,16 +138,21 @@ python3 scripts/tests/test_feature004_powershell_outcomes.py --portable-report
 DE: Beide portablen Läufe müssen JSON auf der Standardausgabe liefern. Windows prüft
 zusätzlich ACLs, Reparse Points, WinGet, VHDX und WSL-Start. Ubuntu prüft
 Linux-Dateirechte, Symlinks und Prozessgrenzen im Linux-Dateisystem.
-T060 und T061 führen ihre Terminal-, Image- und IDE-Prüfungen getrennt aus.
+T060 und T061 führen ihre Terminal-, Image- und OpenCode-Web-Prüfungen getrennt aus.
 Vor T068 Zähler, Varianten und Restpunkte konsolidieren.
 
 EN: Both portable runs must emit JSON on standard output. Add Windows ACL, reparse
 point, WinGet, VHDX and WSL startup cases. On Ubuntu add Linux permissions,
 symlinks and process tests on the Linux filesystem. Perform terminal, image
-and IDE checks separately under T060 and T061. Reconcile counts, variants
+and OpenCode Web checks separately under T060 and T061. Reconcile counts, variants
 and gaps before T068.
 
 ## Historischer Auftrag vom 2. November / Historical instructions from November 2
+
+**2026-12-23 · DE:** Alle folgenden IDE- und Attach-Anweisungen sind aufgehoben.
+Für T060/T061 gilt die gesonderte [Web-Prüfung nach Q5](../../../../specs/004-container-hardening-followup/quickstart.md).
+**EN:** All IDE and attachment instructions below are withdrawn.
+Use the separate Q5 web checks for T060/T061.
 
 ## Deutsch
 

@@ -397,7 +397,7 @@ platform matrix in
 
 **DE:** `Blocked` ist nicht automatisch ein Defekt an deinem Rechner. Der
 aktuelle Feature-Stand bleibt absichtlich blockiert, solange der getrennte
-Windows-Host- und Ubuntu/WSL2-Nachweis, die VS-Code-Attaches, der moderierte
+Windows-Host- und Ubuntu/WSL2-Nachweis, die OpenCode-Web-Prüfungen, der moderierte
 Lernendentest oder gepruefte Dispositionen fuer offene Critical-/High-Matches
 fehlen. Beide Plattformpfade duerfen dieselbe Windows-Hardware nutzen, brauchen
 aber eigene Podman-Laufzeiten und Evidenz. Verwende macOS, die
@@ -406,7 +406,7 @@ Ersatzbeleg fuer den jeweils anderen Ausfuehrungspfad.
 
 **EN:** Blocked does not automatically mean your computer is broken. The
 current feature remains intentionally blocked while separate Windows-host and
-Ubuntu/WSL2 evidence, VS Code attachments, the moderated learner test, or
+Ubuntu/WSL2 evidence, OpenCode Web checks, the moderated learner test, or
 reviewed dispositions for open Critical/High matches are missing. Both paths
 may share Windows hardware but require their own Podman runtimes and evidence.
 Never substitute macOS, the Windows Podman machine, or an arbitrary Linux

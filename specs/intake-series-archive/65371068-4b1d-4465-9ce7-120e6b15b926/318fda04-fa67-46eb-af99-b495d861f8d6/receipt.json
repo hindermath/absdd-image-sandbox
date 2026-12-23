@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "f002082f-cc8a-518a-a710-ecb0d683d493",
+  "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.14"
+  },
+  "createdAt": "2026-12-19T18:00:21Z",
+  "operation": {
+    "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
+    "type": "Update",
+    "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "normalizedSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023"
+  },
+  "supersedes": {
+    "receiptPath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/df1160c6-789b-4eb4-8efe-f5c902ddb474/receipt.json",
+    "receiptNormalizedSha256": "453246c8ba797b0fdd2acd5e9c580f8fbc3b1d600de29c5f98ca6b8fb457fc6d",
+    "manifestArchivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/df1160c6-789b-4eb4-8efe-f5c902ddb474/manifest.json",
+    "manifestArchiveSha256": "fa4f4d5c89a7bc335aa10ee997c5afa6e525743aef9958e772e8c020cb4b8b8c"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json"
+}

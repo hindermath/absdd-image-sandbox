@@ -6,6 +6,14 @@
 **Requirements Review**: 2026-10-27; textuelle Präzisierungen, keine Umsetzung / textual refinements, no implementation.
 **Input**: `Lastenheft_Secure-Development-Container-Hardening.md` mit aktuellen Quellenbindungen / with current source bindings.
 
+**2026-12-23 · [Zugangsentscheidung / Access decision](../../docs/architecture/004-container-hardening-followup/context-and-decisions.md).**
+DE: Für Feature 004 ersetzt FR-013 die frühere VS-Code-Anforderung in Umfang
+und Abnahme des Lastenhefts. Lokale Podman-CLI für Betrieb und Wartung.
+Kein SSH-Benutzerzugang, VS-Code-Attach oder Weiterreichen von Host-Identitäten.
+EN: For Feature 004, FR-013 supersedes the earlier VS Code scope and acceptance
+requirement. Use the local Podman CLI for operations and maintenance.
+Exclude user SSH access, VS Code attachment and host identity forwarding.
+
 DE: Eine Sandbox ist eine begrenzte Entwicklungsumgebung. Dieser Nachlauf
 ueberfuehrt die geprueften Anforderungen in eine neue Spezifikation, nicht in
 eine bereits ausgefuehrte Haertung. Zielgruppe sind Lernende ab dem ersten
@@ -436,7 +444,7 @@ observations remain unresolved.
   safe action and escalation. Never bypass export failures, automatically remove
   foreign/stale locks or delete a Podman machine as generic repair advice.
 - **FR-013 (US2, US3; Intake Abnahme, UPD-AMD64)**: DE: Toolchains,
-  LSP-/Dokumentationswerkzeuge, Agenten, Mounts und VS-Code-Zugriff MUESSEN
+  LSP-/Dokumentationswerkzeuge, Agenten, Mounts und OpenCode Web als einzige grafische Oberfläche MUESSEN
   praktisch versionsgebunden geprueft werden. Apple Silicon/linux-arm64,
   Windows-Host mit PowerShell 7/Podman-Machine und Ubuntu/WSL2 mit eigenem
   rootless Podman/linux-amd64 liefern getrennte Nachweise. Windows und WSL2
@@ -447,7 +455,7 @@ observations remain unresolved.
   Swift-/Poppler-Warnungen bleiben bis versionsgenauer Ursachen-/Folgenpruefung
   offen; nicht ausblenden oder PDF-A11Y daraus ableiten.
   EN: Practically verify version-bound toolchains, LSP/documentation tools,
-  agents, mounts and VS Code access. Apple Silicon/linux-arm64, Windows host
+  agents, mounts and OpenCode Web as the sole graphical interface. Apple Silicon/linux-arm64, Windows host
   PowerShell 7/Podman machine and Ubuntu/WSL2 with independent rootless Podman/
   linux-amd64 need separate evidence. Windows/WSL2 may share hardware, never
   results. Bind each run to reviewed head, build inputs, image, runner, time,
@@ -547,11 +555,11 @@ observations remain unresolved.
   records changes; reevaluate on changed usage, sources, platforms or limits.
 - **CR-014**: DE: Sichere lokale Pruefung zuerst; eng begrenzte native
   Linux-/Windows-CI kann einzelne Pruefungen belegen, ersetzt aber nicht
-  beobachteten Desktop-/Dev-Containers-Zugriff gemaess FR-013. Ausgefuehrte
+  die beobachtete Nutzung von OpenCode Web gemäß FR-013. Ausgefuehrte
   Pruefungen binden Revision, Payload-/Entscheidungs-SHA-256, Befehl, Runner,
   Exitcode und Schreibgrenze. EN: Prefer safe local checks; bounded native
-  Linux/Windows CI may prove individual checks, never observed desktop
-  attach. Bind revision, payload/decision hashes, command, runner, exit and
+  Linux/Windows CI may prove individual checks, never observed use of
+  OpenCode Web. Bind revision, payload/decision hashes, command, runner, exit and
   write boundary; partial proof never means full platform acceptance.
 
 ### Zentrale Begriffe und Objekte / Key Entities *(include if feature involves data)*
@@ -648,13 +656,17 @@ observations remain unresolved.
   follow-up and trigger. A small pilot proves no general usability, WCAG,
   security or platform acceptance.
 - **SC-007 (FR-013)**: DE: Fuer alle drei Plattformpfade sind getrennte,
-  aktuelle Abnahmebelege oder genaue Open-/Blocked-Luecken vorhanden; kein
+  aktuelle Abnahmebelege oder genaue Open-/Blocked-Luecken vorhanden.
+  Q5 erfasst Anmeldung, lokale Portbindung, synthetische Web-Nutzung
+  und Trennung der Host-Identitäten je Profil. Kein
   Ergebnis wird zwischen Plattformen oder Architekturen als Ersatz kopiert.
   Feature-Abschluss setzt mindestens einen echten macOS/ARM64-Beleg voraus;
   fehlende Windows-/WSL2-Pfade gehen mit Owner und Trigger (UPD-AMD64) in die
   Uebergabe und sperren AMD64-abhaengige Nutzung weiter.
   EN: Each of three platform paths has distinct current acceptance evidence
-  or exact Open/Blocked gaps; never substitute another platform/architecture.
+  or exact Open/Blocked gaps. Q5 records authentication, local port binding,
+  synthetic web use and host identity isolation per profile. Never substitute
+  another platform or architecture.
   Feature closure requires at least real macOS/ARM64 evidence; missing
   Windows/WSL2 paths enter the handoff with owner and trigger (UPD-AMD64)
   and keep AMD64-dependent use restricted.
@@ -950,7 +962,7 @@ stable gates, ownership and genuinely reusable current records.
 | O-344-TECH | Maintainer | G01-G10 aktuell pruefen; historische Befunde nicht automatisch schliessen / assess current groups, retain historical findings | Vor Implementierungsstart und bei Quell-/Runtimewechsel / before implementation or source/runtime change |
 | O-344-HUMAN | Repository Owner; Security Review; qualified privacy/legal reviewer | Rollen, Rechte, Datenschutz, Provider/Modell und formale Sandboxentscheidung mit Frist klaeren / resolve roles, rights, privacy and formal decisions with due dates | Vor betroffener Nutzung/Weitergabe oder Rollen-/Datenflusswechsel / before affected use/distribution or changed roles/flows |
 | O-344-CLOUD | Repository Owner; Architecture Review | Cloud-Scope und Ausnahme oder Belege entscheiden / assess scope, exemption or evidence | Vor Provider-/Hosting-/Registrywechsel / before provider/hosting/registry changes |
-| UPD-AMD64 | Maintainer; Platform Review | Getrennte Windows-/WSL2-Laufzeit und beobachteter VS-Code-Zugriff / separate runtime and observed attach | Vor AMD64-Verteilung / before AMD64 distribution |
+| UPD-AMD64 | Maintainer; Platform Review | Getrennte Windows-/WSL2-Laufzeit und beobachtete OpenCode-Web-Nutzung / separate runtime and observed OpenCode Web use | Vor AMD64-Verteilung / before AMD64 distribution |
 | UPD-V2-LOOP | Security Review | Loop-, Override- und Subagent-Verhalten sicher pruefen / safely assess effective behavior | Vor freigabepflichtiger realer Nutzung / before approval-bound real use |
 | UPD-V2-AUDIT | Maintainer; Security Review | Minimalen sicheren Sitzungsnachweis definieren, keine Datenbankinhalte exportieren / define minimal session proof, never export DB contents | Vor auditpflichtiger V2-Nutzung / before audit-bound V2 use |
 | UPD-SMOKE-WARN | Maintainer; Documentation Review | Swift-/Ubuntu-Poppler-Warnungen versionsgenau reproduzieren/bewerten / reproduce and assess exact versions | Vor Debugger-/strenger PDF-Abnahme oder Toolupdate / before debugger/strict PDF acceptance or tool update |

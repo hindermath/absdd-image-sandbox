@@ -313,13 +313,13 @@ unangetastet.
 and `--apply`. It synchronizes manifest-defined `homeRuntime` content only and
 leaves credentials, provider state, and local settings untouched.*
 
-### Optionaler lokaler IDE-Zugang
+### Zugangsgrenze für Feature 004
 
-VS Code kann vom Host per Dev Containers an den laufenden `ade`-Container
-anhaengen. Diese Option startet keinen dauerhaften Browser-IDE- oder
-VS-Code-Server-Dienst im Image und veroeffentlicht keinen zusaetzlichen
-IDE-Port. VS Code installiert den benoetigten Remote-Server beim Verbinden
-selbst in den Container; die Anleitung steht in `README.md`.
+Die [Entscheidung vom 23.12.2026](../architecture/004-container-hardening-followup/context-and-decisions.md)
+schließt SSH-Benutzerzugang und Editor-Attach aus. OpenCode Web ist die
+einzige geplante grafische Oberfläche. Die Web-Prüfung bleibt offen.
+Die lokale Podman-CLI dient der Verwaltung. Bestehende Unterschriften
+und der formelle Freigabestatus bleiben unverändert.
 
 ### Unterschriftsblock
 
@@ -369,8 +369,8 @@ or signature is inferred. P1-4 is not marked fully complete; its separate
 role/review requirements and missing fields remain open. The review workflow
 is documented in `docs/security/sandbox-freigabe-review.md`.
 
-Optional local IDE access: VS Code can attach from the host to the running
-`ade` container through Dev Containers. This option does not start a
-long-running browser IDE or VS Code Server service in the image and does not
-publish an additional IDE port. VS Code installs the required remote server
-into the container when it connects; the workflow is documented in `README.md`.
+The [23 December 2026 decision](../architecture/004-container-hardening-followup/context-and-decisions.md)
+excludes user SSH access and editor attachment for Feature 004.
+OpenCode Web is the only planned graphical interface. Web checks remain
+open. Use the local Podman CLI for administration. Existing signatures
+and formal approval status remain unchanged.

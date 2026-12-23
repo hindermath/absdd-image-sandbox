@@ -30,11 +30,11 @@ Planned CLI extensions must exist before their commands can be used.
 ## Q1: Eingabefrische / Input Freshness
 
 DE: Host, Bash aus Repo-Wurzel; kein Container nötig. Bestehende Validatoren
-lesen Ziele, Quellen und Review. Erwartung: Exit 0, 313 aktuelle Quellbindungen der vier aktiven Intakes und
+lesen Ziele, Quellen und Review. Erwartung: Exit 0, 316 aktuelle Quellbindungen der vier aktiven Intakes und
 Ready-Reihenreview. Fehler: stoppen, Drift benennen; nicht eigenmächtig
 Receipts erneuern. Auch Spec-/Plan-Hash und Clarifications beim Übergang zu
 Tasks/Implementierung neu binden.
-EN: Host Bash, repository root, no container. Expect current bindings and
+EN: Host Bash, repository root, no container. Expect 316 current active bindings and
 review, exit 0. Stop/report drift rather than regenerate receipts silently;
 bind current spec/plan hashes at subsequent phase boundaries.
 
@@ -235,6 +235,41 @@ decision outcomes. Interface thresholds require the complete reviewed catalog.
 
 ## Q5: Native Runtime-Abnahme / Native Runtime Acceptance
 
+### Zugangsprüfung je Plattform und Profil / Access check per platform and profile
+
+DE: Zuerst lokal per Podman-CLI ohne veröffentlichte Hostports prüfen.
+Für die getrennte Browserprüfung von OpenCode Web ist eine eigene Freigabe
+erforderlich. Kein SSH-Benutzerzugang, Editor-Attach oder automatischer Tunnel.
+
+1. Nur ein isoliertes Testprojekt verwenden. Vorher und nachher Image,
+   Profil, Benutzer, Mounts und tatsächliche Bindungen an Host und VM erfassen.
+2. Für den Web-Test nur den genehmigten lokalen Web-Port vorsehen.
+   Bei unerwarteter Erreichbarkeit, Host-Weiterleitungen oder übernommener
+   Identität abbrechen. Keine persönlichen Anmeldedaten verwenden.
+3. Am Host im Browser mit synthetischen Testdaten die Anmeldepflicht und
+   eine erlaubte Aktion im Testprojekt beobachten. Nur Ergebnis und
+   Zeit festhalten. Keine Passwörter, Sitzungsdaten oder Inhalte exportieren.
+4. Über den Audit-Wrapper stoppen, Volumes erhalten und Rückbau prüfen.
+   Ein interner Gesundheitscheck oder CLI-Lauf lässt den Web-Nachweis offen.
+   Bei fehlenden Voraussetzungen Open/Blocked mit Grund und Zuständigkeit melden.
+
+EN: First use the local Podman CLI without published host ports.
+Obtain separate authorization for the OpenCode Web browser check.
+Exclude user SSH access, editor attachment and automatic tunnels.
+
+1. Use an isolated test project. Record image, profile, user, mounts and
+   actual host and VM bindings before and after the test.
+2. Allow only the approved local web port for this test. Stop on unexpected
+   exposure, host forwarding or inherited identity. Use no personal credentials.
+3. In the host browser, observe required authentication and an allowed
+   test project action using synthetic data. Record only the outcome and
+   time. Never export passwords, session data or content.
+4. Stop through the audit wrapper, retain volumes and verify cleanup.
+   Internal health or CLI checks leave web evidence open. Report missing
+   prerequisites as Open/Blocked with a reason and owner.
+
+### Laufzeit und Werkzeugprüfung / Runtime and tool checks
+
 DE: **Nur mit gesonderter Runtime-Autorität.** Host-Bash auf Apple Silicon;
 Machine nicht automatisch starten. Socket dynamisch aus vorhandener
 Podman-Machine ermitteln, auf Sockettyp prüfen und lokal `CONTAINER_HOST`
@@ -269,19 +304,19 @@ Egress-Entscheidung. Smokes allein belegen keine Compose-Mounts/Cap-Drops:
 dafür separat erzeugtes Wegwerf-Compose-Projekt mit synthetischen Mounts und
 eigenen leeren Volumes aus der Default-/Read-only-Konfiguration, niemals die
 produktiven `.env`-/persönlichen Volumenamen wiederverwenden. Dort Identität,
-Rootless, /proc-Status, Schreiborte, Projekt-Smokes, localhost-Ports und
-beobachteten Dev-Containers-Attach prüfen. Nachher nur Kandidatenressourcen
+Rootless, /proc-Status, Schreiborte, Projekt-Smokes und Portgrenzen
+prüfen. Die Web-Prüfung erfolgt wie oben beschrieben. Nachher nur Kandidatenressourcen
 mit erfasstem Eigentum entfernen; kein system/volume prune.
 EN: Offline smokes require prepared caches; missing prerequisites block rather
 than silently enabling network. Direct image smokes do not prove Compose
 isolation. Use a separate disposable Compose project with synthetic mounts
-and unique empty volumes for that proof and observed editor attach. Clean
+and unique empty volumes for that proof. Check web access separately as above. Clean
 only inventoried candidate resources, never the live service or global storage.
 
 DE: Windows-PowerShell7-Podman und Ubuntu-WSL2-Bash-rootless-Podman führen
 denselben geprüften Head mit `linux/amd64` separat aus. In WSL2 Checkout im
 Linux-Dateisystem, `id -u` ungleich 0 und `podman info` rootless; eigener
-Build/Runtime und VS Code über Remote WSL/Dev Containers. Je Kontext exakte
+Build, Laufzeit und OpenCode-Web-Nachweis. Je Kontext exakte
 argv, Zeit, Image-ID und Eingabehashes, kein Copy/Paste von Ergebnissen.
 Mindestbeleg für begrenzten Handoff ist echter macOS/ARM64-Lauf; fehlende
 Windows/WSL2-Befunde bleiben UPD-AMD64 Open/Blocked mit Nutzungsgrenze.
@@ -289,6 +324,7 @@ Swift-Signal-/Ubuntu-Poppler-Warnungen mit genauer Version reproduzieren,
 Programmstart vs swift run vergleichen; keine Warnungsfilter/Runtimepatches.
 EN: Windows and WSL2 repeat the reviewed head natively as separate AMD64
 contexts, with Linux-filesystem checkout and verified rootless WSL2 runtime.
+Observe OpenCode Web separately on each platform.
 Record exact commands/inputs/images, never shared results. Real ARM64 proof
 is the bounded handoff minimum; missing AMD64 stays restricted. Assess
 exact-version warnings without filtering or patching away observations.

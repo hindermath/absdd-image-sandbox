@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeUpdateProposal",
+  "operationId": "318fda04-fa67-46eb-af99-b495d861f8d6",
+  "repositoryHead": "1aec1005568697fa720a5a505218f6446b1b589b",
+  "authorityEvidence": "Owner decision 2026-12-23 on Mac C. Align hardening, independent acceptance and learner self-build with OpenCode Web as the sole graphical interface. Retire SSH user access and remote editor attachment. Renew bindings and conduct an independent five-member series review. Mandatory stop before further work. Preserve LocalImplementation, order, platform and human gates.",
+  "scope": "Owner decision 2026-12-23 on Mac C. Align hardening, independent acceptance and learner self-build with OpenCode Web as the sole graphical interface. Retire SSH user access and remote editor attachment. Renew bindings and conduct an independent five-member series review. Mandatory stop before further work. Preserve LocalImplementation, order, platform and human gates.",
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "intakeId": "a92a7ced-bbf3-4408-9754-7b739be19a41",
+      "receiptPath": "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+      "receiptId": "aaf9b789-326b-4ebb-bbab-29ee0a880909",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "newTargetSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "newReceiptSha256": "e4a8f860c431098acae8df7ce2addc613b99c469dadbfd94b39a0837e12a7ec0",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/predecessor-inputs/secure-development-container-hardening.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/318fda04-fa67-46eb-af99-b495d861f8d6/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/318fda04-fa67-46eb-af99-b495d861f8d6/receipt.json",
+        "targetNormalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
+        "priorReceiptId": "e8db3bca-90c2-507a-8e07-52104ce2857d",
+        "receiptRawSha256": "7d96be74e67024cd4278ec388099b403dc7b48b55a1bc0ce90f290909fcd95a8",
+        "targetRawSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f"
+      },
+      "sourceChanges": [
+        {
+          "path": "docs/security/toolchain-followups-2026-10-25.md",
+          "prior": "5f27bebe0d4698737c77b27d31373374a25d2a6e5f83acb58d906cf0471f4203",
+          "current": "caaa9c5827c4a0d9ecc7394be672ddaa085a0a24059e1f421b60c9510e42c3a2"
+        },
+        {
+          "path": "README.md",
+          "prior": "675bb850ef2a92c79c0aa376a12cfc74e769787754fa67991b93e7f89337940a",
+          "current": "5ab527bc551ed4dbaa73ee3a335af559bce1cacff0f65a39def7136a3e1ba780"
+        },
+        {
+          "path": "docs/fuer-lernende/entwickler-kurzpfad.md",
+          "prior": "8ad928b9376a4591e4426165ddb06bd472883c80bd13425146c3406bf74e3377",
+          "current": "07bca45ff5158ef4f1aef8f46e8a3fe48d519730aba5a109a51cbcc34f769083"
+        },
+        {
+          "path": "docs/fuer-lernende/README.md",
+          "prior": "08b22f638f49c8a63171287f7652fb2319019797ed2803fe91c2d245e9659efc",
+          "current": "0b4b5cea0bcbc867fcb4439bc05115a70fd79360ee02d3e07427496d21e6ddb7"
+        },
+        {
+          "path": "docs/fuer-lernende/troubleshooting.md",
+          "prior": "d7b0caa82e892d1ebae43a8a3358ead25fe98f14bb0dccb8a064d68e4c5ead8e",
+          "current": "958a4d85a50571ac6422053c4cb91361e9f01b1d935e56e2c6dfb8c9dc8b3b1c"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "e661fa33447f1f12d3538732f516e95acef81080",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 94,
+        "label": "Owner access decision 2026-12-23 for Feature 004",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC094",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "ff2b937a76f2d2bbffdfab8938500d276de8ac5df96bfa45b1a8e46c29f78f1e",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 94
+    },
+    {
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "intakeId": "51d24064-dfa6-4375-9bcd-58cccc545167",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json",
+      "receiptId": "90c658b7-192d-45b7-a3ba-57bca2c93168",
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "newTargetSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "newReceiptSha256": "4b5b694e5675741f50259548e680a7be38a26c6cf61438a3500866a57e62b2d5",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/318fda04-fa67-46eb-af99-b495d861f8d6/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/318fda04-fa67-46eb-af99-b495d861f8d6/receipt.json",
+        "targetNormalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e",
+        "priorReceiptId": "7d2b5319-1386-5a2d-9906-945f1f0a65e0",
+        "receiptRawSha256": "6a9ce35d5690d5e59e94625c7b13bd9f086e3c3df0c108119213f6b51458c0e6",
+        "targetRawSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e"
+      },
+      "sourceChanges": [
+        {
+          "path": "docs/security/toolchain-followups-2026-10-25.md",
+          "prior": "5f27bebe0d4698737c77b27d31373374a25d2a6e5f83acb58d906cf0471f4203",
+          "current": "caaa9c5827c4a0d9ecc7394be672ddaa085a0a24059e1f421b60c9510e42c3a2"
+        },
+        {
+          "path": "README.md",
+          "prior": "675bb850ef2a92c79c0aa376a12cfc74e769787754fa67991b93e7f89337940a",
+          "current": "5ab527bc551ed4dbaa73ee3a335af559bce1cacff0f65a39def7136a3e1ba780"
+        },
+        {
+          "path": "docs/fuer-lernende/entwickler-kurzpfad.md",
+          "prior": "8ad928b9376a4591e4426165ddb06bd472883c80bd13425146c3406bf74e3377",
+          "current": "07bca45ff5158ef4f1aef8f46e8a3fe48d519730aba5a109a51cbcc34f769083"
+        },
+        {
+          "path": "docs/fuer-lernende/README.md",
+          "prior": "08b22f638f49c8a63171287f7652fb2319019797ed2803fe91c2d245e9659efc",
+          "current": "0b4b5cea0bcbc867fcb4439bc05115a70fd79360ee02d3e07427496d21e6ddb7"
+        },
+        {
+          "path": "docs/fuer-lernende/troubleshooting.md",
+          "prior": "d7b0caa82e892d1ebae43a8a3358ead25fe98f14bb0dccb8a064d68e4c5ead8e",
+          "current": "958a4d85a50571ac6422053c4cb91361e9f01b1d935e56e2c6dfb8c9dc8b3b1c"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "e661fa33447f1f12d3538732f516e95acef81080",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 100,
+        "label": "Owner access decision 2026-12-23 for Feature 004",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC100",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "ff2b937a76f2d2bbffdfab8938500d276de8ac5df96bfa45b1a8e46c29f78f1e",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 100
+    },
+    {
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "intakeId": "5926e53e-39b7-475f-8a6b-e2ec08b0a803",
+      "receiptPath": "specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json",
+      "receiptId": "a1f92d39-7d01-449e-9ab9-8723cc98fa78",
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "newTargetSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "newReceiptSha256": "7b0e9e196b94f807aa7567a9a23fd39a906af9cc88c0c9171f7a06d21a2e2aea",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/predecessor-inputs/learner-fork-self-build-sandbox.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/318fda04-fa67-46eb-af99-b495d861f8d6/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/318fda04-fa67-46eb-af99-b495d861f8d6/receipt.json",
+        "targetNormalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784",
+        "priorReceiptId": "cb9b3fd0-1ad4-50ac-8e11-7b9b26081efe",
+        "receiptRawSha256": "651c3bf37d4054b597225d86deec61f65afd4cfc124a8ee7dca35f3e87ff761f",
+        "targetRawSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784"
+      },
+      "sourceChanges": [
+        {
+          "path": "docs/security/toolchain-followups-2026-10-25.md",
+          "prior": "5f27bebe0d4698737c77b27d31373374a25d2a6e5f83acb58d906cf0471f4203",
+          "current": "caaa9c5827c4a0d9ecc7394be672ddaa085a0a24059e1f421b60c9510e42c3a2"
+        },
+        {
+          "path": "README.md",
+          "prior": "675bb850ef2a92c79c0aa376a12cfc74e769787754fa67991b93e7f89337940a",
+          "current": "5ab527bc551ed4dbaa73ee3a335af559bce1cacff0f65a39def7136a3e1ba780"
+        },
+        {
+          "path": "docs/fuer-lernende/entwickler-kurzpfad.md",
+          "prior": "8ad928b9376a4591e4426165ddb06bd472883c80bd13425146c3406bf74e3377",
+          "current": "07bca45ff5158ef4f1aef8f46e8a3fe48d519730aba5a109a51cbcc34f769083"
+        },
+        {
+          "path": "docs/fuer-lernende/README.md",
+          "prior": "08b22f638f49c8a63171287f7652fb2319019797ed2803fe91c2d245e9659efc",
+          "current": "0b4b5cea0bcbc867fcb4439bc05115a70fd79360ee02d3e07427496d21e6ddb7"
+        },
+        {
+          "path": "docs/fuer-lernende/troubleshooting.md",
+          "prior": "d7b0caa82e892d1ebae43a8a3358ead25fe98f14bb0dccb8a064d68e4c5ead8e",
+          "current": "958a4d85a50571ac6422053c4cb91361e9f01b1d935e56e2c6dfb8c9dc8b3b1c"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "e661fa33447f1f12d3538732f516e95acef81080",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 95,
+        "label": "Owner access decision 2026-12-23 for Feature 004",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC095",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "ff2b937a76f2d2bbffdfab8938500d276de8ac5df96bfa45b1a8e46c29f78f1e",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 95
+    }
+  ],
+  "series": {
+    "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
+    "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "archivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/318fda04-fa67-46eb-af99-b495d861f8d6",
+    "oldManifestSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023",
+    "newManifestSha256": "91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc",
+    "oldReceiptSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce",
+    "newReceiptSha256": "b272b0add4fd7e9cdcbc6cff502d2988ddc50ffd2118d746d55793d8e4b964a0",
+    "targets": [
+      {
+        "path": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "role": "Primary",
+        "normalizedSha256": "9b1963a5cc1e4f074e8fc918455f0285a0e1138334451523bd957ff21e72026a",
+        "status": "Completed"
+      },
+      {
+        "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+        "status": "Eligible"
+      },
+      {
+        "role": "OrderedMember",
+        "status": "Blocked",
+        "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
+      },
+      {
+        "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+        "status": "Blocked"
+      },
+      {
+        "path": "intakes/learner-fork-self-build-sandbox.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+        "status": "Blocked"
+      }
+    ],
+    "roots": [
+      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md"
+    ],
+    "dependencies": [
+      {
+        "from": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "kind": "AssessmentBaseline",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "kind": "SandboxBaseline",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "to": "intakes/learner-fork-self-build-sandbox.md",
+        "kind": "HardCompletionGate",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "binding": true,
+        "kind": "SandboxBaseline"
+      },
+      {
+        "from": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "binding": true,
+        "kind": "SandboxBaseline"
+      }
+    ],
+    "routingAndStatesUnchanged": true,
+    "evidencePathsAdded": [
+      "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+      "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json"
+    ]
+  },
+  "archivedReview": "specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6",
+  "priorOperationLimitation": "The predecessor proposal used newTargetSha256 only. Its historical journal fails the current normalizedSha256 field check. Retain the original bytes. This successor binds both fields to the same target and verifies the prior targets against archived receipts."
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "reviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
+  "reviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
   "mode": "Series",
   "policy": "learner-a11y-bilingual-series",
   "targets": [
@@ -12,7 +12,7 @@
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f"
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27"
     },
     {
       "role": "OrderedMember",
@@ -22,12 +22,12 @@
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-      "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e"
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7"
     },
     {
       "role": "OrderedMember",
       "path": "intakes/learner-fork-self-build-sandbox.md",
-      "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784"
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77"
     }
   ],
   "series": {
@@ -172,31 +172,34 @@
     "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/proposal.json",
     "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/operation.json",
     ".specify/presets/secure-development-assurance-governance/preset.yml",
-    "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/operation.json"
+    "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/operation.json",
+    "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+    "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/proposal.json",
+    "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json"
   ],
-  "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
-  "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
-  "reviewScope": "Independent full review of all five members including sources, profile, order, handoffs and authority.",
+  "authorityEvidence": "Owner decision 2026-12-23 on Mac C. Align hardening, independent acceptance and learner self-build with OpenCode Web as the sole graphical interface. Retire SSH user access and remote editor attachment. Renew bindings and conduct an independent five-member series review. Mandatory stop before further work. Preserve LocalImplementation, order, platform and human gates.",
+  "operationId": "318fda04-fa67-46eb-af99-b495d861f8d6",
+  "reviewScope": "Separate reviewer, full five-member review of the frozen series including the graphical access decision, source changes, evidence boundaries, delivery authority and handoffs. No execution.",
   "seriesManifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023"
+    "normalizedSha256": "91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc"
   },
   "seriesReceipt": {
-    "normalizedSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce",
+    "normalizedSha256": "b272b0add4fd7e9cdcbc6cff502d2988ddc50ffd2118d746d55793d8e4b964a0",
     "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptId": "f002082f-cc8a-518a-a710-ecb0d683d493"
+    "receiptId": "52f76432-3ed7-4be3-ba26-5e4e0d602e8c"
   },
-  "supersedesReviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
+  "supersedesReviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
   "admissionEvidence": {
     "requestedNotExecuted": false,
-    "priorSeriesReviewPath": "specs/intake-review-archive/5c452360-9bf7-44d9-84e0-10cae34e72ea/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json",
+    "priorSeriesReviewPath": "specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/result.json",
     "priorSingleReviewPath": "specs/intake-review-archive/0b5f49ef-5dcc-449c-a438-cdc8115ec0be/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json"
   },
   "preparedState": "PreparedForIndependentReview",
   "supersededReview": {
-    "reviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
-    "archiveResultPath": "specs/intake-review-archive/94918009-498b-4119-a50a-6124a5d05fb0/df1160c6-789b-4eb4-8efe-f5c902ddb474/result.json",
-    "archiveResultRawSha256": "0656c336abd08a459e625d3f1dd8f1d6aa03325ba2e7adb48a9cfe64ca65b734",
-    "reason": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates."
+    "reviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
+    "archiveResultPath": "specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/result.json",
+    "archiveResultRawSha256": "27ac1ec43a84425e7171606617227fabd78e9e0e7fb7b02f4f7551addbd15c92",
+    "reason": "Owner decision 2026-12-23 on Mac C. Align hardening, independent acceptance and learner self-build with OpenCode Web as the sole graphical interface. Retire SSH user access and remote editor attachment. Renew bindings and conduct an independent five-member series review. Mandatory stop before further work. Preserve LocalImplementation, order, platform and human gates."
   }
 }

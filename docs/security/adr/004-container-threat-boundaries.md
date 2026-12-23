@@ -2,6 +2,16 @@
 
 Status: Accepted as repository design; external approvals remain Open.
 
+## 2026-12-23 · Feature 004
+
+DE: Die [Zugangsentscheidung](../../architecture/004-container-hardening-followup/context-and-decisions.md)
+beschränkt die grafische Nutzung auf OpenCode Web. Kein SSH-Benutzerzugang,
+Editor-Attach oder Durchreichen von Host-Identitäten. Die lokale Podman-CLI
+bleibt für die Verwaltung verfügbar. Die Web-Abnahme ist offen.
+EN: The access decision restricts graphical use to OpenCode Web. Exclude user
+SSH access, editor attachment and host identity forwarding. The local Podman
+CLI remains available for administration. Web acceptance remains open.
+
 ## Entscheidung / Decision
 
 Die Sicherheitsanalyse trennt Host, Build-Quellen, rootless Podman-Container,

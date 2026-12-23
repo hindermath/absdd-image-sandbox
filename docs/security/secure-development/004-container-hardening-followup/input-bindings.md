@@ -1,6 +1,89 @@
 # Eingabebindungen für Feature 004 / Feature 004 input bindings
 
-## Q1 · Mac C · 2026-12-23
+## 2026-12-23 · Q1 · Erneute Prüfung / Revalidation
+
+**DE · Ready.** Nach der Zugangsentscheidung sind die drei
+[Änderungen](../../../../specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/proposal.json) für Härtung,
+Selbstprüfung und Selbstbau nachvollziehbar. Im
+[unabhängigen Serienreview](../../../../specs/intake-review-reports/sandbox-development-lifecycle.md) wurden alle fünf Ziele
+geprüft. Auftrag und [Ergebnis](../../../../specs/intake-review-results/sandbox-development-lifecycle.json) tragen die Kennung
+`b06c4979-63cd-40ce-8b9e-8ebe618ea4d5`. Der vorige Stand ist im [Archiv](../../../../specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/result.json)
+erhalten. Die Sperre wegen der fünf geänderten Quellen ist behoben.
+
+Die vier aktiven Lastenhefte binden 94, 27, 100 und 95 Quellen. Alle 316
+Bindungen stimmen. Die drei geänderten Texte binden jeweils zusätzlich
+die Zugangsentscheidung. Positionen 1 und 3 sind unverändert. Bash und
+PowerShell bestätigten Konfiguration, fünf Einzelbelege, neuen Vorgang,
+Manifest, Serienbeleg und Review. Die beiden Reihenansichten stimmen.
+Eine Wurzel, fünf Kanten und genau ein Kandidat bleiben erhalten.
+Der historische Vorgang vom 19. Dezember enthält nur `newTargetSha256`.
+Der heutige Validator verlangt auch `normalizedSha256`. Der neue Vorgang
+enthält beide Werte. Die alten Dateien blieben unverändert.
+
+**EN · Ready.** The linked change record covers hardening, independent
+acceptance and learner self-build. A separate reviewer assessed all five
+targets. Request and result share the ID above. The archive preserves
+the earlier review. The five changed sources now match the refreshed records.
+
+The four active intakes bind 94, 27, 100 and 95 sources. All 316 bindings
+match. The three changed texts each add the access decision as a source.
+Positions 1 and 3 are unchanged. Bash and PowerShell verified the configuration,
+five receipts, new operation, manifest, series receipt and review. Both order
+views match. One root, five edges and a single candidate remain. The historical
+19 December proposal used only `newTargetSha256`. The current validator also
+requires `normalizedSha256`. The new proposal includes both. Earlier records
+remain unchanged.
+
+DE: Basis `1aec1005568697fa720a5a505218f6446b1b589b` mit lokalen Änderungen. Kein Start, keine
+Plattformabnahme oder menschliche Freigabe. T059–T061 bleiben offen.
+EN: Base revision above with local changes. No start, platform acceptance
+or human approval. T059–T061 remain open.
+
+| Datei / File | SHA-256 |
+| --- | --- |
+| `specs/intake-authoring-receipts/secure-development-container-hardening.json` | `e4a8f860c431098acae8df7ce2addc613b99c469dadbfd94b39a0837e12a7ec0` |
+| `specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json` | `4b5b694e5675741f50259548e680a7be38a26c6cf61438a3500866a57e62b2d5` |
+| `specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json` | `7b0e9e196b94f807aa7567a9a23fd39a906af9cc88c0c9171f7a06d21a2e2aea` |
+| `specs/intake-series/sandbox-development-lifecycle/manifest.json` | `91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc` |
+| `specs/intake-series/sandbox-development-lifecycle/receipt.json` | `b272b0add4fd7e9cdcbc6cff502d2988ddc50ffd2118d746d55793d8e4b964a0` |
+| `specs/intake-review-requests/sandbox-development-lifecycle.json` | `6456675ba02412bb9b2e78f8e4631a9be4b7f3853a33b90dd793412e4a6c388a` |
+| `specs/intake-review-results/sandbox-development-lifecycle.json` | `2577b29d170acd013985f8a679061e850bd1075d246bbaf299ba84df42033485` |
+| `specs/intake-review-reports/sandbox-development-lifecycle.md` | `5160976116a3a8d7231ab2bad9a7f765f666c6deb4c5f08e2209b5a1e7a45d00` |
+| `specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json` | `2901bd26ee8b5a5e941516579b623c214d26ca684f1dc102b33c44db354a8a06` |
+
+## 2026-12-23 · Q1 vor Erneuerung / Q1 before renewal
+
+**Open / Blocked.** Die [Entscheidung](../../../architecture/004-container-hardening-followup/context-and-decisions.md)
+ersetzt die Attach-Pflicht für Feature 004. Der frühere Q1-Nachweis unten
+gilt für den Stand davor. Fünf geänderte Quellen betreffen je drei
+Intake-Belege. Der Validator meldet pro betroffenem Beleg Exit 2.
+Lastenhefte, Receipts und Serienreview bleiben unverändert. Die geänderten
+Hashwerte im Gate-Vertrag binden nur die aktuellen Dateien und erneuern
+keine Freigabe. Vor dem nächsten Q1-abhängigen Lauf muss der Maintainer
+die betroffenen Aufträge und ihre Quellbindungen abgleichen und die
+Reihe erneut unabhängig prüfen lassen.
+
+**Open / Blocked.** The access decision supersedes the Feature 004 attach
+requirement. The earlier Q1 result below predates this change. Each of five
+changed sources affects three receipts. The validator returned exit 2 for
+each affected receipt. Original intakes, receipts and series review remain
+unchanged. Gate hashes bind current files only. Before the next Q1-dependent
+run, the maintainer must reconcile affected requirements and source bindings
+and obtain a fresh independent series review.
+
+| Geänderte Quelle / Changed source | Betroffene Belege / Affected receipts |
+| --- | --- |
+| `README.md` | A, B, C |
+| `docs/security/toolchain-followups-2026-10-25.md` | A, B, C |
+| `docs/fuer-lernende/README.md` | A, B, C |
+| `docs/fuer-lernende/entwickler-kurzpfad.md` | A, B, C |
+| `docs/fuer-lernende/troubleshooting.md` | A, B, C |
+
+- A · `secure-development-container-hardening`
+- B · `sandbox-secure-development-selbstpruefung`
+- C · `learner-fork-self-build-sandbox`
+
+## Q1 · Mac C · 2026-12-23 · Vorher / Before
 
 DE: Auf Basis von `6e25a85` stimmen die 313 Quellbindungen der vier
 aktiven Aufträge. Bash und PowerShell bestätigten die fünf Zielbelege und

@@ -195,6 +195,26 @@ toolchain families. After the run, applicable security gaps are fixed through
 reproducible changes or remain explicitly documented with justified residual
 risk.
 
+## Zugang ab 23. Dezember 2026 / Access from 23 December 2026
+
+DE: Nach der [Zugangsentscheidung](docs/architecture/004-container-hardening-followup/context-and-decisions.md) ist OpenCode Web im
+lokalen Browser die einzige grafische Oberfläche. Die lokale Podman-CLI
+(Kommandozeile) bleibt für Betrieb und Wartung verfügbar. Kein SSH-Login
+am Container (Fernanmeldung), kein Verbinden eines Editors wie VS Code
+und keine Weitergabe von Host-Anmeldungen, Schlüsselagenten oder
+Grafiksitzungen. Der interne Transport von Podman zu seiner virtuellen
+Maschine (VM) bleibt getrennt. Bei unerwarteter Weiterleitung anhalten
+und die verantwortliche Person informieren. Keine Zugangsdaten protokollieren.
+
+EN: Under the [access decision](docs/architecture/004-container-hardening-followup/context-and-decisions.md), OpenCode Web in a local
+browser is the only graphical interface. The local Podman CLI (command
+line) remains available for operations and maintenance. Exclude SSH logins
+(remote sign-in) to the container, editor connections such as VS Code
+and forwarding host credentials, key agents or display sessions.
+Podman’s internal transport to its virtual machine (VM) is separate.
+Stop and notify the responsible person if unexpected forwarding occurs.
+Do not log credentials.
+
 ## Scope
 
 - Basisimage, Digest-Pinning, reproduzierbare Downloads und Versions-Pinning.
@@ -203,7 +223,7 @@ risk.
 - OpenCode und alle erforderlichen Agenten-CLIs samt isoliertem Zustand.
 - Tatsachlich installierte Toolchains, LSP-Werkzeuge und Smoke-Tests.
 - SBOM, Schwachstellenbewertung, VEX/SLSA/Signatur-Anwendbarkeit.
-- VS-Code-Dev-Container-Zugriff und lokale Projekt-Mappings.
+- Lokaler Zugriff auf OpenCode Web und lokale Projekt-Mappings.
 - Lernenden-, A11Y- und Plattformdokumentation.
 
 **EN:**
@@ -213,7 +233,7 @@ risk.
 - OpenCode and all required agent CLIs with isolated state.
 - Actually installed toolchains, LSP tools and smoke tests.
 - SBOM, vulnerability assessment and VEX/SLSA/signature applicability.
-- VS Code Dev Containers access and local project mappings.
+- Local OpenCode Web access and local project mappings.
 - Learner, accessibility and platform documentation.
 
 ## Nicht-Ziele / Non-Goals
@@ -387,7 +407,12 @@ toolchain claims are key risks.
 - Alle in Scope liegenden priorisierten Befunde sind behoben oder begruendet
   offen.
 - Image und Compose-Konfiguration bauen beziehungsweise validieren erfolgreich.
-- Agenten, Toolchains, VS-Code-Zugriff und Mounts sind praktisch geprueft.
+- Agenten, Toolchains und Mounts sind praktisch geprüft. Pro Plattform und
+  Profil belegt Q5 die lokale Verwaltung ohne veröffentlichte Hostports und
+  getrennt davon den genehmigten Web-Test mit Anmeldepflicht, lokaler
+  Portbindung und einer beobachteten Aktion im synthetischen Testprojekt.
+  Fehlende Nachweise bleiben Open/Blocked. Das spätere Update prüft die
+  Web-Funktionen erneut für seinen eigenen Stand.
 - SBOM-Erzeugung funktioniert fuer das finale lokale Image.
 - Keine Freigabe oder Remote-Verteilung wird erfunden oder automatisch
   ausgefuehrt.
@@ -395,7 +420,11 @@ toolchain claims are key risks.
 **EN:**
 - All prioritized findings in scope are resolved or remain Open with justification.
 - Image build and Compose configuration validation succeed.
-- Agents, toolchains, VS Code access and mounts are checked in practice.
+- Agents, toolchains and mounts are checked in practice. For each platform
+  and profile, Q5 records local administration without published host ports
+  and a separately authorized web test with required authentication, local
+  port binding and an observed action in a synthetic project. Missing evidence
+  stays Open/Blocked. The later update retests web functions for its own revision.
 - SBOM generation works for the final local image.
 - No approval or remote distribution is invented or performed automatically.
 

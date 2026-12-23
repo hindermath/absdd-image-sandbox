@@ -177,8 +177,6 @@ understandable with screen readers and Braille displays.
 - `compose.home-baseline.yml`: optionale Compose-Erweiterung, die die
   eingebaute Referenz durch ein eigenes, beschreibbares `home-baseline`-Repo
   ersetzt.
-- `.devcontainer/devcontainer.json`: VS-Code-Dev-Containers-Konfiguration,
-  damit VS Code von aussen an den laufenden `ade`-Container anhaengen kann.
 - `opencode.jsonc`: setzt OpenCode-Sicherheitsregeln, aber keinen API-Key
   und kein vorausgewaehltes Modell.
 - `opencode.env.example`: neutrale Vorlage fuer lokale Provider-Secrets,
@@ -242,16 +240,16 @@ Dateisystem ein. Prüfe es auf dem Host im Repository mit
 `podman-compose -f compose.yml -f compose.read-only.yml config`;
 Projekt-Mounts und Agenten-Volumes bleiben beschreibbar; fünf zusätzliche
 Volumes halten eng begrenzten OpenCode-, .NET- und PowerShell-Zustand. Die
-getrennten macOS-ARM64-Smokes bestanden am 31.10.2026, der beobachtete
-VS-Code-Attach und Windows-/WSL2-Belege fehlen noch. Ergebnisse und Grenzen
+getrennten macOS-ARM64-Smokes bestanden am 31.10.2026. Aktuelle Nachweise
+für OpenCode Web sowie Windows und WSL2 stehen noch aus. Ergebnisse und Grenzen
 stehen im [Plattforminventar](docs/security/secure-development/004-container-hardening-followup/platform-parity.md).
 
 *The optional `compose.read-only.yml` restricts only the container root
 filesystem. Check it on the host from the repository with the command above.
 Project mounts and agent volumes stay writable; five additional volumes keep
 specific OpenCode, .NET and PowerShell state. Separate macOS ARM64 smokes
-passed on 31 October 2026, while an observed VS Code attach and Windows/WSL2
-evidence are still missing. The platform inventory records the limits.*
+passed on 31 October 2026. Current OpenCode Web, Windows and WSL2
+evidence remains open. The platform inventory records the limits.*
 
 ### Podman-Endpunkt-Auswahl
 
@@ -301,8 +299,8 @@ chmod 600 opencode.env
 
 Vor `podman compose up -d` in dieser ignorierten Datei ein privates
 `OPENCODE_PASSWORD` mit mindestens 16 Zeichen setzen. Der lokale Webserver
-verlangt es beim Start; Benutzername im Browser ist `opencode`, Adresse
-`http://127.0.0.1:5199`. Keine Platzhalter oder echten Passwoerter in
+verlangt es beim Start. Nur bei freigegebenem lokalem Webzugang gilt
+`http://127.0.0.1:5199` mit dem Benutzernamen `opencode`. Keine Platzhalter oder echten Passwoerter in
 Beispielen, Shell-Argumenten oder Logs verwenden. Ohne gueltiges Passwort
 startet der Dienst nicht; bei Portkonflikten pruefe andere lokale Stacks.
 
@@ -561,55 +559,29 @@ podman compose exec ade bash
 
 Der Container startet im Arbeitsverzeichnis `/rider-projects`. Das Image
 laeuft nach dem Build als Linux-Benutzer `adedev`.
-Im Hostbrowser ist OpenCode unter `http://127.0.0.1:5199` erreichbar. In der
+Bei freigegebener lokaler Portbindung ist OpenCode Web im Hostbrowser
+unter `http://127.0.0.1:5199` erreichbar. In der
 Container-Bash starten `opencode-tui` die Fullscreen-Ansicht und
 `opencode-tui-mini` die kompakte Ansicht aus dem aktuellen Projektverzeichnis.
 Beide nutzen denselben Server. Eigene Web-Apps nutzen Ports `5100-5198`.
 
-## VS Code von aussen verbinden
+## Zugriff auf die Sandbox / Sandbox access
 
-Die empfohlene VS-Code-Nutzung ist der offizielle Dev-Containers-Workflow:
-VS Code laeuft auf dem Host und verbindet sich in den laufenden Container.
-Es wird kein dauerhafter Browser-IDE- oder VS-Code-Server-Dienst im Image
-gestartet und kein zusaetzlicher IDE-Port veroeffentlicht. VS Code installiert
-den passenden Remote-Server beim Verbinden selbst in den Container.
+**DE:** Für Feature 004 ist OpenCode Web die einzige grafische Oberfläche.
+Nutze für Verwaltung und Wartung die lokale Podman-CLI. Verbinde keinen
+Editor mit dem Container und melde dich dort nicht per SSH an. Gib keine
+Host-Anmeldungen weiter. Das LP7-Prüfprofil ohne Hostports bietet keinen
+Browserzugang. Die gesonderte Web-Abnahme steht aus.
+[Zugang und Grenzen](docs/fuer-lernende/vscode-dev-containers.md)
 
-Voraussetzungen auf dem Host:
+**EN:** OpenCode Web is the only graphical interface for Feature 004.
+Use the local Podman CLI for administration and maintenance. Do not attach
+an editor, log in to the container over SSH or forward host credentials.
+The LP7 test profile without published ports has no browser access.
+Separate web acceptance is pending.
+[Access and limits](docs/fuer-lernende/vscode-dev-containers.md)
 
-- VS Code Desktop
-- VS Code Extension "Dev Containers"
-- Podman oder Podman Desktop mit einer Docker-kompatiblen Container-Sicht
-
-Container starten:
-
-```bash
-podman compose up -d ade
-```
-
-Danach in VS Code:
-
-1. Command Palette oeffnen: `F1`
-2. `Dev Containers: Attach to Running Container...` auswaehlen
-3. Den Container `ade` beziehungsweise `absdd-image-sandbox-ade-1`
-   auswaehlen
-4. Im verbundenen Fenster den Ordner `/rider-projects`, `/workspace` oder
-   `/swift-projects` oeffnen. Fuer Wartungsarbeiten an diesem Setup-Repo
-   `/ade-dev-sandbox` oeffnen.
-
-Zur Kontrolle im VS-Code-Terminal:
-
-```bash
-whoami
-pwd
-```
-
-`whoami` muss `adedev` ausgeben. Wenn ein Projekt Web-Ports braucht, weiter
-Ports aus dem bereits veroeffentlichten App-Bereich `5100-5198` verwenden oder
-temporaer ueber VS Code weiterleiten.
-
-Wenn `specify check` im Container `Visual Studio Code (not found)` meldet, ist
-das bei diesem Setup erwartbar: VS Code ist ein Host-Werkzeug und nicht als
-dauerhaft laufende IDE im Container installiert.
+## Stoppen / Shutdown
 
 Stoppen ohne Volume-Loeschung:
 
@@ -1011,7 +983,8 @@ chmod 600 opencode.env
 ```
 
 Before starting, put a private `OPENCODE_PASSWORD` of at least 16 characters
-in that ignored file. Sign in at `http://127.0.0.1:5199` as `opencode`.
+in that ignored file. Only with approved local web access, sign in at
+`http://127.0.0.1:5199` as `opencode`.
 Keep the password out of examples, command arguments and logs. An invalid
 password prevents startup; check other local stacks if port 5199 is occupied.
 Set `ADE_MSL_PROFILE` in local `.env` to `dotnet`, `java`, `go`, `rust`,
@@ -1026,7 +999,7 @@ preserving volumes.
 podman compose exec ade bash
 ```
 
-The browser UI uses `http://127.0.0.1:5199`; in a container Bash shell,
+The LP7 CLI profile publishes no host ports. In a container Bash shell,
 `opencode-tui` starts the full-screen client and `opencode-tui-mini` starts
 the compact client from the current project directory. Both share the local
 server. Other web apps use ports `5100-5198`.

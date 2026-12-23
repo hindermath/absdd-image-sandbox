@@ -1,119 +1,51 @@
 {
   "schemaVersion": "1.1",
-  "documentType": "IntakeReviewResult",
-  "reviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
+  "reviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
   "mode": "Series",
   "status": "Ready",
   "policy": "learner-a11y-bilingual-series",
-  "reviewedAt": "2026-12-19T18:01:49Z",
+  "reviewedAt": "2026-12-23T22:59:20Z",
   "repository": {
     "root": ".",
-    "head": "6640ce4b3fe98854c291d460f28cc7a4fe1f27a8",
-    "targetBlobBasis": "Staged candidate bytes. The base revision identifies the predecessor for independent archive comparison."
-  },
-  "reviewer": {
-    "name": "Codex review004",
-    "type": "Agent",
-    "independence": "Independent reviewer of the staged series. The author corrected source references. The reviewer wrote only this result and report.",
-    "scope": "Series review under intake-review-governance 0.2.9. No implementation or platform acceptance."
+    "head": "1aec1005568697fa720a5a505218f6446b1b589b"
   },
   "requestEvidence": {
     "path": "specs/intake-review-requests/sandbox-development-lifecycle.json",
-    "normalizedSha256": "eb2ebcd4a66629c347a802f751e14ea14a2d8f4943b7346c7466448b8b289dce"
+    "normalizedSha256": "6456675ba02412bb9b2e78f8e4631a9be4b7f3853a33b90dd793412e4a6c388a"
   },
   "targets": [
     {
-      "role": "Primary",
       "path": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+      "role": "Primary",
       "normalizedSha256": "9b1963a5cc1e4f074e8fc918455f0285a0e1138334451523bd957ff21e72026a",
       "gitBlob": "68efb8d13f8635ef9994b37c771298f70019ed80"
     },
     {
-      "role": "OrderedMember",
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
-      "gitBlob": "04abd7d8cb998c472246750b9343c0b61bf54125"
+      "role": "OrderedMember",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "gitBlob": "15df97a86931a430b90f3f122ba9ee8da02bbbfc"
     },
     {
-      "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "role": "OrderedMember",
       "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
       "gitBlob": "9d75dc9ef930006c8a4e7d3cd65690b3d8bebbd8"
     },
     {
-      "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-      "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e",
-      "gitBlob": "9d43f41b8d6719d6b94beb49f76ad683a328b0f7"
-    },
-    {
       "role": "OrderedMember",
-      "path": "intakes/learner-fork-self-build-sandbox.md",
-      "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784",
-      "gitBlob": "3e092222de3740492d80531a34c3f2c5cdb8cab4"
-    }
-  ],
-  "series": {
-    "orderedTargetPaths": [
-      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
-      "Lastenheft_Secure-Development-Container-Hardening.md",
-      "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-      "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-      "intakes/learner-fork-self-build-sandbox.md"
-    ],
-    "dependencies": [
-      {
-        "from": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
-        "to": "Lastenheft_Secure-Development-Container-Hardening.md",
-        "kind": "AssessmentBaseline"
-      },
-      {
-        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
-        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-        "kind": "SandboxBaseline"
-      },
-      {
-        "from": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-        "to": "intakes/learner-fork-self-build-sandbox.md",
-        "kind": "HardCompletionGate"
-      },
-      {
-        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
-        "to": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-        "kind": "SandboxBaseline"
-      },
-      {
-        "from": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-        "kind": "SandboxBaseline"
-      }
-    ],
-    "roots": [
-      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md"
-    ]
-  },
-  "findings": [
-    {
-      "id": "IR1101",
-      "severity": "Medium",
-      "category": "Source attribution",
-      "target": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
-      "disposition": "Remediated",
-      "owner": "Intake author",
-      "evidence": "The first candidate attributed 15 presets to October. Checked lines 113 and 538 against requirements/baseline/sandbox-feature-update-2026-10-28/issue-101.md lines 27 and 83. Both languages now retain 14 in October and require 15 in FU-016.",
-      "reevaluationTrigger": "Change to FU-016, profile, issue baseline or translation."
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "gitBlob": "f188fc731cc445f3205970065f858e00ae979d43"
     },
     {
-      "id": "IR1102",
-      "severity": "Low",
-      "category": "Review provenance",
-      "target": "Pflichtenheft.md",
-      "disposition": "Remediated",
-      "owner": "Intake author",
-      "evidence": "The previous index mixed November review ID 796186b3 with a current report link. The index and order view now link the live report and result without an obsolete ID. All four verification tool sections date the new binding to 2026-12-19.",
-      "reevaluationTrigger": "Review replacement, index or verification tool update."
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "role": "OrderedMember",
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "gitBlob": "744a03b3ebdbbc5fac4da39557c167ff2fd16b77"
     }
   ],
+  "findings": [],
   "questions": [],
   "acceptedRisks": [],
   "operatorExceptions": [],
@@ -126,26 +58,31 @@
       "intakes/learner-fork-self-build-sandbox.md"
     ],
     "series": [
-      "Validated schema 2.0 de-DE configuration, four roles, six collections, SeriesManifest inventory and single legacy alias. One archived root, one eligible hardening candidate, three blocked members, five distinct forward edges.",
-      "Recomputed UTF-8 normalized target hashes, request and series bindings. Compared exact predecessor targets and receipts, predecessor inputs, series manifest/receipt/order and prior request/result/report with the source base. Position one is unchanged.",
-      "Rechecked the 93, 27, 99 and 94 current source bindings and their order. Checked 51 inline link references, prompt targets, current metadata and historical context. All 15 versions and priorities match the assigned configuration.",
-      "Reviewed goals, exclusions, requirements and acceptance, learner prerequisites, bilingual text, safety, privacy, accessibility, platforms, supply chain and independent handoffs. The archived root is historical. Future commands remain separately gated."
+      "Identity, scope, exclusions, source versions, traceability and prompts",
+      "Single archived root, five binding edges, order, roles and status",
+      "GSDB baseline, hardening, combined update, independent acceptance and self-build handoffs",
+      "Access restrictions, synthetic web evidence, audit, privacy and platform separation",
+      "Learner goals, text alternatives, bilingual accessibility and delivery authority"
     ],
     "workers": []
   },
   "summary": {
     "critical": 0,
     "high": 0,
-    "medium": 1,
-    "low": 1
+    "medium": 0,
+    "low": 0
   },
-  "supersedes": "specs/intake-review-archive/94918009-498b-4119-a50a-6124a5d05fb0/df1160c6-789b-4eb4-8efe-f5c902ddb474/result.json",
-  "seriesBinding": {
-    "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "manifestNormalizedSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023",
-    "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptNormalizedSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce"
+  "supersedes": "specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/result.json",
+  "supersedesReviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
+  "seriesManifest": {
+    "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "normalizedSha256": "91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc"
   },
-  "authoringOperation": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/operation.json",
-  "nextAction": "$speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json"
+  "seriesReceipt": {
+    "normalizedSha256": "b272b0add4fd7e9cdcbc6cff502d2988ddc50ffd2118d746d55793d8e4b964a0",
+    "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "receiptId": "52f76432-3ed7-4be3-ba26-5e4e0d602e8c"
+  },
+  "reportPath": "specs/intake-review-reports/sandbox-development-lifecycle.md",
+  "nextAction": "Stop. Await separate explicit authority."
 }
