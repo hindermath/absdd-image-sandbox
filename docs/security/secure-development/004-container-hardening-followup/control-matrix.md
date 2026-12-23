@@ -1,5 +1,27 @@
 # Kontrollmatrix Feature 004 / Feature 004 control matrix
 
+## Mac C · LP1–LP6 · 2026-12-23
+
+DE: Die Zuordnung der 50 Kontroll-IDs zu G01–G10, H-344 und AC-H-344
+bleibt bestehen. Die [Quellenprüfung](dependency-audit.md) hält die
+Abweichung von FR-005 offen. Der Owner muss die geforderte Renovate-Nutzung
+und den vorhandenen Update-Prozess abgleichen. Die [Agentenprüfung](agent-security-review.md)
+belegt den Sollstand. Effektive Versionen, Rechte und Lizenzen bleiben offen.
+Für G02–G05 und G10 ergänzt die [lokale Messung](secure-coding-review.md)
+Prozess-, Datei-, Fehler- und Tastaturfälle. Für G07 stimmen alle neun
+[Quellhashes](crypto-tls-inventory.md). Die Termine für G08 gelten weiter.
+G01, G06 und G09 erhalten keine neue Freigabe. Die [Plattformübergabe](coverage-platform-handoff.md)
+trennt die offenen technischen Prüfungen von Rollenentscheidungen.
+
+EN: All 50 control IDs retain their G01–G10, H-344 and AC-H-344 mappings.
+The source audit keeps the FR-005 discrepancy open. The owner must reconcile
+the Renovate requirement with the current update process. The agent review
+records intended versions. Effective versions, permissions and licences
+remain open. Local process, file, failure and keyboard cases add evidence
+for G02–G05 and G10. All nine G07 hashes match. G08 review dates remain
+in force. No new approval applies to G01, G06 or G09. The handoff separates
+pending technical checks from decisions by responsible roles.
+
 ## Mac C · T053 · 2026-12-20
 
 DE: Die [Schlussmessung](secure-coding-review.md) ergänzt G02, G03, G04,
@@ -31,7 +53,7 @@ Die historische Liste ist ein offener Ausgangsbefund, kein heutiger Wirksamkeits
 | G07 | `gpg --assert-signer` bindet den Swift-Fingerprint im Quellstand; [Krypto-/TLS-Inventar](crypto-tls-inventory.md) dokumentiert Transport, Restgrenzen und Reviewfragen. Native Wirkung und H-344-07/AC-H-344-07 bleiben offen. / Swift's signer is source-bound; transport, residuals and review remain open. |
 | G08 | [Alle 15 Presets](preset-assurance-review.md) und vier Vorlagenketten sind geprüft. G004-11 bleibt bis zur fachlichen Prüfung offen. / All 15 presets and four template chains were checked. G004-11 awaits context-specific review. |
 | G09 | Cloud-/Registry-Anwendbarkeit und C3A/C5-Entscheidung offen. / Cloud/registry applicability and C3A/C5 decision open. |
-| G10 | Lern-/Dokumentations- und SAMM-Belege noch nicht bewertet. / Learning, documentation and SAMM evidence not yet assessed. |
+| G10 | [SAMM v2](samm-assessment.md) dokumentiert Verbesserungen und Schulungsangebot. T065/T066 und Dokumentationsprüfung offen. / Bounded improvements and training offer recorded. T065/T066 and documentation review remain open. |
 
 Der Codex-Security-Scan prüfte Quellcode nur teilweise und ist kein Abschlussbeleg. Seine Scan-ID ist `4af7bffe-c319-4f8a-86b1-3a3623e50c5e`; der Bericht liegt in der lokalen Codex-Security-Ablage. Vor einer positiven Disposition je Kontrolle sind aktuelle Tests, Versions-/Plattformgrenzen und erforderliche menschliche Entscheidungen einzeln zu prüfen.
 
@@ -54,7 +76,7 @@ evidence for independent review before each acceptance. No blanket approval.
 
 | CL-ID | Historischer GAP / Priorität | Gruppe / H / AC-H | Delta-Disposition | Aktuelle Umsetzung | Historischer Owner / menschliche Rolle | Delta-Begründung / Rationale |
 | --- | --- | --- | --- | --- | --- | --- |
-| CL-01-08 | GAP-008 / P1 | G10; H-344-10 / AC-H-344-10 | UpdateRequired | Applicable; Not Assessed | Repository Maintainer | SAMM-Version und begrenzte Reifegradbewertung fehlen als konkreter Nachweis. / Explicit SAMM version and bounded maturity evidence are missing. |
+| CL-01-08 | GAP-008 / P1 | G10; H-344-10 / AC-H-344-10 | UpdateRequired | Applicable; Not Assessed | Repository Maintainer | [SAMM v2](samm-assessment.md) beschreibt Iststand, Ziele und Schulungsangebot. Bewertung und Teilnahme offen. / Current practice, targets and training offer recorded. Assessment and attendance remain open. |
 | CL-07-03 | GAP-077 / P1 | G06; H-344-06 / AC-H-344-06 | UpdateRequired | Open; Not Assessed | Privacy/Legal Review | Annex-IV-Screening an zustaendige Rollenentscheidung binden, keine Zertifizierung erfinden. / Bind Annex IV screening to responsible role decisions, no invented certification. |
 | CL-07-12 | GAP-086 / P1 | G06; H-344-06 / AC-H-344-06 | UpdateRequired | Open; Not Assessed | Privacy/Legal Review | Rechtsbezogenes N/A braucht Scope und Gegenpruefung. / Legal N/A needs scope and counter-review. |
 | CL-08-12 | GAP-098 / P1 | G02; H-344-02 / AC-H-344-02 | UpdateRequired | Applicable; Not Assessed | Repository Maintainer | Sicherheitskritische Skripte und CLI-Schnittstellen brauchen positive/negative Tests und messbare Abdeckung. / Critical scripts and CLI interfaces need positive/negative tests and measurable coverage. |

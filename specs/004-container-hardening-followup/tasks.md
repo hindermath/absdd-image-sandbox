@@ -168,7 +168,7 @@ and optional restrictions, never equating fixtures with native acceptance.
 - [X] T017 [US1] Implementiere nach T013–T015 den kleinen gemeinsamen Kern `scripts/lib/audit_retention.py` mit einmaligem UTC-Datum, striktem ISO-Dateinamen, verifiziertem Auditbereich und direkter regulärer Dateiauswahl; Identität/Pfad/Typ vor Entfernung erneut prüfen, Links/Reparse-Points nicht verfolgen und nicht belegbare native Sicherheit fail-closed behandeln. / Implement bounded selection/deletion, not a generic cleanup service or guessed race safety. [FR-003, FR-006; G004-07]
 - [X] T018 [US1] Integriere den Kern atomar in `scripts/compose-down-with-audit.sh` und `scripts/compose-down-with-audit.ps1`: exklusive eigene Sperre je kanonischem Bereich vor Export, aktueller nichtleerer Export, danach Retention und erst dann Down; nur eigenen Lock freigeben, Fehler verhindert Down, normale Nutzung erhält alle sechs Volumes. / Preserve arguments and owned locking/export/retention/down order in both wrappers. [FR-003, FR-006; SC-002]
 - [X] T019 [US1] Ergänze in `scripts/compose-down-with-audit.{sh,ps1}` die redigierten Fehlermeldungen mit Ursache, Phase, tatsächlich entferntem Umfang, Grenzen der Datensicherheitsaussage, sicherem nächsten Schritt und Hilfe; Wiederanlauf braucht neue eigene Sperre/Export, niemals automatische Fremdentsperrung oder behauptetes Rollback. / Make safe failure and idempotent retry understandable without bypass or false preservation promises. [FR-006, FR-012; SC-002, SC-006]
-- [X] T020 [US1] Stelle `Stop-AdeSandboxWithAudit` als Advanced Function mit approved verb `Stop` in `scripts/compose-down-with-audit.ps1` bereit; synchronisiere `--dry-run`/`-WhatIf`, SupportsShouldProcess, vollständige DE/EN-Hilfe und neue `docs/man/stop-ade-sandbox-with-audit.1` mit dem CLI-Vertrag. / Deliver paired preview semantics, approved cmdlet and bilingual help atomically. [FR-003, FR-006, FR-012; CR-002/003]
+- [X] T020 [US1] Stelle `Stop-AdeSandboxWithAudit` als Advanced Function mit approved verb `Stop` in `scripts/compose-down-with-audit.ps1` bereit; synchronisiere `--dry-run`/`-WhatIf`, SupportsShouldProcess, vollständige DE/EN-Hilfe und neue `docs/man/stop-ade-sandbox-with-audit.1.md` mit dem CLI-Vertrag. / Deliver paired preview semantics, approved cmdlet and bilingual help atomically. [FR-003, FR-006, FR-012; CR-002/003]
 - [X] T021 [US1] Bewerte `scripts/audit-export.sh` und `scripts/audit-export.ps1` gegen T014 und korrigiere nur belegte Lücken für aktuellen Export/Nullbestand unter Erhalt des Metadatenformats; `session_coverage=not-exported` bleibt, fehlender Sitzungsnachweis wird UPD-V2-AUDIT statt Datenbankexport. / Reuse metadata exporters; no confidential or invented session evidence. [FR-006; SC-008]
 - [X] T022 [US1] Prüfe `scripts/container-entrypoint.sh` und `scripts/sandbox-lifecycle.{sh,ps1}` auf Umgehung des sicheren Stopppfads und Best-effort-Grenzen; korrigiere nur belegte In-Scope-Lücken und ergänze zugeordnete Fälle in `scripts/tests/test_hardening_followup.py`. / Keep entrypoint best effort distinct from mandatory wrapper export and preserve normal lifecycle behavior. [FR-003, FR-006; SC-002]
 - [X] T023 [US1] Inventarisiere Default-Schreiborte, Benutzer-/Dateirechte, Projekt-Bind-Mounts, temporäre Orte und Agenten-/Build-Volumes aus `Dockerfile`, `compose.yml` und `compose.home-baseline.yml` in `docs/security/secure-development/004-container-hardening-followup/platform-parity.md`; nur aktuell belegte Rechte-Lücken gezielt ändern, keine Schutzabschaltung. / Justify existing writable boundaries and least privilege before changing configuration. [FR-002; G004-02]
@@ -214,14 +214,35 @@ historical Open status as proof of a current defect.
 - [X] T049 [US2] Prüfe seriell `scripts/build-and-sbom.{sh,ps1}` und `scripts/analyze-sbom.{sh,ps1}` mit isolierten Fällen in `scripts/tests/test_hardening_followup.py` gegen explizite unveränderliche Image-/SBOM-Auswahl, Scanner-/DB-Fehler, Argumenterhalt und native Architektur; nur aktuell belegte Lücken vor dem finalen Freeze korrigieren, keine Latest-Datei-Heuristik. T053 muss geänderte Module/Interfaces erneut messen. / Validate and narrowly remediate supply-chain selection serially before the final freeze, followed by affected remeasurement in T053. [FR-003, FR-007; SC-004]
 
 DE: Am 18.12.2026 nach PR #163 für das geänderte Profil erneut geöffnet.
-T051 und T052 wurden mit dem neuen Profil geprüft. T050 bleibt offen.
+T050 dokumentiert die 15 Presets und den bestätigten Prüfrhythmus. T051 und T052 wurden mit diesem Profil geprüft. G004-11 bleibt teilweise erfüllt.
 EN: Reopened on December 18, 2026 after PR #163 for the changed profile.
-T051 and T052 were checked with the new profile. T050 remains open.
+T050 records the 15 presets and the confirmed review schedule. T051 and T052 used this profile. G004-11 remains partly fulfilled.
 
 - [X] T050 [US2] Vergleiche seriell nach T049 genau 15 installierte Presets mit Version, Priorität, Overrides und Kontrollabdeckung gegen die Planmatrix und `scripts/config/spec-kit-constitution-governance-presets.json` in `docs/security/secure-development/004-container-hardening-followup/preset-assurance-review.md`; kein neues Profil/Auto-Update, Quartal/Anlass/3. Oktober mit Owner terminieren. / Verify the installed fifteen-preset profile and cadence without incidental installation; the final freeze is established only in T053. [FR-010; SC-005; G004-11]
 - [X] T051 [US2] Ergänze projektspezifische isolierte Assurance-Mutationsfälle in `scripts/tests/test_hardening_followup.py` und `scripts/tests/fixtures/hardening-followup/` gegen die Assurance-Prüfer (historisch 0.1.8, für erneute Prüfungen 0.1.11): falsche aktive Version, CL-Dokument-ID, Sammelband-Baseline, Duplikate, Fließtext-only und DE/EN-Widerspruch müssen trotz frisch berechneter Hashes scheitern; auch gültige Positivfälle in Bash/PowerShell. / Test semantics as well as hashes without editing vendored contracts to pass. [FR-010; SC-005]
 - [X] T052 [US2] Integriere die geprüften Feature-004-/Assurance-Bindungen in `scripts/lib/secure_development_hardening.py` und `scripts/test-ade-sandbox-hardening.{sh,ps1}`; gültige JSON-Struktur schließt keine Human-only-/Open-Gates, falsche Metadaten liefern Fehler ohne Evidenzumschreibung, historische Defaults weiter schützen. / Apply contract-aware validation with honest status and no schema fork. [FR-010, FR-014; SC-005, SC-008]
 - [ ] T053 [US2] Stelle erst nach T049–T052 und sämtlichen nötigen Korrekturen den finalen US2-Code-/Katalogstand fest: aktualisiere/reviewe `docs/security/secure-development/004-container-hardening-followup/{coverage-modules,interface-catalog}.json`, gleiche T047-Inventar und übrige Versions-/Konfigurationsbelege erneut ab und führe Q2/Q4-Schlussmessung samt Quellen-/Nenner-/Skipsbericht in `secure-coding-review.md` desselben Verzeichnisses durch. Bei weiterer Code-/Katalogkorrektur Freeze aufheben, betroffene Kataloge/Prüfungen/Messungen wiederholen und erst danach neu einfrieren; unerfüllte 85-/80-%-Gates bleiben Open. Konsolidiere anschließend alle G01–G10-/H-/AC-H-344-Zuordnungen in `control-matrix.md`. / Freeze only after all remaining production changes and reviewed catalogs, rerun final regression/coverage and current evidence, and reopen the freeze on further changes; map findings without blanket fulfillment. [FR-001, FR-003, FR-014; SC-001, SC-003, SC-004, SC-005]
+
+### Mac C · LP1–LP6 · 2026-12-23
+
+DE: Der [lokale Messbericht](../../docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md)
+ergänzt die Basis `6e25a85`. T009, T011 und T030 haben jetzt ihre
+vorgeschriebenen Teilnachweise. T020 verweist auf die vorhandene Manpage.
+Für T050 gilt das 15er-Profil. Der [Quellenabgleich](../../docs/security/secure-development/004-container-hardening-followup/dependency-audit.md)
+lässt die Abweichung von FR-005 offen. Die unabhängige Kontrolle bestätigt
+die Messwerte von 124 Dateien. 49 erreichen die Einzelschwelle. Alle
+111 Schnittstellen haben lokale Fallpaare im Bestand. T043, T044 und T053
+bleiben offen. Die [Plattformübergabe](../../docs/security/secure-development/004-container-hardening-followup/coverage-platform-handoff.md)
+beschreibt die fehlenden Varianten. Kein finaler Freeze und keine neue
+Aufgabe abgehakt.
+
+EN: The local report adds evidence to base `6e25a85`. The required outputs
+for T009, T011 and T030 are present. T020 points to the existing manual.
+T050 uses the fifteen-preset profile. The FR-005 discrepancy remains open.
+An independent check confirmed 124 file measurements. Of those, 49 meet the
+per-file target. All 111 interfaces have local pairs in the evidence set.
+T043, T044 and T053 remain open. The handoff lists missing variants.
+No final freeze or newly completed task is recorded.
 
 ### Zwischenstand bis T053 / Progress through T053 · 2026-12-20
 

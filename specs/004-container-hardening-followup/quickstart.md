@@ -56,12 +56,11 @@ pwsh -NoProfile -File .specify/presets/intake-review-governance/scripts/validate
 DE: Host-Bash; Tests müssen HOME, Binärpfade, Netz und Fake-Compose isolieren.
 Kein `maintain-agentic-*` direkt auf dem echten Host ausführen. Die bestehenden
 Tests gezielt um Retention, neuen Feature-Kontext und Read-only-Vertrag ergänzen.
-Neue geplante Tests `test_audit_retention.py` und `test_hardening_followup.py`
-werden erst später erstellt; deren Fehlen jetzt ist kein Ausführungsauftrag.
+Die beiden letzten Module prüfen Retention und die Feature-Verträge.
 Erwartung: positive Fälle erfolgreich, negative Fälle weisen die konkret
 erwartete Ablehnung nach. Unerwarteter Timeout bleibt Fehler, keine Erhöhung.
 EN: Host Bash with isolated fixtures, never direct real maintenance. Extend
-existing suites and later add the named new tests. Expected negative behavior
+the current suites with retention and feature contract tests. Negative behavior
 must be asserted, not ignored. An unexpected timeout remains a failure.
 
 ```bash
@@ -146,7 +145,7 @@ COVERAGE_FILE="$measure_dir/.coverage" python3 -m coverage run --branch --source
 COVERAGE_FILE="$measure_dir/.coverage" python3 -m coverage json -o "$measure_dir/python-coverage.json"
 ```
 
-### T053 · Mac C · 2026-12-20
+### T053 · Mac C · 2026-12-23
 
 DE: Im Repository auf dem Host mit Bash ausführen. Für die opt-in Tests
 zuerst die Herkunft prüfen. `ADE_TEST_TUI_APP` ist der absolute Pfad
@@ -171,13 +170,24 @@ ARTIFACT_TOOL_MODULES="${ARTIFACT_TOOL_MODULES:?}" ADE_TEST_WORKSHOP_EXPORT=1 py
 ADE_TEST_ARM64_CONTRACTS=1 python3 -B -m unittest -v scripts.tests.test_feature004_arm64.Arm64Contracts
 ~~~
 
-DE: Erwartet werden 10, 3, 2 und 1 erfolgreiche Tests ohne Skips. Der
+DE: Erwartet werden 10, 5, 2 und 1 erfolgreiche Tests ohne Skips. Der
 letzte prüft zehn Fälle im Container. Bei Fehlern zuerst die fehlende
 Abhängigkeit oder den abweichenden Hash ermitteln.
-EN: Expect 10, 3, 2 and 1 successful tests without skips. The last checks
+EN: Expect 10, 5, 2 and 1 successful tests without skips. The last checks
 ten cases in the container. On failure check dependencies and hashes first.
 
-### T045 / T053 · 2026-12-19
+### T045 / T053 · 2026-12-23
+
+DE: Vor dem Lauf die [Plattformübergabe](../../docs/security/secure-development/004-container-hardening-followup/coverage-platform-handoff.md)
+lesen. Die Katalogprüfung bindet auch die Messskripte. Bei Abweichungen
+den Stand prüfen und erst nach erneuter Messung den Katalog aktualisieren.
+Der Renderer-Test verwendet ein temporäres Git-Repository. Alle lokalen
+Commits bleiben dort. Keine fremden Arbeitskopien oder Betriebsdaten nutzen.
+
+EN: Read the platform handoff first. Catalog checks include measurement
+scripts. On drift inspect the sources and remeasure before updating the
+catalog. The renderer test confines its commits to a temporary Git repository.
+Keep unrelated checkouts and operational data outside the test.
 
 DE: Für die vollständige Python-Dateimessung Python 3.11.14 mit
 coverage.py 7.10.7 verwenden. Aus dem Modulregister genau die 14

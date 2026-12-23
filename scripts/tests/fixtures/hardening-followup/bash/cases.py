@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import hashlib
+import json
 
 
 @dataclass(frozen=True)
@@ -210,6 +212,10 @@ def cases():
     yield from scanning()
     yield from boundary_pairs()
     yield from mac_regression()
+    yield from isolated_boundaries()
+    yield from intake_boundaries()
+    yield from maintenance_boundaries()
+    yield from summary_boundaries()
 
 
 def maintenance():
@@ -511,3 +517,194 @@ hg_check_a11y doc.md""", 0, "colour-only-styling"),
         setup = f"mkdir -p .specify/{folder}; echo result > .specify/{folder}/demo.md; "
         yield Case(common, marker="demo.md", function=setup + "resolve_template demo .")
         yield Case(common, marker="result", function=setup + "resolve_template_content demo .")
+
+
+def summary_boundaries():
+    args = ("--file", "sbom.json")
+    env = dict(LOCAL_SBOM="1", NO_PODMAN="1")
+    jq = dict(env, TEST_TOOL="jq")
+    yield Case("analyze-sbom", args, 0, "Components: 1", env)
+    yield Case("analyze-sbom", args, 1, "is required", dict(env, NO_PYTHON="1"))
+    yield Case("analyze-sbom", args, 0, "Components: 1", jq)
+    yield Case("analyze-sbom", (*args, "--search", "fixture", "--type", "lib"), 0, "lib\tfixture", jq)
+    yield Case("analyze-sbom", (*args, "--scan"), 1, "podman is required", jq)
+
+
+def isolated_boundaries():
+    """Only private files and explicit process doubles. Never use a real backend."""
+    yield Case("validate-documentation-impact", ("--evidence",), 1, "requires a file")
+    yield Case("check-container-architecture", marker="host=linux/arm64",
+               environment=dict(OS_NAME="MSYS", PROCESSOR_ARCHITEW6432="ARM64", PROCESSOR_ARCHITECTURE="AMD64"))
+    yield Case("rename-lastenheft", ("sample.md", "004"), 2, "already exists", dict(COLLISION="1"))
+    yield Case("rename-lastenheft", ("sample.md", "004"), 127, "git: command not found")
+    yield Case("render-project-statistics", ("--repo",), 1, "requires a path")
+    yield Case("render-project-statistics", ("",), 2, "Unexpected argument")
+    yield Case("render-project-statistics", (), 2, "is required", dict(NO_PWSH="1"))
+    yield Case("render-project-statistics", (), 2, "renderer missing", dict(NO_RENDERER="1"))
+    name = "setup-antigravity-settings"
+    yield Case(name, ("--dry-run",), 1, "is required", dict(NO_PYTHON="1"))
+    for kind, code, marker in [("invalid", 2, "invalid Antigravity"), ("drift", 2, "enableTelemetry"),
+                               ("valid", 0, "OK Antigravity")]:
+        yield Case(name, ("--check-only",), code, marker, dict(SETTINGS=kind))
+    for arg in ("--platform", "--profile"):
+        yield Case("build-and-sbom", (arg,), 1, "requires a value")
+    yield Case("build-and-sbom", ("--dry-run",), marker="DRY-RUN", environment=dict(
+        IMAGE_NAME="fixture", SBOM_DIR="output", CONTAINER_RUNTIME="podman", SKIP_BUILD="true",
+        ADE_MSL_PROFILE="python", SYFT_VERSION="1.0.0"))
+    yield Case("analyze-sbom", ("--unknown",), 2, "Unknown option")
+    yield Case("build-secure-development-docs", ("--bad",), 2, "Unknown option")
+    yield Case("build-secure-development-docs", ("--check",), 1, "jq is required")
+    yield Case("build-secure-development-docs", ("--check",), 1, "Manifest missing", dict(TEST_TOOL="jq"))
+
+    scan = "mkdir -p fixture/visible/.git fixture/visible/sub/.git fixture/ignored/.git fixture/notgit; "
+    fake_git = 'git() { [[ "$3" == rev-parse || "$6" == ignored || "$6" == visible/sub ]]; }; '
+    yield Case("lib/hg-scan", marker="workspace", function=scan + fake_git + 'hg_scan fixture/',
+               environment=dict(NEEDS_PROCESS_SUBSTITUTION="1"))
+    for cmd, code, marker in [
+        ("hg_scan_file_secrets absent", 0, ""),
+        ("hg_scan_file_secrets sample.md", 0, ""),
+        ("echo private-fixture > home/sample; HG_SECRET_PATTERNS=private-fixture; hg_scan_file_secrets home/sample",
+         1, "secret-pattern-detected [REDACTED]"),
+        ("echo private-fixture > home/sample; HG_SECRET_PATTERNS=private-fixture; hg_check_secrets home",
+         1, "secret-pattern-detected [REDACTED]"),
+    ]:
+        yield Case("lib/hg-secrets", expected=code, marker=marker, function=cmd,
+                   environment=dict(TEST_TOOL="rg", NEEDS_PROCESS_SUBSTITUTION="1"))
+    yield Case("lib/hg-secrets", function="hg_scan_file_secrets sample.md")
+    for cmd, marker in [
+        ("OPT_JSON=true hg_check_git_scope", "GIT-SCOPE-001"),
+        ("mkdir home/.gitconfig.d; OPT_JSON=true hg_check_git_scope", "GIT-SCOPE-002"),
+        ("mkdir home/.gitconfig.d; echo 'gitdir:~/home-baseline-source/' > home/.gitconfig; hg_check_git_scope", ""),
+    ]:
+        yield Case("lib/hg-git-scope", marker=marker, function=cmd)
+    for code in (401, 403, 404, 409, 500):
+        yield Case("lib/hg-forgejo", marker=f"HTTP {code}", function=f"hb_forgejo_report_http_error test {code}")
+    yield Case("lib/hg-forgejo", marker="https://codeberg.org", function="hb_forgejo_resolve_base_url codeberg")
+    for command, code, marker in [
+        ("_hg_count_entries missing", 0, "0"),
+        ("_hg_count_entries sample.md", 0, "0"),
+        ("sleep() { :; }; mkdir lock; _hg_acquire_lock lock 2", 1, "stats file locked"),
+        ("_hg_release_lock absent", 0, ""),
+        ("date() { echo fixed; }; hg_write_stats STATS.md 25 \"$HOME\" other; "
+         "hg_write_stats STATS.md 50 && grep '## Run fixed:2' STATS.md", 0, "## Run fixed:2"),
+    ]:
+        yield Case("lib/hg-stats", expected=code, marker=marker, function=command)
+    speckit = """mkdir home/.specify; echo '{"speckit_version":"1.0"}' > home/.specify/init-options.json; """
+    for command, marker in [
+        ("hg_check_speckit absent", ""),
+        ("hg_check_speckit sample.md", "version-ok"),
+        ("echo '**Spec-kit Template Version**: 1.0' > doc; hg_check_speckit doc", "version-current"),
+        ("echo '**Spec-kit Template Version**: 1.1' > doc; hg_check_speckit doc", "version-outdated"),
+        ("echo '**Created**: 2020-01-01' > doc; hg_check_speckit doc", "version-ok"),
+    ]:
+        yield Case("lib/hg-speckit", marker=marker, function=speckit + command)
+
+
+def maintenance_boundaries():
+    name = "maintain-agentic-workspace"
+    for flag in ("--ci-gate", "--scripts-only", "--repair-drift", "--include-optional", "--allow-admin-prompts",
+                 "--cleanup-profile", "--confirm-deep-cleanup", "--plain-ui", "--event-stream"):
+        extra = ("safe",) if flag == "--cleanup-profile" else ("stream",) if flag == "--event-stream" else ()
+        yield Case(name, ("--stage-b-action", "verify", flag, *extra), 2, "cannot be combined")
+    for flag in ("--check-only", "--scripts-only", "--repair-drift", "--include-optional",
+                 "--allow-admin-prompts", "--confirm-deep-cleanup", "--tui"):
+        yield Case(name, ("--ci-gate", flag), 2, "may only be combined")
+    yield Case(name, ("--ci-gate",), 2, "preview-only", dict(HB_CI_FIXTURE_HEAD="sample"))
+    yield Case(name, ("--dry-run", "--ci-gate"), 0, "simulated-ci", dict(
+        HB_CI_FIXTURE_HEAD="sample", HB_CI_REPOSITORY_ID="demo", HB_CI_EVIDENCE_ROOT="output",
+        HB_CI_PATH_CONTRACTS="paths", HB_CI_PROFILES="profiles", HB_CI_WORKFLOW_TEMPLATE="template"))
+    # Stop at an explicit cancellation or an unavailable backend. No real workspace engine.
+    for prompts in ("3\ny\nn\nn\n", "3\nn\ny\n3\ny\nn\n", "3\nn\nn\n2\nn\nn\n"):
+        yield Case(name, ("--plain-ui",), 130, "Cancelled before engine start", dict(PLAIN_UI="1"), prompts)
+    for prompts, marker in [("2\nj\n", "--check-only --scripts-only"), ("\nn\ny\n1\n", "--dry-run --include-optional")]:
+        yield Case(name, ("--plain-ui", "--home-dir", "home"), 85, marker, dict(PLAIN_UI="1"), prompts)
+    yield Case(name, ("--check-only",), 2, "use .ps1 on Windows", dict(PLAIN_UI="1", OS_NAME="Windows"))
+
+    name = "maintain-workspace-storage"
+    for option, marker in [("--bad", "unknown option"), ("bad", "unexpected argument"), ("--", "registry is missing")]:
+        yield Case(name, ("--dry-run", option), 2, marker)
+    args = ("--registry", "input", "--policy", "input")
+    yield Case(name, ("--dry-run", *args), 0, "simulated-storage", dict(STORAGE_ENGINE="1"))
+    yield Case(name, ("--dry-run", *args), 2, "is required", dict(STORAGE_ENGINE="1", NO_PYTHON="1"))
+    yield Case(name, ("--dry-run", *args, "--run-id", "invalid"), 2, "not a valid UUID", dict(STORAGE_ENGINE="1"))
+    yield Case(name, ("--check-only", *args, "--run-id", "fixture-id", "--profile", "deep",
+                      "--confirm-deep-cleanup", "--result-file", "out"), 3, "simulated-storage",
+               dict(STORAGE_ENGINE="1", BACKEND="3"))
+
+    name = "maintain-agentic-brew-apps"
+    for flag in ("--vscode-registry", "--npm-agent-registry", "--powershell-module-registry", "--result-file"):
+        yield Case(name, (flag,), 2 if flag == "--result-file" else 1, "Pfad")
+    yield Case(name, ("--bad",), 1, "Unbekannte Option")
+    args = ("--dry-run",)
+    for flag, marker in [("--registry", "Registry nicht"), ("--vscode-registry", "VS-Code-Extension-Registry"),
+                         ("--cli-registry", "Required-CLI-Registry"), ("--npm-agent-registry", "npm-Agent-CLI"),
+                         ("--powershell-module-registry", "PowerShell-Modul-Registry")]:
+        yield Case(name, args, 1, marker)
+        args += (flag, "input")
+    yield Case(name, args, 1, "python3", dict(NO_PYTHON="1"))
+    yield Case(name, args, 2, "Linux-Haertungsvertrag")
+
+
+def intake_boundaries():
+    """Exercise both source copies with local paths, synthetic manifests and no external repository."""
+    tools = dict(TEST_TOOL="jq", INTAKE_TOOLS="1", NEEDS_PROCESS_SUBSTITUTION="1")
+    target = dict(path="sample.md", status="Eligible", role="candidate",
+                  normalizedSha256=hashlib.sha256(b"# Heading\n    ## Code\n### Gap\n").hexdigest())
+    base = dict(schemaVersion="1.0", documentType="IntakeSeriesManifest", seriesId="test", status="Active",
+                orderedTargets=[target], roots=["sample.md"], dependencies=[])
+    edge = {"from": "sample.md", "to": "absent", "kind": "HardCompletionGate", "binding": True}
+    proof = dict(intakePath="sample.md", featurePath="absent", proofKind="ReviewedLegacyMapping", reviewed=True)
+    for name in ("render-requirements-intake-governance", "lib/secure-development-hardening"):
+        for command, code, marker in [
+            ("sdh_find_intake_series_manifest . sample.md", 0, "sample.md"),
+            ("sdh_find_intake_series_manifest . ../bad", 1, "LIE003"),
+            ("sdh_find_intake_series_manifest .", 1, ""),
+            ("sdh_assert_fixture_fault_scope home", 1, ""),
+            ("touch home/.sdh-linked-intake-test-fixture; sdh_assert_fixture_fault_scope home", 0, ""),
+            ("touch .sdh-linked-intake-test-fixture; sdh_assert_fixture_fault_scope .", 1, ""),
+            ('sdh_repository_relative_from_absolute_path home "$PWD/sample.md"', 1, "LIE005"),
+            ('sdh_repository_relative_from_absolute_path . "$PWD/sample.md"', 0, "sample.md"),
+            ("sdh_relative_repository_path docs/a/index.md docs/b/test.md", 0, "../b/test.md"),
+            ("sdh_relative_repository_path index.md docs/b/index.md", 0, "docs/b/index.md"),
+            ("sdh_assert_safe_output_path . ../bad", 1, "LIE003"),
+            ("sdh_assert_safe_output_path . home", 1, "LIE004"),
+            ("sdh_assert_safe_output_path . missing/x", 1, "LIE004"),
+            ("sdh_assert_safe_repository_path . home directory", 0, ""),
+            ("sdh_assert_safe_repository_path . input directory", 1, "LIE004"),
+            ("sdh_assert_safe_repository_path . /abs file", 1, "LIE003"),
+            ("sdh_sha256_stream < input", 1, "LIE002"),
+            ("sdh_sha256_file input", 1, "LIE002"),
+        ]:
+            yield Case(name, expected=code, marker=marker, function=command)
+        for directory in ("specs/intake-series/a", "requirements/intakes/series/home-baseline-delivery"):
+            yield Case(name, marker="manifest.json", function=f"mkdir -p {directory}; touch {directory}/manifest.json; "
+                       "sdh_find_intake_series_manifest .")
+        for delta, code, marker in [
+            ({}, 0, ""),
+            (dict(orderedTargets=[]), 1, "LIE002"),
+            (dict(orderedTargets=[target, target]), 1, "LIE006"),
+            (dict(roots=["sample.md"] * 2), 1, "LIE006"),
+            (dict(roots=["bad"]), 1, "LIE007"),
+            (dict(dependencies=[edge, edge]), 1, "LIE007"),
+            (dict(dependencies=[edge]), 1, "LIE007"),
+            (dict(dependencies=[dict(edge, **{"from": "absent"})]), 1, "LIE007"),
+            (dict(featureEvidence=[proof]), 1, "LIE008"),
+            (dict(featureEvidence=[dict(proof, intakePath="absent")]), 1, "LIE008"),
+            (dict(featureEvidence=[dict(proof, featurePath="specs/004-test")]), 1, "LIE008"),
+        ]:
+            data = json.dumps({**base, **delta})
+            yield Case(name, expected=code, marker=marker, environment=tools,
+                       function=f"echo '{data}' > manifest.json; sdh_validate_linked_intake_manifest . manifest.json")
+    name = "render-requirements-intake-governance"
+    for path, code, marker in [("sample.md", 0, "sample.md"), ("../sample.md", 1, "LIE003"), ("absent", 1, "LIE004")]:
+        yield Case(name, expected=code, marker=marker, function=f"sdh_resolve_linked_intake_path . {path}")
+    folder = "requirements/intakes/active"
+    for files, code, marker in [
+        (["doc.md"], 0, "doc.md"),
+        (["doc.004-first.md"], 1, "LIE008"),
+        (["doc.md", "doc.004-first.md"], 1, "LIE006"),
+        (["doc.004-first.md", "doc.005-second.md"], 1, "LIE006"),
+    ]:
+        paths = " ".join(f"{folder}/{item}" for item in files)
+        yield Case(name, expected=code, marker=marker, environment=tools,
+                   function=f"mkdir -p {folder}; touch {paths}; sdh_resolve_linked_intake_path . {folder}/doc.md")

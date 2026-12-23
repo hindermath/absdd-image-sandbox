@@ -152,6 +152,17 @@ def samples():
     yield Sample(settings, 43, ("in", "line"), "DRIFT", 2, files={"line": ""})
     yield Sample("smoke-test-toolchains", 38, ("", "."), "Missing", 1)
     yield Sample("smoke-test-toolchains", 38, (".", "."), "Missing", 1, files={"global.json": "{}"})
+    yield Sample(settings, 43, ("in", "line"), "OK Antigravity",
+                 data=dict(toolPermission="strict", artifactReviewPolicy="asks-for-review",
+                           enableTerminalSandbox=True, allowNonWorkspaceAccess=False, enableTelemetry=False,
+                           statusLine=dict(type="command", command="line")), files={"line": ""})
+    yield Sample(settings, 43, ("in", "line"), "invalid Antigravity", 2, files={"in": "{", "line": ""})
+    # Match missing names by version, and stop after exactly 100 matches.
+    sparse = {"version": "fixture", "licenses": [{"license": {"name": "license-name"}},
+                                                {"expression": "MIT"}, {}]}
+    yield Sample("analyze-sbom", 170, ("in", "5", "fixture", ""), "license-name",
+                 data={"components": [sparse] * 101,
+                       "metadata": {"component": {"version": "1"}, "tools": {"components": [{"version": "1"}]}}})
 
 
 # Each expression is evaluated once. Count an exit only for actual exhaustion.

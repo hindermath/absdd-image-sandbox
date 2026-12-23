@@ -100,13 +100,20 @@ def instrument(text, sites):
             start, end = site["condition"]
             # Parent clauses can share an offset with nested short-circuits.
             method, cast = ("Value", "") if site["construct"] == "coalesce" else ("Test", "[bool]")
+            if site["construct"] == "pipeline-filter-or-loop":
+                # Collapse a single emitted item as Where-Object does, including nested arrays.
+                cast = "[bool]$"
             insertions[start].append((2, -end, index,
                                       f"([F004Trace]::{method}('{identifier}',{cast}("))
             insertions[end].append((0, -start, -index, ")))"))
         for arm in site["markers"]:
             name = arm["outcome"]
-            insertions[arm["offset"]].append((1, 0, index,
-                                              f";[F004Trace]::Mark('{identifier}:{name}');"))
+            marker = f"[F004Trace]::Mark('{identifier}:{name}')"
+            if arm.get("pipelineEnd"):
+                # Insert inside any outer condition closing at this same offset.
+                insertions[arm["offset"]].append((-1, 0, index, " -End { " + marker + " }"))
+            else:
+                insertions[arm["offset"]].append((1, 0, index, f";{marker};"))
     parts = []
     previous = 0
     for pos in sorted(insertions):
@@ -267,6 +274,142 @@ def sbom():
                files=file + (("bin/podman", check_mount + "exit 7"),))
 
 
+def statistics_cases():
+    # Each invocation gets its own Git history. Windows needs its own native replay.
+    for label, mode, flags, expected, code in (
+        ("write", "Render", "", "UPDATED", 0),
+        ("current", "Render", "", "CURRENT", 0),
+        ("check", "CheckOnly", "-CheckOnly", "CURRENT", 0),
+        ("drift", "CheckOnly", "-CheckOnly", "DRIFT", 1),
+        ("preview", "DryRun", "-WhatIf", "DRY_RUN", 0),
+        ("invalid", "DryRun", "-CheckOnly -WhatIf", "cannot be combined", 2),
+        ("dirty", "Render", "", "clean working tree", 2),
+        ("missing", "CheckOnly", "-CheckOnly", "ledger not found", 2),
+        ("timezone", "DryRun", "-WhatIf", "Unsupported timeZone", 2),
+        ("markers", "Render", "", "invalid project-statistics-v2 markers", 2),
+        ("link", "Render", "", "link", 2),
+        ("epoch", "DryRun", "-WhatIf", "non-negative epoch", 2),
+        ("archive", "Render", "", "UPDATED", 0),
+        ("bad-pattern", "CheckOnly", "-CheckOnly", "Unsafe excluded path", 2),
+        ("bad-override", "CheckOnly", "-CheckOnly", "Unsafe category override", 2),
+        ("duplicate", "CheckOnly", "-CheckOnly", "Duplicate phase slot", 2),
+        ("duplicate-id", "CheckOnly", "-CheckOnly", "Duplicate phase id", 2),
+        ("no-config", "CheckOnly", "-CheckOnly", "configuration not found", 2),
+        ("no-schema", "CheckOnly", "-CheckOnly", "schema not found", 2),
+        ("heading", "Render", "", "UPDATED", 0),
+        ("duplicate-markers", "Render", "", "exactly one ordered", 2),
+        ("wrong-heading", "Render", "", "final top-level section", 2),
+        ("blank-name", "CheckOnly", "-CheckOnly", "repositoryName must not be empty", 2),
+        ("quiet", "DryRun", "-WhatIf", "DRY_RUN", 0),
+        ("levels", "DryRun", "-WhatIf", "[DRY_RUN]", 0),
+    ):
+        output = "" if label == "levels" else "-Json "
+        yield Case("statistics-" + label, "render-project-statistics", mode,
+                   CALL + "-Repo sample " + output + flags, expected, code, native=True)
+
+
+def prepare_statistics(base, env, case):
+    """Only real Git in a private local repository with fixed timestamps and no hooks."""
+    git = shutil.which("git")
+    if not git:
+        raise RuntimeError("The Statistics Profile 2 fixture requires local Git")
+    (base / "bin/git").symlink_to(Path(git).resolve())
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0",
+               GIT_AUTHOR_NAME="Fixture", GIT_COMMITTER_NAME="Fixture",
+               GIT_AUTHOR_EMAIL="fixture@example.invalid", GIT_COMMITTER_EMAIL="fixture@example.invalid",
+               GIT_AUTHOR_DATE="2026-01-03T23:30:00Z", GIT_COMMITTER_DATE="2026-01-03T23:30:00Z")
+    module = "scripts/lib/managed-file-hardening.psm1"
+    data = (ROOT / module).read_bytes()
+    if digest(data) != PINS[module]:
+        raise ValueError("Unreviewed managed file module")
+    (base / module).parent.mkdir(exist_ok=True)
+    (base / module).write_bytes(data)
+    repo = base / "sample"
+    ledger = repo / "docs/project-statistics.md"
+    ledger.parent.mkdir(parents=True)
+    label = case.name.removeprefix("statistics-")
+    schema = "scripts/config/project-statistics.schema.json"
+    (repo / schema).parent.mkdir(parents=True)
+    if label != "no-schema":
+        (repo / schema).write_bytes((ROOT / schema).read_bytes())
+    config = dict(schemaVersion=1, methodologyVersion=2, repositoryName="sample",
+                  timeZone="Unknown/Fixture" if label == "timezone" else "Europe/Berlin",
+                  activityWindowWeeks=52, excludedPaths=["excluded/*"], categoryOverrides=[],
+                  references=dict(conservativeLinesPerDay=80, thorstenLinesPerDay=100), phases=[])
+    if label in ("archive", "duplicate", "duplicate-id"):
+        first = dict(slot=0, id="first", labelDe="Start", labelEn="Start", netLines=3, activeDays=2)
+        config["phases"] = [first, dict(first, slot=0 if label == "duplicate" else 2,
+                                        id="first" if label == "duplicate-id" else "next")]
+    if label == "bad-pattern":
+        config["excludedPaths"] = ["../outside"]
+    if label == "bad-override":
+        config["categoryOverrides"] = [dict(pattern="/absolute", category="Other")]
+    if label == "blank-name":
+        config["repositoryName"] = " "
+    if label == "quiet":
+        env["SOURCE_DATE_EPOCH"] = "1893456000"
+    if label == "heading":
+        env["SOURCE_DATE_EPOCH"] = "1767657600"
+        config["categoryOverrides"] = [dict(pattern="*.custom", category="Other")]
+        for path in (".specify/file", "tests/sample.py", "sample.spec", "readme.md", "src/a",
+                     "scripts/helper", "a.sh", "file.csv", "data/file", "other", "x.custom", "STATS.md"):
+            target = repo / path
+            target.parent.mkdir(exist_ok=True)
+            target.write_text("test\n")
+        (repo / "binary").write_bytes(b"\0binary")
+    if label != "no-config":
+        (repo / "docs/project-statistics.config.json").write_text(json.dumps(config))
+    if label == "epoch":
+        env["SOURCE_DATE_EPOCH"] = "-1"
+    if label == "link":
+        (repo / "protected").write_text("unchanged")
+        ledger.symlink_to("../protected")
+    elif label != "missing":
+        start = "<!-- project-statistics-v2:begin -->\n"
+        pair = start + "<!-- project-statistics-v2:end -->\n"
+        ledger.write_text("# Fixture\n" + {
+            "markers": start, "archive": "## Gesamtstatistik\nold rows\n",
+            "duplicate-markers": pair * 2, "wrong-heading": pair + "## Tail\n",
+            "heading": "## Gesamtstatistik / Overall Statistics\n",
+        }.get(label, ""))
+
+    def local(*args):
+        return subprocess.run([git, *args], cwd=repo, env=env, check=True, capture_output=True,
+                              text=True, timeout=10).stdout.strip()
+
+    local("init", "--quiet", "--template=")
+    if label in ("heading", "levels"):
+        sizes = (1, 1, 1) if label == "heading" else (100, 500, 1700)
+        for day, size in zip(("2025-12-01", "2025-12-02", "2025-12-05"), sizes):
+            (repo / "history").write_text((day + "\n") * size)
+            local("add", ".")
+            env["GIT_COMMITTER_DATE"] = day + "T12:00:00Z"
+            local("commit", "-qm", "Activity", "--date=" + env["GIT_COMMITTER_DATE"])
+        env["GIT_COMMITTER_DATE"] = env["GIT_AUTHOR_DATE"]
+    for text in ("one\n", "one\ntwo\n"):
+        (repo / "main.py").write_text(text)
+        local("add", ".")
+        local("commit", "-qm", "Synthetic history")
+    revision = local("rev-parse", "HEAD")[:12]
+    (repo / "excluded").mkdir()
+    (repo / "excluded/file").write_text("ignored\n")
+    local("add", ".")
+    local("commit", "-qm", "Excluded paths only")
+    if label == "dirty":
+        (repo / "dirty").touch()
+    if label in ("check", "current"):
+        # Seed the ledger with the reviewed original from the same inventory.
+        original = (ROOT / "scripts/render-project-statistics.ps1").read_bytes()
+        if digest(original) != PINS["scripts/render-project-statistics.ps1"]:
+            raise ValueError("Renderer changed during fixture setup")
+        seed = base / "scripts/seed.ps1"
+        seed.write_bytes(original)
+        subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-File", str(seed),
+                        "-Repo", str(repo), "-Json"], cwd=base, env=env, timeout=30,
+                       check=True, capture_output=True)
+    return ledger, ledger.read_bytes() if ledger.exists() else None, revision
+
+
 def execute(case, path, source, trace):
     """Run a trusted test command in a disposable tree. No host PATH or inherited credentials."""
     with tempfile.TemporaryDirectory() as name:
@@ -298,6 +441,9 @@ def execute(case, path, source, trace):
             env.update(SystemRoot=os.environ["SystemRoot"], PATHEXT=".EXE;.COM",
                        APPDATA=str(base / "home/Roaming"), LOCALAPPDATA=str(base / "home/Local"))
         env.update(case.env)
+        statistics = case.script == "render-project-statistics"
+        if statistics:
+            ledger, previous, revision = prepare_statistics(base, env, case)
         runner = base / "fixture.ps1"
         runner.write_text(RUNNER.replace("#CASE", case.command), encoding="utf-8")
         result = subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-File", runner],
@@ -319,6 +465,31 @@ def execute(case, path, source, trace):
         markers = hits.read_text(encoding="utf-8").splitlines() if hits.exists() else []
         if not trace and markers:
             raise AssertionError("Unexpected baseline trace")
+        if statistics:
+            if case.name == "statistics-levels":
+                if (revision not in stdout or "Active days / Aktivtage: 4" not in stdout
+                        or ledger.read_bytes() != previous):
+                    raise AssertionError("Unexpected text preview, date count or ledger change")
+                return (stdout, stderr), collections.Counter(markers)
+            status = json.loads(stdout)
+            if status["status"] != ("ERROR" if case.code == 2 else case.expected):
+                raise AssertionError(f"{case.name}: unexpected renderer status")
+            if case.code != 2 and status["sourceRevision"] != revision:
+                raise AssertionError("Expected the latest included child at equal timestamps")
+            if case.name == "statistics-heading" and status["activeDays"] != 4:
+                raise AssertionError("Expected four distinct active dates")
+            if case.name == "statistics-quiet" and status["activeDays"] != 0:
+                raise AssertionError("Expected no activity in a later window")
+            current = ledger.read_bytes() if ledger.exists() else None
+            if case.expected == "UPDATED":
+                if (not current.startswith(b"# Fixture") or current.count(b"project-statistics-v2:") != 2
+                        or case.name == "statistics-archive" and b"old rows" not in current):
+                    raise AssertionError("Renderer lost history or generated duplicate markers")
+            elif previous != current:
+                raise AssertionError(f"{case.name} unexpectedly changed the ledger")
+            if case.name == "statistics-link" and not ledger.is_symlink():
+                raise AssertionError("Renderer replaced a protected link")
+            return (stdout, stderr, digest(current or b"")), collections.Counter(markers)
         return (stdout, stderr), collections.Counter(markers)
 
 
@@ -623,6 +794,7 @@ def local_checks():
 
 def portable_cases():
     """No executable PATH doubles, external maintenance or real user files."""
+    yield from extended_portable_cases()
     module = "lib/windows-maintenance-hardening.psm1"
     for name, result, code, body in (
         ("success", "Succeeded", 0, "Write-Output 'child-ok'"),
@@ -887,6 +1059,7 @@ def entry_cases():
 
 
 def posix_cases():
+    yield from statistics_cases()
     for label, args, expected, code, files in (
         ("clean", "", "Keine Secrets in git", 0, (("readme", "ok"),)),
         ("secret", "-WorkspaceRoot . -FailOnHigh", "PUSH ABGEBROCHEN", 2, (("auth.json", "{}"),)),
@@ -904,7 +1077,374 @@ def posix_cases():
                "$global:LASTEXITCODE=0; 'ignored'", "ignored", rejected=True, files=common + (("bin/git", "exit 1"),))
 
 
+def extended_cases():
+    """LP4. Local decisions only, with no external providers, Git, tools or installations."""
+    for script in ("compress-wsl-vhdx", "start-wsl-after-compaction"):
+        yield Case("posix-" + script, script, None, CALL + "-DistributionName test -WhatIf",
+                   "on the Windows host", 1)
+    winget = "maintain-agentic-winget-apps"
+    yield Case("winget-no-lib", winget, None, CALL + "-CompareOnly", "maintenance module missing", 1)
+    yield Case("winget-no-registry", winget, None, CALL + "-CompareOnly -SkipVSCodeExtensions",
+               "Registry nicht gefunden", 1, files=(("scripts/lib/windows-maintenance-hardening.psm1", "# empty"),))
+    yield Case("winget-no-cli", winget, None, CALL + "-CompareOnly", "winget ist nicht installiert", 1,
+               files=(("scripts/lib/windows-maintenance-hardening.psm1", "# empty"),) + tuple(
+                   (f"scripts/config/{key}-registry.json", "{}") for key in
+                   ("winget-apps", "vscode-extensions", "required-cli-tools", "npm-agent-cli", "powershell-modules")))
+
+    docs = "build-secure-development-docs"
+    yield Case("compendium-missing", docs, None, CALL + "-Check", "Manifest missing", 1)
+    header = ("scripts/templates/secure-development-compendium-header.md", "# fixture")
+    manifest = "docs/secure-development/baseline-manifest.json"
+    yield Case("compendium-count", docs, None, CALL + "-Check", "exactly 12", 1,
+               files=(header, (manifest, '{"schemaVersion":1,"checklists":[]}')))
+    baseline = "**Baseline-Version / Baseline version:** 1\n**Version / Version:** 1\n"
+    lists = [dict(id=f"CL-{n:02}", path=f"check{n}.md", version="1") for n in range(1, 13)]
+    pages = tuple(("docs/secure-development/" + record["path"], baseline +
+                   f"**Dokument-ID / Document ID:** {record['id']}\n\n#### {record['id']}-01: test\n")
+                  for record in lists)
+    related = [dict(path="README.md", version="1")]
+    metadata = dict(schemaVersion=1, checklists=lists, checklistItemCount=12, baselineVersion="1",
+                    relatedDocuments=related, learningDocuments=related, managedBinaryFiles=[], managedReferenceFiles=[],
+                    guideline=dict(version="1", path="guide.md"), compendium=dict(version="1", path="output.md"),
+                    releaseDate="2026-01-01")
+    guides = pages + (header, (manifest, json.dumps(metadata)), ("docs/secure-development/README.md", baseline),
+                      ("scripts/config/spec-kit-preset-profiles.json", '{"profiles":{"test":{}}}'),
+                      ("docs/secure-development/mitgeltende-dokumente/"
+                       "Verzahnung_Richtlinie_Checklisten_Spec-Kit-Presets.md", "`test`"),
+                      ("docs/secure-development/guide.md", "## Dokumenten-Metadaten\n| Versionsnummer | 1 |\n\n"
+                       "## Document Metadata\n| Version | 1 |\n"))
+    output = "docs/secure-development/output.md"
+    yield Case("compendium-roundtrip", docs, None, CALL + "; " + CALL + "-Check", "documents are current",
+               files=guides, contents=((output, "#### CL-12-01"),))
+    yield Case("compendium-stale", docs, None, CALL + "-Check", "compendium is stale", 1,
+               files=guides + ((output, "preserve"),), contents=((output, "preserve"),))
+    yield Case("intake-missing-library", "test-requirements-intake-governance", None, CALL,
+               "library is missing", 1, files=(("scripts/tests/linked-intake-evidence/positive/keep", ""),))
+
+    # Assert the driver's branch behaviour, without spawning another pwsh or claiming validator coverage.
+    driver = "test-documentation-impact"
+    validator = """
+        function pwsh {
+            $name = Split-Path $args[-1] -Leaf
+            $global:LASTEXITCODE = 1
+            if ($name -in 'valid.json','legacy-valid.json') { $global:LASTEXITCODE = 0 }
+            'ARCHITECTURE DISTRIBUTION LANGUAGE DECISION DUPLICATE FOLLOWUP RISK'
+        }
+    """
+    yield Case("doc-driver-pass", driver, None, validator + CALL +
+               "; if (-not $?) {throw 'driver failed'}; $global:LASTEXITCODE=0", "Documentation Impact fixtures (10 cases)")
+    yield Case("doc-driver-exit", driver, None, "function pwsh {$global:LASTEXITCODE=7}; " + CALL,
+               "valid.json expected 0, got 7", 1)
+    yield Case("doc-driver-marker", driver, None, validator.replace("ARCHITECTURE", "") + CALL,
+               "did not report expected class ARCHITECTURE", 1)
+
+    gsdb = "check-gsdb-self-assessment"
+    yield Case("gsdb-no-lib", gsdb, None, CALL + "-CheckOnly", "Hilfsbibliothek nicht gefunden", 1)
+    yield Case("gsdb-no-git", gsdb, None, CALL + "-CheckOnly -Registry registry -HomeDir home",
+               "not a Git repository", 1, files=(("scripts/lib/secure-development-hardening.ps1", "# stub"),
+                   ("registry", '{"repositories":[{"gsdbRequired":true,"path":"x"},{"gsdbRequired":false}]}')))
+    yield Case("gsdb-block-path", gsdb, None, CALL + "-CheckOnly -Repo home", "unsafe output directory", 1,
+               files=(("scripts/lib/secure-development-hardening.ps1", "function Assert-SdhSafeOutputPath {}"),
+                      ("home/.git/keep", ""), ("home/docs", "occupied")), absent=("home/Lastenheft_Abarbeitungsreihenfolge.md",))
+
+    hg = "check-homogeneity"
+    yield Case("hg-no-library", hg, None, CALL + "-DryRun", "incomplete helper package", 1,
+               files=(("scripts/lib/keep", ""),))
+    helpers = "\n".join(f"function {name} {{throw 'unexpected call'}}" for name in (
+        "Invoke-HgCheckA11y", "Invoke-HgCheckBilingual", "Invoke-HgCheckDeps", "Invoke-HgCheckHook",
+        "Invoke-HgCheckSpeckit", "Add-HgPatchContentSafely", "Invoke-HgScan", "Invoke-HgScanFileSecrets",
+        "Invoke-HgWriteStats"))
+    for name, message in (("absent", "target directory not found"), ("~", "ripgrep (rg) not found")):
+        yield Case("hg-target-" + ("home" if name == "~" else name), hg, None,
+                   CALL + f"-DryRun -Json -TargetDir '{name}'", message, 1,
+                   files=(("scripts/lib/hg-fake.ps1", helpers),))
+
+    def checked_file(path):
+        source = (ROOT / path).read_bytes()
+        if digest(source) != PINS[path]:
+            raise ValueError(f"Recheck isolated dependency {path}")
+        return path, source.decode("utf-8")
+
+    stats = (checked_file("scripts/lib/managed-file-hardening.psm1"), ("scripts/check-homogeneity.ps1", "# stub"))
+    yield Case("stats-missing-workspace", "init-stats", None, CALL + "-WorkspaceName absent",
+               "Workspace/Pfad nicht gefunden", 1, files=stats, absent=("home/STATS.md",))
+    for mode, args in (("root", ""), ("scoped", "-WorkspaceName project")):
+        yield Case("stats-write-" + mode, "init-stats", None,
+                   """function pwsh { '{"score":85}' }; """ + CALL + args, "STATS.md updated",
+                   files=stats + (("home/project/.git/keep", ""), ("home/project/leaf/.git/keep", ""),
+                                  ("home/project/STATS.md", "old"), ("home/other/keep", "")),
+                   contents=(("home/project/STATS.md", "old"), ("home/project/leaf/STATS.md", "85%")),
+                   absent=("home/other/STATS.md",) + (("home/STATS.md",) if args else ()))
+
+    msl = "lib/invoke-msl-toolchains"
+    stub = ("scripts/lib/msl-toolchains.psm1", """
+        function Invoke-HBMslMaintenance {
+            [CmdletBinding()]param($CliRegistry,$PackageRegistry,$Platform,[switch]$CompareOnly,
+                [switch]$Preview,[switch]$SkipUpgrade,[switch]$AllowAdminPrompts)
+            if (-not $CompareOnly) {throw 'only check'}
+            Write-Host 'compared'
+            return @{exitCode=0;mode='fixture'}
+        }
+    """)
+    for key, tool in (("unknown", {"id": "invalid"}),
+                      ("wrong", {"id": "go", "command": "other", "args": [], "companions": []}),
+                      ("ok", {"id": "java", "command": "java", "args": ["-version"],
+                              "companions": [{"command": "javac", "args": ["-version"]}]})):
+        yield Case("msl-contract-" + key, msl, None,
+                   CALL + "-Registry cli -PackageRegistry packages -CompareOnly -ResultFile result.json",
+                   "compared" if key == "ok" else "invalid MSL contract", 0 if key == "ok" else 2,
+                   files=(stub, ("cli", json.dumps({"mslToolchains": [tool]})), ("packages", "{}")),
+                   contents=(("result.json", "fixture" if key == "ok" else "msl-contract"),))
+    yield Case("msl-conflict", msl, None, CALL + "-CompareOnly -WhatIf", "invalid MSL contract", 2, files=(stub,))
+
+    pins = "update-toolchain-pins"
+    provider = ("scripts/lib/toolchain-pins.psm1", """
+        function Get-AdePinContext { @{root=(Join-Path $PWD 'home')} }
+        function Get-AdePinReport { @{status=$env:TEST_REPORT} }
+    """)
+    for idx, (args, status, expected, code) in enumerate((
+        ("-Action Check", "Ready", "Pin check: Ready", 0),
+        ("-Action Check -Json", "Blocked", "Blocked", 1),
+        ("-Action Check -SkipGroups bad", "Ready", "Invalid skipped group", 2),
+        ("-Action Prepare", "Ready", "requires OutputDirectory", 2),
+        ("-Action Verify", "Ready", "external payload directory", 2),
+        ("-Action Verify -PayloadDirectory home", "Ready", "outside the repository", 2),
+        ("-Action Check -OutputDirectory home/report", "Ready", "outside the repository", 2),
+        ("-Action Check -OutputDirectory bin", "Ready", "must be new", 2),
+        ("-Action Check -OutputDirectory report", "Ready", "Pin check: Ready", 0),
+    )):
+        yield Case(f"pins-local-{idx}", pins, None, CALL + args, expected, code,
+                   files=(provider,), env=(("TEST_REPORT", status),), absent=("home/Dockerfile",),
+                   contents=(("report/report.json", "Ready"),) if args.endswith(" report") else ())
+
+    # Synthetic structured replies only. A function replaces the harness executable.
+    adapter = "adapters/invoke-harness-with-result"
+    command = CALL + "-OutputFile result.json -Executable Reply -OutputProtocol "
+    for key, protocol, payload, expected in (
+        ("plain", "Plain", "'{}'", ""),
+        ("empty", "Plain", "''", "no structured"),
+        ("array", "Plain", "'[1,2]'", "one JSON object"),
+        ("claude", "ClaudeStructuredJson", """'{"structured_output":{},"is_error":false}'""", ""),
+        ("error", "ClaudeStructuredJson", """'{"structured_output":{},"is_error":true}'""", "successful structured"),
+        ("copilot", "CopilotJsonl", """''; '{"type":"other"}'; '{"type":"assistant.message","data":{"content":"{}"}}'""", ""),
+        ("other", "CopilotJsonl", """'{"type":"other"}'""", "final assistant.message"),
+        ("bad", "CopilotJsonl", "'invalid'", "non-JSON event"),
+    ):
+        yield Case("harness-" + key, adapter, None, "function Reply {" + payload + "}; " + command +
+                   protocol + """ -HarnessArgumentsJson '["a","b"]'""", expected or "{}", int(bool(expected)),
+                   absent=("result.json",) if expected else (), contents=() if expected else (("result.json", "{}"),))
+    yield Case("harness-args", adapter, None, command + "Plain -HarnessArgumentsJson '{}'",
+               "one JSON array", 1, absent=("result.json",))
+    yield Case("harness-failure", adapter, None, "function Reply {$global:LASTEXITCODE=7}; " + command +
+               "Plain", "", 7, absent=("result.json",))
+
+    discovery = "adapters/new-harnesses"
+    validate = DOT + "function Assert-MRCondition($ok,$msg){if (-not $ok){throw $msg}}; "
+    yield Case("adapter-models", discovery, None, validate + """
+        $OpenCodeProvider='example'
+        $provider=@{data=@(@{id='example';activation='active'},@{id='off';activation='disabled'})}
+        $metadata=@{data=@(@{id='test';providerID='example';status='active';enabled=$true;variants=@(@{id='high'})},
+                           @{id='wrong';providerID='off';enabled=$false})}
+        $models=@(ConvertTo-MRDiscoveredModel OpenCode (ConvertFrom-MROpenCodeV2 $provider $metadata))
+        $choice=Select-MRAdapterCandidate OpenCode frontier $models @() 'example/test'
+        if ((Get-MRAdapterEffort $choice frontier) -ne 'high') {throw 'reasoning'}
+        $items=@(ConvertTo-MRDiscoveredModel Claude @{models=@(@{value='default'},@{value='item';supportsEffort=$false})})
+        if ($items.Count -ne 1 -or (Get-MRAdapterEffort $items[0] fast) -ne 'default') {throw 'defaults'}
+        $list=@(ConvertTo-MRDiscoveredModel Copilot @{models=@(@{id='unknown'},@{id='approved';policy=@{state='enabled'}
+            capabilities=@{supports=@{reasoningEffort=$true}};supportedReasoningEfforts=@('medium','invalid')})})
+        if ($list.Count -ne 1 -or (Get-MRAdapterEffort $list[0] fast) -ne 'medium') {throw 'policy'}
+        'metadata-ok'
+    """, "metadata-ok")
+    yield Case("adapter-duplicate", discovery, None, validate +
+               "ConvertTo-MRDiscoveredModel Claude @{models=@(@{value='item'},@{value='item'})}",
+               "Duplicate model identifier", 1)
+
+    # Version-only double, discovery reads the isolated JSON fixture.
+    routing = "resolve-model-routing"
+    models = [dict(model="one", description="frontier", isDefault=True,
+                   supportedReasoningEfforts=[{"reasoningEffort": "high"}]),
+              dict(model="two", description="small, fast", isDefault=False,
+                   supportedReasoningEfforts=[{"reasoningEffort": "low"}])]
+    args = "-ConfigPath home/routing.json -Harness Codex -DiscoveryFixture models.json -RoutingRoot home "
+    fake = "function codex {if ($args[0] -ne '--version'){throw 'unexpected CLI'}; 'test'}; "
+    for name, action, data, result, code in (
+        ("status", "Status", models, "RefreshRequired", 2),
+        ("refresh", "Refresh", models, "Aligned", 0),
+        ("preview", "Refresh -WhatIf", models, "RefreshRequired", 2),
+        ("ambiguous", "Status", models + models, "Blocked", 3),
+    ):
+        yield Case("route-" + name, routing, None, fake + CALL + args + "-Action " + action, result, code,
+                   files=(("scripts/adapters/new-harnesses.ps1", "# unused for fixture"),
+                          ("models.json", json.dumps({"models": data})), ("home/model-routing.json", "{}")),
+                   absent=("home/routing.json",) if code else (),
+                   contents=() if code else (("home/routing.json", "fast-mechanical"),))
+
+    presets = "install-spec-kit-governance-presets"
+    preset = dict(id="sample", version="v1", priority=1, repository="local", archiveUrl="offline")
+    check = CALL + "-CheckOnly -PresetConfig matrix -Repo home"
+    yield Case("preset-conflict", presets, None, check + " -Force", "cannot be combined", 1)
+    for idx, (items, message) in enumerate((([], "non-empty"), ([preset, preset], "duplicate preset id"),
+                                          ([preset, dict(preset, id="two")], "duplicate priority"))):
+        yield Case(f"preset-invalid-{idx}", presets, None, check, message, 1,
+                   files=(("matrix", json.dumps(dict(schemaVersion=1, presets=items))),))
+    for key, enabled, version, expected in (("ready", True, "1", ""), ("disabled", False, "1", "not enabled"),
+                                            ("drift", True, "2", "version drift")):
+        yield Case("preset-" + key, presets, None, check, expected or "presets exactly match", int(bool(expected)),
+                   files=(("matrix", json.dumps(dict(schemaVersion=1, presets=[preset]))), ("home/.git/keep", ""),
+                          ("home/.specify/presets/.registry", json.dumps(dict(presets=dict(sample=dict(
+                              version="1", priority=1, enabled=enabled))))),
+                          ("home/.specify/presets/sample/preset.yml", f"  id: sample\n  version: {version}\n")))
+
+    for label, flags, code in (("current", "", 0), ("require", "-FailOnOpen", 1)):
+        yield Case("gsdb-" + label, gsdb, None, CALL + "-CheckOnly -Repo home -PresetProfile none " + flags,
+                   "GSDB-Preflight abgeschlossen", code,
+                   files=(checked_file("scripts/lib/secure-development-hardening.ps1"),
+                          ("scripts/templates/gsdb-spec-kit-intensivpruefung-lastenheft.md", "fixture"),
+                          ("scripts/config/spec-kit-preset-profiles.json", '{"profiles":{"none":{"presetConfig":null}}}'),
+                          ("home/.git/keep", ""), ("home/go.mod", "module fixture")),
+                   absent=("home/docs/security/gsdb-self-assessment.md", "home/Lastenheft_Abarbeitungsreihenfolge.md"))
+    yield Case("input-rejected", "test-requirements-intake-governance", None, CALL,
+               "LIE002", 1, files=(checked_file("scripts/render-requirements-intake-governance.ps1"),
+                                  ("scripts/tests/linked-intake-evidence/positive/cases.json",
+                                   '{"schemaVersion":"bad","entries":[{"intakePath":"one.md","role":"test",'
+                                   '"displayPosition":1,"status":"Open","incomingDependencies":[]}]}')))
+    yield Case("stats-lock", "lib/hg-stats", None, DOT +
+               "function Start-Sleep {}; Invoke-HgWriteStats STATS.md 80", "stats file locked", 1,
+               files=(("STATS.md.lock/owner", "other"),), contents=(("STATS.md.lock/owner", "other"),),
+               absent=("STATS.md",))
+    yield Case("scan-alt-home", "lib/hg-scan", None, DOT + """
+        function git {$global:LASTEXITCODE=1}
+        $env:HOME=''
+        if ((Invoke-HgScan).Level -ne 0) {throw 'level'}
+        $global:LASTEXITCODE=0
+        'home-fallback'
+    """, "home-fallback")
+
+    # Synthetic command results exercise the lifecycle checks without invoking a container engine.
+    engine = """
+        function podman {
+            $global:LASTEXITCODE=0
+            switch ($args[0]) {
+                image {
+                    if ($env:RESULT -eq 'nodef') { $global:LASTEXITCODE=7 }
+                    return 'expected'
+                }
+                inspect {
+                    if ($env:RESULT -in 'noexisting','nofinal') { $global:LASTEXITCODE=7 }
+                    return 'expected'
+                }
+                compose {
+                    if ($args[-1] -eq 'config') {return}
+                    if ($args[-1] -eq 'ade') {'started'; return}
+                    if ($args[-1] -ne '-q') {throw 'unknown query'}
+                    if ($env:RESULT -eq 'multi') {'other'}
+                    if ($env:RESULT -eq 'empty') {return}
+                    if ($env:RESULT -eq 'blank') {return ''}
+                    return 'one'
+                }
+                default { throw 'unexpected engine command' }
+            }
+        }
+    """
+    for state, mode, reason in (
+        ("nodef", "Up", "Cannot inspect expected"),
+        ("multi", "Up", "at most one"),
+        ("empty", "Up", "exactly one"),
+        ("blank", "Up", "exactly one"),
+        ("noexisting", "Up", "older image"),
+        ("nofinal", "Recreate", "Cannot inspect ADE"),
+    ):
+        yield Case("lifecycle-" + state, "sandbox-lifecycle", mode, engine + CALL + mode, reason, 1,
+                   files=(("scripts/check-container-architecture.ps1", "'linux/arm64'"),), env=(("RESULT", state),))
+    for code in (0, 7):
+        yield Case(f"rename-mock-{code}", "rename-lastenheft", None, """
+            function git {
+                if ($args[0] -ne 'mv' -or $args[-2] -ne 'doc.md' -or
+                    (Split-Path $args[-1] -Leaf) -ne 'doc.004-demo.md') {throw 'arguments'}
+                $global:LASTEXITCODE=""" + str(code) + "}; " + CALL + "-File doc.md -BranchName 004-demo",
+                   "git mv failed" if code else "Renamed", int(bool(code)), files=(("doc.md", "preserve"),),
+                   contents=(("doc.md", "preserve"),), absent=("doc.004-demo.md",))
+
+
+def extended_portable_cases():
+    yield Case("managed-separators", "lib/managed-file-hardening.psm1", None, IMPORT + """
+        $directory = Get-HBManagedDirectoryPath home 'folder//sub'
+        $file = Get-HBManagedPath home 'folder//sub//file'
+        if ($file -ne (Join-Path $directory 'file')) {throw 'inconsistent path'}
+        if ((Read-HBManagedText home 'folder//sub//file') -ne 'preserve') {throw 'changed'}
+        'separator-ok'
+    """, "separator-ok", files=(("home/folder/sub/file", "preserve"),))
+    yield Case("package-outcomes", "lib/windows-maintenance-hardening.psm1", None, IMPORT + """
+        $statuses = 'OK','FAILED','MISSING','DEFERRED_ADMIN_REQUIRED','CONFLICT','OK'
+        $rows = foreach ($n in 0..5){@{Id="p$n";Status=$statuses[$n];Evidence='fixture'}}
+        $rows += @{Id='P5';Status='failed';Evidence='fixture'}
+        $actual = @(Get-HBPackageResults -Observations $rows)
+        if ($actual.Count -ne 6 -or $actual[5].Observations.Count -ne 2) {throw 'grouping'}
+        $actual.FinalStatus -join ','
+    """, "OK,FAILED,MISSING,DEFERRED_ADMIN_REQUIRED,CONFLICT,CONFLICT")
+    yield Case("package-templates", "lib/msl-toolchains.psm1", None, IMPORT + """
+        & (Get-Module msl-toolchains) {
+            function Get-Command {return $false}
+            function Invoke-HBMslProcess {throw 'unexpected process'}
+            function Get-HBMslRemoteData {throw 'unexpected download'}
+            if ((Expand-HBMslPackage 'example@{major}.{minor}' '1.2.3') -ne 'example@1.2') {throw 'name'}
+            foreach ($bad in 'a..b',' space','/absolute') {
+                try {Expand-HBMslPackage $bad '1.2';throw 'accepted'}
+                catch {if ($_.Exception.Message -notlike '*invalid package ID*') {throw}}
+            }
+            $result=Get-HBMslPackageState @{id='swift'} @{} Linux '1.2' $PWD.Path
+            if ($result.Manager -ne 'swiftly' -or $result.Source -ne '1.2') {throw 'package'}
+            'template-ok'
+        }
+    """, "template-ok")
+
+    yield Case("package-state", "lib/msl-toolchains.psm1", None, IMPORT + """
+        $rows = & (Get-Module msl-toolchains) {
+            function Get-Command { return $false }
+            function Get-HBMslRemoteData {throw 'unexpected download'}
+            function Invoke-HBMslProcess($Command, $Arguments, $Directory, $TimeoutSeconds) {
+                switch ($Command) {
+                    winget {
+                        if ($Arguments[0] -eq 'show') {return @{ExitCode=0;Output="1.0`n2.0"}}
+                        if ($Arguments[0] -eq 'list') {return @{ExitCode=0;Output='example 1.0'}}
+                    }
+                    apt-cache {return @{ExitCode=0;Output="Candidate: 1:2.0`nInstalled: 1.0"}}
+                }
+                throw 'unexpected process'
+            }
+            $cli = @{id='go';aptPackage='go'}
+            $registry = @{packages=@(@{id='example';mslToolchain='go'},@{id='other';mslToolchain='rust'})}
+            foreach ($platform in 'Windows','Linux') {
+                $state = Get-HBMslPackageState $cli $registry $platform '2.0' $PWD.Path
+                if ($state.Installed -ne '1.0' -or $state.Source -ne '2.0') {throw 'version'}
+                $state.Manager
+            }
+        }
+        $rows -join ','
+    """, "winget,apt")
+
+    yield Case("managed-rejected-set", "lib/managed-file-hardening.psm1", None, IMPORT + """
+        foreach ($reject in @(
+            { Get-HBManagedPath home/existing x },
+            { Get-HBManagedDirectoryPath home/existing x },
+            { Get-HBManagedDirectoryPath home existing },
+            { Get-HBManagedDirectoryPath home . },
+            { Get-HBManagedPath home . },
+            { Read-HBManagedText home absent },
+            { Copy-HBManagedFileAtomic home absent home destination },
+            { Write-HBManagedTextSetAtomic home ([ordered]@{'existing'='changed';'../unsafe'='second'}) }
+        )) {
+            try {& $reject; throw 'accepted'}
+            catch {if ($_.Exception.Message -notmatch 'Managed|Unsafe') {throw}}
+        }
+        if (Get-ChildItem -Force home | Where-Object Extension -in '.stage','.backup') {throw 'leftover staging file'}
+        'rollback-ok'
+    """, "rollback-ok", files=(("home/existing", "preserve"),), contents=(("home/existing", "preserve"),),
+               rejected=True, absent=("unsafe", "home/destination"))
+
+
 def cases():
+    yield from extended_cases()
     for suite in (prompts, settings, sbom, libraries, audits, wrappers, images, local_checks):
         yield from suite()
 
@@ -978,6 +1518,11 @@ def record(portable=False):
                   platform=sys.platform, powerShell=version, powerShellHash=pin,
                   fixtureHash=fixture_hash, parserHash=parser_hash,
                   modules=modules, cases=records, traceHash=digest(raw))
+    # Keep both candidates even where a safe probe is unavailable.
+    report["pipelineProbes"] = {
+        s["id"]: ("accept/reject" if "condition" in s else "entry/end" if s["markers"] else "unprobed")
+        for _, sites in inv.values() for s in sites if s["construct"] == "pipeline-filter-or-loop"
+    }
     report["trace"] = trace
     return report
 
@@ -990,10 +1535,14 @@ class TestPowerShellDecisions(unittest.TestCase):
         self.assertIn("scripts/lib/windows-maintenance-hardening.psm1", inv)
         self.assertIn("scripts/templates/antigravity-statusline.ps1", inv)
         samples = {"native-success", "native-failure", "status-installed", "managed", "msl-releases"}
+        samples.update(("managed-rejected-set", "package-templates", "package-state", "package-outcomes"))
         fixtures = list(portable_cases())
         if os.name == "posix":
+            samples.update(("compendium-roundtrip", "lifecycle-empty", "doc-driver-marker"))
             samples.update(("status-malformed", "maintenance", "missing-cli", "local-pipe"))
             fixtures.extend(cases())
+            fixtures.extend(statistics_cases())
+            samples.update(("statistics-heading", "statistics-check", "statistics-link", "statistics-preview"))
         for case in fixtures:
             if case.name in samples:
                 with self.subTest(case=case.name):
@@ -1024,6 +1573,53 @@ foreach ($x in @($null, 'literal')) { $x ?? 'fallback' }
         self.assertEqual(hits, {"if:taken": 1, "if:other-or-failure": 1, "and:other-or-failure": 1,
                                 "or:taken": 1, "foreach:taken": 2, "foreach:other-or-failure": 1,
                                 "coalesce:taken": 1, "coalesce:other-or-failure": 1})
+
+    def test_pipeline_decisions_are_observed_without_replaying_the_input(self):
+        body = """# 🧪
+$calls = 0
+$result = @(0,1,2 | Where-Object { $_ -gt 0 -and $_ -lt 2 } | ForEach-Object { $calls++; $_ })
+if ($calls -ne 1 -or $result.Count -ne 1 -or $result[0] -ne 1) { throw 'filter or loop changed' }
+@() | ForEach-Object { throw 'empty input' }
+try { 1,2 | ForEach-Object { throw 'stop' } } catch { 'caught' }
+1,2 | ForEach-Object { $_ } | Select-Object -First 1
+if (1 | ForEach-Object { $_ }) { 'nested' }
+0,1 | Where-Object { $_ }
+$nested = ,@($false)
+1 | Where-Object { $nested }
+"""
+        with tempfile.TemporaryDirectory() as name:
+            base = Path(name).resolve()
+            source = base / "probe.ps1"
+            source.write_text(body, encoding="utf-8")
+            sites, = parse([source], base)
+        for i, site in enumerate(sites):
+            site["id"] = f"site-{i}"
+        case = Case("pipeline", "probe", None, CALL, "nested")
+        original, _ = execute(case, "scripts/probe.ps1", body.encode(), False)
+        actual, hits = execute(case, "scripts/probe.ps1", instrument(body, sites).encode(), True)
+        self.assertEqual(original, actual)
+        outcomes = [(hits[s["id"] + ":taken"], hits[s["id"] + ":other-or-failure"])
+                    for s in sites if s["construct"] == "pipeline-filter-or-loop"]
+        # Predicate accept/reject, loop entry/end, empty, exception, early stop, nested, truthiness.
+        self.assertEqual(outcomes, [(1, 2), (1, 1), (0, 1), (1, 0), (1, 0), (1, 1), (1, 1), (0, 1)])
+
+    def test_unsupported_pipeline_forms_stay_in_inventory_without_hits(self):
+        body = """1 | Where-Object Length -gt 0
+1 | Where-Object { $x = $_; $x }
+1 | ForEach-Object -Parallel { $_ }
+1 | ForEach-Object { $? }
+1 | % { $_ } | ? { $_ }
+"""
+        with tempfile.TemporaryDirectory() as name:
+            base = Path(name).resolve()
+            source = base / "probe.ps1"
+            source.write_text(body, encoding="utf-8")
+            sites, = parse([source], base)
+        self.assertEqual(len(sites), 6)
+        for site in sites:
+            self.assertEqual(site["candidateOutcomes"], ["taken", "other-or-failure"])
+            self.assertFalse(site["markers"])
+            self.assertNotIn("condition", site)
 
     def test_malformed_source_fails_closed(self):
         with tempfile.TemporaryDirectory() as name:

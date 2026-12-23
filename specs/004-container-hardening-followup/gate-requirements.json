@@ -18,8 +18,8 @@
     {
       "path": "specs/004-container-hardening-followup/tasks.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "ea3d6898a7d7a63a162e41d25d2856e9d125078182296351a802ad3165fb8ce0",
-      "normalizedSha256": "ea3d6898a7d7a63a162e41d25d2856e9d125078182296351a802ad3165fb8ce0"
+      "rawSha256": "ba6e11e39e08785135eadff5f477542731b28c7414869b1dbdb0986280d8ebd6",
+      "normalizedSha256": "ba6e11e39e08785135eadff5f477542731b28c7414869b1dbdb0986280d8ebd6"
     },
     {
       "path": "specs/004-container-hardening-followup/data-model.md",
@@ -30,8 +30,8 @@
     {
       "path": "specs/004-container-hardening-followup/quickstart.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "49efe45621dd9e2850a4f15b1d23332abd9763a4cb5e5cfdc8718fa217c63fe3",
-      "normalizedSha256": "49efe45621dd9e2850a4f15b1d23332abd9763a4cb5e5cfdc8718fa217c63fe3"
+      "rawSha256": "76bf85a94980fc74027ec5539eb3a049e7e8a209cf685d4f36037421a042468c",
+      "normalizedSha256": "76bf85a94980fc74027ec5539eb3a049e7e8a209cf685d4f36037421a042468c"
     },
     {
       "path": "specs/004-container-hardening-followup/coverage-scope.md",
@@ -42,32 +42,32 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/input-bindings.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "36d8a4d666b0d59321ad5ec3d32e3a4978d96f696c83b4175d0f75f44ae8f28c",
-      "normalizedSha256": "36d8a4d666b0d59321ad5ec3d32e3a4978d96f696c83b4175d0f75f44ae8f28c"
+      "rawSha256": "2b68bea377821a4959ac1ef5de53e43a5cdba36e313d199e439a9c42d6679621",
+      "normalizedSha256": "2b68bea377821a4959ac1ef5de53e43a5cdba36e313d199e439a9c42d6679621"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/control-matrix.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "9370b52f8a07aada45cec5c071c1427c24007babb3346887ab4f59ba9c7e1107",
-      "normalizedSha256": "9370b52f8a07aada45cec5c071c1427c24007babb3346887ab4f59ba9c7e1107"
+      "rawSha256": "f8f83745620b0ed3b6908fc8816e0d8208f84ef6703dec28792b3ba0814ba037",
+      "normalizedSha256": "f8f83745620b0ed3b6908fc8816e0d8208f84ef6703dec28792b3ba0814ba037"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "e6d2e7f309781e9fcbfe09d372f029da9db428fb5ff0c55fe2163fc07b4ef00e",
-      "normalizedSha256": "e6d2e7f309781e9fcbfe09d372f029da9db428fb5ff0c55fe2163fc07b4ef00e"
+      "rawSha256": "022ce33da86e1f64f0fd3556075582ca063128271da7f76af777cbec54c9e5a2",
+      "normalizedSha256": "022ce33da86e1f64f0fd3556075582ca063128271da7f76af777cbec54c9e5a2"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/coverage-modules.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "65e75d5916145aa9b8efa0adee6b300ca45fd59a07a654ad617ccc00c44ea377",
-      "normalizedSha256": "65e75d5916145aa9b8efa0adee6b300ca45fd59a07a654ad617ccc00c44ea377"
+      "rawSha256": "8f8bedddc692b7bb94cfd62798d0c6caeee718abe898322b542f1858d1306b3e",
+      "normalizedSha256": "8f8bedddc692b7bb94cfd62798d0c6caeee718abe898322b542f1858d1306b3e"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/interface-catalog.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "38f48b9a3a91d3cd2a8b9ec60f82a0226df4ee7c93d6faf19dc7befc611fc32e",
-      "normalizedSha256": "38f48b9a3a91d3cd2a8b9ec60f82a0226df4ee7c93d6faf19dc7befc611fc32e"
+      "rawSha256": "a2522194cbc1b388bb3b1dc30578694a77a07ef703d474bf8b5218a5600b0543",
+      "normalizedSha256": "a2522194cbc1b388bb3b1dc30578694a77a07ef703d474bf8b5218a5600b0543"
     },
     {
       "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
@@ -90,8 +90,8 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "4653e5db6d656b79b7f2b17139493532e3f0461da27e6676d2cf762e6c21004f",
-      "normalizedSha256": "4653e5db6d656b79b7f2b17139493532e3f0461da27e6676d2cf762e6c21004f"
+      "rawSha256": "303d8ed413b62f8820c898f96c80319d1329edba058923627cfcbb489d1eb6ca",
+      "normalizedSha256": "303d8ed413b62f8820c898f96c80319d1329edba058923627cfcbb489d1eb6ca"
     },
     {
       "path": "scripts/tests/fixtures/hardening-followup/security-cases.json",

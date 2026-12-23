@@ -39,9 +39,13 @@ class TuiProcess(unittest.TestCase):
 
     def test_selection_reaches_one_inert_engine_or_none(self):
         for keys, marker in [
-            ("\n\n\n\n", "--dry-run"), ("2\n\n\n\n", "--check-only"), ("9\n", None),
+            ("\n\n\n\n", "--dry-run"), ("2\n\n\n\n", "--check-only"),
+            ("1\nj\n", "--dry-run --scripts-only --cleanup-profile none"),
+            ("2\n\nY\n2\n", "--check-only --include-optional --cleanup-profile none"),
             ("3\n\n\n\n\ny\n", "--cleanup-profile safe"), ("3\n\n\n\n\n\n", None),
             ("3\n\n\n3\n\ny\ny\n", "--confirm-deep-cleanup"), ("3\n\n\n3\n\n\ny\n", None),
+            ("3\n\n\n3\n\ny\n", None), ("3\n\n\n3\n\ny\nn\n", None),
+            ("3\nj\nj\nj\n", "--scripts-only --repair-drift --cleanup-profile none"),
         ]:
             with self.subTest(keys=keys):
                 self.calls.unlink(missing_ok=True)
@@ -60,6 +64,44 @@ class TuiProcess(unittest.TestCase):
                         self.assertNotIn("--dry-run", calls[0])
                     # The fixture emits no report. A mismatch must never trigger a retry.
                     self.assertIn("RESULT_MISMATCH", result.stdout)
+
+    def test_invalid_mode_never_launches_or_reprompts(self):
+        # EOF differs from an empty line, which selects the preview.
+        for keys in ("", "0\n", "4\n", "9\n", "update\n3\n\n\n\n\ny\n"):
+            with self.subTest(keys=keys):
+                result = subprocess.run(self.command, cwd=self.root, env=self.env, input=keys,
+                                        capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 130)
+                self.assertIn("Invalid mode selection", result.stdout)
+                self.assertFalse(self.calls.exists())
+                self.assertFalse((self.root / ".home-baseline/events").exists())
+
+    def test_report_must_agree_with_exit_and_run(self):
+        # Create a synthetic report only under this test's private home.
+        script = self.root / "fixture.sh"
+        script.write_text(WRAPPER + r"""
+while [[ "$1" != --run-id ]]; do shift; done
+run="$2"
+[[ "$run" =~ ^[0-9a-f-]{36}$ ]] || exit 99
+mkdir -p .home-baseline/reports
+printf '{"runId":"%s","finalized":%s,"overallStatus":"BLOCKED","exitCode":%s}\n' \
+  "${OTHER_RUN:-$run}" "$FINAL" "$REPORT_CODE" > ".home-baseline/reports/agentic-workspace-$run.json"
+exit 3
+""")
+        for final, code, other, expected in [
+            ("true", "3", "", "BLOCKED"),
+            ("false", "3", "", "RESULT_MISMATCH"),
+            ("true", "0", "", "RESULT_MISMATCH"),
+            ("true", "3", "00000000-0000-0000-0000-000000000000", "RESULT_MISMATCH"),
+        ]:
+            with self.subTest(final=final, code=code, other=other):
+                self.calls.unlink(missing_ok=True)
+                env = dict(self.env, FINAL=final, REPORT_CODE=code, OTHER_RUN=other)
+                result = subprocess.run(self.command, cwd=self.root, env=env, input="2\n\n\n\n",
+                                        capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 3, result.stderr)
+                self.assertIn(f"Status: {expected}\n", result.stdout)
+                self.assertEqual(len(self.calls.read_text().splitlines()), 1)
 
     def test_interrupt_waits_for_child(self):
         self.interrupt(False)

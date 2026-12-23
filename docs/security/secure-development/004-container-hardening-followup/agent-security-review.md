@@ -1,5 +1,114 @@
 # Agent Security Review — Feature 004
 
+## Agenten im Profil all / Agents in the all profile · 2026-12-23 · T036–T039
+
+### Deutsch
+
+**Quelle** `6e25a85e5eb1fd3b23ed22df505680612c08cb35`. Die Tabelle bindet
+die Sollversionen im [Dockerfile](../../../../Dockerfile#L39) an die
+Konfiguration im Repository. T059 muss die tatsächlichen Versionen und
+wirksamen Einstellungen am separaten Kandidaten prüfen. Die historischen
+Testergebnisse unten gelten nur für ihre damaligen Eingaben.
+
+[Compose](../../../../compose.yml#L54) trennt fünf Agenten-Volumes. Alle
+Clients laufen im selben Dienst als `adedev`. Dateien, Projektkontext und
+Umgebungswerte können deshalb mehreren Prozessen zugänglich sein.
+`opencode.env` wird auf Dienstebene geladen. Für Tests nur künstliche
+Werte verwenden. Das [Read-only-Profil](../../../../compose.read-only.yml)
+ergänzt unter anderem ein beschreibbares Volume für `.local/state`.
+Die Freigabe von Port 5199 am Host ist auf Loopback begrenzt. Der
+[Webstarter](../../../../scripts/opencode-web.sh) prüft das lokale Passwort
+und lauscht im Container auf allen IPv4-Schnittstellen.
+
+### English
+
+**Source** `6e25a85e5eb1fd3b23ed22df505680612c08cb35`. The table links
+Dockerfile target versions to repository settings. T059 must check actual
+versions and effective settings on a separate candidate. Historical tests
+below apply only to their original inputs.
+
+Compose separates five agent volumes. All clients run as `adedev` in the
+same service. Several processes may therefore access files, project context
+and environment values. Compose loads `opencode.env` for the service.
+Use synthetic values in tests. The read-only profile adds writable state,
+including a volume for `.local/state`. The host publishes port 5199 on
+loopback only. The web launcher checks a local password and listens on all
+IPv4 interfaces inside the container.
+
+### Einstellungen und Speicher / Settings and storage
+
+| Client | Konfiguration und Zustand / Configuration and state | Updates und offene Prüfung / Updates and pending checks |
+|---|---|---|
+| OpenCode 2.2.6 | [Globale Regeln / Global rules](../../../../opencode.jsonc), `opencode_data`, `share=disabled`. | `update=disable`. Projekt-, Agenten-, Inline- und Subagentenregeln in dieser Version prüfen. / Verify project, agent, inline and subagent rules in this version. |
+| Codex 0.164.0 | [Vorgaben / Defaults](../../../../codex/config.toml), [Grenzen / Limits](../../../../codex/requirements.toml), `CODEX_HOME` → `codex_data`. Erlaubte Modi / Allowed modes: `read-only`, `workspace-write`. | npm-Pin. Kein belegter Selbstupdate-Schalter. Nutzer- und Projekteinflüsse sowie [Bubblewrap](../../../../scripts/codex-bwrap-wrapper.sh) prüfen. / No proven self-update switch. Verify user and project settings and Bubblewrap. |
+| Claude Code 2.1.319 | `CLAUDE_CONFIG_DIR` → `claude_data`, Nutzer- und Projektdateien / user and project files. | `DISABLE_AUTOUPDATER=1` im Image und in Compose. Wirksamkeit offen. / Set in image and Compose. Effect open. |
+| Gemini CLI 0.65.0 | `GEMINI_CLI_HOME` → `gemini_data`, [Systemkonfiguration / System settings](../../../../gemini/system-settings.json). | `general.enableAutoUpdate=false`. Systempfad und Vorrang gegenüber Nutzer und Workspace prüfen. / Verify system path and precedence over user and workspace. |
+| GitHub Copilot CLI 1.0.106 | `COPILOT_HOME` → `copilot_data`, lokale Einstellungen und Projektkontext / local settings and project context. | `COPILOT_AUTO_UPDATE=false` im Image. Wirkung für CLI und Plugins offen. / Set in image. CLI and plugin effects open. |
+| Antigravity CLI 1.4.7 | `agy`, Auditpfad unter `gemini_data`. Kein eigenes Volume. Tatsächlichen Schreibort verifizieren. / Audit path under `gemini_data`. No dedicated volume. Verify actual writes. | `AGY_CLI_DISABLE_AUTO_UPDATE=true` im Image. Konfigurationsvorrang und Wirkung offen. Printmodus experimentell. / Set in image. Precedence and effect open. Print mode experimental. |
+
+### Prüfgrenzen / Review limits
+
+DE: Am 23.12.2026 bestanden auf macOS ARM64 mit Python 3.11.14 alle 44 Tests
+zu OpenCode-Regeln und Webstart, Audit-Metadaten, Werkzeugversionen,
+Home-Baseline und Spec-Kit-Patch. Basis `6e25a85` mit den lokalen LP2-Tests.
+Der Pakettest prüft den eindeutigen 2.x-Pin (hier 2.2.6) und die Zuordnung
+zum npm-Paket. Zwei zusätzliche synthetische Fälle kehren die Reihenfolge
+von Freigabe und Verbot um. Beide bestätigen die Grenze des Modells.
+
+EN: On 23 December 2026 all 44 tests for OpenCode rules and web launch,
+audit metadata, version pins, Home Baseline and the Spec Kit patch passed
+on macOS ARM64 with Python 3.11.14 at `6e25a85` plus local LP2 tests.
+The package test checks a unique 2.x pin (here 2.2.6) and its npm mapping.
+Two added synthetic cases reverse the order of allow and deny rules.
+Both demonstrate the limits of the model.
+
+DE: Der [synthetische Test](../../../../scripts/tests/test_opencode_v2_policy.py)
+und seine [Fälle](../../../../scripts/tests/fixtures/hardening-followup/opencode-v2-layer-cases.json)
+modellieren die letzte passende Regel. Eine spätere Freigabe kann den
+modellierten Leseschutz für `.env` aufheben. Das Modell belegt weder die
+interne Regelzusammenführung noch eine wirksame Schleifenbegrenzung.
+Bei Versions- oder Regelwechsel und vor realer Nutzung bewerten Maintainer
+und Security Review `UPD-V2-LOOP` und `UPD-V2-AUDIT` erneut. Beide bleiben
+`Open`. Der [Export](../../../../scripts/audit-export.sh#L129) markiert
+Datenbankmetadaten mit `session_coverage=not-exported`. Datenbankinhalte,
+WAL/SHM, Dialoge und Zugangsdaten bleiben ausgeschlossen.
+
+EN: The linked synthetic test cases model the last matching rule. A later
+allow rule can remove the modelled read protection for `.env`. Actual rule
+merging and loop prevention remain unverified. The maintainer and Security
+Review reassess `UPD-V2-LOOP` and `UPD-V2-AUDIT` on version or rule changes
+and before real use. Both remain `Open`. The exporter tags database metadata
+with `session_coverage=not-exported`. Exclude database contents, WAL/SHM,
+conversations and credentials.
+
+DE: Bei allen sechs Clients können nach Einrichtung eines Dienstes
+Aufgaben, Quelltext und Dialog an diesen Dienst gelangen. Vor geschützten
+Daten müssen die zuständigen Personen Anbieter, Modell, Region, Zugriff
+und Aufbewahrung klären. Die Schalter begrenzen geplante Selbstupdates.
+Manuelle Aufrufe, lokale Einstellungen und Umgebungsänderungen sind separat
+zu prüfen. Der [Updateweg](../../dependency-update-policy.md) führt über
+geprüfte Pins und einen neuen Build. Die [Bestandsaufnahme](dependency-audit.md)
+beschreibt die Paketquellen.
+
+EN: Once a service is configured, each of the six clients may send tasks,
+source code and conversations to that service. Responsible people must
+review provider, model, region, access and retention before using protected
+data. The settings target automatic updates. Review manual commands, local
+settings and environment changes separately. The update path uses reviewed
+pins and a new build. The inventory identifies package sources.
+
+| Weitere Quelle / Additional source | SHA-256 |
+|---|---|
+| `compose.read-only.yml` | `62481c34f5c36cdc75399a24024e7d35349bdc0355df1005114c6847c263c070` |
+| `gemini/system-settings.json` | `6a813a4a219dc135b96f50290e3b4e785577f9d9cd6174039eeb3d4618cfd180` |
+| `scripts/audit-export.sh` | `a69d9af94d328ddab4c68226a14ab50968a8313b9504518631effc9c6e5feacf` |
+
+Weitere Hashes für Image-Quellen, Compose, OpenCode und Codex stehen im
+[T047-Inventar](crypto-tls-inventory.md). / See T047 for remaining image
+input, Compose, OpenCode and Codex hashes.
+
+## Historischer Stand / Historical record · 2026-10-31
+
 Stand: 2026-10-31. Sollversionen und Basiskonfiguration aus `Dockerfile`,
 `opencode.jsonc`, `codex/{config,requirements}.toml`, `compose.yml`; kein
 Providerlogin, Modellaufruf oder Zugriff auf persistente Agentendaten.

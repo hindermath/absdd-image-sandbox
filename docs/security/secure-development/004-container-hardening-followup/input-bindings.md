@@ -1,5 +1,26 @@
 # Eingabebindungen für Feature 004 / Feature 004 input bindings
 
+## Q1 · Mac C · 2026-12-23
+
+DE: Auf Basis von `6e25a85` stimmen die 313 Quellbindungen der vier
+aktiven Aufträge. Bash und PowerShell bestätigten die fünf Zielbelege und
+die Lebenszyklusreihe. Die Tabelle vom 19. Dezember bleibt der Bezug.
+Kein Beleg wurde erneuert. Die lokalen Änderungen an Tests und Dokumentation
+werden über die [Messung](secure-coding-review.md) und den
+[Gate-Vertrag](../../../../specs/004-container-hardening-followup/gate-requirements.json)
+getrennt nachgewiesen. Das Feld `gitHead` im Gate-Vertrag gehört zur
+historischen Vertragsprüfung. Es bezeichnet keinen freigegebenen
+Auslieferungsstand. Die Hashwerte unter `sourceBindings` beziehen sich
+auf den aktuellen Inhalt der 22 Dateien im Arbeitsverzeichnis.
+
+EN: At base `6e25a85`, all 313 source bindings of the four active requests
+matched. Bash and PowerShell validated the five target receipts and the
+lifecycle series. The December 19 table remains the reference. No receipt
+was renewed. The measurement and gate contract separately identify local
+test and documentation changes. The contract's `gitHead` identifies the
+historical contract review. It grants no release approval. Its
+`sourceBindings` hashes refer to the current contents of 22 worktree files.
+
 ## T001 · 2026-12-19
 
 DE: Der Owner genehmigte das Update der vier aktiven Lastenhefte und die

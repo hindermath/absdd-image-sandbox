@@ -27,6 +27,21 @@
 
 **Offene Spec-IDs:** O-344-TECH bleibt beim Maintainer bis aktuelle G01–G10-Belege vorliegen. O-344-HUMAN betrifft formelle Sandboxfreigabe, Rollen, Rechte, Datenschutz sowie Provider/Modell; nur zuständige Menschen können entscheiden. O-344-CLOUD betrifft Provider-/Registry-/Cloud-Anwendbarkeit mit Architecture Review. UPD-V2-LOOP und UPD-V2-AUDIT verlangen versionsgebundene OpenCode-2-Wirkungsnachweise; `session_coverage=not-exported` bleibt. DOC-A11Y verlangt manuelle Prüfung. UPD-AMD64 verlangt zwei getrennte native Plattformpfade. Alle offenen Punkte behalten eine Nutzungsgrenze vor der betroffenen Verwendung; Kalenderfristen für menschliche Entscheidungen setzt der jeweilige Owner, nicht der Agent.
 
+## T053 · 2026-12-23
+
+DE: Die [Messung](secure-coding-review.md) und die
+[Plattformübergabe](coverage-platform-handoff.md) ergänzen G004-04.
+Der unabhängige Zwischenreview prüfte die Messverfahren vor Etappe 2.
+G004-04 und G004-11 bleiben teilweise erfüllt. Weitere 16 Gates sind
+unbewertet. Im Gate-Vertrag stehen alle 18 Ausführungsstände auf
+`NotRun`. Die Tests ersetzen weder T067 noch T068.
+
+EN: The measurement and platform handoff add evidence for G004-04.
+An independent interim review checked the methods before stage two.
+G004-04 and G004-11 remain partly fulfilled. The other 16 gates remain
+unassessed. All 18 execution states in the contract are `NotRun`.
+T067 and T068 remain separate requirements.
+
 ## T053 · 2026-12-19
 
 DE: G004-04 und G004-11 bleiben offen. Der Maintainer ergänzt die nativen
@@ -61,9 +76,9 @@ Open; US2, T063 and T068 are separate.
 | Standard oder Entscheidung | Anwendbarkeit und aktueller Stand | Owner, Aktion und Trigger |
 | --- | --- | --- |
 | NIST SSDF, CWE Top 25, OWASP Cheat Sheets/Proactive Controls | Applicable; Not Assessed | Maintainer und Security Review: Fassung und relevante Prozess-/Pfad-/Rechtefälle dokumentieren; vor Schlussreview, bei Standard-/Quellwechsel. |
-| STRIDE, CIA, CAPEC und Zero Trust | Applicable; Not Assessed | Maintainer und Architecture/Security Review: Trust Boundaries und Angriffswege in T009 prüfen; vor Implementierungsdesign, bei Datenflusswechsel. |
-| OWASP SAMM | Applicable als begrenzte Ist-/Zielanalyse; Not Assessed | Maintainer und Security Review: keine erfundene Organisationsreife; vor Schlussreview, bei Prozessänderung. |
-| OWASP ASVS für neue eigene Web-/API-/Login-Dienste | N/A; Not Assessed | Maintainer: kein solcher eigener Dienst in diesem Sandbox-Feature; bei Aufnahme eines eigenen Dienstes neu bewerten. Bestehende externe HTTP-/CLI-Flüsse bleiben prüfpflichtig. |
+| STRIDE, CIA, CAPEC und [Zero Trust](zero-trust-applicability.md) | Applicable, Laufzeit offen / runtime pending | T009 dokumentiert die Grenzen. Architecture/Security Review prüft Zugriffe vor Nutzung und bei Datenflusswechsel. / Review access before use and on flow changes. |
+| [OWASP SAMM](samm-assessment.md) | Applicable als begrenzte Ist-/Zielanalyse; Not Assessed | Maintainer und Security Review: keine erfundene Organisationsreife; vor Schlussreview, bei Prozessänderung. |
+| [OWASP ASVS](asvs-verification.md) für neue eigene Web-/API-/Login-Dienste | N/A; Not Assessed | Maintainer: kein solcher eigener Dienst in diesem Sandbox-Feature; bei Aufnahme eines eigenen Dienstes neu bewerten. Bestehende externe HTTP-/CLI-Flüsse bleiben prüfpflichtig. |
 | SBOM, Dependency Audit und OpenSSF Scorecard | Applicable; Not Assessed | Maintainer und Security Review: konkrete Quellen und finale Imagebindung prüfen; vor Weitergabe, bei Abhängigkeitswechsel. |
 | VEX, SLSA und Signaturen | Applicable als Prüfung; Not Assessed | Maintainer und Security Review: konkrete Nachweise/fehlende Level offen führen; vor Image-/Releaseclaim, bei Build- oder Signaturwechsel. |
 | Dependency-Track-Ingestion | Open; Not Assessed | Maintainer: vorhandenen zentralen Dienst und Zuständigkeit vor Weitergabe prüfen; bei neuem CVE-Dienst neu bewerten, keinen Dienst automatisch installieren. |

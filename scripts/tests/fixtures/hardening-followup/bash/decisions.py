@@ -37,6 +37,9 @@ __ade004_result() {
 __ade004_event() {
   printf '%s 0 %s\\n' "$BASHPID" "$1" >&"$ADE004_TRACE"
 }
+__ade004_choice() {
+  if [[ -n "$1" ]]; then __ade004_event "$2"; else __ade004_event "$3"; fi
+}
 """
 
 
@@ -79,6 +82,49 @@ def parser_input(path, source):
     if path.startswith(".specify/scripts/bash/"):
         source = source.replace(b"$((10#$", b"$((   $").replace(b"${s:$i:1}", b"${s: i:1}")
     return source
+
+
+def expansion_context(node):
+    """Return a prefix location only when the expansion is reached unconditionally.
+
+    Never evaluate a fallback or inspect a value. The shell can test presence
+    with ${name+x}, or presence and non-emptiness with ${name:+x}. Limit
+    this to plain names and positions in reviewed, status-independent contexts.
+    """
+    match = re.match(rb"\$\{([A-Za-z_][A-Za-z_0-9]*|[1-9][0-9]*)(:?[-+?=])", node.text)
+    if not match or node.has_error:
+        return None
+    name, op = match.groups()
+    if name in (b"_", b"PIPESTATUS", b"LINENO", b"RANDOM", b"SRANDOM", b"SECONDS"):
+        return None
+    # Reject nested defaults, substitutions, computed subscripts and operands
+    # after other expansions. An earlier operation might mutate the variable.
+    value = node
+    if node.parent.type == "string" and node.parent.text == b'"' + node.text + b'"':
+        value = node.parent
+    if value.parent.type == "array" and re.fullmatch(rb"\(\s*[-\w]+\s+", value.parent.text[
+            :value.start_byte - value.parent.start_byte]):
+        value = value.parent
+    statement = value.parent
+    if statement.type == "variable_assignment" and statement.child_by_field_name("value") == value:
+        if statement.children[0].type != "variable_name":
+            return None
+        if statement.parent.type == "declaration_command":
+            if len(statement.parent.children) != 2:
+                return None
+            statement = statement.parent
+    elif statement.type == "binary_expression" and statement.children[0] == value:
+        if statement.parent.type != "test_command":
+            return None
+        statement = statement.parent
+    elif statement.type != "case_statement" or statement.children[1] != value:
+        return None
+    if statement.parent.type not in ("program", "compound_statement", "case_item", "do_group",
+                                     "if_statement", "elif_clause", "else_clause", "while_statement"):
+        return None
+    if statement.has_error or re.search(rb"\$\{?(?:\?|PIPESTATUS|_\b)", statement.text):
+        return None
+    return statement.start_byte, name, op
 
 
 def collect(path, source, bash, child_sources=None):
@@ -220,9 +266,30 @@ def collect(path, source, bash, child_sources=None):
             site("conditional-chain", line)
         elif kind == "expansion" and any(c.type in (":-", ":+", ":?", ":=", "-", "+", "?", "=")
                                           for c in node.children):
-            site("parameter-expansion", line)
+            rule = site("parameter-expansion", line)
+            context = expansion_context(node)
+            if context is None:
+                gaps.append(f"{rule['id']}:unprobed-context")
+                continue
+            offset, name, op = context
+            # 'taken' means the operator selected its word, including error
+            # and assignment forms. Skip cases stay Open, never infer hits.
+            number = len(index)
+            outcomes = ("taken", "other-or-failure")
+            if not op.endswith(b"+"):
+                outcomes = outcomes[::-1]
+            index.extend((rule["id"], outcome, None) for outcome in outcomes)
+            check = b":+x" if op.startswith(b":") else b"+x"
+            insert[offset].append(b'__ade004_choice "${' + name + check + b'}" %d %d; ' %
+                                  (number, number + 1))
         elif kind == "command" and node.children[0].text == b"trap":
-            site("trap-handler", line, ("handler", "other-or-failure"))
+            rule = site("trap-handler", line, ("handler", "other-or-failure"))
+            # Count only a real invocation of a literal cleanup handler.
+            # Registration, cancellation, and lack of an event prove no outcome.
+            if re.fullmatch(rb"""trap 'rm -r?f (?:-- )?(?:"\$\{?\w+\}?" ?)+' EXIT""", node.text):
+                probe(node.children[1].start_byte + 1, rule, "handler", tail=b"; ")
+            else:
+                gaps.append(f"{rule['id']}:unprobed-handler")
         elif kind == "command" and node.children[0].text == b"eval":
             gaps.append(f"{line}:dynamic-eval")
 

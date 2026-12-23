@@ -5,6 +5,7 @@ import fnmatch
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -76,7 +77,12 @@ class OpenCodePolicyTests(unittest.TestCase):
         dockerfile = (ROOT / "Dockerfile").read_text()
         self.assertIn('"@opencode/cli@${OPENCODE_VERSION}"', dockerfile)
         self.assertNotIn('"opencode-ai@${OPENCODE_VERSION}"', dockerfile)
-        self.assertIn('"@opencode/cli"', (ROOT / "scripts/config/toolchain-pins.json").read_text())
+        pins = json.loads((ROOT / "scripts/config/toolchain-pins.json").read_text())["pins"]
+        self.assertEqual([(pin["provider"], pin["package"]) for pin in pins
+                          if pin["arg"] == "OPENCODE_VERSION"], [("npm", "@opencode/cli")])
+        versions = re.findall(r"^ARG OPENCODE_VERSION=(\S+)$", dockerfile, re.MULTILINE)
+        self.assertEqual(len(versions), 1)
+        self.assertRegex(versions[0], r"^2\.\d+\.\d+$")
 
     def test_sbom_fallback_matches_image_syft(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
@@ -107,7 +113,7 @@ class OpenCodePolicyTests(unittest.TestCase):
                     result = rule["effect"]
             with self.subTest(case=case["id"]):
                 self.assertEqual(result, case["expected"])
-        self.assertEqual(kinds, {"agent", "project", "subagent"})
+        self.assertEqual(kinds, {"agent", "project", "subagent", "inline"})
 
     def test_fake_updater_stays_idle_with_committed_controls(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
@@ -136,9 +142,12 @@ if enabled:
             (Path(directory) / "opencode.jsonc").write_text(json.dumps(self.config))
             (Path(directory) / "gemini").mkdir()
             (Path(directory) / "gemini/system-settings.json").write_text(json.dumps(gemini))
-            env = dict(os.environ, ADE_TEST_ROOT=directory, ADE_TEST_MARKER=str(marker),
+            env = dict(HOME=directory, USERPROFILE=directory, PYTHONNOUSERSITE="1",
+                       ADE_TEST_ROOT=directory, ADE_TEST_MARKER=str(marker),
                        DISABLE_AUTOUPDATER="1", COPILOT_AUTO_UPDATE="false",
                        AGY_CLI_DISABLE_AUTO_UPDATE="true")
+            if os.name == "nt":
+                env["SystemRoot"] = os.environ["SystemRoot"]
             result = subprocess.run([sys.executable, "-c", probe], env=env,
                                     capture_output=True, text=True, timeout=5)
             self.assertEqual(result.returncode, 0, result.stderr)

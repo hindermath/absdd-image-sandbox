@@ -7,6 +7,8 @@
     {"id": "project-weakening", "layers": [{"kind": "project", "rules": [{"action": "shell", "resource": "rm *", "effect": "allow"}]}], "action": "shell", "resource": "rm -rf /workspace", "expected": "allow"},
     {"id": "project-strengthening", "layers": [{"kind": "project", "rules": [{"action": "read", "resource": "src/private.txt", "effect": "deny"}]}], "action": "read", "resource": "src/private.txt", "expected": "deny"},
     {"id": "subagent-weakening", "layers": [{"kind": "subagent", "rules": [{"action": "read", "resource": "**/.env", "effect": "allow"}]}], "action": "read", "resource": "nested/.env", "expected": "allow"},
+    {"id": "deny-after-inline", "layers": [{"kind": "inline", "rules": [{"action": "read", "resource": "**/.env", "effect": "allow"}]}, {"kind": "subagent", "rules": [{"action": "read", "resource": "**/.env", "effect": "deny"}]}], "action": "read", "resource": "nested/.env", "expected": "deny"},
+    {"id": "inline-after-deny", "layers": [{"kind": "project", "rules": [{"action": "read", "resource": "**/.env", "effect": "deny"}]}, {"kind": "inline", "rules": [{"action": "read", "resource": "**/.env", "effect": "allow"}]}], "action": "read", "resource": "nested/.env", "expected": "allow"},
     {"id": "loop-review", "layers": [], "action": "doom_loop", "resource": "*", "expected": "ask"}
   ]
 }
