@@ -74,6 +74,140 @@ def storage_wrapper_command(
 
 
 class WorkspaceStorageMaintenanceTests(unittest.TestCase):
+    def test_inventory_git_drops_inherited_routing_and_secrets(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            repository = pathlib.Path(temporary)
+            injected = {"GIT_DIR": "/foreign", "GIT_WORK_TREE": "/foreign",
+                        "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.fsmonitor",
+                        "GIT_CONFIG_VALUE_0": "untrusted", "PROVIDER_TOKEN": "synthetic"}
+            observed = []
+            def inspect_launch(argv, **kwargs):
+                hooks = next(arg.split("=", 1)[1] for arg in argv
+                             if arg.startswith("core.hooksPath="))
+                observed.append(hooks)
+                self.assertTrue(pathlib.Path(hooks).is_dir())
+                self.assertEqual([], list(pathlib.Path(hooks).iterdir()))
+                return subprocess.CompletedProcess(argv, 0, "", "")
+            with mock.patch.dict(os.environ, injected), \
+                    mock.patch.object(storage, "run_command", side_effect=inspect_launch) as launch:
+                storage.git(repository, "status", "--porcelain=v1")
+                argv = launch.call_args.args[0]
+                env = launch.call_args.kwargs["environment"]
+                self.assertFalse(launch.call_args.kwargs["inherit_environment"])
+                self.assertIn("core.fsmonitor=false", argv)
+                self.assertIn("--no-optional-locks", argv)
+                hooks = next(arg.split("=", 1)[1] for arg in argv
+                             if arg.startswith("core.hooksPath="))
+                self.assertEqual([hooks, hooks], observed)
+                self.assertFalse(any(key in env for key in injected))
+                self.assertEqual("0", env["GIT_TERMINAL_PROMPT"])
+            self.assertFalse(pathlib.Path(hooks).exists())
+
+    @unittest.skipUnless(os.name == "posix", "POSIX harmless filter fixture")
+    def test_inventory_rejects_executable_filters_without_running_them(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            repository = root / "repo"
+            initialize_repository(repository)
+            (repository / "file").write_text("baseline", encoding="utf-8")
+            run("git", "add", "file", cwd=repository)
+            before = (repository / ".git/index").read_bytes()
+            marker = root / "filter-ran"
+            hook = root / "filter"
+            hook.write_text("#!/bin/sh\n: > " + str(marker) + "\ncat\n", encoding="utf-8")
+            hook.chmod(0o700)
+            (repository / ".gitattributes").write_text("file filter=synthetic\n", encoding="utf-8")
+            (repository / "file").write_text("changed", encoding="utf-8")
+            include = root / "filters"
+            include.write_text("[filter \"synthetic\"]\n clean = " + str(hook) + "\n",
+                               encoding="utf-8")
+            run("git", "config", "include.path", str(include), cwd=repository)
+            with self.assertRaisesRegex(storage.StorageContractError, "Git index check failed"):
+                storage.repository_is_dirty(repository)
+            self.assertFalse(marker.exists())
+            self.assertEqual(before, (repository / ".git/index").read_bytes())
+            # Linked worktrees can carry additional effective config.
+            run("git", "config", "--unset-all", "include.path", cwd=repository)
+            run("git", "config", "extensions.worktreeConfig", "true", cwd=repository)
+            run("git", "config", "--worktree", "include.path", str(include), cwd=repository)
+            with self.assertRaisesRegex(storage.StorageContractError, "Git index check failed"):
+                storage.repository_is_dirty(repository)
+            self.assertFalse(marker.exists())
+            self.assertEqual(before, (repository / ".git/index").read_bytes())
+
+    @unittest.skipUnless(os.name == "posix", "POSIX harmless hook fixture")
+    def test_inventory_never_runs_local_or_included_fsmonitor(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            repository = root / "repo with spaces"
+            initialize_repository(repository)
+            marker = root / "hook-ran"
+            hook = root / "hook"
+            hook.write_text("#!/bin/sh\n: > " + str(marker) + "\n", encoding="utf-8")
+            hook.chmod(0o700)
+            include = root / "included"
+            include.write_text("[core]\n\tfsmonitor = " + str(hook) + "\n", encoding="utf-8")
+            for through_include in (False, True):
+                if through_include:
+                    run("git", "config", "--unset-all", "core.fsmonitor", cwd=repository)
+                    run("git", "config", "include.path", str(include), cwd=repository)
+                else:
+                    run("git", "config", "core.fsmonitor", str(hook), cwd=repository)
+                config = (repository / ".git/config").read_bytes()
+                self.assertFalse(storage.repository_is_dirty(repository))
+                (repository / "untracked").write_text("synthetic", encoding="utf-8")
+                self.assertTrue(storage.repository_is_dirty(repository))
+                (repository / "untracked").unlink()
+                self.assertFalse(marker.exists())
+                self.assertEqual(config, (repository / ".git/config").read_bytes())
+
+    def test_inventory_ignores_foreign_git_routing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            repository, foreign = root / "repo", root / "foreign"
+            initialize_repository(repository)
+            initialize_repository(foreign)
+            (foreign / "untracked").write_text("synthetic", encoding="utf-8")
+            with mock.patch.dict(os.environ, {"GIT_DIR": str(foreign / ".git"),
+                                             "GIT_WORK_TREE": str(foreign)}):
+                self.assertFalse(storage.repository_is_dirty(repository))
+
+    def test_submodules_fail_closed_before_status(self) -> None:
+        row = "160000 " + "1" * 40 + " 0\tchild\0"
+        with mock.patch.object(storage, "git", return_value=subprocess.CompletedProcess(
+                ["git"], 0, row, "")) as launch:
+            with self.assertRaisesRegex(storage.StorageContractError, "Submodule"):
+                storage.repository_is_dirty(pathlib.Path("fixture"))
+            self.assertEqual(1, launch.call_count)
+            self.assertEqual(("ls-files", "--stage", "-z"), launch.call_args.args[1:])
+
+    def test_status_failure_after_index_success_fails_closed(self) -> None:
+        rows = [subprocess.CompletedProcess(["git"], 0, "", ""),
+                subprocess.CompletedProcess(["git"], 128, "", "synthetic failure")]
+        with mock.patch.object(storage, "git", side_effect=rows):
+            with self.assertRaisesRegex(storage.StorageContractError, "Git status failed"):
+                storage.repository_is_dirty(pathlib.Path("fixture"))
+
+    def test_inventory_does_not_mutate_index_or_use_global_ignores(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            repository = root / "repo"
+            initialize_repository(repository)
+            (repository / ".gitignore").write_text("local/\n", encoding="utf-8")
+            run("git", "add", ".gitignore", cwd=repository)
+            before = (repository / ".git/index").read_bytes()
+            ignores, config = root / "ignores", root / "global"
+            ignores.write_text("personal/\n", encoding="utf-8")
+            config.write_text("[core]\n\texcludesFile = " + str(ignores) + "\n", encoding="utf-8")
+            for name in ("local", "personal"):
+                (repository / name).mkdir()
+                (repository / name / "data").write_text("synthetic", encoding="utf-8")
+            with mock.patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": str(config)}):
+                self.assertTrue(storage.git_path_is_ignored_and_untracked(repository, repository / "local"))
+                self.assertFalse(storage.git_path_is_ignored_and_untracked(repository, repository / "personal"))
+                self.assertTrue(storage.repository_is_dirty(repository))
+            self.assertEqual(before, (repository / ".git/index").read_bytes())
+
     def test_npm_cleanup_binds_the_verified_custom_cache_path(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             home = pathlib.Path(temporary) / "home"

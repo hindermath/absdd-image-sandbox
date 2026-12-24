@@ -482,13 +482,27 @@ if(Test-Path -LiteralPath $env:HB_TEST_MODULE_MARKER){throw 'module auto-loaded'
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             paths = empty_registries(root)
-            bin_dir, _, install_log = install_fake_brew(root)
-            python = bin_dir / "python3"
-            python.unlink()
-            write_executable(python, "#!/bin/sh\n"
-                             'if [ "${2:-}" = snapshot-registries ]; then exit 0; fi\n'
-                             f'exec {shlex.quote(sys.executable)} "$@"\n')
-            completed = run_brew_maintainer(root, paths)
+            _, _, install_log = install_fake_brew(root)
+            # Inject the missing output through an owned helper fixture. The
+            # production interpreter deliberately ignores PATH and PYTHON*.
+            helper = root / "missing-snapshot.py"
+            helper.write_text(
+                "import runpy, sys\n"
+                "if sys.argv[1:2] == ['snapshot-registries']: raise SystemExit(0)\n"
+                f"sys.argv[0] = {str(HELPER)!r}\n"
+                "runpy.run_path(sys.argv[0], run_name='__main__')\n",
+                encoding="utf-8",
+            )
+            maintainer = root / "maintain-agentic-brew-apps.sh"
+            source = BREW_MAINTAINER.read_text(encoding="utf-8")
+            declaration = 'LINUX_HARDENING="$REPO_ROOT/scripts/lib/linux-maintenance-hardening.py"'
+            self.assertEqual(source.count(declaration), 1)
+            maintainer.write_text(
+                source.replace(declaration, f"LINUX_HARDENING={shlex.quote(str(helper))}"),
+                encoding="utf-8",
+            )
+            with mock.patch(__name__ + ".BREW_MAINTAINER", maintainer):
+                completed = run_brew_maintainer(root, paths)
             self.assertNotEqual(completed.returncode, 0, completed.stdout)
             self.assertEqual(install_log.read_text(), "")
             result = json.loads((root / "toolchain-result.json").read_text())

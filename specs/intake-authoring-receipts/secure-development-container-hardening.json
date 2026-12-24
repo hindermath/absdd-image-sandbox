@@ -1,26 +1,26 @@
 {
   "schemaVersion": "2.0",
   "documentType": "IntakeReceipt",
-  "receiptId": "e8db3bca-90c2-507a-8e07-52104ce2857d",
+  "receiptId": "44dca4af-7262-4336-8144-1b400a0794eb",
   "intakeId": "a92a7ced-bbf3-4408-9754-7b739be19a41",
   "generator": {
     "preset": "intake-authoring-governance",
     "version": "0.3.14"
   },
-  "createdAt": "2026-12-19T18:00:21Z",
+  "createdAt": "2026-12-24T15:15:39Z",
   "operation": {
-    "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
+    "operationId": "552019c9-406f-4b51-bd1d-1b80684e77c5",
     "type": "Update",
-    "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates."
+    "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
   },
   "status": "ReadyForReview",
   "target": {
     "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-    "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f"
+    "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27"
   },
   "sources": [
     {
-      "gitBlob": "N/A",
+      "gitBlob": "15df97a86931a430b90f3f122ba9ee8da02bbbfc",
       "location": "Repository",
       "lastModified": "N/A",
       "order": 1,
@@ -28,14 +28,35 @@
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
       "etag": "N/A",
-      "path": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/df1160c6-789b-4eb4-8efe-f5c902ddb474/target.txt",
+      "path": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
       "requestedUrl": "N/A",
-      "sourceId": "SRC092",
+      "sourceId": "SRC096",
       "kind": "File",
       "contentLength": "N/A",
       "retrievedAt": "N/A",
       "rawSha256": "N/A",
-      "normalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "finalUrl": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A"
+    },
+    {
+      "gitBlob": "15df97a86931a430b90f3f122ba9ee8da02bbbfc",
+      "location": "Repository",
+      "lastModified": "N/A",
+      "order": 2,
+      "label": "Previous intake, first binding source",
+      "proofBoundary": "RepositoryFile",
+      "redirectChain": [],
+      "etag": "N/A",
+      "path": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+      "requestedUrl": "N/A",
+      "sourceId": "SRC095",
+      "kind": "File",
+      "contentLength": "N/A",
+      "retrievedAt": "N/A",
+      "rawSha256": "N/A",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
       "finalUrl": "N/A",
       "httpStatus": "N/A",
       "contentType": "N/A"
@@ -44,7 +65,28 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 2,
+      "order": 3,
+      "label": "Previous intake, first binding source",
+      "proofBoundary": "RepositoryFile",
+      "redirectChain": [],
+      "etag": "N/A",
+      "path": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/318fda04-fa67-46eb-af99-b495d861f8d6/target.txt",
+      "requestedUrl": "N/A",
+      "sourceId": "SRC092",
+      "kind": "File",
+      "contentLength": "N/A",
+      "retrievedAt": "N/A",
+      "rawSha256": "N/A",
+      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
+      "finalUrl": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A"
+    },
+    {
+      "gitBlob": "N/A",
+      "location": "Repository",
+      "lastModified": "N/A",
+      "order": 4,
       "label": "Previous intake; first binding source",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -65,7 +107,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 3,
+      "order": 5,
       "label": "Previous intake; first binding source",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -86,7 +128,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 4,
+      "order": 6,
       "label": "Previous intake; first binding source",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -107,7 +149,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 5,
+      "order": 7,
       "label": "Authorized IR901–IR903 repair and semantic source comparison",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -125,7 +167,7 @@
       "contentType": "N/A"
     },
     {
-      "order": 6,
+      "order": 8,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -146,7 +188,7 @@
       "location": "Repository"
     },
     {
-      "order": 7,
+      "order": 9,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -167,7 +209,7 @@
       "location": "Repository"
     },
     {
-      "order": 8,
+      "order": 10,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -188,7 +230,7 @@
       "location": "Repository"
     },
     {
-      "order": 9,
+      "order": 11,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -209,7 +251,7 @@
       "location": "Repository"
     },
     {
-      "order": 10,
+      "order": 12,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -230,7 +272,7 @@
       "location": "Repository"
     },
     {
-      "order": 11,
+      "order": 13,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -251,7 +293,7 @@
       "location": "Repository"
     },
     {
-      "order": 12,
+      "order": 14,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -272,7 +314,7 @@
       "location": "Repository"
     },
     {
-      "order": 13,
+      "order": 15,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -293,7 +335,7 @@
       "location": "Repository"
     },
     {
-      "order": 14,
+      "order": 16,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -314,7 +356,7 @@
       "location": "Repository"
     },
     {
-      "order": 15,
+      "order": 17,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -335,7 +377,7 @@
       "location": "Repository"
     },
     {
-      "order": 16,
+      "order": 18,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -356,7 +398,7 @@
       "location": "Repository"
     },
     {
-      "order": 17,
+      "order": 19,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -377,7 +419,7 @@
       "location": "Repository"
     },
     {
-      "order": 18,
+      "order": 20,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -398,7 +440,7 @@
       "location": "Repository"
     },
     {
-      "order": 19,
+      "order": 21,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -419,7 +461,7 @@
       "location": "Repository"
     },
     {
-      "order": 20,
+      "order": 22,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -433,14 +475,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC017",
-      "gitBlob": "N/A",
-      "normalizedSha256": "5f27bebe0d4698737c77b27d31373374a25d2a6e5f83acb58d906cf0471f4203",
+      "gitBlob": "af4c4250ff72a9815ad5b06e9e38a24dc5cefc6c",
+      "normalizedSha256": "caaa9c5827c4a0d9ecc7394be672ddaa085a0a24059e1f421b60c9510e42c3a2",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 21,
+      "order": 23,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -461,7 +503,7 @@
       "location": "Repository"
     },
     {
-      "order": 22,
+      "order": 24,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -482,7 +524,7 @@
       "location": "Repository"
     },
     {
-      "order": 23,
+      "order": 25,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -503,7 +545,7 @@
       "location": "Repository"
     },
     {
-      "order": 24,
+      "order": 26,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -524,7 +566,7 @@
       "location": "Repository"
     },
     {
-      "order": 25,
+      "order": 27,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -545,7 +587,7 @@
       "location": "Repository"
     },
     {
-      "order": 26,
+      "order": 28,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -566,7 +608,7 @@
       "location": "Repository"
     },
     {
-      "order": 27,
+      "order": 29,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -587,7 +629,7 @@
       "location": "Repository"
     },
     {
-      "order": 28,
+      "order": 30,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -608,7 +650,7 @@
       "location": "Repository"
     },
     {
-      "order": 29,
+      "order": 31,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -629,7 +671,7 @@
       "location": "Repository"
     },
     {
-      "order": 30,
+      "order": 32,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -650,7 +692,7 @@
       "location": "Repository"
     },
     {
-      "order": 31,
+      "order": 33,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -671,7 +713,7 @@
       "location": "Repository"
     },
     {
-      "order": 32,
+      "order": 34,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -692,7 +734,7 @@
       "location": "Repository"
     },
     {
-      "order": 33,
+      "order": 35,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -713,7 +755,7 @@
       "location": "Repository"
     },
     {
-      "order": 34,
+      "order": 36,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -734,7 +776,7 @@
       "location": "Repository"
     },
     {
-      "order": 35,
+      "order": 37,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -755,7 +797,7 @@
       "location": "Repository"
     },
     {
-      "order": 36,
+      "order": 38,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -776,7 +818,7 @@
       "location": "Repository"
     },
     {
-      "order": 37,
+      "order": 39,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -790,14 +832,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC034",
-      "gitBlob": "97637983c67827021351e61f1b758bf5e7e948cd",
-      "normalizedSha256": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+      "gitBlob": "01ece6c51b7ce5c26980c31c5678962e872c56b3",
+      "normalizedSha256": "6e14a55c032b5ae3fb75213486cdd09634e2b91d62479be046779c5cd58e56e7",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 38,
+      "order": 40,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -811,14 +853,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC035",
-      "gitBlob": "9a4d847d4eccbba6ed89c2457d77124e38732ab1",
-      "normalizedSha256": "e69c1a42fdd0102959eeb076f5a46e7e29d30ac1dc54e415fbdee13d61c2ffa6",
+      "gitBlob": "687de148cb5baedd425e7d962a71fa6d85c20e07",
+      "normalizedSha256": "6d17267c055f1b86ce42ca2aacd4960f80ac0f44eecec7a1b622aeef895e1dab",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 39,
+      "order": 41,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -839,7 +881,7 @@
       "location": "Repository"
     },
     {
-      "order": 40,
+      "order": 42,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -853,14 +895,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC037",
-      "gitBlob": "4317d6d461d3e2711a24a0bf88135cc523755ebe",
-      "normalizedSha256": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9",
+      "gitBlob": "be6ce9afea935b0f3d3e748c0697a20a9c88b04e",
+      "normalizedSha256": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 41,
+      "order": 43,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -881,7 +923,7 @@
       "location": "Repository"
     },
     {
-      "order": 42,
+      "order": 44,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -902,7 +944,7 @@
       "location": "Repository"
     },
     {
-      "order": 43,
+      "order": 45,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -923,7 +965,7 @@
       "location": "Repository"
     },
     {
-      "order": 44,
+      "order": 46,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -944,7 +986,7 @@
       "location": "Repository"
     },
     {
-      "order": 45,
+      "order": 47,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -965,7 +1007,7 @@
       "location": "Repository"
     },
     {
-      "order": 46,
+      "order": 48,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -986,7 +1028,7 @@
       "location": "Repository"
     },
     {
-      "order": 47,
+      "order": 49,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1007,7 +1049,7 @@
       "location": "Repository"
     },
     {
-      "order": 48,
+      "order": 50,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1021,14 +1063,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC045",
-      "gitBlob": "6d0e95a333f39c7cd81dcd434ca41415badee94e",
-      "normalizedSha256": "675bb850ef2a92c79c0aa376a12cfc74e769787754fa67991b93e7f89337940a",
+      "gitBlob": "1d51ec8865b48b7fcd7baf2b061f2589c3c87f78",
+      "normalizedSha256": "5ab527bc551ed4dbaa73ee3a335af559bce1cacff0f65a39def7136a3e1ba780",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 49,
+      "order": 51,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1049,7 +1091,7 @@
       "location": "Repository"
     },
     {
-      "order": 50,
+      "order": 52,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1070,7 +1112,7 @@
       "location": "Repository"
     },
     {
-      "order": 51,
+      "order": 53,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1091,7 +1133,7 @@
       "location": "Repository"
     },
     {
-      "order": 52,
+      "order": 54,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1112,7 +1154,7 @@
       "location": "Repository"
     },
     {
-      "order": 53,
+      "order": 55,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1133,7 +1175,7 @@
       "location": "Repository"
     },
     {
-      "order": 54,
+      "order": 56,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1154,7 +1196,7 @@
       "location": "Repository"
     },
     {
-      "order": 55,
+      "order": 57,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1168,14 +1210,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC052",
-      "gitBlob": "725670fd28ef60dfd0b75950be58caa834bbf661",
-      "normalizedSha256": "8ad928b9376a4591e4426165ddb06bd472883c80bd13425146c3406bf74e3377",
+      "gitBlob": "f9af5d063cb107f99c88766e949b981893e834ac",
+      "normalizedSha256": "07bca45ff5158ef4f1aef8f46e8a3fe48d519730aba5a109a51cbcc34f769083",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 56,
+      "order": 58,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1196,7 +1238,7 @@
       "location": "Repository"
     },
     {
-      "order": 57,
+      "order": 59,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1210,14 +1252,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC054",
-      "gitBlob": "1b7cbf846ea680169b4782bef5c9f997c77368ad",
-      "normalizedSha256": "08b22f638f49c8a63171287f7652fb2319019797ed2803fe91c2d245e9659efc",
+      "gitBlob": "107dc26c37238dcf40a94b3623c450c4dd90722c",
+      "normalizedSha256": "0b4b5cea0bcbc867fcb4439bc05115a70fd79360ee02d3e07427496d21e6ddb7",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 58,
+      "order": 60,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1238,7 +1280,7 @@
       "location": "Repository"
     },
     {
-      "order": 59,
+      "order": 61,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1259,7 +1301,7 @@
       "location": "Repository"
     },
     {
-      "order": 60,
+      "order": 62,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1280,7 +1322,7 @@
       "location": "Repository"
     },
     {
-      "order": 61,
+      "order": 63,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1301,7 +1343,7 @@
       "location": "Repository"
     },
     {
-      "order": 62,
+      "order": 64,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1322,7 +1364,7 @@
       "location": "Repository"
     },
     {
-      "order": 63,
+      "order": 65,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1343,7 +1385,7 @@
       "location": "Repository"
     },
     {
-      "order": 64,
+      "order": 66,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1364,7 +1406,7 @@
       "location": "Repository"
     },
     {
-      "order": 65,
+      "order": 67,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1385,7 +1427,7 @@
       "location": "Repository"
     },
     {
-      "order": 66,
+      "order": 68,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1406,7 +1448,7 @@
       "location": "Repository"
     },
     {
-      "order": 67,
+      "order": 69,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1427,7 +1469,7 @@
       "location": "Repository"
     },
     {
-      "order": 68,
+      "order": 70,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1448,7 +1490,7 @@
       "location": "Repository"
     },
     {
-      "order": 69,
+      "order": 71,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1462,14 +1504,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC066",
-      "gitBlob": "N/A",
-      "normalizedSha256": "8474d0d6f5c845b32c2dd7fae62c6460f87bbc88960172edad64ac637d5c7843",
+      "gitBlob": "a5a6275ca06e95e76feb956a1f6a01e478e88f94",
+      "normalizedSha256": "48b7e13f33357c01ecce123da02473719288eff70fe8441d8691ff27a59fceba",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 70,
+      "order": 72,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1490,7 +1532,7 @@
       "location": "Repository"
     },
     {
-      "order": 71,
+      "order": 73,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1511,7 +1553,7 @@
       "location": "Repository"
     },
     {
-      "order": 72,
+      "order": 74,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1532,7 +1574,7 @@
       "location": "Repository"
     },
     {
-      "order": 73,
+      "order": 75,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1553,7 +1595,7 @@
       "location": "Repository"
     },
     {
-      "order": 74,
+      "order": 76,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1574,7 +1616,7 @@
       "location": "Repository"
     },
     {
-      "order": 75,
+      "order": 77,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1595,7 +1637,7 @@
       "location": "Repository"
     },
     {
-      "order": 76,
+      "order": 78,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1616,7 +1658,7 @@
       "location": "Repository"
     },
     {
-      "order": 77,
+      "order": 79,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1630,14 +1672,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC074",
-      "gitBlob": "N/A",
-      "normalizedSha256": "f57c19b2f75670c3340dac3c2132d50b18dde8ba31a8f5e11c9dad897893910d",
+      "gitBlob": "90b126413545ae8de132c5a53a88fbd8ce192201",
+      "normalizedSha256": "95741f9354d16a8f296dce8e8f8d5bb899fdb80df8a4e1bc4e3392f0ed49b334",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 78,
+      "order": 80,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1658,7 +1700,7 @@
       "location": "Repository"
     },
     {
-      "order": 79,
+      "order": 81,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1679,7 +1721,7 @@
       "location": "Repository"
     },
     {
-      "order": 80,
+      "order": 82,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1700,7 +1742,7 @@
       "location": "Repository"
     },
     {
-      "order": 81,
+      "order": 83,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1721,7 +1763,7 @@
       "location": "Repository"
     },
     {
-      "order": 82,
+      "order": 84,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1735,14 +1777,14 @@
       "etag": "N/A",
       "retrievedAt": "N/A",
       "sourceId": "SRC079",
-      "gitBlob": "N/A",
-      "normalizedSha256": "d7b0caa82e892d1ebae43a8a3358ead25fe98f14bb0dccb8a064d68e4c5ead8e",
+      "gitBlob": "527de2a7b0e3f7ba9a44448c3ef5e23ed868b11f",
+      "normalizedSha256": "958a4d85a50571ac6422053c4cb91361e9f01b1d935e56e2c6dfb8c9dc8b3b1c",
       "redirectChain": [],
       "httpStatus": "N/A",
       "location": "Repository"
     },
     {
-      "order": 83,
+      "order": 85,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1763,7 +1805,7 @@
       "location": "Repository"
     },
     {
-      "order": 84,
+      "order": 86,
       "contentLength": "N/A",
       "rawSha256": "N/A",
       "contentType": "N/A",
@@ -1784,10 +1826,10 @@
       "location": "Repository"
     },
     {
-      "gitBlob": "080d928a96ee11fdca99b4863e06a62755a00f28",
+      "gitBlob": "e23751a2c4b5dd90f2c6dd39d6194ec4cebfea16",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 85,
+      "order": 87,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1799,16 +1841,16 @@
       "contentLength": "N/A",
       "retrievedAt": "N/A",
       "rawSha256": "N/A",
-      "normalizedSha256": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+      "normalizedSha256": "7eac53e88cb1b957d4666315a47a9dc9b1e342abb5674050948ea693433c9c50",
       "finalUrl": "N/A",
       "httpStatus": "N/A",
       "contentType": "N/A"
     },
     {
-      "gitBlob": "1b74e2f824ca8af688cf0bc62788a795d8bffaba",
+      "gitBlob": "96516ac39423de926a35bf1430c5c30860e4d9e5",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 86,
+      "order": 88,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1820,16 +1862,16 @@
       "contentLength": "N/A",
       "retrievedAt": "N/A",
       "rawSha256": "N/A",
-      "normalizedSha256": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+      "normalizedSha256": "f291131887a2994f9ffd8cb85ac8a267a92bea0240dcd1c0f28f94bf184a0a62",
       "finalUrl": "N/A",
       "httpStatus": "N/A",
       "contentType": "N/A"
     },
     {
-      "gitBlob": "bc1b8e3354e48a6b06a5f0446957cf19202e96ee",
+      "gitBlob": "916165952b3b9d3d1e0b96bf1470fb5af7cda4bf",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 87,
+      "order": 89,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1841,7 +1883,7 @@
       "contentLength": "N/A",
       "retrievedAt": "N/A",
       "rawSha256": "N/A",
-      "normalizedSha256": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+      "normalizedSha256": "54626e5f889b629fd5a61e983a1b17b9546ef08b6cef85a98c6524d01aff67fb",
       "finalUrl": "N/A",
       "httpStatus": "N/A",
       "contentType": "N/A"
@@ -1850,7 +1892,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 88,
+      "order": 90,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1871,7 +1913,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 89,
+      "order": 91,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1892,7 +1934,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 90,
+      "order": 92,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1913,7 +1955,7 @@
       "gitBlob": "2e8dae56a94a1b4f74febc4c82766adb7a890fe5",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 91,
+      "order": 93,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1934,7 +1976,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 92,
+      "order": 94,
       "label": "Installed Secure Development Assurance version for IR1002",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -1955,7 +1997,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 93,
+      "order": 95,
       "label": "Assigned governance profile",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -1968,6 +2010,27 @@
       "retrievedAt": "N/A",
       "rawSha256": "N/A",
       "normalizedSha256": "9aa7bff15b7260d052a385b19a2be845b9b14d1ba36215bcd8f6ceebf646d2f3",
+      "finalUrl": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A"
+    },
+    {
+      "gitBlob": "e661fa33447f1f12d3538732f516e95acef81080",
+      "location": "Repository",
+      "lastModified": "N/A",
+      "order": 96,
+      "label": "Owner access decision 2026-12-23 for Feature 004",
+      "proofBoundary": "RepositoryFile",
+      "redirectChain": [],
+      "etag": "N/A",
+      "path": "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+      "requestedUrl": "N/A",
+      "sourceId": "SRC094",
+      "kind": "File",
+      "contentLength": "N/A",
+      "retrievedAt": "N/A",
+      "rawSha256": "N/A",
+      "normalizedSha256": "ff2b937a76f2d2bbffdfab8938500d276de8ac5df96bfa45b1a8e46c29f78f1e",
       "finalUrl": "N/A",
       "httpStatus": "N/A",
       "contentType": "N/A"
@@ -2042,17 +2105,17 @@
     "autonomousInvocation": "$speckit-autonomous"
   },
   "deliveryAuthority": "LocalImplementation",
-  "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
   "promptState": "Enabled",
   "provenanceMode": "Supersession",
   "supersedes": {
-    "receiptPath": "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/predecessor-inputs/secure-development-container-hardening.json",
-    "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/df1160c6-789b-4eb4-8efe-f5c902ddb474/target.txt",
-    "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/df1160c6-789b-4eb4-8efe-f5c902ddb474/receipt.json",
-    "targetNormalizedSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145",
-    "priorReceiptId": "89388159-4830-4413-87f3-6d3635aa405c",
-    "receiptRawSha256": "5333bb5ea06635571822f5f30d0ea2f78d3bea69f8b40b8e147eceb94c779191",
-    "targetRawSha256": "56ab493e64d575486f84f96ac7bc94bb28d3e04c2a1a9a38c0e9156da96ea145"
+    "receiptPath": "specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/predecessor-inputs/secure-development-container-hardening.json",
+    "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+    "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/552019c9-406f-4b51-bd1d-1b80684e77c5/receipt.json",
+    "targetNormalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+    "priorReceiptId": "6da76dc4-d269-494a-9d31-24708f56556c",
+    "receiptRawSha256": "883803b223c64c2d0651b6c7804cc45399d46de3f13b27f054859ea0f02a0055",
+    "targetRawSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27"
   },
   "legacyAdoption": {
     "priorTargetNormalizedSha256": "N/A",
@@ -2060,7 +2123,7 @@
     "evidenceType": "N/A"
   },
   "updateAuthorized": true,
-  "updateAuthorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
+  "updateAuthorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
   "series": {
     "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
     "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",

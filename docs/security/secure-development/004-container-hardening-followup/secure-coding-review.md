@@ -1,5 +1,179 @@
 # Secure-Coding-Prüfung / Secure coding review
 
+## LP1–LP6 · T043 / T044 / T053 · Mac C · 2026-12-23 UTC
+
+**Basis / Base** `6e25a85e5eb1fd3b23ed22df505680612c08cb35` · macOS 27.3.1 arm64
+· Git 2.54.0 · Python 3.11.14 · Bash 5.3.20 · PowerShell 7.7.1.
+
+DE: Dieser lokale Arbeitsstand ergänzt Tests und Nachweise. Alle 124
+Produktquellen stimmen mit der Basis überein. Das [Modulregister](coverage-modules.json)
+bindet die Änderungen unter `localMeasurement.testInputs` und die sechs
+privaten Messberichte unter `reports` über SHA-256. Frühere Revisionsfelder
+und die Abschnitte ab dem 20. Dezember beschreiben historische Messungen.
+T053 bleibt offen. Jede weitere Änderung an den Eingaben oder Katalogen
+verlangt eine erneute betroffene Prüfung vor dem Einfrieren.
+
+EN: This local worktree adds tests and evidence. All 124 product sources
+match the base. The module register binds changed tests and six private
+measurement reports by SHA-256 under `localMeasurement`. Earlier revision
+fields and the sections from December 20 onward describe past measurements.
+T053 remains open. Repeat affected checks on each input or catalog change
+before freezing a revision.
+
+| Sprache / Language | Ausgang / Baseline | Zwischenreview / Interim | Lokal / Local | ≥85 % je Datei / per file | Offen / Open |
+|---|---:|---:|---:|---:|---:|
+| Python | 2463/2782 | — | 2463/2782 | 14/14 | 0 |
+| Bash | 1395/6299 | 1474/6299 | 1889/6299 | 14/56 | 42 |
+| PowerShell | 1440/7091 | 1523/7091 | 2433/7091 | 21/54 | 33 |
+
+### Messverfahren und Grenzen / Methods and limits
+
+DE: Vor Etappe 2 prüfte ein unabhängiger Agent die Instrumentierung,
+Quellbindungen, unveränderten Nenner und den Vergleich von Original und
+Messkopie. Der Zwischenbericht lag vor Beginn der zweiten Etappe vor.
+Keine zuvor beobachtete Entscheidung ging verloren. Die Summen beschreiben
+den Messumfang. Für die Schwelle zählt jede Datei einzeln. Für 75 Dateien
+fehlt der Nachweis. Das Verfahren bleibt vorläufig.
+
+- **Python** · coverage.py 7.10.7 mit Zweigen und Unterprozessen.
+  Die Gruppen A (erste zwei Q2-Zeilen), B (übrige drei plus Codex, Bundle
+  und OpenCode) und C (Feature-004-Module ohne separate Läufe) hatten
+  72/72, 155/165 und 308/312 Erfolge. 14 Skips betreffen zweimal Linux
+  Swift, siebenmal Level 0, einmal Assurance und vier ARM64-Fälle.
+  Die separat gestartete Assurance-Matrix überschritt beim ersten Versuch
+  die unveränderte Grenze von 300 Sekunden. Die Wiederholung ohne parallele
+  Messläufe bestand in 263,702 Sekunden. Nur die 14 Originalpfade zählen. Die Vereinigungen aus
+  ausgeführten und fehlenden Kanten stimmen je Datei mit dem Register überein.
+- **Bash** · tree-sitter 0.25.2 und tree-sitter-bash 0.25.0. Sechs
+  Regressionstests und 670 Vergleiche (580 Shell, 90 eingebettete Proben)
+  ohne Skip. Der erste eingeschränkte Lauf ließ Fälle mit Prozesssubstitution
+  aus. Die vollständige Wiederholung mit isolierten Daten stimmt bytegenau
+  mit dem Laborbericht überein. 38 von 53 eingebetteten Bereichen haben
+  Treffer. 14 enthalten keine erkannten Entscheidungen. 123 Parserhinweise
+  bleiben sichtbar. Drei Wrapper reichen Exit 0 und 3 korrekt weiter und
+  haben keinen Zweig-Nenner.
+- **PowerShell** · Fünf Regressionstests und 294 Vergleiche über alle
+  54 Dateien. Der portable Teillauf bestätigte 59 Fälle mit 887 Ausgängen.
+  Diese zählen einmal. Von 258 Pipeline-Stellen lassen sich 248 beobachten.
+  Zehn bleiben ohne Messung im Nenner. Die Tabelle zeigt alle vier
+  `.psm1`-Dateien. Zwei Fälle rufen die PowerShell-Vorlage im Testverzeichnis auf.
+  Simulierte Dienste und Paketmanager belegen ausschließlich die lokale Logik.
+
+EN: Before stage two an independent agent checked instrumentation, source
+bindings, unchanged denominators and original versus traced behavior.
+The interim report preceded the second stage. No previous observation was
+lost. Totals describe scope. Each file must qualify separately. 75 files
+lack threshold evidence. The method remains provisional.
+
+- **Python** · coverage.py 7.10.7 with branches and subprocesses. Groups A
+  (first two Q2 commands), B (the other three plus Codex, bundle and OpenCode)
+  and C (Feature 004 excluding separate runs) passed 72/72, 155/165 and
+  308/312. Skips covered two Linux Swift, seven Level 0, one Assurance and
+  four ARM64 cases. The first separate Assurance matrix run exceeded its
+  unchanged 300-second timeout. The repeat without concurrent measurements
+  passed in 263.702 seconds. Only the 14 original paths count. Per-file
+  unions of executed and missing arcs matched the catalog.
+- **Bash** · tree-sitter 0.25.2 and tree-sitter-bash 0.25.0. Six regression
+  tests and 670 comparisons (580 shell, 90 embedded probes) without skips.
+  Initial filesystem restrictions blocked process substitution. The full
+  isolated repeat matched the lab report byte for byte. Of 53 embedded
+  regions, 38 had hits and 14 had no detected decisions. All 123 parser
+  warnings remain visible. Three wrappers forwarded exits 0 and 3 correctly
+  with no branch denominator.
+- **PowerShell** · Five regression tests and 294 comparisons across all
+  54 files. The portable repeat confirmed 59 cases and 887 outcomes,
+  counted once. Of 258 pipeline sites, 248 have probes. The other ten
+  remain in scope. Four module results appear below. Two cases test the PowerShell template
+  at its temporary installation path. Service and package manager doubles test local logic only.
+
+| Datei unter scripts / File under scripts | Beobachtet / Observed | Nächste Prüfung / Next check |
+|---|---:|---|
+| `lib/managed-file-hardening.psm1` | 124/144 | Verzeichnisgrenzen unter Windows / Directory boundaries on Windows |
+| `lib/msl-toolchains.psm1` | 105/459 | Paketstatus und Fehler je Plattform / Package status and failures per platform |
+| `lib/toolchain-pins.psm1` | 223/345 | Fehler beim Pinabgleich / Pin comparison errors |
+| `lib/windows-maintenance-hardening.psm1` | 110/163 | Prozessende und Rechte unter Windows / Windows exit status and permissions |
+| `maintain-agentic-workspace.ps1` | 35/890 | Mehrstufige Abbrüche / Multi-stage cancellations |
+| `maintain-agentic-workspace.sh` | 185/858 | Ausfall und Wiederaufnahme / Failure and recovery |
+| `maintain-agentic-brew-apps.sh` | 119/672 | Lokale Paketdaten und Fehler / Local package data and errors |
+| `render-requirements-intake-governance.ps1` | 77/664 | Ungültige Eingabeketten / Invalid input chains |
+| `lib/secure-development-hardening.ps1` | 124/640 | Ablehnung ungebundener Nachweise / Reject unbound evidence |
+| `render-project-statistics.ps1` | 303/344 | Nativer Windows-Aufruf / Native Windows invocation |
+| `render-project-statistics.sh` | 36/44 | WSL2 und Interop / WSL2 and interop |
+
+### Schnittstellen und unabhängige Prüfung / Interfaces and independent review
+
+DE: Der [Katalog](interface-catalog.json) enthält 95 öffentliche Modi,
+sieben kritische UI-Abläufe und neun interne Grenzen. Alle 111 IDs haben
+lokale Fallpaare im Bestand. Der historische ARM64-Nachweis wurde nicht
+erneuert. Die 64 Zeilen in `localShellCases` sind Teilbelege. Bei
+`compose-down-with-audit/Preview` und `invoke-psscriptanalyzer/Default`
+ist jeweils eine Fallart im Shell-Teillauf offen. Für drei Statistik- und
+vier Speichermodi sind fremde README-Schalter entfernt. 86 öffentliche
+Modi enthalten weiterhin vorläufige Eingabelisten. Unter allen 95 Modi
+nennen 36 weitere Optionen außerhalb der Variantenlisten. Für diese Einträge zuerst die
+Hilfe und den Argumentparser vergleichen. Die [Übergabe](coverage-platform-handoff.md)
+trennt die 61 Pflicht-IDs von der Schwelle 82/102. Keine native Quote.
+
+25 PowerShell-Fälle prüfen den Statistikrenderer in getrennten lokalen
+Git-Verzeichnissen. Dazu gehören gleichzeitige Commits, leere Zeitfenster,
+Textvorschau, verlinkte Ziele, ungültige Phasen und Markierungen. Der
+separate Test führte sechs Aufrufe über Bash mit echtem Git und PowerShell
+aus. Er prüft für jeden Modus Erfolg und Ablehnung oder Drift. Nach dem
+Katalogabgleich bestanden alle acht gezielten Nachprüfungen einschließlich
+der drei neuen Bindungstests.
+
+Im isolierten .NET-10-Labor bestanden 28 Auswahl- und Ablaufprüfungen,
+fünf Prozesse mit wirkungslosem Wartungsprogramm und beide Workshop-Exporte.
+Die Klartextoberfläche prüft Moduswahl, Abbruch und Ergebnisabgleich.
+Die erweiterte Darstellung, assistive Technik und die nativen Terminals
+bleiben offen. Kein Image wurde hierfür gebaut oder gestartet.
+
+EN: The catalog contains 95 public modes, seven critical UI flows and nine
+internal boundaries. Local pairs exist for all 111 IDs across the evidence
+set. Historical ARM64 evidence was not renewed. The 64 local shell rows
+provide partial evidence. The preview and analyzer entries named above
+each lack one polarity in that subset. Three statistics modes and four
+storage modes now exclude unrelated README options. Input lists remain
+provisional for 86 public modes. Across all 95 modes, 36 list options outside the
+variant sets. Check their help and argument parsers first.
+The handoff separates the 61 mandatory IDs
+from the 82/102 threshold. No native percentage is claimed.
+
+The 25 PowerShell renderer cases use separate local Git repositories.
+They cover tied commit times, inactive windows, text preview, linked targets,
+invalid phases and markers. A separate test made six Bash calls with real
+Git and PowerShell, checking success and refusal or drift for each mode.
+All eight focused checks passed after catalog reconciliation, including
+the three new binding tests.
+
+The isolated .NET 10 lab passed 28 selection and flow tests. Five process
+tests used an inert maintenance program. Both workshop exports passed.
+Plain mode covers selection, cancellation and result reconciliation.
+Enhanced display, assistive technology and native terminal checks remain
+open. No image was built or started for these tests.
+
+| Nachweis / Evidence | SHA-256 |
+|---|---|
+| Zwischenstand Bash / Interim Bash | `095e84d9fd3945a1aaf4cddd563870c9ef9d4d8baa3afd616bb793acf1fbd5b9` |
+| Zwischenstand PowerShell / Interim PowerShell | `55cce2baad7b6d1386351c6e6334d3929cdbe6d76c0f1a365efd913ca3ebd39a` |
+| TUI macOS arm64 · .NET SDK 10.0.102 | `2c5cdea81b4fd078429e7fe67837794fabf39ed0bbec2f23249f594382a42850` |
+| TUI DLL | `7fc827a6a55c85204c8db47a96b07d1c3b90ec48a48e12bbd82ba890d4534819` |
+
+### Kontrolle des Arbeitsstands / Worktree cross-check
+
+DE: Der unabhängige, lesende Abgleich bestätigte die sechs Berichtshashes,
+13 Testeingaben und alle 124 Mengen möglicher und beobachteter Ausgänge.
+Er bestätigte außerdem 200 Quellbindungen über 84 Dateien, 30 Dokumentpfade
+und 44 geänderte plus 17 neue Schnittstellen. Die Prüfung verglich die
+vorhandenen Rohdaten. Ein eigenständiger erneuter Testlauf und der formale
+Review T068 bleiben davon getrennt.
+
+EN: The independent read-only check confirmed six report hashes, 13 test
+inputs and all 124 sets of possible and observed outcomes. It also verified
+200 source bindings across 84 files, 30 documentation paths, 44 changed
+interfaces and 17 additions. It used the existing raw data. An independent
+test rerun and formal T068 review remain separate.
+
 ## T044 · Nachprüfung / Fixture recheck · 2026-12-20 UTC
 
 DE: Im ersten [Ubuntu-Lauf](https://github.com/hindermath/absdd-image-sandbox/actions/runs/50634376303)

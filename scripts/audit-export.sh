@@ -13,7 +13,9 @@ copilot_dir="${COPILOT_HOME:-/home/adedev/.copilot}"
 audit_dir="${AUDIT_DIR:-/audit}"
 audit_date="${AUDIT_DATE:-$(date -u +%F)}"
 audit_output="${AUDIT_OUTPUT:-${audit_dir}/${audit_date}.jsonl}"
-audit_run_id="${AUDIT_RUN_ID:-$(python3 -c 'import uuid; print(uuid.uuid4())')}"
+# Match audit-retention: use the OS-owned interpreter, excluding project cwd,
+# user site-packages and PYTHON* configuration from lifecycle imports.
+audit_run_id="${AUDIT_RUN_ID:-$(/usr/bin/python3 -I -c 'import uuid; print(uuid.uuid4())')}"
 project_path="${AUDIT_PROJECT_PATH:-${PWD:-unknown}}"
 actor="${AUDIT_ACTOR:-$(id -un 2>/dev/null || whoami 2>/dev/null || printf 'unknown')}"
 exported_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"

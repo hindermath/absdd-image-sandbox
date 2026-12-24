@@ -50,12 +50,12 @@ unrelated histories or inherit approvals. Personal product repos stay separate.
    Build-Wrapper nutzen. [Toolchain auswaehlen](toolchains/README.md).
    **EN:** Open your project in its designated mount, use lock files and
    project-local build wrappers; select its toolchain.
-5. **DE:** Optional [VS Code anbinden](vscode-dev-containers.md).
-   Desktop-Anwendung auf dem Host, Shell und Compiler im Container nicht
-   verwechseln. Installierte CLI bedeutet keine Desktop-Fernsteuerung.
-   **EN:** Optionally attach VS Code. Distinguish the host desktop app from
-   the container shell and compiler. Installing a CLI does not provide
-   desktop remote control.
+5. **DE:** Beachte die [Zugangsgrenzen](vscode-dev-containers.md).
+   Nutze nur freigegebenes OpenCode Web als grafische Oberfläche.
+   Kein SSH-Benutzerzugang und kein Editor-Attach.
+   **EN:** Follow the [access limits](vscode-dev-containers.md).
+   Use only approved OpenCode Web for graphical access.
+   No SSH login or editor attachment.
 6. **DE:** Vor KI-Nutzung [Agenten und Spec Kit](agenten-und-spec-kit.md)
    lesen. Nur genehmigte Daten und Werkzeuge nutzen. Fuer Einzelauftraege
    [Prompt-Dispatcher](agent-prompt.md) verwenden; er richtet keine Anmeldung

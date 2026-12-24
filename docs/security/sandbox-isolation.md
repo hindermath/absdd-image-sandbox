@@ -47,7 +47,7 @@ wird ueber Podman Compose gebaut und gestartet.
 | Codex-Schreibgrenzen | `codex/config.toml`: `sandbox_mode = "workspace-write"`; `codex/requirements.toml`: `allowed_sandbox_modes`, `permissions.filesystem.deny_read`; `scripts/codex-bwrap-wrapper.sh` | Codex schreibt ausschliesslich im image-eigenen Transaktionspfad `/home/adedev/codex-workspace`. Dessen `.git`-, `.agents`- und `.codex`-Platzhalter sind root-eigen und read-only; sensitive Benutzer- und Providerpfade bleiben unlesbar. Host-Projektmounts dienen agentenlosen Installations- und Prueflaeufen sowie kontrolliertem Import und Export. |
 | OpenCode-Schreib- und Leseregeln | `opencode.jsonc`: `permission.edit`, `permission.bash`, `permission.webfetch`, `permission.read` | OpenCode fragt fuer Shell-Kommandos und Webfetch nach Freigabe und blockiert das Lesen typischer Secret- und Tool-State-Pfade. |
 | Netzwerkstatus | `docs/security/network-decision.md`: freier Egress als Open dokumentiert; `codex/config.toml`: `[sandbox_workspace_write].network_access = false` | Die Containerumgebung nutzt den normalen Compose-Netzwerkpfad. Innerhalb von Codex ist Netzwerkzugriff im Workspace-Write-Sandboxmodus deaktiviert. Die Egress-Grenze ist ein offener Plattformpunkt, keine agentische Risikoakzeptanz. |
-| Optionaler VS-Code-Zugang | `.devcontainer/devcontainer.json`, `README.md`, `compose.yml` | VS Code kann von aussen per Dev Containers an den laufenden `ade`-Container anhaengen. Dabei wird kein dauerhafter Browser-IDE- oder VS-Code-Server-Dienst im Image gestartet und kein zusaetzlicher IDE-Port veroeffentlicht; VS Code installiert seinen Remote-Server beim Verbinden selbst in den Container. |
+| Grafischer Zugang für Feature 004 | `README.md`, `compose.yml` | Nur OpenCode Web nach gesonderter Prüfung von Anmeldung, Portbindung und Trennung der Host-Identitäten. Kein SSH-Benutzerzugang oder Editor-Attach. |
 | Geheimnis-Trennung | `.gitignore`: `opencode.env`; `compose.yml`: `env_file: opencode.env`; `codex/config.toml`: `shell_environment_policy.exclude`; `codex/requirements.toml` und `opencode.jsonc`: Leseverbote fuer Secret-Pfade | Secrets werden nicht im Repository gespeichert. Lokale Provider-Schluessel duerfen nur bei Bedarf ueber `opencode.env` eingebracht werden und duerfen nicht in Logs, Inventare oder Dokumentation uebernommen werden. |
 | Audit-Metadaten | `scripts/audit-export.sh`; `scripts/compose-down-with-audit.sh`; `scripts/compose-down-with-audit.ps1`; `compose.yml`: Mount `./audit-logs:/audit`, `ADE_AUDIT_ON_STOP: "true"` | Der dokumentierte Standardweg exportiert Metadaten vor `compose down`. Der Stop-Hook im Image ist eine zusaetzliche Best-Effort-Absicherung bei graceful shutdown. |
 | Supply-Chain-Kontrolle | `Dockerfile`; `home-baseline.lock.json`; `scripts/sync-home-baseline-runtime.sh`; MCR-.NET-SDK-Basisimage per `sha256`-Digest, verifizierte Release-Artefakte und gepinnte Tool-ARGs; `scripts/build-and-sbom.*` | Das Basisimage ist per Digest referenziert. Die eingebettete MIT-lizenzierte Level-0-Quelle wird als Shallow-Git-Checkout aus einem Release geladen; Build und Lock-Validator erzwingen Tag und exakten Commit. Keine Baseline-Skripte laufen automatisch. Nur der ausdrueckliche Runtime-Wrapper darf manifestdefinierte Runtime-Inhalte konfliktgeschuetzt nach `/home/adedev` schreiben. Fuer das finale Image kann eine CycloneDX-SBOM erzeugt werden. |
@@ -87,7 +87,7 @@ Schutzniveau-Bewertung eintragen)`
 - `Dockerfile`
 - `compose.yml`
 - `compose.home-baseline.yml`
-- `.devcontainer/devcontainer.json`
+- [Feature 004](../architecture/004-container-hardening-followup/context-and-decisions.md)
 - `codex/config.toml`
 - `codex/requirements.toml`
 - `opencode.jsonc`
@@ -114,7 +114,7 @@ built and started with Podman Compose.
 | Codex write boundaries | `codex/config.toml`: `sandbox_mode = "workspace-write"`; `codex/requirements.toml`: `allowed_sandbox_modes`, `permissions.filesystem.deny_read`; `scripts/codex-bwrap-wrapper.sh` | Codex writes only inside the image-owned transaction path `/home/adedev/codex-workspace`. Its `.git`, `.agents`, and `.codex` placeholders are root-owned and read-only; sensitive user and provider paths remain unreadable. Host project mounts support agentless installation and tests plus controlled import and export. |
 | OpenCode write and read rules | `opencode.jsonc`: `permission.edit`, `permission.bash`, `permission.webfetch`, `permission.read` | OpenCode asks before shell commands and webfetch and blocks reads from typical secret and tool-state paths. |
 | Network status | `docs/security/network-decision.md`: unrestricted egress documented as Open; `codex/config.toml`: `[sandbox_workspace_write].network_access = false` | The container uses the normal Compose network path. Codex workspace-write network access is disabled. The egress boundary remains an open platform item, not agent risk acceptance. |
-| Optional VS Code access | `.devcontainer/devcontainer.json`, `README.md`, `compose.yml` | VS Code can attach from the host to the running `ade` container through Dev Containers. No long-running browser IDE or VS Code Server service is started in the image and no additional IDE port is published; VS Code installs its remote server into the container when it connects. |
+| Graphical access for Feature 004 | `README.md`, `compose.yml` | Only OpenCode Web after separate checks of authentication, port binding and host identity isolation. No user SSH login or editor attachment. |
 | Secret separation | `.gitignore`: `opencode.env`; `compose.yml`: `env_file: opencode.env`; `codex/config.toml`: `shell_environment_policy.exclude`; `codex/requirements.toml` and `opencode.jsonc`: read denies for secret paths | Secrets are not stored in the repository. Local provider keys may be provided through `opencode.env` when needed and must not be copied into logs, inventories, or documentation. |
 | Audit metadata | `scripts/audit-export.sh`; `scripts/compose-down-with-audit.sh`; `scripts/compose-down-with-audit.ps1`; `compose.yml`: mount `./audit-logs:/audit`, `ADE_AUDIT_ON_STOP: "true"` | The documented standard path exports metadata before `compose down`. The image stop hook is an additional best-effort safeguard on graceful shutdown. |
 | Supply-chain control | `Dockerfile`; `home-baseline.lock.json`; `scripts/sync-home-baseline-runtime.sh`; MCR .NET SDK base image pinned by digest, verified release artifacts, and pinned tool arguments; `scripts/build-and-sbom.*` | The embedded MIT-licensed Level-0 source is a shallow Git checkout from a release; the build and lock validator enforce its tag and exact commit. No baseline script runs automatically. Only the explicit runtime wrapper may write manifest-defined Runtime content to `/home/adedev`, with conflict protection. A CycloneDX SBOM can be generated for the final image. |
@@ -151,7 +151,7 @@ protection-level assessment)`
 - `Dockerfile`
 - `compose.yml`
 - `compose.home-baseline.yml`
-- `.devcontainer/devcontainer.json`
+- [Feature 004](../architecture/004-container-hardening-followup/context-and-decisions.md)
 - `codex/config.toml`
 - `codex/requirements.toml`
 - `opencode.jsonc`

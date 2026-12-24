@@ -1,48 +1,158 @@
-# Mac-A-Coverage und Plattformuebergabe / Mac-A coverage and platform handoff
+# Abdeckung und Plattformübergabe / Coverage and platform handoff
 
-## Mac C · 2026-12-20 · T043 / T044 / T053
+## Mac C · 2026-12-23 · T043 / T044 / T053
 
-DE: Verwende auf beiden Systemen denselben geprüften Quellstand aus
-[LP7](secure-coding-review.md), einen sauberen Checkout mit LF-Zeilenenden
-und getrennte private Ausgabeordner. Die älteren Zahlen unten sind historisch.
-Prüfe zuerst die 124 Modul- und 200 Schnittstellenbindungen.
+DE: Die [Messung](secure-coding-review.md) gilt für lokale Ergänzungen
+auf Basis von `6e25a85`. Der Basiscommit allein enthält die neuen Tests
+nicht. Vor der Übertragung denselben geprüften Stand für beide Zielsysteme
+festlegen. Saubere Arbeitskopien mit LF-Zeilenenden und getrennte private
+Ausgabeordner verwenden. Zuerst 124 Modul-, 200 Schnittstellen- und
+22 Gate-Quellbindungen prüfen. Die Angaben vom November sind historisch.
 Der portable Lauf braucht Python ab 3.11 und PowerShell 7. Prüfe je Fall
 Original und instrumentierte Kopie, Prozessende, Hash und Plattform.
 Fehlende native Prüfungen bleiben offen. Bei Abweichungen die Messung stoppen,
 den betroffenen Quellstand abgleichen und neu messen.
 
-EN: Use the same reviewed revision on both systems, clean LF checkouts
-and separate private output directories. Older counts below are historical.
-Check the 124 modules and 200 interface bindings first. The portable runner
+EN: The measurement includes local changes on top of `6e25a85`. The base
+alone lacks the new tests. Identify one reviewed revision for both systems
+before transfer. Use clean LF checkouts and separate private output folders.
+Verify the 124 module, 200 interface and 22 gate bindings first.
+November figures are historical. The portable runner
 requires Python 3.11 or newer and PowerShell 7. Compare original and traced
 runs, process exit, digest and platform. Keep missing native checks open.
 Stop on disagreement, reconcile sources and remeasure affected paths.
 
+### Prüfmenge / Scope
+
+| Gruppe / Group | Beide / Both | Nur Windows / Windows only | Nur WSL2 / WSL2 only | Ohne beide / Neither | Gesamt / Total |
+|---|---:|---:|---:|---:|---:|
+| Öffentlich und UI / Public and UI | 82 | 8 | 4 | 8 | 102 |
+| Pflicht / Mandatory | 40 | 7 | 4 | 10 | 61 |
+
+DE: Die Gruppen überschneiden sich. Im [Katalog](interface-catalog.json)
+zuerst die 44 geänderten und 17 neuen IDs aus `sourceReconciliation`
+auswählen. Die 61 Pflicht-IDs umfassen 50 öffentliche Modi, sechs UI-Abläufe
+und fünf interne Grenzen. Dann die übrigen IDs prüfen. Pro ID die Liste
+`platformVariants` abarbeiten. Nur vollständige Positiv- und Negativpaare
+aller geforderten Varianten zählen. 82 der 102 öffentlichen Modi und
+UI-Abläufe sowie alle 61 Pflicht-IDs sind erforderlich. „Ohne beide“
+kann weitere Host- oder Containerprüfungen verlangen.
+
+EN: The groups overlap. Start with the 44 changed and 17 new IDs in
+`sourceReconciliation`. These 61 mandatory IDs cover 50 public modes,
+six UI flows and five internal boundaries. Then check the remaining IDs.
+Follow `platformVariants` for each ID. Count only complete positive and
+negative pairs across all required variants. At least 82 of 102 public and
+UI IDs and all 61 mandatory IDs must qualify. “Neither” can still require
+other host or container tests.
+
+### Offene Dateien und Varianten / Open files and variants
+
+DE: Auf dem Host in PowerShell 7 ohne Profil aus der Repository-Wurzel
+ausführen. Der folgende lesende Auszug nennt 75 offene Dateien und 111
+Schnittstellen. `MissingTo85` ist die kleinste Zahl zusätzlicher Ausgänge
+beim jetzigen Nenner. `Open` bedeutet, dass ein Nenner fehlt. `Mandatory`
+markiert die 61 Pflicht-IDs. Bei abweichenden Zahlen zuerst Basis und
+Kataloge prüfen. Der Auszug erteilt keine Freigabe.
+
+EN: Run in PowerShell 7 without a profile at the host repository root.
+This read-only query lists 75 open files and 111 interfaces. `MissingTo85`
+is the minimum number of additional outcomes with the current denominator.
+`Open` means the denominator is missing. `Mandatory` identifies the 61
+required IDs. Check the base revision and catalogs if counts differ.
+This query grants no approval.
+
+~~~powershell
+$directory = 'docs/security/secure-development/004-container-hardening-followup'
+$modules = (Get-Content -Raw "$directory/coverage-modules.json" | ConvertFrom-Json).modules
+$catalog = Get-Content -Raw "$directory/interface-catalog.json" | ConvertFrom-Json
+$required = @($catalog.sourceReconciliation.changedInterfaceIds) +
+            @($catalog.sourceReconciliation.newInterfaceIds)
+$gaps = foreach ($module in $modules) {
+    $count = $module.branchDenominator
+    if ($count -eq 0 -or 100 * $module.observedCount -lt 85 * $count) {
+        [pscustomobject]@{
+            Path = $module.path
+            Observed = $module.observedCount
+            Possible = $count
+            MissingTo85 = if ($count) {
+                [int][math]::Ceiling(85 * $count / 100) - $module.observedCount
+            } else { 'Open' }
+        }
+    }
+}
+$gaps | Sort-Object Path | Format-Table -Wrap
+$catalog.interfaces | Sort-Object interfaceId | Select-Object interfaceId,
+    @{Name='Mandatory'; Expression={ $_.interfaceId -in $required }},
+    @{Name='Variants'; Expression={ $_.platformVariants -join ', ' }} | Format-Table -Wrap
+~~~
+
+DE: Auf Mac C sind weitere isolierte Fälle für Auditfehler, die Übergabe
+an den Wartungskern, Versionsregeln und den Abbruch mehrstufiger Vorgänge
+möglich. Für den Bash-Statistikstarter fehlen insbesondere WSL2-Pfade.
+Bei `compress-wsl-vhdx.ps1` und `start-wsl-after-compaction.ps1` belegt
+der Mac jeweils nur die Ablehnung auf dem falschen Host. Die drei Wrapper
+ohne Nenner benötigen einen Methodenentscheid im Review. Keinen echten
+Wartungs-, Komprimierungs- oder Löschvorgang aus dieser Liste ableiten.
+
+EN: Mac C can add isolated cases for audit failures, maintenance dispatch,
+version rules and cancellation of multi-stage operations. The statistics
+wrapper still lacks WSL2 paths. The two WSL management scripts above
+only demonstrated refusal on the wrong host. The three wrappers without
+a denominator need a separate measurement decision. This list does not
+authorize actual maintenance, compression or deletion.
+
+### Ausführung / Execution
+
+DE: Im Wurzelverzeichnis mit lokalem Git und den genannten Werkzeugen
+ausführen. Der portable Lauf allein enthält keine Rendererfälle. Der eigene
+Test prüft Render, CheckOnly und DryRun mit echtem Git im temporären
+Repository. Windows verwendet den PowerShell-Einstieg. WSL2 verwendet
+Bash und Linux-PowerShell ohne Windows-Interop. Deren gesonderte Prüfung
+bleibt offen. Zwei Katalogtests, drei Bindungstests und ein Renderertest
+müssen ohne Auslassung bestehen. Bei Fehlern zuerst Pins, Werkzeuge,
+Zeilenenden und Plattform prüfen. Keine Prüfsumme ungeprüft ersetzen.
+
+EN: Run at the repository root with local Git and the tools listed above.
+The portable run excludes renderer cases. The separate test covers Render,
+CheckOnly and DryRun using real Git in a temporary repository. Windows uses
+PowerShell. WSL2 uses Bash and Linux PowerShell. Windows interop needs a
+separate check. Expect two catalog tests, three binding tests and one
+renderer test with no skips. On failure check pins, tools, line endings and
+platform first. Review any digest change before replacing a pin.
+
 **Windows-Host / Windows host** · PowerShell 7
 
 ~~~powershell
+python -B -m unittest -v scripts.tests.test_feature004_catalog_bindings scripts.tests.test_feature004_interface_pairs.CatalogTests scripts.tests.test_feature004_renderer_native
 python scripts/tests/test_feature004_powershell_outcomes.py --portable-report
 ~~~
 
 **Ubuntu unter WSL2 / Ubuntu on WSL2** · Bash
 
 ~~~bash
+python3 -B -m unittest -v scripts.tests.test_feature004_catalog_bindings scripts.tests.test_feature004_interface_pairs.CatalogTests scripts.tests.test_feature004_renderer_native
 python3 scripts/tests/test_feature004_powershell_outcomes.py --portable-report
 ~~~
 
-DE: Beide Läufe müssen JSON auf der Standardausgabe liefern. Windows prüft
+DE: Beide portablen Läufe müssen JSON auf der Standardausgabe liefern. Windows prüft
 zusätzlich ACLs, Reparse Points, WinGet, VHDX und WSL-Start. Ubuntu prüft
 Linux-Dateirechte, Symlinks und Prozessgrenzen im Linux-Dateisystem.
-T060 und T061 führen ihre Terminal-, Image- und IDE-Prüfungen getrennt aus.
+T060 und T061 führen ihre Terminal-, Image- und OpenCode-Web-Prüfungen getrennt aus.
 Vor T068 Zähler, Varianten und Restpunkte konsolidieren.
 
-EN: Both runs must emit JSON on standard output. Add Windows ACL, reparse
+EN: Both portable runs must emit JSON on standard output. Add Windows ACL, reparse
 point, WinGet, VHDX and WSL startup cases. On Ubuntu add Linux permissions,
 symlinks and process tests on the Linux filesystem. Perform terminal, image
-and IDE checks separately under T060 and T061. Reconcile counts, variants
+and OpenCode Web checks separately under T060 and T061. Reconcile counts, variants
 and gaps before T068.
 
 ## Historischer Auftrag vom 2. November / Historical instructions from November 2
+
+**2026-12-23 · DE:** Alle folgenden IDE- und Attach-Anweisungen sind aufgehoben.
+Für T060/T061 gilt die gesonderte [Web-Prüfung nach Q5](../../../../specs/004-container-hardening-followup/quickstart.md).
+**EN:** All IDE and attachment instructions below are withdrawn.
+Use the separate Q5 web checks for T060/T061.
 
 ## Deutsch
 

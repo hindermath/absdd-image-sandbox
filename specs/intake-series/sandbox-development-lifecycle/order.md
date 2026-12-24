@@ -13,17 +13,17 @@ hardening and before acceptance. The manifest is authoritative. The five
 states are Completed, Eligible, Blocked, Blocked, Blocked. Eligible selects
 a candidate only; it grants no implementation or delivery authority.
 
-## Prüfung der Reihe / Series review — 2026-12-19
+## Prüfung der Reihe / Series review — 2026-12-24
 
 DE: Der [Prüfbericht](../../intake-review-reports/sandbox-development-lifecycle.md)
-zum Auftrag `5b82cdb3-237f-5d68-8a1c-7f5e70207f8e` ersetzt die frühere Bewertung.
-Die [Änderung](../../intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/proposal.json)
-dokumentiert die Quellstände der vier aktiven Lastenhefte.
+zum Auftrag `a722c9f7-520c-4a3e-bd2e-7a44a110cbb7` ersetzt die frühere Bewertung.
+Die [Änderung](../../intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/proposal.json)
+dokumentiert die erneuerten Quellbindungen der Positionen 2, 4 und 5.
 
 EN: The [report](../../intake-review-reports/sandbox-development-lifecycle.md)
-for request `5b82cdb3-237f-5d68-8a1c-7f5e70207f8e` replaces the previous assessment.
-The [change record](../../intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/proposal.json)
-identifies the sources of the four active intakes.
+for request `a722c9f7-520c-4a3e-bd2e-7a44a110cbb7` replaces the previous assessment.
+The [change record](../../intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/proposal.json)
+records refreshed source bindings for positions 2, 4 and 5.
 
 <!-- secure-development-hardening-order:start -->
 ## Verlinkte Lastenheft-Reihenfolge / Linked Requirements Order

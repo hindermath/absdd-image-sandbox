@@ -18,11 +18,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.tests.feature004_sources import current_pin
 
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures/hardening-followup/bash"
-SOURCES = {item["path"]: item["sha256"] for item in
+SOURCES = {item["path"]: current_pin(item["path"], item["sha256"]) for item in
         json.loads((FIXTURES / "reviewed-sources.json").read_bytes())}
 BASH = shutil.which("bash")
 UTILITIES = "dirname basename grep cut tr sed awk head tail cat wc sort cp chmod find mktemp rm mkdir rmdir touch ls realpath"
@@ -56,10 +59,15 @@ def bash_ready():
 
 
 def missing_prerequisite(case):
+    if case.environment.get("INTAKE_TOOLS") and not (shutil.which("shasum") or shutil.which("sha256sum")):
+        return "Missing SHA-256 utility"
+    if case.name == "render-project-statistics" and case.environment.get("NO_PWSH") and Path("/snap/bin/pwsh").exists():
+        return "Cannot test absent PowerShell here"
     tool = case.environment.get("TEST_TOOL")
     if tool and not shutil.which(tool):
         return f"Missing optional test utility: {tool}"
-    if case.name == "dotnet/dotnet-wrapper" or (case.name == "lib/hg-deps" and tool == "rg"):
+    if (case.name == "dotnet/dotnet-wrapper" or (case.name == "lib/hg-deps" and tool == "rg")
+            or case.environment.get("NEEDS_PROCESS_SUBSTITUTION")):
         # Some file sandboxes block process substitution even when Bash starts.
         if subprocess.run([BASH, "--noprofile", "--norc", "-c", ": 2> >(:)"],
                           env={}, timeout=10, capture_output=True).returncode:
@@ -79,15 +87,34 @@ def invoke(case, source, prelude=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source)
         (root / "input").write_text("private-fixture", encoding="utf-8")
+        if case.environment.get("LOCAL_SBOM"):
+            (root / "sbom.json").write_text('{"components":[{"name":"fixture","type":"lib"}]}', encoding="utf-8")
+            (tools / "uniq").symlink_to(shutil.which("uniq", path="/usr/bin:/bin"))
         (root / "sample.md").write_text("# Heading\n    ## Code\n### Gap\n", encoding="utf-8")
         (tools / "bash").symlink_to(BASH)
         for tool in UTILITIES.split():
             (tools / tool).symlink_to(shutil.which(tool, path="/usr/bin:/bin"))
+        if case.environment.get("INTAKE_TOOLS"):
+            for tool in ("od", "iconv", "uniq"):
+                (tools / tool).symlink_to(shutil.which(tool, path="/usr/bin:/bin"))
+            hashing = "shasum" if shutil.which("shasum") else "sha256sum"
+            (tools / hashing).symlink_to(shutil.which(hashing))
         if tool := case.environment.get("TEST_TOOL"):
             if tool not in {"rg", "jq", "sha256sum", "shasum"}:
                 raise ValueError("Unexpected test tool")
             (tools / tool).symlink_to(shutil.which(tool))
         doubles = DOUBLES.split()
+        if case.environment.get("PLAIN_UI"):
+            # Only the script and dummy prerequisites exist. The storage
+            # maintainer is deliberately absent even if a prompt regresses.
+            doubles.extend(["git", "tee"])
+            (target.parent / "lib").mkdir()
+            (target.parent / "lib/agentic_workspace_fleet.py").touch()
+        if case.environment.get("STORAGE_ENGINE"):
+            (target.parent / "lib").mkdir()
+            (target.parent / "lib/workspace_storage_maintenance.py").touch()
+        if case.environment.get("NO_PYTHON"):
+            doubles.remove("python3")
         if case.name == "hooks/pre-push":
             doubles.extend(["git", "gitleaks"])
         if case.name == "smoke-test-documentation":
@@ -100,7 +127,7 @@ def invoke(case, source, prelude=None):
             if tool == "pwsh" and case.environment.get("NO_PWSH"):
                 continue
             if tool == "python3" and case.name in {
-                "lib/hg-forgejo", "templates/antigravity-statusline", "setup-antigravity-settings"
+                "lib/hg-forgejo", "templates/antigravity-statusline", "setup-antigravity-settings", "analyze-sbom"
             }:
                 (tools / tool).symlink_to(sys.executable)
                 continue
@@ -115,11 +142,26 @@ def invoke(case, source, prelude=None):
             (target.parent / "lib/secure-development-hardening.sh").write_bytes(b":\n")
         if case.name == "build-and-sbom":
             (root / "Dockerfile").write_bytes(b"ARG SYFT_VERSION=1.0.0\n")
-        if case.name == "render-project-statistics":
+        if case.name == "render-project-statistics" and not env.get("NO_RENDERER"):
             target.with_suffix(".ps1").touch()
+        if case.name == "rename-lastenheft" and env.get("COLLISION"):
+            (root / "sample.004.md").touch()
         if case.name == "setup-antigravity-settings" and not env.get("NO_TEMPLATE"):
             (target.parent / "templates").mkdir()
             (target.parent / "templates/antigravity-statusline.sh").touch()
+            if env.get("SETTINGS"):
+                profile = home / "settings"
+                profile.mkdir()
+                env["ANTIGRAVITY_HOME"] = str(profile)
+                status = profile / "statusline.sh"
+                status.touch()
+                data = dict(toolPermission="strict", artifactReviewPolicy="asks-for-review",
+                            enableTerminalSandbox=True, allowNonWorkspaceAccess=False, enableTelemetry=False,
+                            statusLine=dict(type="command", command=str(status)))
+                if env["SETTINGS"] == "drift":
+                    data["enableTelemetry"] = True
+                (profile / "settings.json").write_text(
+                    "{" if env["SETTINGS"] == "invalid" else json.dumps(data), encoding="utf-8")
         if case.name == "test-documentation-impact":
             (target.parent / "validate-documentation-impact.sh").write_bytes(
                 b'[[ -n "${CLASS_MISMATCH:-}" && "$2" == */*valid.json ]]\n'
@@ -170,7 +212,10 @@ def invoke(case, source, prelude=None):
         if case.name == "dotnet/dotnet-wrapper":
             # The reviewed wrapper uses an absolute path. Fail before sourcing if
             # Bash cannot resolve the test function ahead of that executable.
-            args.extend(["-c", 'function /usr/bin/dotnet { echo synthetic dotnet; return "${BACKEND:-0}"; }\n'
+            args.extend(["-c", 'function /usr/bin/dotnet { [[ $# == 1 && "$1" == --version ]] || return 82; '
+                         'echo \'An issue was encountered verifying workloads. For more information, '
+                         'run "dotnet workload update".\' >&2; echo "keep warning" >&2; '
+                         'echo synthetic dotnet; return "${BACKEND:-0}"; }\n'
                          '[[ $(type -t /usr/bin/dotnet) == function ]] || exit 81\n'
                          'file=$1; shift; source "$file"', "fixture"])
         elif case.function:
@@ -204,6 +249,10 @@ def invoke(case, source, prelude=None):
         if env.get("HOOKS") and not os.access(root / ".git/hooks/example", os.X_OK):
             raise AssertionError("Fixture hook not executable")
         outputs = tuple(stream.replace(os.fsencode(root), b"<fixture>") for stream in (result.stdout, result.stderr))
+        if case.environment.get("PLAIN_UI"):
+            # The confirmation preview prints the private path with Bash printf %q.
+            quoted_root = os.fsencode(root).replace(b" ", b"\\ ")
+            outputs = tuple(stream.replace(quoted_root, b"<fixture>") for stream in outputs)
         return outputs, events
 
 
@@ -302,6 +351,64 @@ def explore():
 
 
 class BashTests(unittest.TestCase):
+    @unittest.skipUnless(bash_ready() and importlib.util.find_spec("tree_sitter_bash") and
+                         importlib.util.find_spec("tree_sitter"), "Needs Bash 5 and pinned Bash parser")
+    def test_operator_choices_and_cleanup(self):
+        decisions = load("decisions")
+
+        def replay(source, case):
+            record, traced, index = decisions.collect(case.path, source, BASH)
+            before, _ = invoke(case, source)
+            after, rows = invoke(case, traced, decisions.PRELUDE)
+            self.assertEqual(before, after)
+            return record, list(decode(rows, index))
+
+        for op in ("-", ":-", "+", ":+", "=", ":=", "?", ":?"):
+            for value in (None, "", "test data"):
+                with self.subTest(op=op, value=value):
+                    present = value is not None and (value != "" or not op.startswith(":"))
+                    selected = present if op.endswith("+") else not present
+                    error = selected and op.endswith("?")
+                    case = CASES.Case("operator", expected=1 if error else 0,
+                                      environment={} if value is None else {"INPUT": value})
+                    source = ('set -eu\nresult="${INPUT' + op + 'word}"\n'
+                              'printf "%s" "$result"\n').encode()
+                    record, events = replay(source, case)
+                    self.assertEqual(2, record["branchDenominator"])
+                    self.assertEqual(["taken" if selected else "other-or-failure"],
+                                     [e["outcome"] for e in events])
+
+        for reset in (b"", b"trap - EXIT\n"):
+            source = b"""set -eu
+file=input
+trap 'rm -f -- "$file"' EXIT
+""" + reset + b"exit 7\n"
+            record, events = replay(source, CASES.Case("cleanup", expected=7))
+            self.assertEqual([] if reset else ["handler"], [e["outcome"] for e in events])
+
+        # A skipped nested operator must not earn credit for the parent's hit.
+        record, events = replay(b'x="${OUTER:-${INNER:?bad}}"\n', CASES.Case(
+            "nested", environment={"OUTER": "set"}))
+        self.assertEqual(4, record["branchDenominator"])
+        self.assertEqual(1, len(events))
+        self.assertEqual(record["decisionSites"][0]["id"], events[0]["decisionId"])
+
+    @unittest.skipUnless(bash_ready(), "Requires Bash 5 on a POSIX host")
+    def test_branchless_wrappers_preserve_backend_exit(self):
+        for name in ("dotnet/dotnet-wrapper", "opencode-tui", "opencode-tui-mini"):
+            cases = [case for case in CASES.cases() if case.name == name]
+            self.assertEqual({0, 3}, {case.expected for case in cases})
+            for case in cases:
+                with self.subTest(name=name, code=case.expected):
+                    missing = missing_prerequisite(case)
+                    if missing:
+                        self.skipTest(missing)
+                    (stdout, stderr), _ = invoke(case, reviewed(case.path))
+                    if name == "dotnet/dotnet-wrapper":
+                        self.assertEqual((b"synthetic dotnet\n", b"keep warning\n"), (stdout, stderr))
+                    else:
+                        self.assertEqual((f"fake {name}\n".encode(), b""), (stdout, stderr))
+
     def test_trace_requires_identity_and_actual_status(self):
         index = [("one", "ok", "fail"), ("two", "event", None)]
         events = list(decode([b"23 2 0", b"42 0 1"], index))

@@ -27,7 +27,7 @@ function Assert-PinThrows {
 }
 function ConvertTo-PinFixtureJson { param($Value) ConvertTo-Json -InputObject $Value -Depth 20 -Compress }
 $context=Get-AdePinContext $root
-Assert-Pin ($context.values.Count -eq 29) 'all existing ARGs have explicit coverage'
+Assert-Pin ($context.values.Count -eq 31) 'all existing ARGs have explicit coverage'
 $before=Get-AdePinTextHash $context.text
 $fixtures=@{}
 $fixtures['https://api.adoptium.net/v3/info/available_releases']='{"available_lts_releases":[21,25]}'
@@ -43,9 +43,9 @@ $mavenArchive = "apache-maven-$mavenFixtureVersion-bin.tar.gz"
 $fixtures["https://archive.apache.org/dist/maven/maven-$($mavenPin.Major)/$mavenFixtureVersion/binaries/$mavenArchive.sha512"] = 'c' * 128
 $fixtures['https://static.rust-lang.org/dist/channel-rust-stable.toml']="[pkg.rust]`nversion = `"1.99.2 (fixture)`"`n"
 $fixtures['https://static.rust-lang.org/rustup/release-stable.toml']="schema-version = '1'`nversion = '1.99.2'`n"
-$fixtures['https://go.dev/dl/?mode=json&include=all']=ConvertTo-PinFixtureJson @(@{version='go1.27.4';stable=$true;files=@(
-    @{os='linux';arch='amd64';kind='archive';filename='go1.27.4.linux-amd64.tar.gz';sha256=('a'*64)},
-    @{os='linux';arch='arm64';kind='archive';filename='go1.27.4.linux-arm64.tar.gz';sha256=('b'*64)})})
+$fixtures['https://go.dev/dl/?mode=json&include=all']=ConvertTo-PinFixtureJson @(@{version='go1.27.6';stable=$true;files=@(
+    @{os='linux';arch='amd64';kind='archive';filename='go1.27.6.linux-amd64.tar.gz';sha256=('a'*64)},
+    @{os='linux';arch='arm64';kind='archive';filename='go1.27.6.linux-arm64.tar.gz';sha256=('b'*64)})})
 $fixtures['https://api.github.com/repos/astral-sh/python-build-standalone/releases/latest']=ConvertTo-PinFixtureJson @{tag_name='20261022';draft=$false;prerelease=$false;assets=@(
     @{name='cpython-3.15.2+20261022-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz';digest=('sha256:'+('a'*64))},
     @{name='cpython-3.15.2+20261022-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz';digest=('sha256:'+('b'*64))})}
@@ -73,7 +73,7 @@ Set-AdePinFixtures $fixtures
 $report=Get-AdePinReport $context
 foreach($entry in $report.groups){ if($entry.status -ceq 'Blocked'){Write-Output "$($entry.group): $($entry.reason)"} }
 Assert-Pin ($report.status -ceq 'Ready') 'all provider families resolve against fixtures'
-Assert-Pin (@($report.groups).Count -eq 27) 'Python version and date are one atomic group'
+Assert-Pin (@($report.groups).Count -eq 29) 'Python version and date are one atomic group'
 Assert-Pin (@($report.groups|Where-Object status -eq 'Candidate').Count -gt 0) 'fixtures still produce mutable group proposals'
 Assert-Pin (@($report.groups|Where-Object { $_.group -ceq 'POWERSHELL_VERSION' -and $_.status -ceq 'Candidate' }).Count -eq 1) 'PowerShell fixture proposes a patch update'
 Assert-Pin (@($report.groups|Where-Object { $_.group -ceq 'SWIFT_DOCKER_TAG' -and $_.status -ceq 'PolicyHeld' }).Count -eq 1) 'Swift update awaits canonical Level-0 registry propagation'
@@ -90,8 +90,8 @@ foreach($proposal in @($report.groups|Where-Object status -eq 'Candidate')){
 Assert-Pin ((Get-AdePinTextHash $context.text) -ceq $before) 'discovery and preparation leave source bytes unchanged'
 $npm=@($report.groups|Where-Object group -eq 'NPM_VERSION')[0]
 Assert-Pin ($npm.status -ceq 'Current' -and $context.values.NPM_VERSION -ceq '12.2.2') 'npm retains its pinned major'
-Assert-Pin ($context.registry.baseImage.tag -ceq '11.0.100-resolute') 'MCR provides the SDK'
-Assert-Pin ($context.registry.compatibilityRuntimeImage.tag -ceq '10.0.15-resolute') 'MCR provides the compatibility runtime'
+Assert-Pin ($context.registry.baseImage.tag -ceq '11.0.101-resolute') 'MCR provides the SDK'
+Assert-Pin ($context.registry.compatibilityRuntimeImage.tag -ceq '10.0.16-resolute') 'MCR provides the compatibility runtime'
 $uv=@($report.groups|Where-Object group -eq 'UV_VERSION')[0]
 Assert-PinThrows {Update-AdePinDockerfile $context @{group='UV_VERSION';updates=@{UV_VERSION='9.0.0'};hashes=@{amd64=('a'*64)}}} 'missing ARM64 hash rejected'
 Assert-PinThrows {Update-AdePinDockerfile $context @{group='UV_VERSION';updates=@{UV_VERSION='9.0.0'};hashes=@{amd64=('a'*63);arm64=('b'*64)}}} 'malformed hash rejected'

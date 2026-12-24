@@ -154,5 +154,69 @@
   {
     "path": "scripts/validate-documentation-impact.ps1",
     "sha256": "afeea486d8b2899889dc0c2fbb94f02d03daa3c37e9629201ec14c7cde9bf645"
+  },
+  {
+    "path": "scripts/test-documentation-impact.ps1",
+    "sha256": "ee2bce0be68ae843b81cbf9ddfd1cc96e8afc8979c6ec6dd4c745236bf70c403"
+  },
+  {
+    "path": "scripts/start-wsl-after-compaction.ps1",
+    "sha256": "4467489928e7df8377bfd43b33b032dcf2ccc908469cbc0a3b4621aaa662917c"
+  },
+  {
+    "path": "scripts/resolve-model-routing.ps1",
+    "sha256": "b79f5980a629ceeb88cbae9c377383e5bcbb421bce50b0f9dadfcab185545ff1"
+  },
+  {
+    "path": "scripts/render-project-statistics.ps1",
+    "sha256": "7324462d0cc0fa4ca27f0b287865e6137669d8d3a1d859f4ea276117702925af"
+  },
+  {
+    "path": "scripts/maintain-agentic-winget-apps.ps1",
+    "sha256": "0fa144a0e586080aec9a21bdd2164ab3a6b287a59e511564ab22ea4fcf281b9c"
+  },
+  {
+    "path": "scripts/lib/invoke-msl-toolchains.ps1",
+    "sha256": "c5883e203e4d506168c4f99a9de0681ff6dac590cd5be3083385236b6323479a"
+  },
+  {
+    "path": "scripts/install-spec-kit-governance-presets.ps1",
+    "sha256": "5ad2540ccd76643cd069c8c15bf34ad9bb3cd73feb970794a98e2965fbf73ce4"
+  },
+  {
+    "path": "scripts/build-secure-development-docs.ps1",
+    "sha256": "6bd9cce87d68468e6a70279880b7927d030d0a35b57cea37f287cb55c46826b2"
+  },
+  {
+    "path": "scripts/compress-wsl-vhdx.ps1",
+    "sha256": "ecc3a9f52df99b9f3dc16a4c35fe3f154b402cb35386ed902384a03376bb92cb"
+  },
+  {
+    "path": "scripts/check-homogeneity.ps1",
+    "sha256": "9fbc55ebdac676641b548a8301c859fe2d9ae94c54f2dd62fc18e9abb2b4b2b8"
+  },
+  {
+    "path": "scripts/check-gsdb-self-assessment.ps1",
+    "sha256": "0a4e296b5ded77a6cbbeef996de0f55489022fa1908c8f754f17abedd483b30e"
+  },
+  {
+    "path": "scripts/test-requirements-intake-governance.ps1",
+    "sha256": "cd763b87dd792ce7102d49de41fb5bea862278bcaae651bb9e12c33832242146"
+  },
+  {
+    "path": "scripts/adapters/new-harnesses.ps1",
+    "sha256": "c38e9ba76cd43eef44eee90825a0952d6ff51afbb47bd45718b016e94f7d61b0"
+  },
+  {
+    "path": "scripts/adapters/invoke-harness-with-result.ps1",
+    "sha256": "a13b7c4a2abd598dbbe00ffda0c58ea602375e6b3c2bc1ba753aaa639ba3c99a"
+  },
+  {
+    "path": "scripts/init-stats.ps1",
+    "sha256": "8ae5e6fc2f7952049a5ccc89a83e98bc9cb71f5ca8b8d991808f581819cd1e40"
+  },
+  {
+    "path": "scripts/update-toolchain-pins.ps1",
+    "sha256": "a83385d7fb2019b216c71504621ae55067fce1dc6fb411b8ea90815e1918b590"
   }
 ]

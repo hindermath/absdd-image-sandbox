@@ -39,15 +39,13 @@ command -v sourcekit-lsp
 git status --short
 ```
 
-## Editor / Editor
+## Projektwurzel / Project root
 
-**DE:** Für VS Code ist `swiftlang.swift-vscode` die vorgesehene Extension.
-Öffne das Verzeichnis mit der `Package.swift` als Projektwurzel, damit
-SourceKit-LSP das Paket erkennt.
+**DE:** Arbeite im Verzeichnis mit der `Package.swift`, damit SourceKit-LSP
+das Paket erkennt. Dafür ist keine Editorverbindung zur Sandbox vorgesehen.
 
-**EN:** For VS Code, `swiftlang.swift-vscode` is the intended extension. Open
-the directory containing `Package.swift` as the project root so SourceKit-LSP
-can recognize the package.
+**EN:** Work in the directory containing `Package.swift` so SourceKit-LSP
+can recognize the package. This workflow excludes remote editor attachment.
 
 ## Grenzen / Limits
 

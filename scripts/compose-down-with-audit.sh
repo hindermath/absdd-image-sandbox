@@ -60,7 +60,9 @@ fi
 mkdir -p -- "$audit_dir"
 audit_dir="$(cd "$audit_dir" && pwd -P)"
 day="$(date -u +%F)"
-run_id="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+# Use the OS-owned Python on macOS/Linux, as in audit-retention. Isolated
+# mode excludes project cwd, user site-packages and PYTHON* configuration.
+run_id="$(/usr/bin/python3 -I -c 'import uuid; print(uuid.uuid4())')"
 lock_dir="$audit_dir/.audit-stop.lock"
 if ! mkdir -- "$lock_dir" 2>/dev/null; then
   printf 'Audit stop blocked: audit directory is locked; inspect the owner before retry.\n' >&2

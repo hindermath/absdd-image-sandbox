@@ -133,7 +133,7 @@ registry.*
 - `compose.yml` baut das Image bereits lokal aus dem `Dockerfile`; es
   referenziert kein vorgebautes Projekt-Image.
 - Die Einstiegsdokumentation beschreibt Installation, Build, Start,
-  Tool-Pruefung, VS-Code-Zugriff und sauberes Stoppen.
+  Tool-Prüfung, die Zugangsgrenzen von OpenCode Web und sauberes Stoppen.
 - Das Level-0-Muster nutzt eine eigene Lernenden-Kopie als `origin` und die
   gepflegte Referenz als `upstream`. `origin` ist das Repository, in das die
   lernende Person schreibt; `upstream` liefert spaetere Aktualisierungen.
@@ -142,7 +142,7 @@ registry.*
 - Es gibt derzeit keinen Workflow, der das Sandbox-Image nach GHCR
   veroeffentlicht.
 
-*Compose already builds locally, learner documentation exists, and the Level-0
+*Compose already builds locally. Learner guidance covers OpenCode Web access limits. The Level-0
 model distinguishes a writable `origin` from the maintained `upstream`.
 GitHub is one supported profile among several Git-capable platforms. No
 current workflow publishes the sandbox image to GHCR.*
@@ -172,6 +172,26 @@ Plattformentscheidung.
 *The primary learning path is therefore a fork or institutional copy with
 `origin` and `upstream`. A GitHub template setting may only be evaluated as an
 optional profile. Enabling it remains a human platform decision.*
+
+## Zugang ab 23. Dezember 2026 / Access from 23 December 2026
+
+DE: Nach der [Zugangsentscheidung](../docs/architecture/004-container-hardening-followup/context-and-decisions.md) ist OpenCode Web im
+lokalen Browser die einzige grafische Oberfläche. Die lokale Podman-CLI
+(Kommandozeile) bleibt für Betrieb und Wartung verfügbar. Kein SSH-Login
+am Container (Fernanmeldung), kein Verbinden eines Editors wie VS Code
+und keine Weitergabe von Host-Anmeldungen, Schlüsselagenten oder
+Grafiksitzungen. Der interne Transport von Podman zu seiner virtuellen
+Maschine (VM) bleibt getrennt. Bei unerwarteter Weiterleitung anhalten
+und die verantwortliche Person informieren. Keine Zugangsdaten protokollieren.
+
+EN: Under the [access decision](../docs/architecture/004-container-hardening-followup/context-and-decisions.md), OpenCode Web in a local
+browser is the only graphical interface. The local Podman CLI (command
+line) remains available for operations and maintenance. Exclude SSH logins
+(remote sign-in) to the container, editor connections such as VS Code
+and forwarding host credentials, key agents or display sessions.
+Podman’s internal transport to its virtual machine (VM) is separate.
+Stop and notify the responsible person if unexpected forwarding occurs.
+Do not log credentials.
 
 ## Scope
 
@@ -460,7 +480,10 @@ required governance records.*
 - **AC-003:** `podman-compose config` laeuft in einem frischen Checkout ohne
   Fehler, nachdem die dokumentierten lokalen Vorlagendateien angelegt wurden.
 - **AC-004:** `podman compose build --pull` baut das Image lokal erfolgreich;
-  Start, Shell-Zugriff und sauberer Stopp funktionieren wie dokumentiert.
+  Start, lokale Shell über Podman und sauberer Stopp funktionieren wie
+  dokumentiert. Die Anleitung trennt den Einstieg ohne KI-Konto vom
+  freigegebenen lokalen Webzugang mit Anmeldepflicht. Ohne Webfreigabe
+  nennt sie die Lernbegleitung als Anlaufstelle.
 - **AC-005:** Der dokumentierte Smoke-Test bestaetigt die sechs
   Sprach-Toolchains, OpenCode, vier Required-Agenten und Syft.
 - **AC-006:** Eine Repository-Suche und CI-Pruefung bestaetigen, dass kein
@@ -492,7 +515,10 @@ required governance records.*
 - **AC-003:** `podman-compose config` succeeds in a fresh checkout after the
   documented local template files have been created.
 - **AC-004:** `podman compose build --pull` builds successfully locally;
-  startup, shell access and clean shutdown work as documented.
+  startup, a local shell via Podman and clean shutdown work as documented.
+  Guidance separates first use without an AI account from approved local
+  web access requiring authentication. Without web approval, it directs
+  learners to their instructor.
 - **AC-005:** The documented smoke test confirms six language toolchains,
   OpenCode, four required agents and Syft.
 - **AC-006:** Repository search and CI checks confirm no prebuilt project

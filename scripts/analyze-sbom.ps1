@@ -180,7 +180,9 @@ if ($Scan) {
     $sbomName = Split-Path -Leaf $resolvedSbom
     Write-Output ""
     Write-Output "Vulnerability scan with pinned Grype image: $GrypeImage"
-    $arguments = @("run", "--rm", "-v", "${sbomDirectory}:/work:ro", $GrypeImage, "sbom:/work/$sbomName")
+    $arguments = @("run", "--rm", "-e", "GRYPE_DB_CACHE_DIR=/tmp/grype-db",
+        "-e", "GRYPE_CHECK_FOR_APP_UPDATE=false", "-v", "${sbomDirectory}:/work:ro",
+        $GrypeImage, "sbom:/work/$sbomName")
     if ($ScanOutput) {
         $outputDirectory = Split-Path -Parent $ScanOutput
         if ($outputDirectory) { New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null }

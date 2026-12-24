@@ -24,6 +24,22 @@ case "${0##*/}" in
     esac ;;
   codex|agy|claude) echo fake agent ;;
   python3)
+    if [[ -n "${STORAGE_ENGINE:-}" ]]; then
+      case "$1" in
+        */workspace_storage_maintenance.py)
+          uuid='[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+          [[ "$*" =~ " --mode dry-run --profile safe --run-id "${uuid}$ ||
+             "$*" == *" --mode check-only --profile deep --run-id 00000000-0000-4000-8000-000000000001 --confirm-deep-cleanup" ]] || exit 82
+          echo simulated-storage
+          exit "${BACKEND:-0}" ;;
+        *) exit 83 ;;
+      esac
+    fi
+    if [[ "${2:-}" == ci-gate && "$1" == */agentic_workspace_fleet.py ]]; then
+      [[ "$*" == *' --repository-id demo --fixture-head sample --evidence-root output --dry-run' ]] || exit 82
+      echo simulated-ci
+      exit 0
+    fi
     [[ "$2" == run-mode && "$3" == --repo && "$5" == --mode ]] || exit 85
     printf 'fake mode %s' "$6"
     shift 6

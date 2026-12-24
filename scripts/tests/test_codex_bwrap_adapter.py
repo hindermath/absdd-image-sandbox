@@ -11,6 +11,24 @@ ROOT = Path(__file__).resolve().parents[2]
 
 @unittest.skipUnless(os.name == "posix", "Linux adapter uses POSIX ownership semantics")
 class BwrapAdapterTests(unittest.TestCase):
+    def test_proc_mount_is_preserved_in_inner_pid_namespace(self):
+        args = ["--unshare-pid", "--proc", "/proc", "--", "true"]
+        result = self.run_adapter(args)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(args, json.loads(result.stdout))
+
+    def test_missing_proc_destination_fails(self):
+        result = self.run_adapter(["--proc"])
+        self.assertEqual(2, result.returncode)
+        self.assertIn("Missing value", result.stderr)
+
+    def test_proc_failure_is_not_retried_with_an_outer_mount(self):
+        result = self.run_adapter(["--unshare-pid", "--proc", "/proc", "--", "true"],
+                                  real_exit=73)
+        self.assertEqual(73, result.returncode, result.stderr)
+        self.assertEqual(["--unshare-pid", "--proc", "/proc", "--", "true"],
+                         json.loads(result.stdout))
+
     def test_compose_preserves_hardening_with_nested_mount_type(self):
         compose = (ROOT / 'compose.yml').read_text()
         for setting in ('label=type:container_engine_t', 'no-new-privileges:true',
@@ -19,11 +37,12 @@ class BwrapAdapterTests(unittest.TestCase):
         self.assertNotIn('privileged: true', compose)
         self.assertNotIn('label=disable', compose)
 
-    def run_adapter(self, args, unsafe=False, target_state=None):
+    def run_adapter(self, args, unsafe=False, target_state=None, real_exit=0):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             real = root / "real"
-            real.write_text('#!/usr/bin/env python3\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n')
+            real.write_text('#!/usr/bin/env python3\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n'
+                            + f'sys.exit({real_exit})\n')
             real.chmod(0o755)
             empty = root / "empty"
             empty.mkdir(mode=0o555)

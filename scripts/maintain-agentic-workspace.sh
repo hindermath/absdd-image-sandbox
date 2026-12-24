@@ -242,8 +242,10 @@ tui_platform_id() {
   printf '%s-%s\n' "$os_name" "$architecture"
 }
 
+# Inline/stdin helpers use OS-owned Python in isolated mode. Unlike the
+# explicit engine script paths, their default import root would be caller cwd.
 tui_source_fingerprint() {
-  python3 - "$SOURCE_ROOT" "$TUI_CONTRACT_VERSION" <<'PY'
+  /usr/bin/python3 -I - "$SOURCE_ROOT" "$TUI_CONTRACT_VERSION" <<'PY'
 import hashlib
 import pathlib
 import sys
@@ -276,7 +278,7 @@ tui_cache_is_complete() {
   local cache_dir="$1" fingerprint="$2" platform="$3"
   [ -f "${cache_dir}/HomeBaseline.MaintenanceTui.dll" ] \
     && [ -f "${cache_dir}/cache.json" ] \
-    && python3 - "${cache_dir}/cache.json" "$fingerprint" "$platform" <<'PY'
+    && /usr/bin/python3 -I - "${cache_dir}/cache.json" "$fingerprint" "$platform" <<'PY'
 import json
 import sys
 
@@ -495,7 +497,7 @@ cleanup_preset_validation_target() {
 
 completion_event_details() {
   local report_file="$1" exit_code="$2" fallback_status="$3"
-  python3 - "$report_file" "$exit_code" "$fallback_status" <<'PY'
+  /usr/bin/python3 -I - "$report_file" "$exit_code" "$fallback_status" <<'PY'
 import json
 import sys
 
@@ -821,12 +823,12 @@ LOG_FILE="${LOG_DIR}/agentic-workspace-$(date +%Y%m%d-%H%M%S).log"
 (set -o noclobber; : > "$LOG_FILE") \
   || die "Logdatei existiert bereits oder ist unsicher / log file already exists or is unsafe"
 chmod 600 "$LOG_FILE"
-RUN_ID="${REQUESTED_RUN_ID:-$(python3 -c 'import uuid; print(uuid.uuid4())')}"
-python3 -c 'import sys, uuid; uuid.UUID(sys.argv[1])' "$RUN_ID" \
+RUN_ID="${REQUESTED_RUN_ID:-$(/usr/bin/python3 -I -c 'import uuid; print(uuid.uuid4())')}"
+/usr/bin/python3 -I -c 'import sys, uuid; uuid.UUID(sys.argv[1])' "$RUN_ID" \
   || die "Run-ID ist keine gültige UUID / run ID is not a valid UUID"
 if [ -n "$EVENT_STREAM" ]; then
   EVENT_STREAM="$(
-    python3 - "$HOME_DIR" "$EVENT_STREAM" <<'PY'
+    /usr/bin/python3 -I - "$HOME_DIR" "$EVENT_STREAM" <<'PY'
 import pathlib
 import sys
 
@@ -1092,7 +1094,7 @@ preset_config_for_profile() {
 }
 
 discover_preset_targets() {
-  python3 - "$HOME_DIR" "$DOMAIN_REGISTRY" "$SOURCE_ROOT" <<'PY'
+  /usr/bin/python3 -I - "$HOME_DIR" "$DOMAIN_REGISTRY" "$SOURCE_ROOT" <<'PY'
 import json
 import pathlib
 import sys
@@ -1157,7 +1159,7 @@ prepare_preset_validation_target() {
     return 1
   fi
 
-  lease_id="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+  lease_id="$(/usr/bin/python3 -I -c 'import uuid; print(uuid.uuid4())')"
   PRESET_WORKTREE_ROOT="${PRESET_WORKTREE_STATE_DIR}/${lease_id}"
   PRESET_WORKTREE_PATH="${PRESET_WORKTREE_ROOT}/worktree"
   PRESET_WORKTREE_LEASE="${PRESET_WORKTREE_LEASE_DIR}/${lease_id}.json"
@@ -1262,7 +1264,7 @@ case "$fleet_status" in
        "Manifest und Log pruefen / review manifest and log"; exit 2 ;;
 esac
 fleet_ready="$(
-  python3 - "$REPORT_FILE" <<'PY'
+  /usr/bin/python3 -I - "$REPORT_FILE" <<'PY'
 import json
 import sys
 report = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -1270,7 +1272,7 @@ print("1" if report.get("mutationBarrier", {}).get("fleetReady") is True else "0
 PY
 )"
 level0_result="$(
-  python3 - "$REPORT_FILE" <<'PY'
+  /usr/bin/python3 -I - "$REPORT_FILE" <<'PY'
 import json
 import sys
 report = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -1485,7 +1487,7 @@ if [ "$registry_safe" -eq 1 ] \
       STORAGE_RESULT_FILE="$STORAGE_PREVIEW_RESULT_FILE"
     else
       IFS=$'\t' read -r preview_pressure preview_eligible preview_warning_count < <(
-        python3 - "$STORAGE_PREVIEW_RESULT_FILE" <<'PY'
+        /usr/bin/python3 -I - "$STORAGE_PREVIEW_RESULT_FILE" <<'PY'
 import json
 import sys
 
@@ -1522,7 +1524,7 @@ PY
       "" "$STORAGE_RESULT_FILE"
   else
     IFS=$'\t' read -r storage_overall storage_pressure storage_eligible storage_freed storage_warning_count < <(
-      python3 - "$STORAGE_RESULT_FILE" <<'PY'
+      /usr/bin/python3 -I - "$STORAGE_RESULT_FILE" <<'PY'
 import json
 import sys
 

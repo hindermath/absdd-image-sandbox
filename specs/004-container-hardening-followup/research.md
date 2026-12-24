@@ -94,9 +94,9 @@ and safe retry. Never auto-repair stale locks or claim unproven race safety.
 
 - **Decision**: DE: native ARM64-Mindestabnahme; Windows und WSL2 als eigene
   AMD64-Kontexte, gleiche Hardware zulässig, gleiche Evidence unzulässig.
-  CI kann eng begrenzte Prüfungen beitragen, keinen Desktop-Attach beweisen.
+  CI deckt Teilprüfungen ab. OpenCode Web erfordert eine eigene Beobachtung.
   EN: Real ARM64 minimum, distinct Windows/WSL2 evidence, shared hardware but
-  never shared results; bounded CI does not prove desktop attach.
+  never shared results. Observe OpenCode Web independently of CI.
 - **Rationale**: DE: FR-013 und geklärtes SC-007; die frühere Feature-003-
   Scopeentscheidung ist historische Referenz, keine neue pauschale Ausnahme.
   EN: Current spec/clarifications govern, not an automatically extended old waiver.

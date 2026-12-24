@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeUpdateProposal",
+  "operationId": "fcaec66d-af51-4c3f-9a32-33d67f0a78a4",
+  "repositoryHead": "e2454fd941e601a34ddd9536fa91716e7a7fcb10",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "scope": "Refresh 25 references to six corrected dependency inputs and the archive link workflow. Add each unchanged predecessor as first source. No changes to targets, prompts, lifecycle, graph or future authority.",
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "intakeId": "a92a7ced-bbf3-4408-9754-7b739be19a41",
+      "receiptPath": "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+      "receiptId": "6da76dc4-d269-494a-9d31-24708f56556c",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "newTargetSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "newReceiptSha256": "883803b223c64c2d0651b6c7804cc45399d46de3f13b27f054859ea0f02a0055",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/predecessor-inputs/secure-development-container-hardening.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/receipt.json",
+        "targetNormalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+        "priorReceiptId": "aaf9b789-326b-4ebb-bbab-29ee0a880909",
+        "receiptRawSha256": "e4a8f860c431098acae8df7ce2addc613b99c469dadbfd94b39a0837e12a7ec0",
+        "targetRawSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27"
+      },
+      "sourceChanges": [
+        {
+          "path": "scripts/tests/test_toolchain_version_pins.py",
+          "prior": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+          "current": "6e14a55c032b5ae3fb75213486cdd09634e2b91d62479be046779c5cd58e56e7"
+        },
+        {
+          "path": "docs/fuer-lernende/sandbox-profil.md",
+          "prior": "e69c1a42fdd0102959eeb076f5a46e7e29d30ac1dc54e415fbdee13d61c2ffa6",
+          "current": "6d17267c055f1b86ce42ca2aacd4960f80ac0f44eecec7a1b622aeef895e1dab"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9",
+          "current": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745"
+        },
+        {
+          "path": ".github/workflows/documentation-and-sandbox.yml",
+          "prior": "8474d0d6f5c845b32c2dd7fae62c6460f87bbc88960172edad64ac637d5c7843",
+          "current": "e35b087315fd92a9e48cb2700be63894e3f08063b52aed29e356c38ad620453e"
+        },
+        {
+          "path": "docs/security/dependency-update-policy.md",
+          "prior": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "current": "7eac53e88cb1b957d4666315a47a9dc9b1e342abb5674050948ea693433c9c50"
+        },
+        {
+          "path": "scripts/config/toolchain-pins.json",
+          "prior": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "current": "f291131887a2994f9ffd8cb85ac8a267a92bea0240dcd1c0f28f94bf184a0a62"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "prior": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "current": "54626e5f889b629fd5a61e983a1b17b9546ef08b6cef85a98c6524d01aff67fb"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "15df97a86931a430b90f3f122ba9ee8da02bbbfc",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 1,
+        "label": "Previous intake, first binding source",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC095",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 95
+    },
+    {
+      "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "intakeId": "0c9292bb-f43b-4f7b-905e-f602b5b229f5",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+      "receiptId": "3d11765e-2306-4c76-b8f7-689d8770928d",
+      "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
+      "newTargetSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
+      "newReceiptSha256": "ed0f45eae32326faac9fbd3957f64092c43959e187416c978ed44fb2d7f2d9b0",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/predecessor-inputs/sandbox-feature-update-ubuntu2604-opencode-web-msl.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/receipt.json",
+        "targetNormalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
+        "priorReceiptId": "d2ef7100-c150-57f4-9958-a845a7025425",
+        "receiptRawSha256": "cae86bccee3dc194e5bcacddd1d4f6ed73dd20cc6b89421e900d6523a8a02965",
+        "targetRawSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
+      },
+      "sourceChanges": [
+        {
+          "path": "docs/security/dependency-update-policy.md",
+          "prior": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "current": "7eac53e88cb1b957d4666315a47a9dc9b1e342abb5674050948ea693433c9c50"
+        },
+        {
+          "path": "scripts/config/toolchain-pins.json",
+          "prior": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "current": "f291131887a2994f9ffd8cb85ac8a267a92bea0240dcd1c0f28f94bf184a0a62"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "prior": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "current": "54626e5f889b629fd5a61e983a1b17b9546ef08b6cef85a98c6524d01aff67fb"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9",
+          "current": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "9d75dc9ef930006c8a4e7d3cd65690b3d8bebbd8",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 1,
+        "label": "Previous intake, first binding source",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "specs/intake-authoring-archive/0c9292bb-f43b-4f7b-905e-f602b5b229f5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC028",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 28
+    },
+    {
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "intakeId": "51d24064-dfa6-4375-9bcd-58cccc545167",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json",
+      "receiptId": "1fe2fc94-d7ca-4a28-b850-a9b3e5275c69",
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "newTargetSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "newReceiptSha256": "61ceeacbe5d9d85dd5ba3787aba4b1e15da14bdcb9dfe0c860c95bdb884ffd38",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/receipt.json",
+        "targetNormalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+        "priorReceiptId": "90c658b7-192d-45b7-a3ba-57bca2c93168",
+        "receiptRawSha256": "4b5b694e5675741f50259548e680a7be38a26c6cf61438a3500866a57e62b2d5",
+        "targetRawSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7"
+      },
+      "sourceChanges": [
+        {
+          "path": "scripts/tests/test_toolchain_version_pins.py",
+          "prior": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+          "current": "6e14a55c032b5ae3fb75213486cdd09634e2b91d62479be046779c5cd58e56e7"
+        },
+        {
+          "path": "docs/fuer-lernende/sandbox-profil.md",
+          "prior": "e69c1a42fdd0102959eeb076f5a46e7e29d30ac1dc54e415fbdee13d61c2ffa6",
+          "current": "6d17267c055f1b86ce42ca2aacd4960f80ac0f44eecec7a1b622aeef895e1dab"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9",
+          "current": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745"
+        },
+        {
+          "path": ".github/workflows/documentation-and-sandbox.yml",
+          "prior": "8474d0d6f5c845b32c2dd7fae62c6460f87bbc88960172edad64ac637d5c7843",
+          "current": "e35b087315fd92a9e48cb2700be63894e3f08063b52aed29e356c38ad620453e"
+        },
+        {
+          "path": "docs/security/dependency-update-policy.md",
+          "prior": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "current": "7eac53e88cb1b957d4666315a47a9dc9b1e342abb5674050948ea693433c9c50"
+        },
+        {
+          "path": "scripts/config/toolchain-pins.json",
+          "prior": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "current": "f291131887a2994f9ffd8cb85ac8a267a92bea0240dcd1c0f28f94bf184a0a62"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "prior": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "current": "54626e5f889b629fd5a61e983a1b17b9546ef08b6cef85a98c6524d01aff67fb"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "f188fc731cc445f3205970065f858e00ae979d43",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 1,
+        "label": "Previous intake, first binding source",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC101",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 101
+    },
+    {
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "intakeId": "5926e53e-39b7-475f-8a6b-e2ec08b0a803",
+      "receiptPath": "specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json",
+      "receiptId": "3392f268-4c99-45b4-bc3c-0bb44b631556",
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "newTargetSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "newReceiptSha256": "f07ee60c7daf5e6b999025db73253beb2170c90a021258521de26b08e22eb0f0",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/predecessor-inputs/learner-fork-self-build-sandbox.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/receipt.json",
+        "targetNormalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+        "priorReceiptId": "a1f92d39-7d01-449e-9ab9-8723cc98fa78",
+        "receiptRawSha256": "7b0e9e196b94f807aa7567a9a23fd39a906af9cc88c0c9171f7a06d21a2e2aea",
+        "targetRawSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77"
+      },
+      "sourceChanges": [
+        {
+          "path": "scripts/tests/test_toolchain_version_pins.py",
+          "prior": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+          "current": "6e14a55c032b5ae3fb75213486cdd09634e2b91d62479be046779c5cd58e56e7"
+        },
+        {
+          "path": "docs/fuer-lernende/sandbox-profil.md",
+          "prior": "e69c1a42fdd0102959eeb076f5a46e7e29d30ac1dc54e415fbdee13d61c2ffa6",
+          "current": "6d17267c055f1b86ce42ca2aacd4960f80ac0f44eecec7a1b622aeef895e1dab"
+        },
+        {
+          "path": "Dockerfile",
+          "prior": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9",
+          "current": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745"
+        },
+        {
+          "path": ".github/workflows/documentation-and-sandbox.yml",
+          "prior": "8474d0d6f5c845b32c2dd7fae62c6460f87bbc88960172edad64ac637d5c7843",
+          "current": "e35b087315fd92a9e48cb2700be63894e3f08063b52aed29e356c38ad620453e"
+        },
+        {
+          "path": "docs/security/dependency-update-policy.md",
+          "prior": "6a879f0514fa637e084ebd4559e1e9c13fedf9570b8b14f48c17829e1bae7149",
+          "current": "7eac53e88cb1b957d4666315a47a9dc9b1e342abb5674050948ea693433c9c50"
+        },
+        {
+          "path": "scripts/config/toolchain-pins.json",
+          "prior": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+          "current": "f291131887a2994f9ffd8cb85ac8a267a92bea0240dcd1c0f28f94bf184a0a62"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "prior": "9a9547814ab8df18a395854689390f3ca7f15dc77af37b34f9d15cd50281b877",
+          "current": "54626e5f889b629fd5a61e983a1b17b9546ef08b6cef85a98c6524d01aff67fb"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "744a03b3ebdbbc5fac4da39557c167ff2fd16b77",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 1,
+        "label": "Previous intake, first binding source",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC096",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 96
+    }
+  ],
+  "series": {
+    "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
+    "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "archivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fcaec66d-af51-4c3f-9a32-33d67f0a78a4",
+    "oldManifestSha256": "91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc",
+    "newManifestSha256": "2c2ff95666223ab20e2531f02fdc5882106610078eeabc055237a15c9bf548c3",
+    "oldReceiptSha256": "b272b0add4fd7e9cdcbc6cff502d2988ddc50ffd2118d746d55793d8e4b964a0",
+    "newReceiptSha256": "7687470cca5e4d59263c1e06e51459580ca303eb1a3e4d91f0b715ea29959430",
+    "targets": [
+      {
+        "path": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "role": "Primary",
+        "normalizedSha256": "9b1963a5cc1e4f074e8fc918455f0285a0e1138334451523bd957ff21e72026a",
+        "status": "Completed"
+      },
+      {
+        "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+        "status": "Eligible"
+      },
+      {
+        "role": "OrderedMember",
+        "status": "Blocked",
+        "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
+      },
+      {
+        "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+        "status": "Blocked"
+      },
+      {
+        "path": "intakes/learner-fork-self-build-sandbox.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+        "status": "Blocked"
+      }
+    ],
+    "roots": [
+      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md"
+    ],
+    "dependencies": [
+      {
+        "from": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "kind": "AssessmentBaseline",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "kind": "SandboxBaseline",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "to": "intakes/learner-fork-self-build-sandbox.md",
+        "kind": "HardCompletionGate",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "binding": true,
+        "kind": "SandboxBaseline"
+      },
+      {
+        "from": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "binding": true,
+        "kind": "SandboxBaseline"
+      }
+    ],
+    "routingAndStatesUnchanged": true,
+    "evidencePathsAdded": [
+      "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/operation.json"
+    ]
+  },
+  "archivedReview": "specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "reviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
+  "reviewId": "a722c9f7-520c-4a3e-bd2e-7a44a110cbb7",
   "mode": "Series",
   "policy": "learner-a11y-bilingual-series",
   "targets": [
@@ -12,7 +12,7 @@
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f"
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27"
     },
     {
       "role": "OrderedMember",
@@ -22,12 +22,12 @@
     {
       "role": "OrderedMember",
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
-      "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e"
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7"
     },
     {
       "role": "OrderedMember",
       "path": "intakes/learner-fork-self-build-sandbox.md",
-      "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784"
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77"
     }
   ],
   "series": {
@@ -172,31 +172,34 @@
     "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/proposal.json",
     "specs/intake-authoring-operations/fdc50ae2-880f-4f01-a620-52f9cbdccb19/operation.json",
     ".specify/presets/secure-development-assurance-governance/preset.yml",
-    "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/operation.json"
+    "specs/intake-authoring-operations/df1160c6-789b-4eb4-8efe-f5c902ddb474/operation.json",
+    "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+    "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/proposal.json",
+    "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json"
   ],
-  "authorityEvidence": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates.",
-  "operationId": "df1160c6-789b-4eb4-8efe-f5c902ddb474",
-  "reviewScope": "Independent full review of all five members including sources, profile, order, handoffs and authority.",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "operationId": "552019c9-406f-4b51-bd1d-1b80684e77c5",
+  "reviewScope": "Independent review of all five targets, ordering, the two CI workflows, predecessor evidence, web-only access, claims and handoffs. Distinguish current delivery from feature and runtime acceptance.",
   "seriesManifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023"
+    "normalizedSha256": "99798f1de5d6d7ca499023bafa5ddb5090e5182c5dae9abfa9ff6f8612952ac0"
   },
   "seriesReceipt": {
-    "normalizedSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce",
+    "normalizedSha256": "696b94622ef7fabd4015a7612f7c0dcaaf12accfc4f47ad8e88ffe9340552afa",
     "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptId": "f002082f-cc8a-518a-a710-ecb0d683d493"
+    "receiptId": "24dfa6bd-2d1c-4f6a-918d-8ebfa17312e5"
   },
-  "supersedesReviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
+  "supersedesReviewId": "1e5f9af8-418f-4a31-883b-7ead19fb8502",
   "admissionEvidence": {
     "requestedNotExecuted": false,
-    "priorSeriesReviewPath": "specs/intake-review-archive/5c452360-9bf7-44d9-84e0-10cae34e72ea/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json",
+    "priorSeriesReviewPath": "specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5/result.json",
     "priorSingleReviewPath": "specs/intake-review-archive/0b5f49ef-5dcc-449c-a438-cdc8115ec0be/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json"
   },
   "preparedState": "PreparedForIndependentReview",
   "supersededReview": {
-    "reviewId": "94918009-498b-4119-a50a-6124a5d05fb0",
-    "archiveResultPath": "specs/intake-review-archive/94918009-498b-4119-a50a-6124a5d05fb0/df1160c6-789b-4eb4-8efe-f5c902ddb474/result.json",
-    "archiveResultRawSha256": "0656c336abd08a459e625d3f1dd8f1d6aa03325ba2e7adb48a9cfe64ca65b734",
-    "reason": "Owner decision 2026-12-19. Update the four active intakes for the current sources and assigned fifteen presets. Archive previous versions and independently review all five positions. Preserve position one, order, scope and human gates."
+    "reviewId": "1e5f9af8-418f-4a31-883b-7ead19fb8502",
+    "archiveResultPath": "specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5/result.json",
+    "archiveResultRawSha256": "2222de24e5c5604fcb3b7b9ba1efe839e000140d2287a626f93d4cb205264e4e",
+    "reason": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
   }
 }

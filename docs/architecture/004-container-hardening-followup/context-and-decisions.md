@@ -1,5 +1,46 @@
 # Feature 004: Architekturkontext und Entscheidungen / Architecture context and decisions
 
+## 2026-12-23 · Zugriff auf die Sandbox / Sandbox access
+
+**Entschieden für Feature 004.** OpenCode Web ist die einzige vorgesehene
+grafische Oberfläche. Die lokale Podman-CLI bleibt für Betrieb und Wartung.
+SSH-Anmeldung am Container, VS Code Remote SSH, Remote WSL als Editorzugang
+und Dev Containers entfallen. Host-Anmeldungen, Schlüsselagenten und
+Grafiksitzungen dürfen nicht in den Container weitergereicht werden.
+Die interne Verbindung von Podman zu seiner VM bleibt davon getrennt.
+
+**Grund und Folgen.** Beim [Prüflauf auf Mac C](../../security/secure-development/004-container-hardening-followup/platform-macos.md)
+richtete der Editor SSH- und X11-Weiterleitungen sowie Git-Anmeldehilfen ein.
+Die Trennung muss vor dem Zugriff greifen. Ein nachträglicher Abbruch lässt
+ein Zeitfenster offen. Für die beobachtete Einrichtung gibt es keinen Beleg
+einer Nutzung von Zugangsdaten. LP7.7 endet mit dieser Entscheidung.
+Die frühere Attach-Anforderung des Hardening-Intakes ist für FR-013 ersetzt.
+LP7.7b.5, LP7.7b.6 und LP7.7c entfallen. Variante D bleibt bis zur Web-Abnahme.
+
+**Abnahme offen.** Der [Prüfplan Q5](../../../specs/004-container-hardening-followup/quickstart.md)
+trennt die CLI-Prüfung ohne Hostports von der gesondert freizugebenden
+Web-Prüfung. Bei Änderungen an Zugang, Anmeldung oder Weiterleitung prüfen
+Maintainer und Platform Review die Grenze erneut. Keine Freigabe eines
+Dienstes, einer Portänderung oder einer produktiven Sandbox.
+
+**Decision for Feature 004.** OpenCode Web is the only planned graphical
+interface. The local Podman CLI remains available for operations and maintenance.
+Exclude container SSH logins, VS Code Remote SSH, Remote WSL editor access
+and Dev Containers. Do not forward host credentials, key agents or display
+sessions. Podman’s internal VM transport is separate.
+
+**Reason and impact.** The Mac C test recorded SSH and X11 forwarding and
+Git credential helper setup. Isolation must hold before access starts.
+Stopping afterwards leaves a window of exposure. Credential use was not
+established. This decision closes LP7.7 and supersedes the hardening
+intake’s attach requirement for FR-013. Omit LP7.7b.5, LP7.7b.6 and LP7.7c.
+Keep option D pending web acceptance.
+
+**Acceptance remains open.** Q5 separates CLI tests without published ports
+from separately authorized web tests. Maintainers and Platform Review must
+reassess changes to access, authentication or forwarding. This grants no
+service, port change or production sandbox approval.
+
 ## Deutsch
 
 **Stand:** 2026-10-31, Quellstand `51757c98f6a872419be6b9ae4d33685fe0782b67`. Dies ist der Entwurf vor Feature-004-Codeänderungen. Die aktuelle Spezifikation und [Kontrollmatrix](../../security/secure-development/004-container-hardening-followup/control-matrix.md) binden spätere Ergebnisse; frühere Architekturbelege sind Ausgangsquellen, keine neue Runtime-Abnahme.

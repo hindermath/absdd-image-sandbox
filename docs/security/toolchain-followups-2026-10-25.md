@@ -135,7 +135,7 @@ PDF conformance and accessibility remain separate assessments.
 
 | ID | Status | Owner | Follow-up / Folgemassnahme | Re-Evaluation-Trigger |
 |---|---|---|---|---|
-| UPD-AMD64 | Open | Maintainer / Platform Review | Windows-PowerShell7-Podman-Machine und Ubuntu/WSL2-rootless-Podman getrennt bauen, smoke-testen und VS Code beobachten / separate build, smoke and observed VS Code attach | vor AMD64-Verteilung / before AMD64 distribution |
+| UPD-AMD64 | Open | Maintainer / Platform Review | Windows-PowerShell7-Podman-Machine und Ubuntu/WSL2-rootless-Podman getrennt bauen, smoke-testen und OpenCode Web nach Q5 beobachten / separate build, smoke and Q5 OpenCode Web checks | vor AMD64-Verteilung / before AMD64 distribution |
 | UPD-V2-LOOP | Open | Security Review | effektives Loop-, Agent-Override- und Subagent-Verhalten mit sicherer Testumgebung pruefen / test effective loop, override and subagent behaviour safely | vor realer freigabepflichtiger Nutzung / before approval-bound real use |
 | UPD-V2-AUDIT | Open | Maintainer / Security Review | notwendigen Sitzungsnachweis definieren und datensparsam testen; Presence-Metadaten genuegen nicht / define and test minimal session evidence; presence is insufficient | vor auditpflichtiger V2-Nutzung / before audit-bound V2 use |
 | UPD-SMOKE-WARN | Open | Maintainer / Documentation Review | Swift-Linux- und Ubuntu-Poppler-Reproduktion nachholen; Upstream-Befund gegen genaue Versionen pruefen / reproduce on pinned Linux/Ubuntu versions | vor Debugger-/strenger PDF-Abnahme oder naechstem Toolupdate / before debugger or strict PDF acceptance or next update |

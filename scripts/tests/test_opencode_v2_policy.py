@@ -5,6 +5,7 @@ import fnmatch
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -27,7 +28,7 @@ class OpenCodePolicyTests(unittest.TestCase):
     def setUp(self):
         self.config = load_config()
 
-    def test_every_previous_rule_is_preserved_in_order(self):
+    def test_previous_rules_preserved_except_reviewed_security_restrictions(self):
         previous = json.loads(
             (ROOT / "scripts/tests/fixtures/opencode-v1-policy.json").read_text()
         )
@@ -36,6 +37,12 @@ class OpenCodePolicyTests(unittest.TestCase):
             if isinstance(values, str):
                 values = {"*": values}
             for resource, effect in values.items():
+                # The reviewed V2 correction removes automatic shell grants
+                # and blocks grep because it does not enforce read path denies.
+                if action == "bash" and effect == "allow":
+                    continue
+                if action == "grep":
+                    effect = "deny"
                 expected.append({
                     "action": {"bash": "shell", "task": "subagent"}.get(action, action),
                     "resource": resource,
@@ -51,7 +58,13 @@ class OpenCodePolicyTests(unittest.TestCase):
 
     def test_effective_security_examples(self):
         cases = [
-            ("shell", "git status --short", "allow"),
+            ("shell", "git status --short", "ask"),
+            ("shell", "git branch --delete synthetic", "ask"),
+            ("shell", "git remote set-url origin https://example.invalid/repo", "ask"),
+            ("shell", "git diff --output=synthetic-output", "ask"),
+            ("shell", "git show --ext-diff", "ask"),
+            ("shell", "pwd", "ask"),
+            ("grep", "synthetic-pattern", "deny"),
             ("shell", "git push origin main", "ask"),
             ("shell", "rm -rf /workspace", "deny"),
             ("shell", "curl https://example.org", "ask"),
@@ -72,11 +85,22 @@ class OpenCodePolicyTests(unittest.TestCase):
                         result = rule["effect"]
                 self.assertEqual(result, expected)
 
+    def test_no_automatic_shell_or_grep_authority(self):
+        # Model calls are unnecessary: inspect the complete baseline contract.
+        for rule in self.config["permissions"]:
+            if rule["action"] in {"shell", "grep"}:
+                self.assertNotEqual(rule["effect"], "allow", rule)
+
     def test_package_and_pin_registry_follow_v2(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
         self.assertIn('"@opencode/cli@${OPENCODE_VERSION}"', dockerfile)
         self.assertNotIn('"opencode-ai@${OPENCODE_VERSION}"', dockerfile)
-        self.assertIn('"@opencode/cli"', (ROOT / "scripts/config/toolchain-pins.json").read_text())
+        pins = json.loads((ROOT / "scripts/config/toolchain-pins.json").read_text())["pins"]
+        self.assertEqual([(pin["provider"], pin["package"]) for pin in pins
+                          if pin["arg"] == "OPENCODE_VERSION"], [("npm", "@opencode/cli")])
+        versions = re.findall(r"^ARG OPENCODE_VERSION=(\S+)$", dockerfile, re.MULTILINE)
+        self.assertEqual(len(versions), 1)
+        self.assertRegex(versions[0], r"^2\.\d+\.\d+$")
 
     def test_sbom_fallback_matches_image_syft(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
@@ -107,7 +131,7 @@ class OpenCodePolicyTests(unittest.TestCase):
                     result = rule["effect"]
             with self.subTest(case=case["id"]):
                 self.assertEqual(result, case["expected"])
-        self.assertEqual(kinds, {"agent", "project", "subagent"})
+        self.assertEqual(kinds, {"agent", "project", "subagent", "inline"})
 
     def test_fake_updater_stays_idle_with_committed_controls(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
@@ -136,9 +160,12 @@ if enabled:
             (Path(directory) / "opencode.jsonc").write_text(json.dumps(self.config))
             (Path(directory) / "gemini").mkdir()
             (Path(directory) / "gemini/system-settings.json").write_text(json.dumps(gemini))
-            env = dict(os.environ, ADE_TEST_ROOT=directory, ADE_TEST_MARKER=str(marker),
+            env = dict(HOME=directory, USERPROFILE=directory, PYTHONNOUSERSITE="1",
+                       ADE_TEST_ROOT=directory, ADE_TEST_MARKER=str(marker),
                        DISABLE_AUTOUPDATER="1", COPILOT_AUTO_UPDATE="false",
                        AGY_CLI_DISABLE_AUTO_UPDATE="true")
+            if os.name == "nt":
+                env["SystemRoot"] = os.environ["SystemRoot"]
             result = subprocess.run([sys.executable, "-c", probe], env=env,
                                     capture_output=True, text=True, timeout=5)
             self.assertEqual(result.returncode, 0, result.stderr)

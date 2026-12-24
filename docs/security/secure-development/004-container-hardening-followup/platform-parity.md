@@ -1,5 +1,113 @@
 # Plattform- und Schreibgrenzen / Platform and write boundaries
 
+## 2026-12-23 · T059–T061 · G004-15 bis / through G004-17
+
+DE: [Q5](../../../../specs/004-container-hardening-followup/quickstart.md)
+verlangt je Plattform und Profil eigene Nachweise für OpenCode Web.
+Frühere Attach-Aufträge sind aufgehoben. Lokale CLI-Prüfungen bleiben
+getrennt. Alle drei Plattformabnahmen sind offen.
+EN: Q5 requires separate OpenCode Web evidence per platform and profile.
+Earlier attach instructions are withdrawn. Local CLI checks remain distinct.
+All three platform reviews remain open.
+
+## T058 · Mac C · LP7.7 B · 2026-12-23
+
+DE: [Attach mit Schutzstopp](platform-macos.md). Die laufende Überwachung
+ergab 1.367 Messungen mit mindestens 16,06 GiB frei und maximal 0,269 s
+Abstand. Kein Alarm bei 10 GiB. Der PowerShell-Wrapper prüfte Audit-Export
+und Aufbewahrung vor dem Stopp (Exit 0, null alte Dateien entfernt).
+Die Bestandsprüfsummen vor und nach dem Test entsprachen LP7.7 A. Beide
+geschützten Container blieben gestoppt. Startzeiten, Neustartzähler,
+Zuordnungen, 114 geschützte Image-IDs und 18 geschützte Volumes blieben
+unverändert. Kein Vergleich von Volume-Inhalten. Sechs LP7-Volumes blieben
+erhalten. Kein Testcontainer, zusätzliches Netz oder zusätzlicher
+TCP-Listener blieb zurück. Keine Abnahme von T059 oder G004-15.
+
+EN: [Attachment stopped for safety](platform-macos.md). Continuous monitoring
+recorded 1,367 samples, at least 16.06 GiB free and a maximum interval of
+0.269 s. No 10 GiB alarm. The PowerShell wrapper verified audit export and
+retention before shutdown (exit 0, zero old files removed). Inventory hashes
+before and after the test matched LP7.7 A. Both protected containers
+remained stopped. Start times, restart counts, mappings, 114 protected
+image IDs and 18 protected volumes were unchanged. Volume contents were
+outside the comparison. Six LP7 volumes were kept. No test container,
+extra network or extra TCP listener remained. T059 and G004-15 stay open.
+
+## T058 · Mac C · LP7.6 · 2026-12-23
+
+DE: [LP7.6](platform-macos.md) nutzte dasselbe portfreie Rootless-Profil
+wie LP7.4b. Die Funktionsprüfungen liefen nur mit Loopback. Nach Rückkehr
+ins eigene Testnetz bestätigten sich OpenCode-Anmeldung und Healthcheck,
+UID/GID 1655, leere Capability-Masken, Seccomp-Modus 2 und
+`NoNewPrivs=1`. Keine TCP-Listener auf 5100–5199 bei den Messungen auf
+Mac und VM. 596 Speicherproben von der Erzeugung bis zum Bestandsabgleich
+ergaben mindestens 16,53 GiB frei, maximal 0,273 s Messabstand, kein Alarm
+bei 10 GiB. Der PowerShell-Audit-Wrapper verifizierte Export und Aufbewahrung
+vor dem Stopp (Exit 0, null alte Dateien entfernt). Beide Bestände stimmten
+überein, einschließlich Startzeiten, Neustartzählern, Mounts, Netzen und
+Portzuordnungen der zwei geschützten Container, 114 geschützten Image-IDs
+und 18 geschützten Volumes. Keine Inhaltsprüfung der Volumes. Die sechs
+LP7-Volumes blieben erhalten. Kein Testcontainer oder zusätzliches Netz blieb.
+
+EN: [LP7.6](platform-macos.md) used the same rootless profile without
+published ports as LP7.4b. Functional tests ran with loopback only. After
+reconnecting to the project network, OpenCode authentication and health,
+UID/GID 1655, zero capability masks, seccomp mode 2 and `NoNewPrivs=1`
+were confirmed. Measurements found no TCP listeners on 5100–5199 on the
+Mac or in the VM. Across 596 samples from creation through inventory
+comparison, at least 16.53 GiB stayed free, with a maximum interval of
+0.273 s and no 10 GiB alarm. The PowerShell audit wrapper verified export
+and retention before shutdown (exit 0, zero old files removed). Both
+inventories matched, including start times, restart counts, mounts, networks
+and port mappings for both protected containers, 114 protected image IDs
+and 18 protected volumes. Volume contents were outside the comparison.
+The six LP7 volumes were retained. No test container or extra network remained.
+
+## T058 · Mac C · LP7.4b · 2026-12-23
+
+DE: Vor [LP7.4b](platform-macos.md) war die AppleHV-VM aktiv. Der
+Standardzugang blieb rootful. Das isolierte Projekt nutzte ausdrücklich
+die Rootless-Verbindung, das vorhandene ARM64-Image und sechs ungenutzte
+LP7-Volumes. Keine Rootless-Container, nur das Standardnetz und 16,84 GiB
+frei in der VM. Die Prüfung verglich vor und nach dem Lauf die
+Containerkennungen, Namen, Images, Zustände, Mount-Zuordnungen, Volume-
+und Netzwerkmetadaten sowie alle Image-IDs. Beide Bestände stimmten
+überein. Geschützt blieben zwei gestoppte Container, 114 Image-IDs und
+18 Volumes. Volume-Inhalte wurden nicht gelesen.
+
+EN: Before [LP7.4b](platform-macos.md), the AppleHV VM was running. The
+default connection remained rootful. The isolated project explicitly used
+the rootless connection, the existing ARM64 image and six idle LP7 volumes.
+There were no rootless containers, only the default network and 16.84 GiB
+free in the VM. The comparison covered container IDs, names, images,
+states, mount mappings, volume and network metadata and all image IDs.
+Both inventories matched before and after the run. Two stopped containers,
+114 image IDs and 18 volumes remained protected. The inventory check did
+not read volume contents.
+
+## T058 · Mac C · 2026-12-23
+
+DE: Vor [LP7.4](platform-macos.md) war die AppleHV-VM aktiv. Der
+Standardendpunkt war rootful. Das Testprojekt verwendete ausdrücklich die
+geprüfte Rootless-Verbindung auf ARM64. Dort waren keine Container,
+Testnetze oder Volumes vorhanden. Das separate Image war bereits gebaut.
+Die Ports 5100–5199 waren frei. Auf dem gemeinsamen XFS-Dateisystem waren
+16,86 GiB frei. Zwei gestoppte Bestandscontainer, ihre Images, Zuordnungen,
+Volumes und Netzwerke blieben geschützt. Der Vergleich vor und nach dem
+Lauf stimmte überein. Die Loopback-Bindung auf macOS belegt keine
+gleichwertige Begrenzung im Linux-Gast. Siehe den aktuellen Laufbericht.
+
+EN: Before [LP7.4](platform-macos.md), the AppleHV VM was running. The
+default endpoint was rootful. The test project explicitly selected the
+verified ARM64 rootless connection. It had no containers, test networks or
+volumes. The separate image was available. Ports 5100–5199 were free.
+The shared XFS filesystem had 16.86 GiB available. Both stopped existing
+containers, their images, mappings, volumes and networks stayed protected.
+Pre-run and post-run inventories matched. Loopback on macOS does not prove
+the same restriction in the Linux guest. See the current run report.
+
+## Historische Konfiguration / Historical configuration
+
 Stand: 2026-10-31. Quelle: `Dockerfile`, `compose.yml`,
 `compose.home-baseline.yml`, `compose.read-only.yml`. Dies ist ein
 Konfigurationsinventar; native Laufzeitbelege folgen getrennt.
@@ -63,8 +171,8 @@ Konfigurationstest ersetzen.
 
 **Autorität:** Der Repository Owner hat einen **separaten Test-Build** auf
 macOS ARM64 erlaubt und anschließend einen **getrennten Test-Container mit
-synthetischen Mounts/Volumes** freigegeben. Ein VS-Code-Attach muss weiterhin
-als tatsächliche Beobachtung nachgewiesen werden.
+synthetischen Mounts/Volumes** freigegeben. Damals war ein beobachteter
+VS-Code-Attach gefordert. Diese Vorgabe ist aufgehoben.
 Windows und Ubuntu/WSL2 stehen nicht bereit. Die bestehende Lernumgebung
 blieb unangetastet. Die Tabelle dokumentiert den Vorlauf; die späteren
 Build- und Runtime-Ergebnisse stehen im T059/T062-Abgleich darunter.

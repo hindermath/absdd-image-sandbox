@@ -5,6 +5,11 @@
 **Requirements Review**: 2026-10-27, base commit `88ade20`; see [review record](checklists/requirements-quality-review.md).
 **Planning revision**: `5e60e21` (historischer Entwurfsstand / historical design basis); usability amendment after `596b4ca`, Spec raw SHA-256 at that usability amendment: `2b4c407f2900e1cb97e8c373804e4f66dfb32a5eef2b7ec25b238811801cdf25`.
 
+**2026-12-23 · [Zugangsentscheidung / Access decision](../../docs/architecture/004-container-hardening-followup/context-and-decisions.md).**
+DE: FR-013 und Q5 sind geändert. Die [Quellbindungen](../../docs/security/secure-development/004-container-hardening-followup/input-bindings.md)
+müssen vor einer neuen Freigabe erneut geprüft werden.
+EN: FR-013 and Q5 changed. Recheck source bindings before any new approval.
+
 ## Zusammenfassung / Summary
 
 DE: Vorhandene Schutzmaßnahmen zuerst gegen aktuelle Anforderungen prüfen,
@@ -272,14 +277,14 @@ DE: `compose.read-only.yml` als expliziter Override, nicht automatisch geladen.
 Er enthält `read_only: true`, begründete `tmpfs`-Orte und unveränderte
 Non-root-/Port-/Capabilities-Grenzen. Beschreibbare Home-/Cacheorte erst
 inventarisieren; im Prüfkandidaten nur temporäre, leere Volumes/Mounts, keine
-persönlichen Zustände. Jede freigegebene Sprach-/Dokumentations-/Editorfunktion
+persönlichen Zustände. Jede freigegebene Sprach-, Dokumentations- und OpenCode-Web-Funktion
 benötigt Beobachtung; globale Paketinstallation darf als nicht unterstützter
 Ablauf dokumentiert bleiben. Schreibbare Host-Mounts bleiben schreibbar:
 Read-only ist kein zusätzlicher Host-Dateischutz. Keine Behauptung vollständiger
 Unveränderlichkeit oder automatischer Egress-Sperre.
 EN: Use an explicit optional override, never a new default. Add justified tmpfs
 paths after inventory while retaining non-root, port and capability controls.
-Use disposable state only. Observe supported language/docs/editor workflows;
+Use disposable state only. Observe supported language, documentation and OpenCode Web workflows;
 global package installs may remain unsupported. Writable host mounts remain
 writable: rootfs read-only is not host-file protection or egress restriction.
 
@@ -369,7 +374,7 @@ independent checklist self-review.
 | FR-010 | US2/US3 | 15er-Profil, Metadaten-Mutationsfälle, G004-11 | SC-005 |
 | FR-011 | US3 | Cloud-Screening und menschliche Follow-ups, G004-12 | SC-005/008 |
 | FR-012 | US1/US3 | Bilinguale Leserpfade und Human-A11Y, G004-13/14 | SC-006 |
-| FR-013 | US2/US3 | Drei getrennte Plattformpfade, G004-15/16/17 | SC-007 |
+| FR-013 | US2/US3 | Drei getrennte Plattformpfade mit OpenCode Web, G004-15/16/17 | SC-007 |
 | FR-014 | US3 | getrennte Statusfelder, Owner/Reviewer/Frist, G004-01/18 | SC-001/005/008 |
 | FR-015 | US3 | unabhängige Handoff-Prüfung und Sperren, G004-18 | SC-008 |
 
@@ -448,9 +453,9 @@ this plan claims neither installation nor successful execution.
 | G004-12 | Open | C3A/C5-/Provider-/Registry-Screening | E/cloud-autonomy-applicability.md, E/cloud-compliance-assurance.md | O-344-CLOUD; Owner + Architecture Review vor Erweiterung / before extension |
 | G004-13 | Applicable | fünf Agentenflächen, Sprache/Lesepfade; Q2/Q8 | E/agent-parity-review.md, E/documentation-review.md | gemeinsame Regel-/Textänderung / shared guidance |
 | G004-14 | Applicable | manueller A11Y-/Erstnutzungsreview | docs/accessibility/004-container-hardening-followup.md, E/learner-usability-review.md | DOC-A11Y; Learning/A11Y Review vor Konformitäts-/Erstnutzungsclaim / before conformance or independent-first-use claim |
-| G004-15 | Applicable | echter macOS-Host/ARM64-Kandidat; Q5 | E/platform-macos.md | aktuelles Image/Head / Platform Review |
-| G004-16 | Applicable | Windows-Host-PowerShell7-Podman; Q5 | E/platform-windows.md | UPD-AMD64 vor AMD64-Nutzung / Platform Review |
-| G004-17 | Applicable | Ubuntu-WSL2-Bash-rootless-Podman; Q5 | E/platform-wsl2.md | UPD-AMD64 vor AMD64-Nutzung / Platform Review |
+| G004-15 | Applicable | echter macOS-Host/ARM64-Kandidat, OpenCode Web separat / separate web check (Q5) | E/platform-macos.md | aktuelles Image/Head / Platform Review |
+| G004-16 | Applicable | Windows-Host-PowerShell7-Podman, OpenCode Web separat / separate web check (Q5) | E/platform-windows.md | UPD-AMD64 vor AMD64-Nutzung / Platform Review |
+| G004-17 | Applicable | Ubuntu-WSL2-Bash-rootless-Podman, OpenCode Web separat / separate web check (Q5) | E/platform-wsl2.md | UPD-AMD64 vor AMD64-Nutzung / Platform Review |
 | G004-18 | Applicable | unabhängige Gesamtübergabe, dokumentierte Sperren | E/handoff.md | Änderungen nach Review / independent reviewer |
 
 DE: Zusätzliche Standardentscheidungen: NIST SSDF, CWE Top 25, OWASP

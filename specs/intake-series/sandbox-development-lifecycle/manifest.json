@@ -15,7 +15,7 @@
     {
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
       "role": "OrderedMember",
-      "normalizedSha256": "ad7ee5b6f623ff3420a48c008e58983310b1f29f50547192b9e040b841794f6f",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
       "status": "Eligible"
     },
     {
@@ -27,13 +27,13 @@
     {
       "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
       "role": "OrderedMember",
-      "normalizedSha256": "726d5246292dc24310fcd4b60a400e4715ec21392ff84864bb2b4bf322c6a30e",
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
       "status": "Blocked"
     },
     {
       "path": "intakes/learner-fork-self-build-sandbox.md",
       "role": "OrderedMember",
-      "normalizedSha256": "38f2a969357429f211c1e260550ed60549c4ad0bae2d91a4bc84dee251a81784",
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
       "status": "Blocked"
     }
   ],
@@ -107,6 +107,10 @@
     "docs/maintenance/intake-source-alignment-2026-11-02.md",
     "specs/intake-authoring-operations/f4aa58a9-39ce-4808-b373-89f557054ce4/operation.json",
     "docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md",
-    "specs/intake-authoring-operations/9df9c6a1-ceb8-4447-9277-d47640c99849/operation.json"
+    "specs/intake-authoring-operations/9df9c6a1-ceb8-4447-9277-d47640c99849/operation.json",
+    "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
+    "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json",
+    "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/operation.json",
+    "specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/operation.json"
   ]
 }

@@ -158,6 +158,8 @@ copilot --version
 syft version
 uv --version
 actionlint -version
+direnv version
+shfmt --version
 specify --version
 specify check
 

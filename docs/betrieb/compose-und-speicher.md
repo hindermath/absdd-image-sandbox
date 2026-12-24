@@ -214,7 +214,7 @@ rootless-Podman-Host unter macOS als `adedev`. Der Lauf bestaetigte die
 deklarierte Mountliste, getrennte Agenten-Volumes, `no-new-privileges`,
 entfernte Capabilities, Loopback-Ports `5100-5199` und den Audit-Wrapper beim
 Stoppen. Er belegt weder den Windows-Hostpfad noch Ubuntu/WSL2 mit eigener
-rootless-Podman-Laufzeit und nicht den VS-Code-Attach. Freier ausgehender
+rootless-Podman-Laufzeit oder die gesonderte OpenCode-Web-Abnahme. Freier ausgehender
 Netzwerkzugriff bleibt eine offene Owner-Entscheidung und wird nicht als
 akzeptiertes Risiko beschrieben.
 
@@ -222,6 +222,6 @@ akzeptiertes Risiko beschrieben.
 Podman and confirmed the declared mounts, separate agent volumes,
 `no-new-privileges`, dropped capabilities, loopback ports `5100-5199`, and
 audit-aware stop. It proves neither the Windows-host path nor Ubuntu/WSL2 with
-its own rootless Podman runtime, and it does not prove VS Code attachment.
+its own rootless Podman runtime, and it does not establish OpenCode Web acceptance.
 Unrestricted outbound networking remains an open owner decision, not accepted
 risk.

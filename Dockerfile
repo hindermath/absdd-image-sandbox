@@ -1,6 +1,6 @@
 # Ubuntu 26.04; both MCR indexes contain native linux/amd64 and linux/arm64.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-resolute@sha256:22a5d2276b92021c21595dd32bd5de18c95e5f5046478e40d1b4badca060370f AS dotnet-compat-runtime
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100-resolute@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS dotnet-base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-resolute@sha256:71f8a18b46c3ef17d1b9b5eb1dcaa99a81c67e3f3c9a450e617d7e2781127a27 AS dotnet-compat-runtime
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101-resolute@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS dotnet-base
 FROM dotnet-base AS sandbox
 # Preserve .NET 10 runtime compatibility without copying another SDK or host.
 # This must precede installation of the pinned PowerShell tool.
@@ -15,9 +15,9 @@ ARG PYTHON_VERSION=3.15.2
 # toolchain-pin: argName=PYTHON_BUILD_DATE
 ARG PYTHON_BUILD_DATE=20261124
 # toolchain-pin: argName=POWERSHELL_VERSION
-ARG POWERSHELL_VERSION=7.7.0
+ARG POWERSHELL_VERSION=7.7.1
 # toolchain-pin: argName=GO_VERSION
-ARG GO_VERSION=1.27.3
+ARG GO_VERSION=1.27.5
 # toolchain-pin: argName=GOPLS_VERSION
 ARG GOPLS_VERSION=v0.24.0
 # toolchain-pin: argName=STATICCHECK_VERSION
@@ -49,9 +49,13 @@ ARG ANTIGRAVITY_CLI_VERSION=1.4.7
 # toolchain-pin: argName=COPILOT_CLI_VERSION
 ARG COPILOT_CLI_VERSION=1.0.106
 # toolchain-pin: argName=SYFT_VERSION
-ARG SYFT_VERSION=1.55.0
+ARG SYFT_VERSION=1.58.0
 # toolchain-pin: argName=ACTIONLINT_VERSION
-ARG ACTIONLINT_VERSION=1.7.12
+ARG ACTIONLINT_VERSION=v1.7.12
+# toolchain-pin: argName=DIRENV_VERSION
+ARG DIRENV_VERSION=v2.38.2
+# toolchain-pin: argName=SHFMT_VERSION
+ARG SHFMT_VERSION=v3.15.0
 
 # toolchain-pin: argName=PANDOC_VERSION
 ARG PANDOC_VERSION=3.12.1
@@ -77,7 +81,6 @@ RUN sed -i \
         build-essential \
         ca-certificates \
         curl \
-        direnv \
         fd-find \
         fonts-dejavu-core \
         git \
@@ -95,16 +98,20 @@ RUN sed -i \
         libstdc++-15-dev \
         libxml2-dev \
         libz3-dev \
+        login.defs \
+        passwd \
         pkg-config \
         poppler-utils \
         python3 \
         ripgrep \
         shellcheck \
-        shfmt \
         tree \
         wget \
         xz-utils \
         yq \
+    && for package in passwd login.defs; do \
+        dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package")" ge '1:4.17.4-2ubuntu3.2' || exit 1; \
+    done \
     && mkdir -p /usr/share/keyrings \
     && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key -o /tmp/nodesource-repo.gpg.key \
     && gpg --dearmor --yes -o /usr/share/keyrings/nodesource.gpg /tmp/nodesource-repo.gpg.key \
@@ -233,15 +240,16 @@ RUN set -eux; \
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     case "${arch}" in \
-        amd64) ps_arch="x64"; ps_sha256="7948dc6e2749cb33ea8408b9a384a3e2011e3ff7be5b6b250db705b749a90318" ;; \
-        arm64) ps_arch="arm64"; ps_sha256="c0901e97756d76b1104391c86e674ad5cc7600963bc12f43459360953f8174d2" ;; \
+        amd64) ps_arch="x64"; ps_sha256="393d29bc5006a65003fea30e50e76a845409c72af1c577f89593c1938e86bdff" ;; \
+        arm64) ps_arch="arm64"; ps_sha256="58384c9ca7e6eade5e1b7d70c0946e12508db85379273bbf999580ab1a236764" ;; \
         *) echo "Unsupported PowerShell architecture: ${arch}" >&2; exit 1 ;; \
     esac; \
     tmp_dir="$(mktemp -d)"; \
     package="PowerShell.Linux.${ps_arch}.${POWERSHELL_VERSION}.nupkg"; \
     curl -fsSL "https://powershellinfraartifacts-gkhedzdeaghdezhr.z01.azurefd.net/tool/${POWERSHELL_VERSION}/${package}" -o "${tmp_dir}/${package}"; \
     printf '%s  %s\n' "${ps_sha256}" "${tmp_dir}/${package}" | sha256sum -c -; \
-    /usr/bin/dotnet tool install --tool-path /opt/powershell-pinned --add-source "${tmp_dir}" --version "${POWERSHELL_VERSION}" "PowerShell.Linux.${ps_arch}"; \
+    printf '%s\n' '<configuration><packageSources><clear/></packageSources></configuration>' > "${tmp_dir}/NuGet.Config"; \
+    /usr/bin/dotnet tool install --configfile "${tmp_dir}/NuGet.Config" --tool-path /opt/powershell-pinned --add-source "${tmp_dir}" --version "${POWERSHELL_VERSION}" "PowerShell.Linux.${ps_arch}"; \
     ln -sfn /opt/powershell-pinned/pwsh /usr/bin/pwsh; \
     /usr/bin/dotnet nuget locals all --clear; \
     rm -rf "${tmp_dir}"
@@ -252,22 +260,6 @@ RUN actual_version="$(pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersio
         exit 1; \
     fi \
     && test "$(readlink -f /usr/bin/pwsh)" = /opt/powershell-pinned/pwsh
-RUN set -eux; \
-    arch="$(dpkg --print-architecture)"; \
-    case "${arch}" in \
-        amd64) actionlint_arch="amd64"; actionlint_sha256="8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8" ;; \
-        arm64) actionlint_arch="arm64"; actionlint_sha256="325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6" ;; \
-        *) echo "Unsupported actionlint architecture: ${arch}" >&2; exit 1 ;; \
-    esac; \
-    archive="actionlint_${ACTIONLINT_VERSION}_linux_${actionlint_arch}.tar.gz"; \
-    base_url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}"; \
-    tmp_dir="$(mktemp -d)"; \
-    curl -fsSL "${base_url}/${archive}" -o "${tmp_dir}/${archive}"; \
-    printf '%s  %s\n' "${actionlint_sha256}" "${tmp_dir}/${archive}" | sha256sum -c -; \
-    tar -xzf "${tmp_dir}/${archive}" -C "${tmp_dir}" actionlint; \
-    install -m 0755 "${tmp_dir}/actionlint" /usr/local/bin/actionlint; \
-    rm -rf "${tmp_dir}"; \
-    actionlint -version
 RUN if [ "${ADE_MSL_PROFILE}" = swift ] || [ "${ADE_MSL_PROFILE}" = all ]; then \
     set -eux; \
     case "${SWIFT_DOCKER_TAG}" in \
@@ -308,12 +300,13 @@ RUN if [ "${ADE_MSL_PROFILE}" = swift ] || [ "${ADE_MSL_PROFILE}" = all ]; then 
     swiftc --version; \
     command -v sourcekit-lsp; \
     fi
-RUN if [ "${ADE_MSL_PROFILE}" = go ] || [ "${ADE_MSL_PROFILE}" = all ]; then \
-    set -eux; \
+# Build the three common tools with the patched compiler on every profile.
+# Only go/all retain the compiler. Keep module and build caches out of the layer.
+RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     case "${arch}" in \
-        amd64) go_arch="amd64"; go_sha256="65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40" ;; \
-        arm64) go_arch="arm64"; go_sha256="a06e99309dbcbdca1a8ccd2282c3ee146e55930886e26b4f1193269587165f49" ;; \
+        amd64) go_arch="amd64"; go_sha256="174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91" ;; \
+        arm64) go_arch="arm64"; go_sha256="6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb" ;; \
         *) echo "Unsupported Go architecture: ${arch}" >&2; exit 1 ;; \
     esac; \
     wget "https://go.dev/dl/go${GO_VERSION}.linux-${go_arch}.tar.gz" -O /tmp/go.tgz; \
@@ -321,7 +314,17 @@ RUN if [ "${ADE_MSL_PROFILE}" = go ] || [ "${ADE_MSL_PROFILE}" = all ]; then \
     rm -rf /usr/local/go; \
     tar -C /usr/local -xzf /tmp/go.tgz; \
     rm /tmp/go.tgz; \
-    fi
+    tmp_dir="$(mktemp -d)"; \
+    export GOPATH="${tmp_dir}/go" GOCACHE="${tmp_dir}/build" GOBIN=/usr/local/bin; \
+    export GOTOOLCHAIN=local GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org CGO_ENABLED=0; \
+    /usr/local/go/bin/go install -trimpath "github.com/direnv/direnv/v2@${DIRENV_VERSION}"; \
+    /usr/local/go/bin/go install -trimpath "mvdan.cc/sh/v3/cmd/shfmt@${SHFMT_VERSION}"; \
+    /usr/local/go/bin/go install -trimpath "github.com/rhysd/actionlint/cmd/actionlint@${ACTIONLINT_VERSION}"; \
+    test "$(direnv version)" = "${DIRENV_VERSION#v}"; \
+    test "$(shfmt --version)" = "${SHFMT_VERSION}"; \
+    actionlint -version | grep -Fx "${ACTIONLINT_VERSION}"; \
+    rm -rf "${tmp_dir}"; \
+    if [ "${ADE_MSL_PROFILE}" != go ] && [ "${ADE_MSL_PROFILE}" != all ]; then rm -rf /usr/local/go; fi
 RUN printf '%s\n' 'export PATH="/usr/local/go/bin:/home/adedev/go/bin:/home/adedev/.cargo/bin:${PATH}"' \
     > /etc/profile.d/ade-toolchains.sh
 RUN npm i -g \
@@ -334,8 +337,8 @@ RUN npm i -g \
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     case "${arch}" in \
-        amd64) syft_arch="amd64"; syft_sha256="bb65249542db5fedeeb4d3f9b018b75e7264dbfbbb10486f044581a92f90490d" ;; \
-        arm64) syft_arch="arm64"; syft_sha256="929bd163db2d7cd2255d3bcb8967208079813d7b46b0c952f7b794d8e2c7d304" ;; \
+        amd64) syft_arch="amd64"; syft_sha256="8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8" ;; \
+        arm64) syft_arch="arm64"; syft_sha256="3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2" ;; \
         *) echo "Unsupported Syft architecture: ${arch}" >&2; exit 1 ;; \
     esac; \
     archive="syft_${SYFT_VERSION}_linux_${syft_arch}.tar.gz"; \
@@ -388,10 +391,13 @@ ENV CODEX_HOME="/home/adedev/.codex" \
     ADE_AGENT_PROMPT_TARGET="local"
 WORKDIR /home/adedev
 RUN if [ "${ADE_MSL_PROFILE}" = go ] || [ "${ADE_MSL_PROFILE}" = all ]; then \
+      set -eu; \
+      export GOTOOLCHAIN=local GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org; \
       go install "golang.org/x/tools/gopls@${GOPLS_VERSION}" \
       && go install "honnef.co/go/tools/cmd/staticcheck@${STATICCHECK_VERSION}" \
       && go install "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}" \
-      && go install "github.com/go-delve/delve/cmd/dlv@${DELVE_VERSION}"; \
+      && go install "github.com/go-delve/delve/cmd/dlv@${DELVE_VERSION}" \
+      && go clean -modcache -cache; \
     fi
 RUN if [ "${ADE_MSL_PROFILE}" = rust ] || [ "${ADE_MSL_PROFILE}" = all ]; then \
     set -eux; \

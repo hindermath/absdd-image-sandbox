@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.0",
+  "gitBase": "e2454fd941e601a34ddd9536fa91716e7a7fcb10",
+  "deliveryStatus": "PreparedForDelivery",
+  "unitTests": {
+    "tests": 59,
+    "passed": 59,
+    "failed": 0,
+    "scope": "Storage engine, storage branches, Bubblewrap adapter, Codex session smoke and historical/current binding contract. No native Windows claim."
+  },
+  "independentReview": "Separate reviewer confirmed the effective worktree filter check and strict source reconciliation. No remaining concrete blocker in the reviewed changes.",
+  "sourceAmendmentAtTest": {
+    "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json",
+    "sha256": "13cd8b3b5d6d03a5a5760005e7ed34a8321c4f3998c0a52824dfeabda7208afd"
+  },
+  "sourceAmendment": {"path": "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json", "sha256": "6d0da7b662790acbce01b3d99e8648c826bd903daff58fb2718feaded9d2fd7b"},
+  "runtime": {
+    "architecture": "linux/arm64",
+    "rootlessConnection": "podman-machine-default",
+    "imageId": "sha256:9b4f1564415a933831c7a39d9c104103a88cd56369b3dca03eca02f59fa8ada5",
+    "baseImageId": "sha256:2a2481da1e3bac5ce124c78af42d4b1eee99d5b9425aa6af49d95d2a4de34b15",
+    "build": "Offline derivative using the cached LP7 base and corrected Bubblewrap wrapper. Not a full release build or Compose acceptance.",
+    "wrapperSha256": "7222c0804b600d8cb45b5a08694dad8c52ffca8b5e8836b5d95205b907888dc4",
+    "fixture": {
+      "path": "scripts/tests/fixtures/codex-proc-isolation.py",
+      "sha256": "af4ef96b361352638cbed7d44910c532265a93fa6651ca163864978f72aeabc3", "scope": "Historical run. The delivery fixture now shares one synthetic marker between controls. No repeated runtime measurement."
+    },
+    "controls": [
+      "No published ports",
+      "Network none",
+      "No personal mounts",
+      "No named volumes",
+      "User adedev",
+      "cap-drop ALL",
+      "no-new-privileges",
+      "SELinux container_engine_t"
+    ],
+    "codexVersion": "0.164.0",
+    "profiles": [
+      {
+        "profile": "default",
+        "utc": "2026-12-23T23:57:19.595182Z",
+        "exitCode": 0,
+        "positiveControl": true,
+        "uid": 1655,
+        "architecture": "aarch64",
+        "separatePidNamespace": true,
+        "outerSentinelVisible": false,
+        "warning": "None"
+      },
+      {
+        "profile": "readonly",
+        "utc": "2026-12-23T23:57:20.039577Z",
+        "exitCode": 0,
+        "positiveControl": true,
+        "uid": 1655,
+        "architecture": "aarch64",
+        "separatePidNamespace": true,
+        "outerSentinelVisible": false,
+        "warning": "Codex PATH alias creation warned about read-only filesystem; isolation test passed."
+      }
+    ],
+    "storage": {
+      "intervalSeconds": 0.25,
+      "protectiveThresholdGiB": 10,
+      "minimumRequiredGiB": 8,
+      "minimumFreeBytes": 18054676480,
+      "minimumFreeGiB": 16.815
+    },
+    "protectedBefore": {
+      "ps": "acb9cda421e823d1edbde525dbae14b32afc4f3083daa225e5d2549df0ce5231",
+      "images": "d49b57b8540522f4b33aa0a882a29e8e3702e898316c2eaa02103951231a4a82",
+      "volume": "3b8063290e478df6c3ace1a67548fd4bc62cc83a900a6044158df7edea7cd2f3",
+      "metadata": "11c403c4b1ca08e13a33c40c4e8bc49f62634b28e33705fd46693a64adb8cf5b"
+    },
+    "protectedAfter": {
+      "ps": "acb9cda421e823d1edbde525dbae14b32afc4f3083daa225e5d2549df0ce5231",
+      "images": "d49b57b8540522f4b33aa0a882a29e8e3702e898316c2eaa02103951231a4a82",
+      "volume": "3b8063290e478df6c3ace1a67548fd4bc62cc83a900a6044158df7edea7cd2f3",
+      "metadata": "11c403c4b1ca08e13a33c40c4e8bc49f62634b28e33705fd46693a64adb8cf5b"
+    },
+    "namedVolumesUnchanged": true,
+    "testContainersRemoved": true,
+    "initialHarnessFailures": [
+      "Initial platform subcommand was removed after reading actual Codex CLI help.",
+      "Explicit isolated-test guard was added to the runner environment before the final positive-control run."
+    ],
+    "unsupportedProbe": "Direct bwrap without a new user namespace could not mount procfs and failed closed. Actual Codex sandbox with its own namespace setup passed."
+  },
+  "coverage": {
+    "status": "PendingRemeasurement",
+    "currentPercentages": null,
+    "historicalCatalogsUnchanged": true
+  },
+  "daybreak": {
+    "runId": "73f2edac-26b0-4cf1-8190-a6bbc43e8d3d",
+    "mode": "Standard",
+    "status": "Completed",
+    "startedAt": "2026-12-24T00:54:00+01:00",
+    "completedAt": "2026-12-24T01:28:00+01:00",
+    "timestampPrecision": "Minute, as displayed in the saved local scan",
+    "duration": "34m",
+    "reviewedAt": "2026-12-24T01:29:24+01:00",
+    "scanUrl": "https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/scans/local/73f2edac-26b0-4cf1-8190-a6bbc43e8d3d",
+    "reportedGitRevision": "e2454fd",
+    "findingCount": 1,
+    "findings": [
+      {
+        "id": "38eb472ef71c28c664b0084163c45847de35ed844c5f823579eeca01bc3d75b6",
+        "occurrence": "a2965fe5e32aca3ff06d5800e3ab828defbf3ef187399073b50396488f81db15",
+        "title": "Shutdown audit imports project-controlled Python code",
+        "severity": "High",
+        "status": "Open",
+        "url": "https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/local/38eb472ef71c28c664b0084163c45847de35ed844c5f823579eeca01bc3d75b6?scan=73f2edac-26b0-4cf1-8190-a6bbc43e8d3d&occurrence=a2965fe5e32aca3ff06d5800e3ab828defbf3ef187399073b50396488f81db15",
+        "validation": "Read-only source tracing. No hostile module was executed and no running sandbox was inspected or modified.",
+        "assessment": "Confirmed in the current source. Ordinary Python -c UUID imports can load a project-controlled uuid.py from cwd. Automatic shutdown runs the exporter with container-user authority; the Bash host stop wrapper has the same import issue with host-user authority. Requires an attacker-controlled module in the working directory. Not evidence of an actual attack or a container escape.",
+        "sourceBlobsUnchangedFromBase": {
+          "scripts/audit-export.sh": "9975a0e7bab63b503224e4af7e8439218a21aed6",
+          "scripts/compose-down-with-audit.sh": "aaeaca7676c81bc9fd6f880302a69fcdc18f3876",
+          "scripts/container-entrypoint.sh": "a3a4a78be374913dfd131fd622e701f25495fd71",
+          "compose.yml": "a5893443518c521ca1d0eee4127e30d571efb6f5"
+        },
+        "remediationStatus": "PlannedOnly"
+      }
+    ],
+    "originalFindings": {
+      "storageGitHooks": "Not reported again in this scan; no triage change or final-snapshot closure claim",
+      "outerProcfsExposure": "Not reported again in this scan; no triage change or final-snapshot closure claim"
+    },
+    "finalSourceComparison": {
+      "amendmentSourcesChecked": 5,
+      "allCurrentHashesMatchAmendment": true,
+      "runtimeFixtureHashMatches": true,
+      "scanSnapshotHashesAvailable": false,
+      "coverageOfLastCorrections": "UnverifiedByScan",
+      "limitation": "The scan began before final filter/worktree additions. The saved UI exposes the base Git revision but no per-file snapshot hashes. Passing local tests and independent review remain separate evidence; absence of the original findings does not prove that the scan included the final additions."
+    },
+    "stageD": "CompletedWithBlockingFinding",
+    "intermediateReview": "Hold: address the new High finding and validate final scan inputs before further acceptance. No activation, commit, push or finding-status change."
+  },
+  "auditFollowup": {
+    "status": "CompletedWithBlockingFindings",
+    "authority": "User requested the audit correction, isolated regressions, Daybreak recheck and mandatory intermediate review. Secure-Trader unchanged.",
+    "interpreter": "/usr/bin/python3",
+    "isolatedMode": "-I",
+    "rationale": "Matches the already isolated audit-retention shebang; OS-owned system Python is available on Mac C and installed by the image. No interpreter from project cwd or inherited PATH.",
+    "pythonReference": "https://docs.python.org/3/using/cmdline.html#cmdoption-I",
+    "localSystemPythonVersion": "3.9.6",
+    "sourceAmendmentSha256": "9af5b664a79540b8cb2f16eb8bec236c61e378a5a65a81ccd4919d555d936eab",
+    "tests": {
+      "newIsolationTests": 6,
+      "existingAuditTests": 19,
+      "bindingTests": 4,
+      "failedFinal": 0,
+      "skipped": 0,
+      "commands": [
+        "python3 -B -m unittest -v scripts.tests.test_audit_python_isolation scripts.tests.test_audit_storage_metadata scripts.tests.test_audit_shutdown_fail_closed scripts.tests.test_feature004_catalog_bindings",
+        "python3 -B -m unittest -v scripts.tests.test_feature004_catalog_bindings"
+      ],
+      "limitation": "Functional modules passed in a combined invocation whose final binding module initially failed due to a generator error. All four binding tests subsequently passed after updating the amendment. No native Linux/Windows or full current coverage claim.",
+      "positiveControls": "Ordinary Python executed harmless cwd uuid.py, PYTHONPATH sitecustomize.py and user-site usercustomize.py markers in a dedicated fixture.",
+      "regressions": [
+        "Default UUID export",
+        "Invalid PYTHONHOME ignored",
+        "Normal entrypoint exit exports metadata",
+        "TERM exports metadata",
+        "Bash stop exports and verifies before fake down",
+        "Valid UUID v4 and no marker execution",
+        "Existing export failure blocks stop"
+      ],
+      "isolation": "Synthetic HOME, provider-free environment, synthetic state paths, fake CLIs and engines. No live Podman or personal agent data. Exporter fixture relocates helper PATH; entrypoint fixture relocates exporter path; actual UUID invocation is retained."
+    },
+    "checks": {
+      "preCommitAllFiles": "10 hooks passed",
+      "composeConfig": "Passed",
+      "diffCheck": "Passed"
+    },
+    "secureTraderAccess": "None",
+    "runtimeActions": "None",
+    "delivery": "Uncommitted; no push, activation or triage change",
+    "scan": {
+      "status": "Completed",
+      "runId": "cc525cb1-97f2-437c-807f-dd69398269dd",
+      "url": "https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/scans/local/cc525cb1-97f2-437c-807f-dd69398269dd",
+      "mode": "Standard",
+      "startedAt": "2026-12-24T01:43:00+01:00",
+      "timestampPrecision": "Minute, as displayed in the saved local scan",
+      "sourceHashesCheckedAtLaunch": true,
+      "inputBindingLimitation": "Current local corrected sources and both test fixtures matched the amendment at launch. This is a local input attestation; the UI has not exposed per-file server snapshot hashes.",
+      "inputBase": "e2454fd941e601a34ddd9536fa91716e7a7fcb10",
+      "inputKind": "Current checkout including local security corrections",
+      "sourceAmendmentSha256": "9af5b664a79540b8cb2f16eb8bec236c61e378a5a65a81ccd4919d555d936eab",
+      "completedAt": "2026-12-24T01:51:00+01:00",
+      "duration": "9m",
+      "findingCount": 2,
+      "sourceHashesMatchAfterScan": true,
+      "sourceHashesCheckedAfterScanAt": "2026-12-24T02:00:28+01:00",
+      "auditCorrectionRecognition": "The High finding explicitly quotes the corrected scripts/audit-export.sh UUID line with /usr/bin/python3 -I as an existing expected control. The prior audit finding is not reported again. No triage change.",
+      "observationLimitation": "The UI running view was stale beyond actual completion. Final saved result is Completed, 01:43-01:51 CET, rounded duration 9m. No scan was replaced. UI snapshot hashes are unavailable, but the report quotes corrected audit code and local source hashes match before/after.",
+      "findings": [
+        {
+          "id": "e8dadade01d66238676a092bcb1c4ae289aa9d9517651d2cbb3d8479ffa3d132",
+          "occurrence": "6dd342d7ecc568c46e0bcaf4762916f38f69e44901e97b6d9485ffd19dfdea3d",
+          "title": "Maintenance inventory executes Python modules from the caller's checkout",
+          "severity": "High",
+          "status": "Open",
+          "url": "https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/local/e8dadade01d66238676a092bcb1c4ae289aa9d9517651d2cbb3d8479ffa3d132?scan=cc525cb1-97f2-437c-807f-dd69398269dd&occurrence=6dd342d7ecc568c46e0bcaf4762916f38f69e44901e97b6d9485ffd19dfdea3d",
+          "files": [
+            "scripts/maintain-workspace-storage.sh",
+            "scripts/maintain-agentic-workspace.sh"
+          ],
+          "assessment": "Source-confirmed unisolated Python UUID imports with host-user authority, including check-only, dry-run, explicit run-ID validation and conditional orchestration/lease paths. Requires control of actual caller cwd and normal path/registry prerequisites; orchestration adds manifest and lock prerequisites. No real execution or credential access.",
+          "plan": "Inventory inline/stdin helpers across both Bash maintenance paths; trusted absolute version-compatible Python with -I; synthetic marker and registry regressions for previews, generation, validation and lease. No actual maintenance.",
+          "remediationStatus": "PlannedOnly"
+        },
+        {
+          "id": "94fd87d482c25dbbce0f4ada656dff9c18b42ad1943027b6255acf5afe43fd89",
+          "occurrence": "4e91bd526cb94d904d70560ddb9a155768d74de95a938b0acd82d0b7a7579904",
+          "title": "Container maintenance preflight executes modules from the writable workspace",
+          "severity": "Medium",
+          "status": "Open",
+          "url": "https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/local/94fd87d482c25dbbce0f4ada656dff9c18b42ad1943027b6255acf5afe43fd89?scan=cc525cb1-97f2-437c-807f-dd69398269dd&occurrence=4e91bd526cb94d904d70560ddb9a155768d74de95a938b0acd82d0b7a7579904",
+          "files": [
+            "scripts/lib/maintenance_execution_context.py"
+          ],
+          "assessment": "Source-confirmed non-isolated Python preflight, phase and request transports can load modules from the actual container cwd before intended guards. Container-user authority. Requires writable actual cwd, valid bounded owner/contract evidence, matching runtime and readable source package. Deployed package existence not asserted. No live sandbox inspection or reproduction.",
+          "plan": "Absolute trusted Python with -I and immutable cwd for all three transports; retain explicitly hash-bound worker-source insertion. Engine doubles and isolated module-marker regressions.",
+          "remediationStatus": "PlannedOnly"
+        }
+      ],
+      "additionalConversationEvidence": {
+        "path": "docs/security/agent-session-log/2026-12-24-0152.md",
+        "provenance": "Separately created scan-conversation log, read and preserved unchanged",
+        "workingTreeDriftWarning": true,
+        "openReviewTasks": 5,
+        "dependencyVersionsRecorded": false,
+        "limitation": "Results remain bound to the initial snapshot. Evidence reports, session logs and their gate hashes changed during the scan; seven bound program/test sources and both fixtures match before/after. No complete-current-working-tree or installed-dependency clearance."
+      }
+    },
+    "intermediateReview": {
+      "status": "Reached",
+      "auditCorrection": "Implemented, locally tested and recognized by scan",
+      "overallAcceptance": "BlockedByTwoOpenMaintenanceFindings",
+      "nextWork": "Planned only; no implementation of the new maintenance fixes",
+      "coverage": "PendingRemeasurement",
+      "secureTrader": "Unchanged; no access",
+      "delivery": "No commit, push, activation or finding-status change"
+    }
+  },
+  "maintenanceFollowup": {
+    "status": "CompletedWithBlockingFindings",
+    "previousScan": "cc525cb1-97f2-437c-807f-dd69398269dd",
+    "hostCorrection": "All inline/stdin Python helpers in the two Bash maintenance wrappers use /usr/bin/python3 -I, including UUID generation, validation and leases. Explicit engine script launches and Stage-B resolver are preserved.",
+    "transportCorrection": "Preflight, phase and request use podman exec -i --workdir / with absolute /usr/bin/python3 -I -c. Contracts, owner evidence, runtime/source binding, timeouts, explicit hash-bound worker insertion and no host fallback retained.",
+    "sourceAmendmentSha256": "52382d64ad83d2e62d36e64ef70877b9d297172cc1d70221d76b138586e543f6",
+    "tests": {
+      "existingDiscovered": 75,
+      "existingPassed": 67,
+      "existingSkipped": 8,
+      "newIsolationPassed": 5,
+      "bindingsPassed": 4,
+      "totalPassed": 76,
+      "totalSkipped": 8,
+      "finalFailures": 0,
+      "skippedReason": "Seven cases require the canonical Level-0 package manifest; one requires its TUI schema, both absent from this distributed checkout.",
+      "commands": [
+        "python3 -B -m unittest scripts.tests.test_maintenance_execution_context scripts.tests.test_workspace_storage_maintenance scripts.tests.test_maintenance_tui_wrappers",
+        "python3 -B -m unittest -v scripts.tests.test_maintenance_python_isolation scripts.tests.test_feature004_catalog_bindings"
+      ],
+      "initialFixtureFailures": [
+        "macOS /var alias failed the genuine no-symlink approval check; use resolved owned fixture paths",
+        "Engine double needed to map the declared synthetic container mount for local execution",
+        "Mocked phase preflight needed to retain its container identity side effect"
+      ],
+      "controls": "Harmless reachable cwd uuid/json modules, PYTHONPATH sitecustomize and user-site usercustomize. Invalid PYTHONHOME tested on inline/stdin helpers. No actual container engine.",
+      "limitation": "Full storage preview integration covers caller cwd with dummy engine, not inherited Python environment in the explicit engine script. All three generated transport programs run locally, not in a Linux runtime. No native Windows/WSL2 or full coverage claim."
+    },
+    "checks": {
+      "preCommitAllFiles": "10 hooks passed",
+      "composeConfig": "Passed",
+      "diffCheck": "Passed"
+    },
+    "protectedRuntime": "No engine/runtime/image/volume action or personal agent-state access; Secure-Trader untouched",
+    "coverage": "PendingRemeasurement",
+    "scan": {
+      "status": "Completed",
+      "runId": "55fa3445-c9f8-41db-a055-d95fcb93b753",
+      "url": "https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/scans/local/55fa3445-c9f8-41db-a055-d95fcb93b753",
+      "mode": "Standard",
+      "startedAt": "2026-12-24T11:04:00+01:00",
+      "completedAt": "2026-12-24T11:17:00+01:00",
+      "timestampPrecision": "Minute as displayed",
+      "duration": "13m",
+      "findingCount": 2,
+      "sourceAmendmentSha256": "52382d64ad83d2e62d36e64ef70877b9d297172cc1d70221d76b138586e543f6",
+      "localInputFreeze": {
+        "modifiedOrUntrackedFiles": 26,
+        "matchedAtLaunch": true,
+        "matchedAfterCompletion": true,
+        "additionalPathsAfterCompletion": 0,
+        "verifiedAfterCompletionAt": "2026-12-24T11:19:50+01:00",
+        "limitation": "Local input attestation; server-side per-file snapshot hashes unavailable. Evidence/report/gate files also remained unchanged until saved completion was verified."
+      },
+      "requestedFindings": "Neither requested maintenance finding was reported again. No stored status was changed; absence is not a full-feature acceptance claim.",
+      "findings": [
+        {
+          "id": "5e0c471e5a8b05918548c9ec2be56f221a31e94d5bf2b7ef2814942c3c067ebe",
+          "occurrence": "cea702a455f7567bdf216ff8c11f7455458ae500bbcea93177141389a11db30a",
+          "title": "Storage cleanup runs untrusted CMake recipes with maintenance-user authority",
+          "severity": "High",
+          "status": "Open",
+          "files": [
+            "scripts/lib/workspace_storage_maintenance.py",
+            "scripts/config/workspace-storage-maintenance.json",
+            "scripts/maintain-workspace-storage.sh"
+          ],
+          "evidence": "Full Daybreak report read; current source independently traced. No native clean or live project inspection.",
+          "prerequisites": "Configured registered project with tracked CMakeLists source mapping, attacker-writable ignored build output, clean tracked state, age/pressure eligibility, no detected build and actual update cleanup. Check-only/preview skips native clean.",
+          "plan": "Remove native project build execution from storage reclaiming. Only remove verified generated trees under existing path/identity/freshness/no-follow guards. Separate any indispensable native clean into explicitly authorized bounded sandbox execution. Synthetic recipe/tool markers must not run.",
+          "remediationStatus": "PlannedOnly"
+        },
+        {
+          "id": "4546e1fd9b28a121c4475b69f3c6f1b9bbc83a443468e1a6cc8a15c9853e93c9",
+          "occurrence": "4cf84ca077346004701d6fdbc419d552233a29e720199a97d5cf4fe5c59fc133",
+          "title": "Read-only maintenance checks execute Python modules from the project",
+          "severity": "High",
+          "status": "Open",
+          "files": [
+            "scripts/maintain-agentic-brew-apps.sh"
+          ],
+          "evidence": "Daybreak result list title/severity/status/location read. Full detail unavailable after UI timeout. Independent read-only source trace confirms non-isolated json import in installed_requested_formulae and comparison-mode caller.",
+          "prerequisites": "Normal startup/registry/Brew prerequisites and control of actual caller cwd; comparison mode still reaches the import.",
+          "plan": "Inventory and isolate all inline/stdin Python in the Brew maintenance script with appropriate absolute interpreter and -I. Test comparison/preview with Brew double, synthetic registries and reachable cwd/PYTHONPATH/user-site markers, without package actions or personal provider data.",
+          "remediationStatus": "PlannedOnly"
+        }
+      ]
+    },
+    "delivery": "Uncommitted, no push, activation or triage change",
+    "intermediateReview": {
+      "status": "Reached",
+      "requestedCorrections": "Locally implemented and tested",
+      "overallAcceptance": "BlockedByTwoNewHighFindings",
+      "newFixes": "Planned only",
+      "coverage": "PendingRemeasurement",
+      "runtime": "No action or Secure-Trader access",
+      "delivery": "No commit, push, deployment or triage change"
+    }
+  },
+  "cmakeBrewFollowup": {
+    "status": "CompletedNoFindingsWithReviewLimits",
+    "previousScan": "55fa3445-c9f8-41db-a055-d95fcb93b753",
+    "preparedAt": "2026-12-24T11:53:24.175943+01:00",
+    "cmakeCorrection": "RemoveVerifiedCMakeTree directly removes eligible generated trees. No cmake/make/ninja or generated tool selector execution. Existing path, identity, ignored/untracked proof, freshness, dirty and busy guards retained.",
+    "brewCorrection": "All inline/stdin and explicit hardening-helper Python launches use /usr/bin/python3 -I. Absolute interpreter availability is checked; registry-advertised python3 CLI probe unchanged.",
+    "sourceAmendmentSha256": "2981ad440e0e566efa94b09a3cd7d137c394813f5e3600bd5cefb3fa9d4cfddc",
+    "tests": {
+      "existingDiscovered": 73,
+      "existingPassed": 71,
+      "existingSkipped": 2,
+      "newSecurityPassed": 5,
+      "bindingsPassed": 4,
+      "totalPassed": 80,
+      "totalSkipped": 2,
+      "finalFailures": 0,
+      "skippedReason": "Two Linux-only Swift provisioning cases are not native macOS acceptance.",
+      "initialFixtureFailure": "The existing missing-snapshot test injected through PATH python3. Trusted system Python correctly bypassed it. Replaced only its test fixture with an owned helper that omits snapshot output; the targeted test now passes. No product isolation rollback.",
+      "verification": "73-test existing suite: 70 pass, 1 fixture failure, 2 skips. Reran the corrected failing test: pass. Five new security tests and four current source binding tests: pass.",
+      "commands": [
+        "python3 -B -m unittest scripts.tests.test_workspace_storage_maintenance scripts.tests.test_feature004_storage_branches scripts.tests.test_linux_maintenance_hardening scripts.tests.test_feature004_interface_brew",
+        "python3 -B -m unittest scripts.tests.test_linux_maintenance_hardening.LinuxMaintenanceHardeningTests.test_missing_snapshot_is_not_reported_as_an_empty_success",
+        "python3 -B -m unittest scripts.tests.test_cmake_brew_security",
+        "python3 -B -m unittest scripts.tests.test_feature004_catalog_bindings"
+      ],
+      "controls": "Owned temporary Git/build trees, reachable harmless generated-tool marker, real Git guards, preserved external symlink target, preview/dirty/busy/fresh/concurrent-change rejection. Full Brew comparison and preview with fake provider, empty registries and reachable cwd/PYTHONPATH/user-site markers plus invalid PYTHONHOME. No actual package operation.",
+      "limitation": "No live project cleanup, package update, native Linux/Windows acceptance or complete coverage measurement."
+    },
+    "checks": {
+      "preCommitAllFiles": "10 hooks passed",
+      "composeConfig": "Passed",
+      "diffCheck": "Passed"
+    },
+    "protectedRuntime": "No engine/runtime/image/volume action or personal agent-state access; Secure-Trader unchanged",
+    "coverage": "PendingRemeasurement",
+    "scan": {
+      "status": "Completed",
+      "runId": "733b076b-7726-4393-9d85-adf65deec1ff",
+      "url": "https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/scans/local/733b076b-7726-4393-9d85-adf65deec1ff",
+      "mode": "Standard",
+      "scope": "Codebase / Full repository",
+      "deepScan": false,
+      "startedAt": "2026-12-24T11:54:00+01:00",
+      "completedAt": "2026-12-24T12:01:00+01:00",
+      "timestampPrecision": "Minute as displayed",
+      "duration": "7m",
+      "findingCount": 0,
+      "findings": [],
+      "result": "Saved scan overview and exact detail both read: Completed, No findings reported. Neither requested CMake/Brew finding reported again; no stored finding status changed.",
+      "sourceAmendmentSha256": "2981ad440e0e566efa94b09a3cd7d137c394813f5e3600bd5cefb3fa9d4cfddc",
+      "localInputFreeze": {
+        "modifiedOrUntrackedFiles": 32,
+        "matchedAtLaunch": true,
+        "matchedAfterCompletion": true,
+        "verifiedAfterCompletionAt": "2026-12-24T12:05:33.502778+01:00",
+        "additionalPathsAfterCompletion": [
+          "docs/security/agent-session-log/2026-12-24-1202.md"
+        ],
+        "additionalPathProvenance": "Separate scan-conversation session log, self-reported created after sealing; preserved unchanged. No frozen input drift.",
+        "limitation": "Local input attestation; server-side per-file snapshot hashes unavailable. Reports and gate hashes changed only after verified saved completion."
+      },
+      "additionalConversationEvidence": {
+        "path": "docs/security/agent-session-log/2026-12-24-1202.md",
+        "sha256": "0283e61db6118eec38e4704da80c8cc97e38cb145421f97075ca167ac8f56321",
+        "provenance": "Separately generated scan-conversation log read and preserved unchanged; supplementary to saved scan UI.",
+        "reportedSeal": "sha256:551d07d6637698b286b332f6b0391ae957e649196e0ca64fc187579c69495b6d",
+        "surfaces": 12,
+        "openFollowups": 2,
+        "dependencyIndex": "Empty",
+        "independentReviewer": false,
+        "followups": [
+          "Validate broad OpenCode Git permissions against actual shell/file enforcement of the matching @opencode/cli 2.2.6 implementation. Matching implementation absent from provided evidence.",
+          "Provide full image/lockfile dependency inventory and advisory/version coverage. Empty dependency index does not clear Dockerfile pins or NuGet locks."
+        ],
+        "limitation": "Static offline review; no independent reviewer, native runtime acceptance, installed-dependency clearance or human approval. Own isolated tests are separately evidenced."
+      }
+    },
+    "intermediateReview": {
+      "status": "Reached",
+      "requestedCorrections": "Locally implemented, isolated regression tests pass, neither finding re-reported in completed scan",
+      "overallAcceptance": "NotGranted",
+      "openFollowups": "OpenCode enforcement evidence and dependency inventory/advisory coverage",
+      "coverage": "PendingRemeasurement",
+      "humanApproval": "Still required for formal sandbox/risk approval",
+      "nextWork": "Plan only after review; no additional implementation started",
+      "secureTrader": "Unchanged; no access",
+      "delivery": "No commit, push, activation or triage change"
+    }
+  },
+  "policyFollowup": {
+    "status": "LocalWorkBlockClosedAtIntermediateReview",
+    "candidateEvidence": {
+      "sha256": "263068aae77f7781461b1e7e467014f3391a314c2b7ba2ee9a697ef63adbf5df",
+      "path": "docs/security/secure-development/004-container-hardening-followup/lp7-candidate-security.json"
+    },
+    "scan": {
+      "status": "NotRunInThisWorkBlock",
+      "runId": null,
+      "userDirection": "No scan is running; no further scan sequence",
+      "limitation": "No new Daybreak completion or clean result. Previous completed runs do not cover the new policy/scanner source changes."
+    },
+    "intermediateReview": "ReachedOnExistingEvidence; implementation block stopped",
+    "overallAcceptance": "BlockedByCandidateDependencyFindings",
+    "secureTrader": "Unchanged",
+    "closedAt": "2026-12-24T14:04:17.1631340+01:00",
+    "riskAcceptance": "None; dependency findings and other feature gates remain open"
+  }
+}

@@ -1,5 +1,17 @@
 # Feature 004: Bedrohungsmodell / Threat model
 
+## 2026-12-23 · Ergänzung zu TB1 / TB1 update
+
+DE: [LP7.7](platform-macos.md) zeigte Weiterleitungen und Git-Anmeldehilfen
+bei null veröffentlichten Anwendungsports. Host-Identitäten haben hohe
+Vertraulichkeits- und Integritätsanforderungen. Deshalb entfallen SSH- und
+Editorzugang für Benutzer. Für OpenCode Web bleiben Anmeldung, tatsächliche
+Netzgrenze und Trennung der Host-Identität vor der Nutzung nach Q5 zu prüfen.
+EN: LP7.7 showed forwarding and Git helpers with zero published application
+ports. Host identities require high confidentiality and integrity. Exclude
+user SSH and remote editor access. Verify authentication, actual network
+exposure and host identity isolation under Q5 before using OpenCode Web.
+
 ## Deutsch
 
 **Stand:** 2026-10-31, Ausgangsrevision `51757c98f6a872419be6b9ae4d33685fe0782b67`. Dies ist ein Quellcode- und Konfigurationsmodell vor der Feature-004-Implementierung. Der Codex-Security-Scan `4af7bffe-c319-4f8a-86b1-3a3623e50c5e` lieferte einen partiellen Ausgangsbefund, keine Runtime-Freigabe. Die Projektgrenze und Entscheidungen stehen in [context-and-decisions.md](../../../architecture/004-container-hardening-followup/context-and-decisions.md).

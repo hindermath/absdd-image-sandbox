@@ -33,6 +33,42 @@ function New-Arm {
     @{offset = $Offset; outcome = $Outcome}
 }
 
+function Add-PipelineDecision {
+    param($Command)
+    # DE: Nur den einfachen Aufruf mit einem Skriptblock in einer Pipeline messen.
+    # EN: Keep aliases, parallel, member and multi-block forms in the denominator.
+    $kind = 'pipeline-filter-or-loop'
+    $name = $Command.GetCommandName()
+    if ($Command.Parent -is [System.Management.Automation.Language.PipelineAst] -and
+        $Command.Parent.PipelineElements[0] -ne $Command -and
+        $Command.InvocationOperator -eq 'Unknown' -and
+        $Command.Redirections.Count -eq 0 -and $Command.CommandElements.Count -eq 2 -and
+        $Command.CommandElements[1] -is [System.Management.Automation.Language.ScriptBlockExpressionAst]) {
+        $block = $Command.CommandElements[1].ScriptBlock
+        if ($block.EndBlock -and $block.EndBlock.Unnamed -and -not $block.ParamBlock -and
+            -not $block.EndBlock.Traps -and -not $block.Attributes.Count) {
+            $statements = $block.EndBlock.Statements
+            if ($name -eq 'Where-Object' -and $statements.Count -eq 1 -and
+                $statements[0] -is [System.Management.Automation.Language.PipelineAst] -and
+                $statements[0].GetPureExpression()) {
+                # Evaluate the predicate exactly once, in its existing scope.
+                Add-Decision $kind $Command $statements[0]
+                return
+            }
+            if ($name -eq 'ForEach-Object' -and $block.Extent.Text -notmatch '\$\?') {
+                # -End is reached after normal exhaustion, including empty input.
+                # An exception or a downstream short read does not prove exhaustion.
+                $entry = New-Arm ($block.Extent.StartOffset + 1) 'taken'
+                $end = New-Arm $block.Extent.EndOffset 'other-or-failure'
+                $end.pipelineEnd = $true
+                Add-Decision $kind $Command -Arms @($entry, $end)
+                return
+            }
+        }
+    }
+    Add-Decision $kind $Command
+}
+
 foreach ($file in (Get-Content -Raw -LiteralPath $InputList | ConvertFrom-Json)) {
     $errorsFound = $null
     $tokens = $null
@@ -106,7 +142,7 @@ foreach ($file in (Get-Content -Raw -LiteralPath $InputList | ConvertFrom-Json))
             'TrapStatementAst' {Add-Decision 'trap' $n}
             'CommandAst' {
                 if ($n.GetCommandName() -in 'ForEach-Object','%','Where-Object','?') {
-                    Add-Decision 'pipeline-filter-or-loop' $n
+                    Add-PipelineDecision $n
                 }
             }
         }

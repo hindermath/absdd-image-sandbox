@@ -1,0 +1,7 @@
+{
+  "commit": "dc2ffcf8bf26f9e669b6aa22b95f50e12be15e06",
+  "scanBlob": "828ad20ff45569b63f77fff23bd033a61ef477c6",
+  "permissionBlob": "b78a674d27777f5cc71f53cf0213af679dee3bd8",
+  "wildcardBlob": "65608026f9b4bb3e69d69a7730b91cc094c89dd3",
+  "transformation": "Drop self-namespace exports; extract original pure evaluate function and import original Wildcard. Original scanner and evaluator bodies unchanged; no provider/model."
+}

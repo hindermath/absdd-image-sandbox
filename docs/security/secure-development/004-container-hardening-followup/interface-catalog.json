@@ -4523,33 +4523,26 @@
       ],
       "documentationSources": "docs/man/maintain-workspace-storage.1.md",
       "documentedInputs": [
-        "--all",
-        "--build",
         "--check-only",
         "--confirm-deep-cleanup",
         "--dry-run",
-        "--force",
+        "--help",
         "--home-dir",
         "--policy",
         "--profile",
-        "--prune",
         "--registry",
         "--result-file",
         "--run-id",
-        "--target",
-        "-Builds",
         "-CheckOnly",
         "-CleanupProfile",
         "-ConfirmDeepCleanup",
-        "-File",
         "-HomeDir",
-        "-NoProfile",
         "-PolicyPath",
-        "-Prozess",
         "-RegistryPath",
         "-ResultFile",
         "-RunId",
-        "-WhatIf"
+        "-WhatIf",
+        "-h"
       ],
       "variantInputs": {
         "scripts/maintain-workspace-storage.ps1": [
@@ -4567,15 +4560,17 @@
           "--check-only",
           "--confirm-deep-cleanup",
           "--dry-run",
+          "--help",
           "--home-dir",
           "--policy",
           "--profile",
           "--registry",
           "--result-file",
-          "--run-id"
+          "--run-id",
+          "-h"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Entry-point options reviewed 2026-12-23. Help exits before mode selection. --check-only / -CheckOnly, inventory or drift check without applying changes.",
       "mode": "CheckOnly",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -4622,33 +4617,26 @@
       ],
       "documentationSources": "docs/man/maintain-workspace-storage.1.md",
       "documentedInputs": [
-        "--all",
-        "--build",
         "--check-only",
         "--confirm-deep-cleanup",
         "--dry-run",
-        "--force",
+        "--help",
         "--home-dir",
         "--policy",
         "--profile",
-        "--prune",
         "--registry",
         "--result-file",
         "--run-id",
-        "--target",
-        "-Builds",
         "-CheckOnly",
         "-CleanupProfile",
         "-ConfirmDeepCleanup",
-        "-File",
         "-HomeDir",
-        "-NoProfile",
         "-PolicyPath",
-        "-Prozess",
         "-RegistryPath",
         "-ResultFile",
         "-RunId",
-        "-WhatIf"
+        "-WhatIf",
+        "-h"
       ],
       "variantInputs": {
         "scripts/maintain-workspace-storage.ps1": [
@@ -4666,15 +4654,17 @@
           "--check-only",
           "--confirm-deep-cleanup",
           "--dry-run",
+          "--help",
           "--home-dir",
           "--policy",
           "--profile",
           "--registry",
           "--result-file",
-          "--run-id"
+          "--run-id",
+          "-h"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Entry-point options reviewed 2026-12-23. Help exits before mode selection. --dry-run / -WhatIf, preview only.",
       "mode": "DryRun",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -4721,33 +4711,26 @@
       ],
       "documentationSources": "docs/man/maintain-workspace-storage.1.md",
       "documentedInputs": [
-        "--all",
-        "--build",
         "--check-only",
         "--confirm-deep-cleanup",
         "--dry-run",
-        "--force",
+        "--help",
         "--home-dir",
         "--policy",
         "--profile",
-        "--prune",
         "--registry",
         "--result-file",
         "--run-id",
-        "--target",
-        "-Builds",
         "-CheckOnly",
         "-CleanupProfile",
         "-ConfirmDeepCleanup",
-        "-File",
         "-HomeDir",
-        "-NoProfile",
         "-PolicyPath",
-        "-Prozess",
         "-RegistryPath",
         "-ResultFile",
         "-RunId",
-        "-WhatIf"
+        "-WhatIf",
+        "-h"
       ],
       "variantInputs": {
         "scripts/maintain-workspace-storage.ps1": [
@@ -4765,15 +4748,17 @@
           "--check-only",
           "--confirm-deep-cleanup",
           "--dry-run",
+          "--help",
           "--home-dir",
           "--policy",
           "--profile",
           "--registry",
           "--result-file",
-          "--run-id"
+          "--run-id",
+          "-h"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Entry-point options reviewed 2026-12-23. Help exits before mode selection. Default safe profile. No check or preview switch.",
       "mode": "Update",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -4820,33 +4805,26 @@
       ],
       "documentationSources": "docs/man/maintain-workspace-storage.1.md",
       "documentedInputs": [
-        "--all",
-        "--build",
         "--check-only",
         "--confirm-deep-cleanup",
         "--dry-run",
-        "--force",
+        "--help",
         "--home-dir",
         "--policy",
         "--profile",
-        "--prune",
         "--registry",
         "--result-file",
         "--run-id",
-        "--target",
-        "-Builds",
         "-CheckOnly",
         "-CleanupProfile",
         "-ConfirmDeepCleanup",
-        "-File",
         "-HomeDir",
-        "-NoProfile",
         "-PolicyPath",
-        "-Prozess",
         "-RegistryPath",
         "-ResultFile",
         "-RunId",
-        "-WhatIf"
+        "-WhatIf",
+        "-h"
       ],
       "variantInputs": {
         "scripts/maintain-workspace-storage.ps1": [
@@ -4864,15 +4842,17 @@
           "--check-only",
           "--confirm-deep-cleanup",
           "--dry-run",
+          "--help",
           "--home-dir",
           "--policy",
           "--profile",
           "--registry",
           "--result-file",
-          "--run-id"
+          "--run-id",
+          "-h"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Entry-point options reviewed 2026-12-23. Help exits before mode selection. Deep profile with --confirm-deep-cleanup / -ConfirmDeepCleanup for a real update.",
       "mode": "DeepUpdate",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -4987,62 +4967,16 @@
         "README.md"
       ],
       "documentedInputs": [
-        "--add-dir",
-        "--allow-cross-architecture",
-        "--apply",
-        "--branch",
-        "--check",
         "--check-only",
-        "--cwd",
         "--dry-run",
-        "--force",
-        "--force-recreate",
-        "--format",
         "--help",
-        "--home-baseline",
-        "--info",
-        "--integration",
         "--json",
-        "--oneline",
-        "--platform",
-        "--podman",
-        "--prompt-file",
-        "--pull",
         "--repo",
-        "--short",
-        "--skip-build",
-        "--standalone",
-        "--to",
-        "--version",
-        "-AllowCrossArchitecture",
-        "-Aufrufe",
-        "-Befehle",
         "-CheckOnly",
-        "-Container",
-        "-d",
-        "-documentation-as-pdf",
-        "-e",
-        "-Engine",
-        "-f",
-        "-File",
-        "-HomeBaseline",
         "-Json",
-        "-Laeufe",
-        "-lc",
-        "-NoProfile",
-        "-o",
-        "-Platform",
-        "-Raw",
         "-Repo",
-        "-S",
-        "-SkipBuild",
-        "-T",
-        "-v",
-        "-version",
-        "-Volumes",
-        "-Werte",
         "-WhatIf",
-        "-y"
+        "-h"
       ],
       "variantInputs": {
         "scripts/render-project-statistics.ps1": [
@@ -5056,10 +4990,11 @@
           "--dry-run",
           "--help",
           "--json",
-          "--repo"
+          "--repo",
+          "-h"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Entry-point options reviewed 2026-12-23. Help exits before mode selection. Default write, no check or preview switch.",
       "mode": "Render",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -5089,7 +5024,32 @@
       },
       "executedEvidence": [],
       "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
-      "unmeasuredReason": "Prior observations do not cover the current source and all required variants."
+      "unmeasuredReason": "Local engine and wrapper fixtures only. Windows and Ubuntu-WSL2 pairs remain open.",
+      "localFixtureEvidence": [
+        {
+          "variant": "macOS/PowerShell",
+          "scope": "Supplemental isolated Git repository, no native acceptance",
+          "positive": [
+            "statistics-write",
+            "statistics-current",
+            "statistics-archive",
+            "statistics-heading"
+          ],
+          "negative": [
+            "statistics-dirty",
+            "statistics-markers",
+            "statistics-link",
+            "statistics-duplicate-markers",
+            "statistics-wrong-heading"
+          ]
+        },
+        {
+          "variant": "macOS/Bash",
+          "scope": "Isolated wrapper with actual local Git and PowerShell",
+          "fixture": "scripts/tests/test_feature004_renderer_native.py",
+          "test": "test_render_check_and_preview_pairs"
+        }
+      ]
     },
     {
       "interfaceId": "render-project-statistics/CheckOnly",
@@ -5110,62 +5070,16 @@
         "README.md"
       ],
       "documentedInputs": [
-        "--add-dir",
-        "--allow-cross-architecture",
-        "--apply",
-        "--branch",
-        "--check",
         "--check-only",
-        "--cwd",
         "--dry-run",
-        "--force",
-        "--force-recreate",
-        "--format",
         "--help",
-        "--home-baseline",
-        "--info",
-        "--integration",
         "--json",
-        "--oneline",
-        "--platform",
-        "--podman",
-        "--prompt-file",
-        "--pull",
         "--repo",
-        "--short",
-        "--skip-build",
-        "--standalone",
-        "--to",
-        "--version",
-        "-AllowCrossArchitecture",
-        "-Aufrufe",
-        "-Befehle",
         "-CheckOnly",
-        "-Container",
-        "-d",
-        "-documentation-as-pdf",
-        "-e",
-        "-Engine",
-        "-f",
-        "-File",
-        "-HomeBaseline",
         "-Json",
-        "-Laeufe",
-        "-lc",
-        "-NoProfile",
-        "-o",
-        "-Platform",
-        "-Raw",
         "-Repo",
-        "-S",
-        "-SkipBuild",
-        "-T",
-        "-v",
-        "-version",
-        "-Volumes",
-        "-Werte",
         "-WhatIf",
-        "-y"
+        "-h"
       ],
       "variantInputs": {
         "scripts/render-project-statistics.ps1": [
@@ -5179,10 +5093,11 @@
           "--dry-run",
           "--help",
           "--json",
-          "--repo"
+          "--repo",
+          "-h"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Entry-point options reviewed 2026-12-23. Help exits before mode selection. --check-only / -CheckOnly, inventory or drift check without applying changes.",
       "mode": "CheckOnly",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -5212,7 +5127,33 @@
       },
       "executedEvidence": [],
       "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
-      "unmeasuredReason": "Prior observations do not cover the current source and all required variants."
+      "unmeasuredReason": "Local engine and wrapper fixtures only. Windows and Ubuntu-WSL2 pairs remain open.",
+      "localFixtureEvidence": [
+        {
+          "variant": "macOS/PowerShell",
+          "scope": "Supplemental isolated Git repository, no native acceptance",
+          "positive": [
+            "statistics-check"
+          ],
+          "negative": [
+            "statistics-drift",
+            "statistics-missing",
+            "statistics-bad-pattern",
+            "statistics-bad-override",
+            "statistics-duplicate",
+            "statistics-duplicate-id",
+            "statistics-no-config",
+            "statistics-no-schema",
+            "statistics-blank-name"
+          ]
+        },
+        {
+          "variant": "macOS/Bash",
+          "scope": "Isolated wrapper with actual local Git and PowerShell",
+          "fixture": "scripts/tests/test_feature004_renderer_native.py",
+          "test": "test_render_check_and_preview_pairs"
+        }
+      ]
     },
     {
       "interfaceId": "render-project-statistics/DryRun",
@@ -5233,62 +5174,16 @@
         "README.md"
       ],
       "documentedInputs": [
-        "--add-dir",
-        "--allow-cross-architecture",
-        "--apply",
-        "--branch",
-        "--check",
         "--check-only",
-        "--cwd",
         "--dry-run",
-        "--force",
-        "--force-recreate",
-        "--format",
         "--help",
-        "--home-baseline",
-        "--info",
-        "--integration",
         "--json",
-        "--oneline",
-        "--platform",
-        "--podman",
-        "--prompt-file",
-        "--pull",
         "--repo",
-        "--short",
-        "--skip-build",
-        "--standalone",
-        "--to",
-        "--version",
-        "-AllowCrossArchitecture",
-        "-Aufrufe",
-        "-Befehle",
         "-CheckOnly",
-        "-Container",
-        "-d",
-        "-documentation-as-pdf",
-        "-e",
-        "-Engine",
-        "-f",
-        "-File",
-        "-HomeBaseline",
         "-Json",
-        "-Laeufe",
-        "-lc",
-        "-NoProfile",
-        "-o",
-        "-Platform",
-        "-Raw",
         "-Repo",
-        "-S",
-        "-SkipBuild",
-        "-T",
-        "-v",
-        "-version",
-        "-Volumes",
-        "-Werte",
         "-WhatIf",
-        "-y"
+        "-h"
       ],
       "variantInputs": {
         "scripts/render-project-statistics.ps1": [
@@ -5302,10 +5197,11 @@
           "--dry-run",
           "--help",
           "--json",
-          "--repo"
+          "--repo",
+          "-h"
         ]
       },
-      "documentedInputsStatus": "Source/help/documentation candidate; mode-specific review pending",
+      "documentedInputsStatus": "Entry-point options reviewed 2026-12-23. Help exits before mode selection. --dry-run / -WhatIf, preview only.",
       "mode": "DryRun",
       "surfaceKind": "PublicMode",
       "availability": "Current",
@@ -5335,7 +5231,29 @@
       },
       "executedEvidence": [],
       "reviewStatus": "Synthetic pair available. Full platform evidence pending.",
-      "unmeasuredReason": "Prior observations do not cover the current source and all required variants."
+      "unmeasuredReason": "Local engine and wrapper fixtures only. Windows and Ubuntu-WSL2 pairs remain open.",
+      "localFixtureEvidence": [
+        {
+          "variant": "macOS/PowerShell",
+          "scope": "Supplemental isolated Git repository, no native acceptance",
+          "positive": [
+            "statistics-preview",
+            "statistics-quiet",
+            "statistics-levels"
+          ],
+          "negative": [
+            "statistics-invalid",
+            "statistics-timezone",
+            "statistics-epoch"
+          ]
+        },
+        {
+          "variant": "macOS/Bash",
+          "scope": "Isolated wrapper with actual local Git and PowerShell",
+          "fixture": "scripts/tests/test_feature004_renderer_native.py",
+          "test": "test_render_check_and_preview_pairs"
+        }
+      ]
     },
     {
       "interfaceId": "render-requirements-intake-governance/Check",
@@ -9723,7 +9641,8 @@
         "bash-004",
         "bash-007",
         "bash-015",
-        "bash-020"
+        "bash-020",
+        "bash-421"
       ],
       "negative": [
         "bash-003",
@@ -9993,7 +9912,8 @@
       "negative": [
         "bash-216",
         "bash-217",
-        "bash-218"
+        "bash-218",
+        "bash-420"
       ]
     },
     {
@@ -10003,15 +9923,20 @@
         "bash-227"
       ],
       "negative": [
-        "bash-275"
+        "bash-275",
+        "bash-428"
       ]
     },
     {
       "interfaceId": "setup-antigravity-settings/CheckOnly",
       "variant": "macOS/Bash",
-      "positive": [],
+      "positive": [
+        "bash-431"
+      ],
       "negative": [
-        "bash-228"
+        "bash-228",
+        "bash-429",
+        "bash-430"
       ]
     },
     {
@@ -10019,7 +9944,8 @@
       "variant": "macOS/Bash",
       "positive": [
         "bash-239",
-        "bash-240"
+        "bash-240",
+        "bash-434"
       ],
       "negative": [
         "bash-237",
@@ -10039,49 +9965,23 @@
       ]
     },
     {
-      "interfaceId": "check-archived-markdown-links/Default",
+      "interfaceId": "agent-prompt/Dispatch",
       "variant": "macOS/PowerShell",
       "positive": [
-        "archive-valid"
+        "local-pipe",
+        "local-arg",
+        "podman-dispatch-False",
+        "podman-dispatch-True",
+        "podman-compose-dispatch-False",
+        "podman-compose-dispatch-True"
       ],
       "negative": [
-        "archive-syntax",
-        "archive-context",
-        "archive-hash",
-        "archive-workflow",
-        "archive-duplicate",
-        "archive-path-0",
-        "archive-path-1",
-        "archive-path-2"
-      ]
-    },
-    {
-      "interfaceId": "maintain-powershell-modules/CheckOnly",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "modules-compare"
-      ],
-      "negative": [
-        "modules-missing"
-      ]
-    },
-    {
-      "interfaceId": "maintain-powershell-modules/DryRun",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "modules-preview"
-      ],
-      "negative": [
-        "modules-invalid"
-      ]
-    },
-    {
-      "interfaceId": "invoke-psscriptanalyzer/Default",
-      "variant": "macOS/PowerShell",
-      "positive": [],
-      "negative": [
-        "analyzer-missing",
-        "analyzer-registry"
+        "missing-cwd",
+        "missing-cli",
+        "invalid-target",
+        "missing-engine--podman",
+        "missing-engine--podman-compose",
+        "missing-engine"
       ]
     },
     {
@@ -10112,68 +10012,6 @@
       ]
     },
     {
-      "interfaceId": "agent-prompt/Dispatch",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "local-pipe",
-        "local-arg",
-        "podman-dispatch-False",
-        "podman-dispatch-True",
-        "podman-compose-dispatch-False",
-        "podman-compose-dispatch-True"
-      ],
-      "negative": [
-        "missing-cwd",
-        "missing-cli",
-        "invalid-target",
-        "missing-engine--podman",
-        "missing-engine--podman-compose",
-        "missing-engine"
-      ]
-    },
-    {
-      "interfaceId": "setup-antigravity-settings/Apply",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "settings-Apply"
-      ],
-      "negative": [
-        "template-missing"
-      ]
-    },
-    {
-      "interfaceId": "setup-antigravity-settings/DryRun",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "settings-preview"
-      ],
-      "negative": [
-        "settings-invalid"
-      ]
-    },
-    {
-      "interfaceId": "setup-antigravity-settings/CheckOnly",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "settings-CheckOnly"
-      ],
-      "negative": [
-        "settings-check",
-        "settings-fallback"
-      ]
-    },
-    {
-      "interfaceId": "analyze-sbom/Summary",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "summary",
-        "filtered"
-      ],
-      "negative": [
-        "no-path"
-      ]
-    },
-    {
       "interfaceId": "analyze-sbom/Preview",
       "variant": "macOS/PowerShell",
       "positive": [
@@ -10194,13 +10032,14 @@
       ]
     },
     {
-      "interfaceId": "audit-export/Preview",
+      "interfaceId": "analyze-sbom/Summary",
       "variant": "macOS/PowerShell",
       "positive": [
-        "export-preview"
+        "summary",
+        "filtered"
       ],
       "negative": [
-        "export-date"
+        "no-path"
       ]
     },
     {
@@ -10215,12 +10054,74 @@
       ]
     },
     {
-      "interfaceId": "compose-down-with-audit/Preview",
+      "interfaceId": "audit-export/Preview",
       "variant": "macOS/PowerShell",
       "positive": [
-        "stop-preview"
+        "export-preview"
       ],
-      "negative": []
+      "negative": [
+        "export-date"
+      ]
+    },
+    {
+      "interfaceId": "build-and-sbom/BuildAndSbom",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "build-image"
+      ],
+      "negative": [
+        "build-failure"
+      ]
+    },
+    {
+      "interfaceId": "build-and-sbom/Preview",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "build-preview"
+      ],
+      "negative": [
+        "build-pin"
+      ]
+    },
+    {
+      "interfaceId": "build-and-sbom/SkipBuild",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "build-reuse"
+      ],
+      "negative": [
+        "build-refuse"
+      ]
+    },
+    {
+      "interfaceId": "check-archived-markdown-links/Default",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "archive-valid"
+      ],
+      "negative": [
+        "archive-syntax",
+        "archive-context",
+        "archive-hash",
+        "archive-workflow",
+        "archive-duplicate",
+        "archive-path-0",
+        "archive-path-1",
+        "archive-path-2"
+      ]
+    },
+    {
+      "interfaceId": "check-container-architecture/Default",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "arch-cross"
+      ],
+      "negative": [
+        "arch-platform",
+        "arch-mismatch",
+        "arch-os",
+        "arch-cpu"
+      ]
     },
     {
       "interfaceId": "compose-down-with-audit/AuditedStop",
@@ -10238,54 +10139,178 @@
       ]
     },
     {
-      "interfaceId": "test-ade-sandbox-hardening/Input",
+      "interfaceId": "compose-down-with-audit/Preview",
       "variant": "macOS/PowerShell",
       "positive": [
-        "core-Input-0"
+        "stop-preview"
+      ],
+      "negative": []
+    },
+    {
+      "interfaceId": "install-hooks/Default",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "hooks-copy",
+        "hooks-preview"
       ],
       "negative": [
-        "core-Input-3",
-        "core-absent"
+        "hooks-missing",
+        "hooks-empty"
       ]
     },
     {
-      "interfaceId": "test-ade-sandbox-hardening/Static",
+      "interfaceId": "invoke-psscriptanalyzer/Default",
       "variant": "macOS/PowerShell",
-      "positive": [
-        "core-Static-0"
-      ],
+      "positive": [],
       "negative": [
-        "core-Static-3"
+        "analyzer-missing",
+        "analyzer-registry"
       ]
     },
     {
-      "interfaceId": "test-ade-sandbox-hardening/Runtime",
+      "interfaceId": "maintain-powershell-modules/CheckOnly",
       "variant": "macOS/PowerShell",
       "positive": [
-        "core-Runtime-0"
+        "modules-compare"
       ],
       "negative": [
-        "core-Runtime-3"
+        "modules-missing"
       ]
     },
     {
-      "interfaceId": "test-ade-sandbox-hardening/SupplyChain",
+      "interfaceId": "maintain-powershell-modules/DryRun",
       "variant": "macOS/PowerShell",
       "positive": [
-        "core-SupplyChain-0"
+        "modules-preview"
       ],
       "negative": [
-        "core-SupplyChain-3"
+        "modules-invalid"
       ]
     },
     {
-      "interfaceId": "test-ade-sandbox-hardening/Documentation",
+      "interfaceId": "render-project-statistics/CheckOnly",
       "variant": "macOS/PowerShell",
       "positive": [
-        "core-Documentation-0"
+        "statistics-check"
       ],
       "negative": [
-        "core-Documentation-3"
+        "statistics-drift",
+        "statistics-missing",
+        "statistics-bad-pattern",
+        "statistics-bad-override",
+        "statistics-duplicate",
+        "statistics-duplicate-id",
+        "statistics-no-config",
+        "statistics-no-schema",
+        "statistics-blank-name"
+      ]
+    },
+    {
+      "interfaceId": "render-project-statistics/DryRun",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "statistics-preview",
+        "statistics-quiet",
+        "statistics-levels"
+      ],
+      "negative": [
+        "statistics-invalid",
+        "statistics-timezone",
+        "statistics-epoch"
+      ]
+    },
+    {
+      "interfaceId": "render-project-statistics/Render",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "statistics-write",
+        "statistics-current",
+        "statistics-archive",
+        "statistics-heading"
+      ],
+      "negative": [
+        "statistics-dirty",
+        "statistics-markers",
+        "statistics-link",
+        "statistics-duplicate-markers",
+        "statistics-wrong-heading"
+      ]
+    },
+    {
+      "interfaceId": "sandbox-lifecycle/Build",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "compose-Build-False"
+      ],
+      "negative": [
+        "compose-Build-True"
+      ]
+    },
+    {
+      "interfaceId": "sandbox-lifecycle/Recreate",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "compose-Recreate-False"
+      ],
+      "negative": [
+        "lifecycle-nofinal",
+        "compose-Recreate-True"
+      ]
+    },
+    {
+      "interfaceId": "sandbox-lifecycle/Up",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "compose-Up-False"
+      ],
+      "negative": [
+        "lifecycle-nodef",
+        "lifecycle-multi",
+        "lifecycle-empty",
+        "lifecycle-blank",
+        "lifecycle-noexisting",
+        "compose-Up-True"
+      ]
+    },
+    {
+      "interfaceId": "scan-agent-secrets/Default",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "scan-clean"
+      ],
+      "negative": [
+        "scan-secret"
+      ]
+    },
+    {
+      "interfaceId": "setup-antigravity-settings/Apply",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "settings-Apply"
+      ],
+      "negative": [
+        "template-missing"
+      ]
+    },
+    {
+      "interfaceId": "setup-antigravity-settings/CheckOnly",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "settings-CheckOnly"
+      ],
+      "negative": [
+        "settings-check",
+        "settings-fallback"
+      ]
+    },
+    {
+      "interfaceId": "setup-antigravity-settings/DryRun",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "settings-preview"
+      ],
+      "negative": [
+        "settings-invalid"
       ]
     },
     {
@@ -10309,6 +10334,27 @@
       ]
     },
     {
+      "interfaceId": "test-ade-sandbox-hardening/Documentation",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "core-Documentation-0"
+      ],
+      "negative": [
+        "core-Documentation-3"
+      ]
+    },
+    {
+      "interfaceId": "test-ade-sandbox-hardening/Input",
+      "variant": "macOS/PowerShell",
+      "positive": [
+        "core-Input-0"
+      ],
+      "negative": [
+        "core-Input-3",
+        "core-absent"
+      ]
+    },
+    {
       "interfaceId": "test-ade-sandbox-hardening/Preview",
       "variant": "macOS/PowerShell",
       "positive": [
@@ -10319,88 +10365,33 @@
       ]
     },
     {
-      "interfaceId": "install-hooks/Default",
+      "interfaceId": "test-ade-sandbox-hardening/Runtime",
       "variant": "macOS/PowerShell",
       "positive": [
-        "hooks-copy",
-        "hooks-preview"
+        "core-Runtime-0"
       ],
       "negative": [
-        "hooks-missing",
-        "hooks-empty"
+        "core-Runtime-3"
       ]
     },
     {
-      "interfaceId": "check-container-architecture/Default",
+      "interfaceId": "test-ade-sandbox-hardening/Static",
       "variant": "macOS/PowerShell",
       "positive": [
-        "arch-cross"
+        "core-Static-0"
       ],
       "negative": [
-        "arch-platform",
-        "arch-mismatch",
-        "arch-os",
-        "arch-cpu"
+        "core-Static-3"
       ]
     },
     {
-      "interfaceId": "sandbox-lifecycle/Build",
+      "interfaceId": "test-ade-sandbox-hardening/SupplyChain",
       "variant": "macOS/PowerShell",
       "positive": [
-        "compose-Build-False"
+        "core-SupplyChain-0"
       ],
       "negative": [
-        "compose-Build-True"
-      ]
-    },
-    {
-      "interfaceId": "sandbox-lifecycle/Up",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "compose-Up-False"
-      ],
-      "negative": [
-        "compose-Up-True"
-      ]
-    },
-    {
-      "interfaceId": "sandbox-lifecycle/Recreate",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "compose-Recreate-False"
-      ],
-      "negative": [
-        "compose-Recreate-True"
-      ]
-    },
-    {
-      "interfaceId": "build-and-sbom/Preview",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "build-preview"
-      ],
-      "negative": [
-        "build-pin"
-      ]
-    },
-    {
-      "interfaceId": "build-and-sbom/BuildAndSbom",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "build-image"
-      ],
-      "negative": [
-        "build-failure"
-      ]
-    },
-    {
-      "interfaceId": "build-and-sbom/SkipBuild",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "build-reuse"
-      ],
-      "negative": [
-        "build-refuse"
+        "core-SupplyChain-3"
       ]
     },
     {
@@ -10412,16 +10403,6 @@
       "negative": [
         "doc-missing-decision",
         "doc-unsafe-defer"
-      ]
-    },
-    {
-      "interfaceId": "scan-agent-secrets/Default",
-      "variant": "macOS/PowerShell",
-      "positive": [
-        "scan-clean"
-      ],
-      "negative": [
-        "scan-secret"
       ]
     }
   ],
@@ -10603,23 +10584,24 @@
       },
       {
         "path": "scripts/tests/test_feature004_tui_process.py",
-        "sha256": "f7d7d8dd9cb68084ecdb1a3551cc0d505f7ece1ea9bd7b3db6c281a3ccaaeea8",
+        "sha256": "072963b297577f02725bd08fa64d9cf9d823848a734d036cdae8aefb029fde4c",
         "additionalPairIds": [
           "maintenance-tui/ModeSelection",
           "maintenance-tui/UpdateConfirmation",
           "maintenance-tui/DeepUpdateConfirmation",
           "maintenance-tui/Cancellation",
-          "maintenance-tui/PlainFallback"
+          "maintenance-tui/PlainFallback",
+          "maintenance-tui/ResultReconciliation"
         ]
       },
       {
         "path": "scripts/tests/test_feature004_bash_outcomes.py",
-        "sha256": "6454b92ce58c4f771419aee0b95430423d059455743b6e6b69624a7781f1a421",
+        "sha256": "44a9986a5cae1967d71373cf2f93ffecb6e6ca4e6b565cae6fc6b6aeee389d38",
         "additionalPairIds": []
       },
       {
         "path": "scripts/tests/test_feature004_powershell_outcomes.py",
-        "sha256": "74c9df63811e75a5a25935b344ab4c0a6fe83f57b797491d3e4528e9265a8e7e",
+        "sha256": "aa02a8a70d539902879d31a0fb2b166ada5d04401aab83efcc2df0a58efcf795",
         "additionalPairIds": []
       },
       {
@@ -10634,8 +10616,24 @@
           "maintenance-tui/ResultReconciliation",
           "maintenance-tui/UpdateConfirmation"
         ]
+      },
+      {
+        "path": "scripts/tests/test_feature004_renderer_native.py",
+        "sha256": "07070cdca97bce5d7685818106eb3edf9eef2e3f8a03f1b06fd3b48ed3dd3417",
+        "additionalPairIds": [
+          "render-project-statistics/Render",
+          "render-project-statistics/CheckOnly",
+          "render-project-statistics/DryRun"
+        ]
       }
     ],
-    "report": "secure-coding-review.md"
+    "report": "secure-coding-review.md",
+    "fixtureRecheck": {
+      "observedOn": "2026-12-23",
+      "baseRevision": "6e25a85e5eb1fd3b23ed22df505680612c08cb35",
+      "status": "Local worktree on Mac C. Provisional, no native acceptance or release.",
+      "report": "secure-coding-review.md",
+      "scope": "Fixture hashes and local shell case IDs updated. Original revision is historical. ARM64 contracts not rerun."
+    }
   }
 }

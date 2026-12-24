@@ -262,8 +262,10 @@ if [[ "${SCAN}" == "true" ]]; then
   echo "Vulnerability scan with pinned Grype image: ${GRYPE_IMAGE}"
   if [[ -n "${SCAN_OUTPUT}" ]]; then
     mkdir -p "$(dirname "${SCAN_OUTPUT}")"
-    podman run --rm -v "${sbom_dir}:/work:ro" "${GRYPE_IMAGE}" "sbom:/work/${sbom_name}" -o json >"${SCAN_OUTPUT}"
+    podman run --rm -e GRYPE_DB_CACHE_DIR=/tmp/grype-db -e GRYPE_CHECK_FOR_APP_UPDATE=false \
+      -v "${sbom_dir}:/work:ro" "${GRYPE_IMAGE}" "sbom:/work/${sbom_name}" -o json >"${SCAN_OUTPUT}"
   else
-    podman run --rm -v "${sbom_dir}:/work:ro" "${GRYPE_IMAGE}" "sbom:/work/${sbom_name}"
+    podman run --rm -e GRYPE_DB_CACHE_DIR=/tmp/grype-db -e GRYPE_CHECK_FOR_APP_UPDATE=false \
+      -v "${sbom_dir}:/work:ro" "${GRYPE_IMAGE}" "sbom:/work/${sbom_name}"
   fi
 fi

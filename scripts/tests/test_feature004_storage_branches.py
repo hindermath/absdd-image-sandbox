@@ -148,22 +148,21 @@ class StorageBranchTests(unittest.TestCase):
             storage.handle_cc65(self.repo, adapter, mode="dry-run", profile="deep", retention_days=7,
                 pressure_mode=False, dirty=False, busy=False)
 
-    def test_cmake_failure_dispatch_never_runs_cmake(self):
+    def test_cmake_dispatch_only_removes_verified_eligible_tree(self):
         build = self.directory()
         candidate = storage.candidate_record(self.repo, build, "cmake", 7, True)
-        for mode, dirty, available, exit_code, expected in (("dry-run", False, True, 0, "Passed"),
-                ("update", True, True, 0, "Warning"), ("update", False, False, 0, "Warning"),
-                ("update", False, True, 2, "Warning"), ("update", False, True, 0, "Passed")):
+        for mode, dirty, busy, expected in (("dry-run", False, False, "Passed"),
+                ("check-only", False, False, "Passed"), ("update", True, False, "Warning"),
+                ("update", False, True, "Warning"), ("update", False, False, "Passed")):
             with patch.object(storage, "discover_cmake_candidates", return_value=[copy.deepcopy(candidate)]), \
-                    patch.object(storage.shutil, "which", return_value="synthetic" if available else None), \
-                    patch.object(storage, "run_command", return_value=result(exit_code)) as run, \
+                    patch.object(storage, "run_command") as run, \
                     patch.object(storage, "remove_candidate", return_value=9) as remove:
                 _, freed, status = storage.handle_cmake(self.repo, {}, mode=mode, retention_days=7,
-                    pressure_mode=True, dirty=dirty, busy=False)
+                    pressure_mode=True, dirty=dirty, busy=busy)
                 self.assertEqual(status, expected)
-                self.assertEqual(freed, 9 if mode == "update" and not dirty and available and not exit_code else 0)
-                if mode != "update" or dirty or not available:
-                    run.assert_not_called()
+                self.assertEqual(freed, 9 if mode == "update" and not dirty and not busy else 0)
+                run.assert_not_called()
+                if mode != "update" or dirty or busy:
                     remove.assert_not_called()
 
     def test_cc65_owned_old_and_fresh_candidates_dispatch_without_real_removal(self):

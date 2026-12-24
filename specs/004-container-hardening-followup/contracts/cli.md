@@ -13,7 +13,7 @@ The extensions below are not implemented yet.
 | Cmdlet | N/A, Shell-Einstieg / shell entry | geplant `Stop-AdeSandboxWithAudit`, approved verb `Stop` |
 | Engine | `--podman` oder `--podman-compose` | `-Engine podman` oder `-Engine podman-compose` |
 | Vorschau / preview | neu `--dry-run` | neu `-WhatIf` mit SupportsShouldProcess |
-| Hilfe / help | `--help`, `-h`; `docs/man/stop-ade-sandbox-with-audit.1` | bilinguale comment-based help, DE zuerst / German first |
+| Hilfe / help | `--help`, `-h`; `docs/man/stop-ade-sandbox-with-audit.1.md` | bilinguale comment-based help, DE zuerst / German first |
 
 DE: Erhalt: bisherige Engineauswahl, Reihenfolge und argv der erlaubten
 Compose-Down-Argumente; keine Rekonstruktion über Shellstring. Vorschau wird

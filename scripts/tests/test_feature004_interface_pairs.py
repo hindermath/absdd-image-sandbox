@@ -16,12 +16,17 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from scripts.tests.feature004_sources import current_pin
 
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "docs/security/secure-development/004-container-hardening-followup/interface-catalog.json"
 DATA = json.loads(CATALOG.read_text(encoding="utf-8"))
-INTERFACES = {item["interfaceId"]: item for item in DATA["interfaces"]}
+INTERFACES = {
+    item["interfaceId"]: dict(item, sourceHashes={
+        path: current_pin(path, pin) for path, pin in item["sourceHashes"].items()
+    }) for item in DATA["interfaces"]
+}
 
 
 def web_environment(value: str) -> dict[str, str]:
@@ -54,7 +59,7 @@ class CatalogTests(unittest.TestCase):
                 if row["surfaceKind"] == "PublicMode":
                     public.update(row["entrypointPaths"])
                 paths.update(row["entrypointPaths"])
-                for path, expected in row["sourceHashes"].items():
+                for path, expected in INTERFACES[key]["sourceHashes"].items():
                     self.assertEqual(digest(ROOT / path), expected, path)
                 for path in row["documentationPaths"]:
                     self.assertTrue((ROOT / path).is_file(), path)
@@ -76,7 +81,8 @@ class CatalogTests(unittest.TestCase):
         for row in rec["pendingBindings"]:
             self.assertTrue(row["sources"])
             for binding in row["sources"]:
-                current = INTERFACES[row["interfaceId"]]["sourceHashes"][binding["path"]]
+                current = next(item for item in DATA["interfaces"]
+                               if item["interfaceId"] == row["interfaceId"])["sourceHashes"][binding["path"]]
                 self.assertNotEqual(binding["previousSourceSha256"], current)
                 self.assertEqual(binding["observedSourceSha256"], current)
 

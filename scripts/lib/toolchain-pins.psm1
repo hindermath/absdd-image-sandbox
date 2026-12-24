@@ -103,8 +103,8 @@ function Get-AdePinContext {
     $registry = [IO.File]::ReadAllText($registryPath) | ConvertFrom-Json -AsHashtable
     if ($registry.schemaVersion -ne 1 -or $registry.runtime -cne 'podman' -or $registry.dockerfile -cne 'Dockerfile') { throw 'Unsupported pin registry.' }
     foreach ($expected in @(
-        @{ key='baseImage'; dependency='mcr.microsoft.com/dotnet/sdk'; tag='11.0.100-resolute'; stage='dotnet-base' },
-        @{ key='compatibilityRuntimeImage'; dependency='mcr.microsoft.com/dotnet/aspnet'; tag='10.0.15-resolute'; stage='dotnet-compat-runtime' }
+        @{ key='baseImage'; dependency='mcr.microsoft.com/dotnet/sdk'; tag='11.0.101-resolute'; stage='dotnet-base' },
+        @{ key='compatibilityRuntimeImage'; dependency='mcr.microsoft.com/dotnet/aspnet'; tag='10.0.16-resolute'; stage='dotnet-compat-runtime' }
     )) {
         $pin = $registry[$expected.key]
         $ref = [regex]::Escape("$($expected.dependency):$($expected.tag)")

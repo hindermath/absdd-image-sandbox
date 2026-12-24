@@ -187,13 +187,33 @@ image ID. Do not silently transfer evidence across profiles or architectures.
 Acceptance repeats static and practical checks from learner
 and reviewer perspectives.
 
+## Zugang ab 23. Dezember 2026 / Access from 23 December 2026
+
+DE: Nach der [Zugangsentscheidung](docs/architecture/004-container-hardening-followup/context-and-decisions.md) ist OpenCode Web im
+lokalen Browser die einzige grafische Oberfläche. Die lokale Podman-CLI
+(Kommandozeile) bleibt für Betrieb und Wartung verfügbar. Kein SSH-Login
+am Container (Fernanmeldung), kein Verbinden eines Editors wie VS Code
+und keine Weitergabe von Host-Anmeldungen, Schlüsselagenten oder
+Grafiksitzungen. Der interne Transport von Podman zu seiner virtuellen
+Maschine (VM) bleibt getrennt. Bei unerwarteter Weiterleitung anhalten
+und die verantwortliche Person informieren. Keine Zugangsdaten protokollieren.
+
+EN: Under the [access decision](docs/architecture/004-container-hardening-followup/context-and-decisions.md), OpenCode Web in a local
+browser is the only graphical interface. The local Podman CLI (command
+line) remains available for operations and maintenance. Exclude SSH logins
+(remote sign-in) to the container, editor connections such as VS Code
+and forwarding host credentials, key agents or display sessions.
+Podman’s internal transport to its virtual machine (VM) is separate.
+Stop and notify the responsible person if unexpected forwarding occurs.
+Do not log credentials.
+
 ## Scope
 
 - Rootless-Isolation, Capabilities, Mounts, Schreib- und Netzwerkgrenzen.
 - OpenCode, Codex, Claude Code, Antigravity CLI und GitHub Copilot CLI.
 - Die im Dockerfile und Smoke-Test tatsaechlich installierten
   Toolchain-Familien, einschliesslich Swift.
-- VS-Code-Verbindung, SourceKit-LSP und dokumentierte Projekt-Mappings.
+- OpenCode Web, SourceKit-LSP und dokumentierte Projekt-Mappings.
 - Image-Build, Compose-Start, praktische Projekt-Smoke-Tests und HTTP-Zugriff.
 - SBOM-Erzeugung sowie Konsistenz der Security-Evidenz.
 - Lernbarkeit, DE-first/EN-second, CEFR B2 und WCAG 2.2 AA.
@@ -202,7 +222,7 @@ and reviewer perspectives.
 - Rootless isolation, capabilities, mounts, write and network boundaries.
 - OpenCode, Codex, Claude Code, Antigravity CLI and GitHub Copilot CLI.
 - Toolchain families actually installed by the Dockerfile and smoke test, including Swift.
-- VS Code connection, SourceKit-LSP and documented project mappings.
+- OpenCode Web, SourceKit-LSP and documented project mappings.
 - Image build, Compose startup, small project functional checks and HTTP access.
 - SBOM generation and consistency of security evidence.
 - Learnability, German-first/English-second, CEFR B2 and WCAG 2.2 AA.
@@ -394,13 +414,13 @@ only on macOS do not prove full Windows or Linux coverage.
 ## Erwartete Artefakte und Evidenz / Expected Artefacts and Evidence
 
 - Abnahmeprotokoll mit Pass, Fail, Open oder N/A je Pruefung.
-- Toolchain-, Agenten-, Mount- und VS-Code-Matrix.
+- Toolchain-, Agenten-, Mount- und OpenCode-Web-Matrix.
 - Finale lokale SBOM und reproduzierbare Pruefbefehle.
 - Rueckgabe konkreter Befunde an die Haertungsstufe.
 
 **EN:**
 - Acceptance record with Pass, Fail, Open or N/A (not applicable) for each check.
-- Toolchain, agent, mount and VS Code matrix.
+- Toolchain, agent, mount and OpenCode Web matrix.
 - Final local SBOM and reproducible check commands.
 - Concrete findings returned to the hardening stage.
 
@@ -409,7 +429,11 @@ only on macOS do not prove full Windows or Linux coverage.
 - Compose-Konfiguration, Image-Build und Containerstart sind nachweisbar.
 - Alle installierten Agenten und Toolchain-Familien bestehen die vorgesehenen
   Versions- und Projekt-Smoke-Tests.
-- VS Code kann gemaess Dokumentation an den Container anbinden.
+- Die unabhängige Prüfung belegt am gemeinsamen Stand je Plattform und
+  Profil für OpenCode Web die Anmeldepflicht, lokale Portbindung an Host
+  und gegebenenfalls VM sowie eine Aktion mit synthetischen Daten. Sie
+  dokumentiert die Trennung von Host-Identitäten. Ein interner Diensttest
+  oder ein Lauf der Kommandozeile allein lässt die Web-Prüfung offen.
 - Mounts zeigen auf die dokumentierten Containerpfade.
 - SBOM-Erzeugung ist erfolgreich oder ein konkreter externer Blocker ist
   dokumentiert.
@@ -419,7 +443,11 @@ only on macOS do not prove full Windows or Linux coverage.
 **EN:**
 - Compose configuration, image build and container startup are evidenced.
 - All installed agents and toolchain families pass the planned version and project smoke tests.
-- VS Code can attach to the container as documented.
+- For the combined revision, independent checks on each platform and profile
+  verify required authentication, local binding on the host and VM where
+  applicable, and an OpenCode Web action using synthetic data. Record host
+  identity isolation. An internal service or CLI check alone leaves web
+  acceptance open.
 - Mounts point to the documented container paths.
 - SBOM generation succeeds or a concrete external blocker is documented.
 - The self-build template is released only after successful technical acceptance.
