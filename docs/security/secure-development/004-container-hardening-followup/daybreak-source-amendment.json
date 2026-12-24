@@ -174,7 +174,9 @@
   },
   "opencodePolicyRegression": {
     "path": "scripts/tests/fixtures/hardening-followup/opencode-policy-core-check.mjs",
-    "sha256": "96c272d233115cebb8425e4b3b4480df1490f52d964b0d0770ea1fc719293176"
+    "sha256": "ffc634180b3746aedff85620e85dc7d68fa36ae7ad5db813638f0945ea3becfc",
+    "sha256AtRuntimeTest": "96c272d233115cebb8425e4b3b4480df1490f52d964b0d0770ea1fc719293176",
+    "scope": "PR 171 fixes the candidate policy path and rejects CLI overrides. Isolated path checks passed. Runtime assertions refer to the earlier fixture."
   },
   "opencodePolicyUpstream": {
     "path": "scripts/tests/fixtures/hardening-followup/opencode-policy-upstream.json",

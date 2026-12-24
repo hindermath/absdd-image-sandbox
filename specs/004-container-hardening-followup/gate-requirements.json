@@ -139,14 +139,14 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "23e94e2fb538024bd1de2542cc5e665af37ba013cd0703653d1b0431ff757595",
-      "normalizedSha256": "23e94e2fb538024bd1de2542cc5e665af37ba013cd0703653d1b0431ff757595"
+      "rawSha256": "7bfdadcbffc2f6cd4edf5ad6e6cac472fa1a1eb73fa62fa215d8d2e1c7cd0456",
+      "normalizedSha256": "7bfdadcbffc2f6cd4edf5ad6e6cac472fa1a1eb73fa62fa215d8d2e1c7cd0456"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-remediation-evidence.json",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "7bd2f5a8effb9ee0f3ac7b21cadceef0ea4144ec238d04b23e7387b36375977a",
-      "normalizedSha256": "7bd2f5a8effb9ee0f3ac7b21cadceef0ea4144ec238d04b23e7387b36375977a"
+      "rawSha256": "2002315431ad1fe4336f89bbd5f0d2ba1895951a6ba2eda8f1edd2129b686bec",
+      "normalizedSha256": "2002315431ad1fe4336f89bbd5f0d2ba1895951a6ba2eda8f1edd2129b686bec"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-remediation.md",

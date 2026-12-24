@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {scan} from './scan.ts';
 import {evaluate} from './permission.ts';
-const configBytes=fs.readFileSync(process.argv[2]??'/home/adedev/.config/opencode/opencode.jsonc');
+// Always test the policy installed in the isolated candidate.
+assert.equal(process.argv.length, 2, 'This check accepts no path arguments');
+const configBytes=fs.readFileSync('/home/adedev/.config/opencode/opencode.jsonc');
 const config=JSON.parse(configBytes.toString('utf8').split('\n').filter(l=>!l.trimStart().startsWith('//')).join('\n'));
 const commands=['git status --short','git branch --delete synthetic','git remote set-url origin https://example.invalid/repo','git diff --output=synthetic-output','git show --ext-diff','pwd','git status --short && pwd'];
 let assertions=0;
