@@ -50,6 +50,12 @@ class CatalogBindings(unittest.TestCase):
             "scripts/tests/test_workspace_storage_maintenance.py",
             "scripts/tests/test_codex_bwrap_adapter.py",
             "scripts/tests/test_feature004_catalog_bindings.py",
+            "scripts/tests/test_feature004_bash_outcomes.py",
+            "scripts/tests/fixtures/hardening-followup/bash/nested.py",
+            "scripts/tests/fixtures/hardening-followup/bash/cases.py",
+            "scripts/tests/fixtures/hardening-followup/bash/double.bash",
+            "scripts/tests/test_feature004_powershell_outcomes.py",
+            "scripts/tests/test_feature004_interface_pairs.py",
             "scripts/audit-export.sh",
             "scripts/compose-down-with-audit.sh",
             "scripts/maintain-workspace-storage.sh",
@@ -88,6 +94,9 @@ class CatalogBindings(unittest.TestCase):
             original = subprocess.check_output(
                 ["git", "-C", str(ROOT), "show", self.amendment["gitBase"] + ":" + path])
             self.assertEqual(hashlib.sha256(original).hexdigest(), digest(ROOT / path))
+        helper = self.amendment["fixturePinResolver"]
+        self.assertEqual("scripts/tests/feature004_sources.py", helper["path"])
+        self.assertEqual(digest(ROOT / helper["path"]), helper["sha256"])
         fixture = self.amendment["runtimeFixture"]
         self.assertEqual(digest(ROOT / fixture["path"]), fixture["sha256"])
         audit = self.amendment["auditRegression"]
@@ -141,10 +150,10 @@ class CatalogBindings(unittest.TestCase):
             self.assert_source(path, expected)
         for name, expected in evidence["bashFixtures"].items():
             folder = TESTS if name.startswith("test_") else FIXTURES / "bash"
-            self.assertEqual(digest(folder / name), expected, name)
+            self.assert_source((folder / name).relative_to(ROOT).as_posix(), expected)
         ps = evidence["powerShellFixtures"]
         folder = FIXTURES / "powershell-outcomes"
-        self.assertEqual(ps["fixtureHash"], digest(TESTS / "test_feature004_powershell_outcomes.py"))
+        self.assert_source("scripts/tests/test_feature004_powershell_outcomes.py", ps["fixtureHash"])
         self.assertEqual(ps["parserHash"], digest(folder / "Get-Feature004Decision.ps1"))
         self.assertEqual(ps["sourcePinHash"], digest(folder / "source-pins.json"))
 
@@ -155,9 +164,9 @@ class CatalogBindings(unittest.TestCase):
         self.assertEqual(len(set(ids)), len(ids))
         for field in ("syntheticFixtures", "deltaFixtures", "brewFixtures", "windowsFixtures", "remainingFixtures"):
             item = catalog[field]
-            self.assertEqual(digest(ROOT / item["path"]), item["sha256"], field)
+            self.assert_source(item["path"], item["sha256"])
         for item in catalog["macEvidence"]["fixtures"]:
-            self.assertEqual(digest(ROOT / item["path"]), item["sha256"], item["path"])
+            self.assert_source(item["path"], item["sha256"])
             self.assertLessEqual(set(item["additionalPairIds"]), set(ids))
         for item in catalog["fixtureRecheck"]["paths"] + catalog["supplementalPairs"]:
             self.assert_source(item["path"], item["sourceHash"])

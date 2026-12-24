@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "1e5f9af8-418f-4a31-883b-7ead19fb8502",
+  "mode": "Series",
+  "status": "Ready",
+  "policy": "learner-a11y-bilingual-series",
+  "reviewedAt": "2026-12-24T14:52:13Z",
+  "repository": {
+    "root": ".",
+    "head": "e2454fd941e601a34ddd9536fa91716e7a7fcb10"
+  },
+  "requestEvidence": {
+    "path": "specs/intake-review-requests/sandbox-development-lifecycle.json",
+    "normalizedSha256": "dc7c2fabd29efa1394104a39821adf2e7258202d3e1befc75121a3fdcee4d56f"
+  },
+  "targets": [
+    {
+      "path": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+      "role": "Primary",
+      "normalizedSha256": "9b1963a5cc1e4f074e8fc918455f0285a0e1138334451523bd957ff21e72026a",
+      "gitBlob": "68efb8d13f8635ef9994b37c771298f70019ed80"
+    },
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "role": "OrderedMember",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "gitBlob": "15df97a86931a430b90f3f122ba9ee8da02bbbfc"
+    },
+    {
+      "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "role": "OrderedMember",
+      "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac",
+      "gitBlob": "9d75dc9ef930006c8a4e7d3cd65690b3d8bebbd8"
+    },
+    {
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "role": "OrderedMember",
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "gitBlob": "f188fc731cc445f3205970065f858e00ae979d43"
+    },
+    {
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "role": "OrderedMember",
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "gitBlob": "744a03b3ebdbbc5fac4da39557c167ff2fd16b77"
+    }
+  ],
+  "findings": [],
+  "questions": [],
+  "acceptedRisks": [],
+  "operatorExceptions": [],
+  "coverage": {
+    "individual": [
+      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+      "Lastenheft_Secure-Development-Container-Hardening.md",
+      "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+      "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "intakes/learner-fork-self-build-sandbox.md"
+    ],
+    "series": [
+      "Sole archived assessment root, ordered unique targets, five mandatory edges, unchanged handoffs and lifecycle",
+      "Document scope, audience, teaching vocabulary, text alternatives, prompts, accessibility, data boundaries and local authority",
+      "Exact predecessors, full source inventories, toolchain provenance, maintenance rules and release boundaries",
+      "Hardening criteria, joint update requirements, independent platform evidence and learner prerequisites",
+      "Separate source delivery, runtime activation and human decisions"
+    ],
+    "workers": []
+  },
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "supersedes": "specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/result.json",
+  "supersedesReviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
+  "seriesManifest": {
+    "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "normalizedSha256": "2c2ff95666223ab20e2531f02fdc5882106610078eeabc055237a15c9bf548c3"
+  },
+  "seriesReceipt": {
+    "normalizedSha256": "7687470cca5e4d59263c1e06e51459580ca303eb1a3e4d91f0b715ea29959430",
+    "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "receiptId": "3600cd39-2569-456b-b0a6-c4cdcc2d9ed0"
+  },
+  "reportPath": "specs/intake-review-reports/sandbox-development-lifecycle.md",
+  "nextAction": "$speckit-intake-series-status specs/intake-series/sandbox-development-lifecycle/manifest.json"
+}

@@ -26,16 +26,10 @@ case "${0##*/}" in
   python3)
     if [[ -n "${STORAGE_ENGINE:-}" ]]; then
       case "$1" in
-        -c)
-          if [[ "$2" == 'import uuid; print(uuid.uuid4())' ]]; then
-            echo fixture-id
-          else
-            [[ "$2" == 'import sys, uuid; uuid.UUID(sys.argv[1])' && "$3" == fixture-id ]]
-          fi
-          exit ;;
         */workspace_storage_maintenance.py)
-          [[ "$*" == *" --mode dry-run --profile safe --run-id fixture-id" ||
-             "$*" == *" --mode check-only --profile deep --run-id fixture-id --confirm-deep-cleanup" ]] || exit 82
+          uuid='[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+          [[ "$*" =~ " --mode dry-run --profile safe --run-id "${uuid}$ ||
+             "$*" == *" --mode check-only --profile deep --run-id 00000000-0000-4000-8000-000000000001 --confirm-deep-cleanup" ]] || exit 82
           echo simulated-storage
           exit "${BACKEND:-0}" ;;
         *) exit 83 ;;

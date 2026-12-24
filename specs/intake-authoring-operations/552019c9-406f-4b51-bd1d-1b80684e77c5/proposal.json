@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeUpdateProposal",
+  "operationId": "552019c9-406f-4b51-bd1d-1b80684e77c5",
+  "repositoryHead": "1eebe622817d3644a4e417fb019dcb19016dff11",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "scope": "Refresh six references to the maintenance checkout and archive link workflows. Add each unchanged predecessor as first source. No changes to targets, prompts, lifecycle, graph or future authority.",
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "intakeId": "a92a7ced-bbf3-4408-9754-7b739be19a41",
+      "receiptPath": "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+      "receiptId": "44dca4af-7262-4336-8144-1b400a0794eb",
+      "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "newTargetSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+      "newReceiptSha256": "eedbdba16f6f60dea409fd2d465c4d83c58951b2ad4232195e620145240897d7",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/predecessor-inputs/secure-development-container-hardening.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/552019c9-406f-4b51-bd1d-1b80684e77c5/receipt.json",
+        "targetNormalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+        "priorReceiptId": "6da76dc4-d269-494a-9d31-24708f56556c",
+        "receiptRawSha256": "883803b223c64c2d0651b6c7804cc45399d46de3f13b27f054859ea0f02a0055",
+        "targetRawSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27"
+      },
+      "sourceChanges": [
+        {
+          "path": ".github/workflows/documentation-and-sandbox.yml",
+          "prior": "e35b087315fd92a9e48cb2700be63894e3f08063b52aed29e356c38ad620453e",
+          "current": "48b7e13f33357c01ecce123da02473719288eff70fe8441d8691ff27a59fceba"
+        },
+        {
+          "path": ".github/workflows/maintenance-tui.yml",
+          "prior": "f57c19b2f75670c3340dac3c2132d50b18dde8ba31a8f5e11c9dad897893910d",
+          "current": "95741f9354d16a8f296dce8e8f8d5bb899fdb80df8a4e1bc4e3392f0ed49b334"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "15df97a86931a430b90f3f122ba9ee8da02bbbfc",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 1,
+        "label": "Previous intake, first binding source",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "specs/intake-authoring-archive/a92a7ced-bbf3-4408-9754-7b739be19a41/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC096",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 96
+    },
+    {
+      "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+      "intakeId": "51d24064-dfa6-4375-9bcd-58cccc545167",
+      "receiptPath": "specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json",
+      "receiptId": "a98803b5-fb68-403b-aee8-d30233dbd87f",
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "newTargetSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "newReceiptSha256": "2f1809d930f95102e8512c30f13a38af39c168e3ca26a398b59a5c9a453ddef8",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/552019c9-406f-4b51-bd1d-1b80684e77c5/receipt.json",
+        "targetNormalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+        "priorReceiptId": "1fe2fc94-d7ca-4a28-b850-a9b3e5275c69",
+        "receiptRawSha256": "61ceeacbe5d9d85dd5ba3787aba4b1e15da14bdcb9dfe0c860c95bdb884ffd38",
+        "targetRawSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7"
+      },
+      "sourceChanges": [
+        {
+          "path": ".github/workflows/documentation-and-sandbox.yml",
+          "prior": "e35b087315fd92a9e48cb2700be63894e3f08063b52aed29e356c38ad620453e",
+          "current": "48b7e13f33357c01ecce123da02473719288eff70fe8441d8691ff27a59fceba"
+        },
+        {
+          "path": ".github/workflows/maintenance-tui.yml",
+          "prior": "f57c19b2f75670c3340dac3c2132d50b18dde8ba31a8f5e11c9dad897893910d",
+          "current": "95741f9354d16a8f296dce8e8f8d5bb899fdb80df8a4e1bc4e3392f0ed49b334"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "f188fc731cc445f3205970065f858e00ae979d43",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 1,
+        "label": "Previous intake, first binding source",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC102",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 102
+    },
+    {
+      "path": "intakes/learner-fork-self-build-sandbox.md",
+      "intakeId": "5926e53e-39b7-475f-8a6b-e2ec08b0a803",
+      "receiptPath": "specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json",
+      "receiptId": "1ba6243a-c69e-477d-a678-0af9ef7b92ba",
+      "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "newTargetSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+      "newReceiptSha256": "66814f0e36cfe4dc89bf9c583ae743a1b592ec953dfaa75219824370d951d6c9",
+      "supersedes": {
+        "receiptPath": "specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/predecessor-inputs/learner-fork-self-build-sandbox.json",
+        "archiveTargetPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+        "archiveReceiptPath": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/552019c9-406f-4b51-bd1d-1b80684e77c5/receipt.json",
+        "targetNormalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+        "priorReceiptId": "3392f268-4c99-45b4-bc3c-0bb44b631556",
+        "receiptRawSha256": "f07ee60c7daf5e6b999025db73253beb2170c90a021258521de26b08e22eb0f0",
+        "targetRawSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77"
+      },
+      "sourceChanges": [
+        {
+          "path": ".github/workflows/documentation-and-sandbox.yml",
+          "prior": "e35b087315fd92a9e48cb2700be63894e3f08063b52aed29e356c38ad620453e",
+          "current": "48b7e13f33357c01ecce123da02473719288eff70fe8441d8691ff27a59fceba"
+        },
+        {
+          "path": ".github/workflows/maintenance-tui.yml",
+          "prior": "f57c19b2f75670c3340dac3c2132d50b18dde8ba31a8f5e11c9dad897893910d",
+          "current": "95741f9354d16a8f296dce8e8f8d5bb899fdb80df8a4e1bc4e3392f0ed49b334"
+        }
+      ],
+      "addedSource": {
+        "gitBlob": "744a03b3ebdbbc5fac4da39557c167ff2fd16b77",
+        "location": "Repository",
+        "lastModified": "N/A",
+        "order": 1,
+        "label": "Previous intake, first binding source",
+        "proofBoundary": "RepositoryFile",
+        "redirectChain": [],
+        "etag": "N/A",
+        "path": "specs/intake-authoring-archive/5926e53e-39b7-475f-8a6b-e2ec08b0a803/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+        "requestedUrl": "N/A",
+        "sourceId": "SRC097",
+        "kind": "File",
+        "contentLength": "N/A",
+        "retrievedAt": "N/A",
+        "rawSha256": "N/A",
+        "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+        "finalUrl": "N/A",
+        "httpStatus": "N/A",
+        "contentType": "N/A"
+      },
+      "sourceCount": 97
+    }
+  ],
+  "series": {
+    "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
+    "manifestPath": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
+    "receiptPath": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
+    "archivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/552019c9-406f-4b51-bd1d-1b80684e77c5",
+    "oldManifestSha256": "2c2ff95666223ab20e2531f02fdc5882106610078eeabc055237a15c9bf548c3",
+    "newManifestSha256": "99798f1de5d6d7ca499023bafa5ddb5090e5182c5dae9abfa9ff6f8612952ac0",
+    "oldReceiptSha256": "7687470cca5e4d59263c1e06e51459580ca303eb1a3e4d91f0b715ea29959430",
+    "newReceiptSha256": "696b94622ef7fabd4015a7612f7c0dcaaf12accfc4f47ad8e88ffe9340552afa",
+    "targets": [
+      {
+        "path": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "role": "Primary",
+        "normalizedSha256": "9b1963a5cc1e4f074e8fc918455f0285a0e1138334451523bd957ff21e72026a",
+        "status": "Completed"
+      },
+      {
+        "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "54e2b19230e464e61055d114b5bca07a72e9fd240745448af6fd5e6eef35ed27",
+        "status": "Eligible"
+      },
+      {
+        "role": "OrderedMember",
+        "status": "Blocked",
+        "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "normalizedSha256": "af97a5d8ddeeb36b39d9c95d900b3075cb4b77ee88a0869dc356a0e39971e4ac"
+      },
+      {
+        "path": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+        "status": "Blocked"
+      },
+      {
+        "path": "intakes/learner-fork-self-build-sandbox.md",
+        "role": "OrderedMember",
+        "normalizedSha256": "154e27ca0e2d5742aae87bf82f6fbaaa002380a672ebd93ac29cb1533d500f77",
+        "status": "Blocked"
+      }
+    ],
+    "roots": [
+      "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md"
+    ],
+    "dependencies": [
+      {
+        "from": "specs/intake-authoring-archive/ec50344b-6a7b-45bf-b67c-a67f24f56c01/9d9fce68-15cc-490c-afe0-16b98eda8a54/Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md",
+        "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "kind": "AssessmentBaseline",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "kind": "SandboxBaseline",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "to": "intakes/learner-fork-self-build-sandbox.md",
+        "kind": "HardCompletionGate",
+        "binding": true
+      },
+      {
+        "from": "Lastenheft_Secure-Development-Container-Hardening.md",
+        "to": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "binding": true,
+        "kind": "SandboxBaseline"
+      },
+      {
+        "from": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+        "to": "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+        "binding": true,
+        "kind": "SandboxBaseline"
+      }
+    ],
+    "routingAndStatesUnchanged": true,
+    "evidencePathsAdded": [
+      "specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/operation.json"
+    ]
+  },
+  "archivedReview": "specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5"
+}

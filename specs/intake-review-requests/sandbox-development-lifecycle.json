@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "reviewId": "1e5f9af8-418f-4a31-883b-7ead19fb8502",
+  "reviewId": "a722c9f7-520c-4a3e-bd2e-7a44a110cbb7",
   "mode": "Series",
   "policy": "learner-a11y-bilingual-series",
   "targets": [
@@ -177,29 +177,29 @@
     "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/proposal.json",
     "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json"
   ],
-  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
-  "operationId": "fcaec66d-af51-4c3f-9a32-33d67f0a78a4",
-  "reviewScope": "Independent review of all five targets, ordering, six dependency inputs and the documentation workflow, predecessor evidence, web-only access, claims and handoffs. Distinguish current delivery from feature and runtime acceptance.",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "operationId": "552019c9-406f-4b51-bd1d-1b80684e77c5",
+  "reviewScope": "Independent review of all five targets, ordering, the two CI workflows, predecessor evidence, web-only access, claims and handoffs. Distinguish current delivery from feature and runtime acceptance.",
   "seriesManifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "2c2ff95666223ab20e2531f02fdc5882106610078eeabc055237a15c9bf548c3"
+    "normalizedSha256": "99798f1de5d6d7ca499023bafa5ddb5090e5182c5dae9abfa9ff6f8612952ac0"
   },
   "seriesReceipt": {
-    "normalizedSha256": "7687470cca5e4d59263c1e06e51459580ca303eb1a3e4d91f0b715ea29959430",
+    "normalizedSha256": "696b94622ef7fabd4015a7612f7c0dcaaf12accfc4f47ad8e88ffe9340552afa",
     "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptId": "3600cd39-2569-456b-b0a6-c4cdcc2d9ed0"
+    "receiptId": "24dfa6bd-2d1c-4f6a-918d-8ebfa17312e5"
   },
-  "supersedesReviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
+  "supersedesReviewId": "1e5f9af8-418f-4a31-883b-7ead19fb8502",
   "admissionEvidence": {
     "requestedNotExecuted": false,
-    "priorSeriesReviewPath": "specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/result.json",
+    "priorSeriesReviewPath": "specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5/result.json",
     "priorSingleReviewPath": "specs/intake-review-archive/0b5f49ef-5dcc-449c-a438-cdc8115ec0be/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json"
   },
   "preparedState": "PreparedForIndependentReview",
   "supersededReview": {
-    "reviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
-    "archiveResultPath": "specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/result.json",
-    "archiveResultRawSha256": "2577b29d170acd013985f8a679061e850bd1075d246bbaf299ba84df42033485",
-    "reason": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
+    "reviewId": "1e5f9af8-418f-4a31-883b-7ead19fb8502",
+    "archiveResultPath": "specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5/result.json",
+    "archiveResultRawSha256": "2222de24e5c5604fcb3b7b9ba1efe839e000140d2287a626f93d4cb205264e4e",
+    "reason": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
   }
 }

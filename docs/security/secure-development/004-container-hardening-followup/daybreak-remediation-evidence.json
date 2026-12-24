@@ -13,7 +13,7 @@
     "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json",
     "sha256": "13cd8b3b5d6d03a5a5760005e7ed34a8321c4f3998c0a52824dfeabda7208afd"
   },
-  "sourceAmendment": {"path": "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json", "sha256": "7bfdadcbffc2f6cd4edf5ad6e6cac472fa1a1eb73fa62fa215d8d2e1c7cd0456"},
+  "sourceAmendment": {"path": "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json", "sha256": "6d0da7b662790acbce01b3d99e8648c826bd903daff58fb2718feaded9d2fd7b"},
   "runtime": {
     "architecture": "linux/arm64",
     "rootlessConnection": "podman-machine-default",

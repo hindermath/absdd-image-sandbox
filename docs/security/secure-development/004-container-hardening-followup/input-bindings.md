@@ -1,6 +1,41 @@
 # Eingabebindungen für Feature 004 / Feature 004 input bindings
 
-## 2026-12-24 · Quellbindungen erneuert / Source bindings renewed · Q1 Ready
+## 2026-12-24 · Nach CI-Korrektur / After CI correction · Q1 Ready
+
+DE: Der [Folgevorgang](../../../../specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/proposal.json)
+bindet die Positionen 2, 4 und 5 an zwei aktualisierte CI-Dateien.
+Der Wartungstest braucht die Git-Historie zum Vergleich mit `e2454fd`.
+Die Linkprüfung behandelt auch den dritten eingefrorenen Bericht am
+ursprünglichen Ort. Drei neue Vorgängerbelege erhöhen die Zahl der
+Verweise auf 96 + 28 + 102 + 97 = 323. Beleg 3 und alle Texte bleiben gleich.
+Der [unabhängige Review](../../../../specs/intake-review-reports/sandbox-development-lifecycle.md)
+`a722c9f7-520c-4a3e-bd2e-7a44a110cbb7` bestätigt fünf Ziele ohne
+Befunde, Fragen oder Risikoannahmen. Die Reihenfolge und der Umfang der
+Lieferung bleiben gleich. Die Abnahme des Images bleibt offen.
+
+EN: Positions 2, 4 and 5 now reference two updated CI workflows. The
+maintenance suite needs Git history to compare files with `e2454fd`.
+The link check also uses the original location for the third frozen
+report. Three new predecessor references bring the total to 323.
+Receipt 3 and all intake texts remain unchanged. The independent review
+confirmed all five targets with no findings, open questions or accepted
+risks. Delivery scope and order remain unchanged. Image acceptance is open.
+
+| Datei / File | SHA-256 |
+|---|---|
+| `specs/intake-authoring-receipts/secure-development-container-hardening.json` | `eedbdba16f6f60dea409fd2d465c4d83c58951b2ad4232195e620145240897d7` |
+| `specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json` | `2f1809d930f95102e8512c30f13a38af39c168e3ca26a398b59a5c9a453ddef8` |
+| `specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json` | `66814f0e36cfe4dc89bf9c583ae743a1b592ec953dfaa75219824370d951d6c9` |
+| `specs/intake-authoring-receipts/sandbox-feature-update-ubuntu2604-opencode-web-msl.json` | `ed0f45eae32326faac9fbd3957f64092c43959e187416c978ed44fb2d7f2d9b0` |
+| `specs/intake-series/sandbox-development-lifecycle/manifest.json` | `99798f1de5d6d7ca499023bafa5ddb5090e5182c5dae9abfa9ff6f8612952ac0` |
+| `specs/intake-series/sandbox-development-lifecycle/receipt.json` | `696b94622ef7fabd4015a7612f7c0dcaaf12accfc4f47ad8e88ffe9340552afa` |
+| `specs/intake-review-requests/sandbox-development-lifecycle.json` | `fb4bb972e16ffaecd047d2df897bd3cb5793313ed0a0a92a24c7ae5a9ce91239` |
+| `specs/intake-review-results/sandbox-development-lifecycle.json` | `a92faee9590e09ccb79c1fd8161870b044b9308a0a1df074d3e3cea8739a6f38` |
+| `specs/intake-review-reports/sandbox-development-lifecycle.md` | `4dbc351ff0b1bb5fc495cc49bc3a00624b3b52d89c1d3d87403c76aca2879d06` |
+| `specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/operation.json` | `f49231675ccd47b815a5fb57da40570cc2b4440b5c1c6b1c68a5feeb0b98f258` |
+| `specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/proposal.json` | `403a58ed0e1d3fc57739088e5025b1a41b0eaeb3789586d85521b7e9bea5747c` |
+
+## 2026-12-24 · Vor der CI-Korrektur / Before CI correction
 
 DE: Der [Vorgang](../../../../specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/proposal.json)
 erneuert die Belege der Positionen 2 bis 5. Alle vier Texte und ihre IDs
@@ -18,7 +53,7 @@ Two archived reports retain their original bytes and link context.
 Each new receipt lists its archived predecessor first. All 320 active
 bindings match. The first position remains completed.
 
-DE: Der [unabhängige Serienreview](../../../../specs/intake-review-reports/sandbox-development-lifecycle.md)
+DE: Der [unabhängige Serienreview](../../../../specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5/report.md)
 `1e5f9af8-418f-4a31-883b-7ead19fb8502` ist Ready für fünf Ziele ohne
 Befunde, Fragen oder Risikoannahmen. Bash und PowerShell bestätigten
 Konfiguration, Einzelbelege, Vorgang, Manifest, Serienbeleg und Ergebnis.

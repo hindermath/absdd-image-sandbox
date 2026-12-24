@@ -1,17 +1,17 @@
 {
   "schemaVersion": "2.0",
   "documentType": "IntakeReceipt",
-  "receiptId": "1fe2fc94-d7ca-4a28-b850-a9b3e5275c69",
+  "receiptId": "a98803b5-fb68-403b-aee8-d30233dbd87f",
   "intakeId": "51d24064-dfa6-4375-9bcd-58cccc545167",
   "generator": {
     "preset": "intake-authoring-governance",
     "version": "0.3.14"
   },
-  "createdAt": "2026-12-24T14:46:57Z",
+  "createdAt": "2026-12-24T15:15:39Z",
   "operation": {
-    "operationId": "fcaec66d-af51-4c3f-9a32-33d67f0a78a4",
+    "operationId": "552019c9-406f-4b51-bd1d-1b80684e77c5",
     "type": "Update",
-    "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
+    "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
   },
   "status": "ReadyForReview",
   "target": {
@@ -24,6 +24,27 @@
       "location": "Repository",
       "lastModified": "N/A",
       "order": 1,
+      "label": "Previous intake, first binding source",
+      "proofBoundary": "RepositoryFile",
+      "redirectChain": [],
+      "etag": "N/A",
+      "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+      "requestedUrl": "N/A",
+      "sourceId": "SRC102",
+      "kind": "File",
+      "contentLength": "N/A",
+      "retrievedAt": "N/A",
+      "rawSha256": "N/A",
+      "normalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
+      "finalUrl": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A"
+    },
+    {
+      "gitBlob": "f188fc731cc445f3205970065f858e00ae979d43",
+      "location": "Repository",
+      "lastModified": "N/A",
+      "order": 2,
       "label": "Previous intake, first binding source",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -44,7 +65,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 2,
+      "order": 3,
       "label": "Previous intake, first binding source",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -65,7 +86,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 3,
+      "order": 4,
       "label": "Previous intake; first binding source",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -86,7 +107,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 4,
+      "order": 5,
       "label": "Previous intake; first binding source",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -107,7 +128,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 5,
+      "order": 6,
       "label": "Previous intake; first binding source",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -128,7 +149,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 6,
+      "order": 7,
       "label": "Authorized IR901–IR903 repair and semantic source comparison",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -164,7 +185,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 7
+      "order": 8
     },
     {
       "path": "docs/maintenance/intake-source-alignment-2026-11-02.md",
@@ -185,7 +206,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 8
+      "order": 9
     },
     {
       "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/869be6a5-a352-4f1f-baaf-aad2d6efd086/target.txt",
@@ -206,7 +227,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 9
+      "order": 10
     },
     {
       "path": "docs/maintenance/template-series-fixture-alignment-2026-10-30.md",
@@ -227,7 +248,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 10
+      "order": 11
     },
     {
       "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/b2e17f24-435e-4ea7-86e5-e68edbea0803/target.txt",
@@ -248,7 +269,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 11
+      "order": 12
     },
     {
       "path": "docs/maintenance/historical-eof-integration-2026-10-30.md",
@@ -269,7 +290,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 12
+      "order": 13
     },
     {
       "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/d0c6bf80-d268-4a0f-92a2-70e748f8330a/target.txt",
@@ -290,7 +311,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 13
+      "order": 14
     },
     {
       "path": "docs/maintenance/intake-delivery-repair-2026-10-30.md",
@@ -311,7 +332,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 14
+      "order": 15
     },
     {
       "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/0ad06585-48d6-4e43-a7cc-714d580eef0e/target.txt",
@@ -332,7 +353,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 15
+      "order": 16
     },
     {
       "path": "docs/maintenance/ir801-repair-2026-10-30.md",
@@ -353,7 +374,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 16
+      "order": 17
     },
     {
       "path": "specs/intake-review-archive/505a9246-a7a7-4a37-9fe4-eb73f3a2705d/0ad06585-48d6-4e43-a7cc-714d580eef0e/result.json",
@@ -374,7 +395,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 17
+      "order": 18
     },
     {
       "path": "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
@@ -395,7 +416,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 18
+      "order": 19
     },
     {
       "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/target.txt",
@@ -416,7 +437,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 19
+      "order": 20
     },
     {
       "path": "specs/intake-series-operations/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/proposal.json",
@@ -437,7 +458,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 20
+      "order": 21
     },
     {
       "path": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/99ecfd91-17f2-4154-9d4e-e559242c5ce9/target.txt",
@@ -458,7 +479,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 21
+      "order": 22
     },
     {
       "path": "docs/secure-development/baseline-manifest.json",
@@ -479,7 +500,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 22
+      "order": 23
     },
     {
       "path": "docs/maintenance/gsdb-344-control-delta.json",
@@ -500,7 +521,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 23
+      "order": 24
     },
     {
       "path": ".specify/presets/secure-development-assurance-governance/templates/secure-development-evidence-contract.md",
@@ -521,7 +542,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 24
+      "order": 25
     },
     {
       "path": "AGENTS.md",
@@ -542,7 +563,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 25
+      "order": 26
     },
     {
       "path": "docs/maintenance/documentation-alignment-2026-10-25.md",
@@ -563,7 +584,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 26
+      "order": 27
     },
     {
       "path": "docs/security/toolchain-followups-2026-10-25.md",
@@ -584,7 +605,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 27
+      "order": 28
     },
     {
       "path": "docs/fuer-lernende/lernwege.md",
@@ -605,7 +626,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 28
+      "order": 29
     },
     {
       "path": "docs/fuer-lernende/barrierefreiheit.md",
@@ -626,7 +647,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 29
+      "order": 30
     },
     {
       "path": "docs/maintenance/intake-sources-alignment-2026-10-25.md",
@@ -647,7 +668,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 30
+      "order": 31
     },
     {
       "path": "docs/maintenance/gsdb-344-preset-installed-lock.json",
@@ -668,7 +689,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 31
+      "order": 32
     },
     {
       "path": "docs/maintenance/stable-preset-rollout-2026-10-24.md",
@@ -689,7 +710,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 32
+      "order": 33
     },
     {
       "path": "docs/maintenance/stable-preset-source-lock-2026-10-24.json",
@@ -710,7 +731,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 33
+      "order": 34
     },
     {
       "path": "docs/maintenance/stable-preset-installed-lock-2026-10-24.json",
@@ -731,7 +752,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 34
+      "order": 35
     },
     {
       "path": "docs/maintenance/gsdb-344-source-inventory.json",
@@ -752,7 +773,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 35
+      "order": 36
     },
     {
       "path": "docs/maintenance/intake-gsdb344-delta-2026-10-21.md",
@@ -773,7 +794,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 36
+      "order": 37
     },
     {
       "path": ".specify/presets/secure-development-assurance-governance/docs/release-0.1.8-validation.md",
@@ -794,7 +815,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 37
+      "order": 38
     },
     {
       "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.md",
@@ -815,7 +836,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 38
+      "order": 39
     },
     {
       "path": ".specify/presets/secure-development-assurance-governance/docs/user-guide.EN.md",
@@ -836,7 +857,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 39
+      "order": 40
     },
     {
       "path": "COMPLIANCE-PLAN_RL-SE-001.md",
@@ -857,7 +878,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 40
+      "order": 41
     },
     {
       "path": "docs/maintenance/sandbox-current-state-2026-10-25.md",
@@ -878,7 +899,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 41
+      "order": 42
     },
     {
       "path": "docs/maintenance/toolchain-version-audit-2026-10-25.md",
@@ -899,7 +920,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 42
+      "order": 43
     },
     {
       "path": "scripts/config/required-cli-tools-registry.json",
@@ -920,7 +941,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 43
+      "order": 44
     },
     {
       "path": "scripts/tests/test_toolchain_version_pins.py",
@@ -941,7 +962,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 44
+      "order": 45
     },
     {
       "path": "docs/fuer-lernende/sandbox-profil.md",
@@ -962,7 +983,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 45
+      "order": 46
     },
     {
       "path": "docs/security/agent-session-log/2026-10-25-1047.md",
@@ -983,7 +1004,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 46
+      "order": 47
     },
     {
       "path": "Dockerfile",
@@ -1004,7 +1025,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 47
+      "order": 48
     },
     {
       "path": "docs/maintenance/maven-fallback-intake-alignment-2026-10-25.md",
@@ -1025,7 +1046,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 48
+      "order": 49
     },
     {
       "path": "docs/maintenance/documentation-impact-2026-10-25.json",
@@ -1046,7 +1067,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 49
+      "order": 50
     },
     {
       "path": "LICENSE",
@@ -1067,7 +1088,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 50
+      "order": 51
     },
     {
       "path": "docs/licensing.md",
@@ -1088,7 +1109,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 51
+      "order": 52
     },
     {
       "path": "docs/maintenance/template-profile-alignment-2026-10-25.md",
@@ -1109,7 +1130,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 52
+      "order": 53
     },
     {
       "path": "docs/fuer-lernende/template-profil.md",
@@ -1130,7 +1151,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 53
+      "order": 54
     },
     {
       "path": "docs/betrieb/template-erstuebernahme.md",
@@ -1151,7 +1172,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 54
+      "order": 55
     },
     {
       "path": "README.md",
@@ -1172,7 +1193,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 55
+      "order": 56
     },
     {
       "path": "CLAUDE.md",
@@ -1193,7 +1214,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 56
+      "order": 57
     },
     {
       "path": "GEMINI.md",
@@ -1214,7 +1235,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 57
+      "order": 58
     },
     {
       "path": ".github/copilot-instructions.md",
@@ -1235,7 +1256,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 58
+      "order": 59
     },
     {
       "path": ".github/agents/copilot-instructions.md",
@@ -1256,7 +1277,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 59
+      "order": 60
     },
     {
       "path": "docs/fuer-lernende/git-und-hosting.md",
@@ -1277,7 +1298,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 60
+      "order": 61
     },
     {
       "path": "docs/fuer-lernende/installation.md",
@@ -1298,7 +1319,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 61
+      "order": 62
     },
     {
       "path": "docs/fuer-lernende/entwickler-kurzpfad.md",
@@ -1319,7 +1340,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 62
+      "order": 63
     },
     {
       "path": "docs/fuer-lernende/faq.md",
@@ -1340,7 +1361,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 63
+      "order": 64
     },
     {
       "path": "docs/fuer-lernende/README.md",
@@ -1361,7 +1382,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 64
+      "order": 65
     },
     {
       "path": "docs/lernwerkstaetten/README.md",
@@ -1382,7 +1403,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 65
+      "order": 66
     },
     {
       "path": "docs/lernwerkstaetten/moderation.md",
@@ -1403,7 +1424,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 66
+      "order": 67
     },
     {
       "path": ".github/workflows/gsdb-pilot-contracts.yml",
@@ -1424,7 +1445,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 67
+      "order": 68
     },
     {
       "path": ".github/workflows/project-statistics-pilot-native-proof.yml",
@@ -1445,7 +1466,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 68
+      "order": 69
     },
     {
       "path": "scripts/tests/test_template_profile.py",
@@ -1466,7 +1487,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 69
+      "order": 70
     },
     {
       "path": "docs/praesentationen/workshop-spec-kit.de.md",
@@ -1487,7 +1508,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 70
+      "order": 71
     },
     {
       "path": "docs/praesentationen/workshop-spec-kit.en.md",
@@ -1508,7 +1529,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 71
+      "order": 72
     },
     {
       "path": "docs/praesentationen/werkstatt-sysinfo.de.md",
@@ -1529,7 +1550,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 72
+      "order": 73
     },
     {
       "path": "docs/praesentationen/werkstatt-sysinfo.en.md",
@@ -1550,7 +1571,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 73
+      "order": 74
     },
     {
       "path": "docs/praesentationen/werkstatt-web.de.md",
@@ -1571,7 +1592,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 74
+      "order": 75
     },
     {
       "path": "docs/praesentationen/werkstatt-web.en.md",
@@ -1592,7 +1613,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 75
+      "order": 76
     },
     {
       "path": ".github/workflows/documentation-and-sandbox.yml",
@@ -1604,16 +1625,16 @@
       "label": "Current bounded remediation source: .github/workflows/documentation-and-sandbox.yml",
       "requestedUrl": "N/A",
       "rawSha256": "N/A",
-      "normalizedSha256": "e35b087315fd92a9e48cb2700be63894e3f08063b52aed29e356c38ad620453e",
+      "normalizedSha256": "48b7e13f33357c01ecce123da02473719288eff70fe8441d8691ff27a59fceba",
       "sourceId": "SRC072",
       "kind": "File",
       "httpStatus": "N/A",
       "contentType": "N/A",
-      "gitBlob": "06a255f0bafa50e04b9dd30d4bc95157382295ff",
+      "gitBlob": "a5a6275ca06e95e76feb956a1f6a01e478e88f94",
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 76
+      "order": 77
     },
     {
       "path": "docs/maintenance/closeout-rights-alignment-2026-10-25.md",
@@ -1634,7 +1655,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 77
+      "order": 78
     },
     {
       "path": "docs/praesentationen/README.md",
@@ -1655,7 +1676,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 78
+      "order": 79
     },
     {
       "path": "docs/maintenance/closeout-review-remediation-2026-10-25.md",
@@ -1676,7 +1697,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 79
+      "order": 80
     },
     {
       "path": "scripts/tests/test_learner_documentation_contract.py",
@@ -1697,7 +1718,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 80
+      "order": 81
     },
     {
       "path": "docs/maintenance/closeout-eof-alignment-2026-10-25.md",
@@ -1718,7 +1739,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 81
+      "order": 82
     },
     {
       "path": "docs/maintenance/closeout-ci-alignment-2026-10-25.md",
@@ -1739,7 +1760,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 82
+      "order": 83
     },
     {
       "path": "scripts/tests/test_closeout_ci_contracts.py",
@@ -1760,7 +1781,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 83
+      "order": 84
     },
     {
       "path": ".github/workflows/maintenance-tui.yml",
@@ -1772,16 +1793,16 @@
       "label": "Current bounded remediation source: .github/workflows/maintenance-tui.yml",
       "requestedUrl": "N/A",
       "rawSha256": "N/A",
-      "normalizedSha256": "f57c19b2f75670c3340dac3c2132d50b18dde8ba31a8f5e11c9dad897893910d",
+      "normalizedSha256": "95741f9354d16a8f296dce8e8f8d5bb899fdb80df8a4e1bc4e3392f0ed49b334",
       "sourceId": "SRC080",
       "kind": "File",
       "httpStatus": "N/A",
       "contentType": "N/A",
-      "gitBlob": "N/A",
+      "gitBlob": "90b126413545ae8de132c5a53a88fbd8ce192201",
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 84
+      "order": 85
     },
     {
       "path": "docs/maintenance/closeout-statistics-history-2026-10-25.md",
@@ -1802,7 +1823,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 85
+      "order": 86
     },
     {
       "path": "scripts/lib/statistics-ci-evidence.ps1",
@@ -1823,7 +1844,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 86
+      "order": 87
     },
     {
       "path": "scripts/tests/Test-StatisticsCiEvidence.ps1",
@@ -1844,7 +1865,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 87
+      "order": 88
     },
     {
       "path": "docs/fuer-lernende/erste-schritte.md",
@@ -1865,7 +1886,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 88
+      "order": 89
     },
     {
       "path": "docs/fuer-lernende/troubleshooting.md",
@@ -1886,7 +1907,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 89
+      "order": 90
     },
     {
       "path": "docs/fuer-lernende/alltag.md",
@@ -1907,7 +1928,7 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 90
+      "order": 91
     },
     {
       "path": "docs/maintenance/usability-alignment-2026-10-27.md",
@@ -1928,13 +1949,13 @@
       "lastModified": "N/A",
       "location": "Repository",
       "finalUrl": "N/A",
-      "order": 91
+      "order": 92
     },
     {
       "gitBlob": "e23751a2c4b5dd90f2c6dd39d6194ec4cebfea16",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 92,
+      "order": 93,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1955,7 +1976,7 @@
       "gitBlob": "96516ac39423de926a35bf1430c5c30860e4d9e5",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 93,
+      "order": 94,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1976,7 +1997,7 @@
       "gitBlob": "916165952b3b9d3d1e0b96bf1470fb5af7cda4bf",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 94,
+      "order": 95,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -1997,7 +2018,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 95,
+      "order": 96,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -2018,7 +2039,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 96,
+      "order": 97,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -2039,7 +2060,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 97,
+      "order": 98,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -2060,7 +2081,7 @@
       "gitBlob": "2e8dae56a94a1b4f74febc4c82766adb7a890fe5",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 98,
+      "order": 99,
       "label": "Current bounded repair context",
       "proofBoundary": "RepositoryFile; bounded authorized repair, no product acceptance",
       "redirectChain": [],
@@ -2081,7 +2102,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 99,
+      "order": 100,
       "label": "Installed Secure Development Assurance version for IR1002",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -2102,7 +2123,7 @@
       "gitBlob": "N/A",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 100,
+      "order": 101,
       "label": "Assigned governance profile",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -2123,7 +2144,7 @@
       "gitBlob": "e661fa33447f1f12d3538732f516e95acef81080",
       "location": "Repository",
       "lastModified": "N/A",
-      "order": 101,
+      "order": 102,
       "label": "Owner access decision 2026-12-23 for Feature 004",
       "proofBoundary": "RepositoryFile",
       "redirectChain": [],
@@ -2217,16 +2238,16 @@
     "autonomousInvocation": "$speckit-autonomous"
   },
   "deliveryAuthority": "LocalImplementation",
-  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
   "promptState": "Enabled",
   "provenanceMode": "Supersession",
   "supersedes": {
-    "receiptPath": "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
-    "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/target.txt",
-    "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/receipt.json",
+    "receiptPath": "specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/predecessor-inputs/sandbox-secure-development-selbstpruefung.json",
+    "archiveTargetPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/552019c9-406f-4b51-bd1d-1b80684e77c5/target.txt",
+    "archiveReceiptPath": "specs/intake-authoring-archive/51d24064-dfa6-4375-9bcd-58cccc545167/552019c9-406f-4b51-bd1d-1b80684e77c5/receipt.json",
     "targetNormalizedSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7",
-    "priorReceiptId": "90c658b7-192d-45b7-a3ba-57bca2c93168",
-    "receiptRawSha256": "4b5b694e5675741f50259548e680a7be38a26c6cf61438a3500866a57e62b2d5",
+    "priorReceiptId": "1fe2fc94-d7ca-4a28-b850-a9b3e5275c69",
+    "receiptRawSha256": "61ceeacbe5d9d85dd5ba3787aba4b1e15da14bdcb9dfe0c860c95bdb884ffd38",
     "targetRawSha256": "59077e362cf3db9e3f6284fd1e1acd98c2260649f0e2d7ddaf17476d46980ca7"
   },
   "legacyAdoption": {
@@ -2235,7 +2256,7 @@
     "evidenceType": "N/A"
   },
   "updateAuthorized": true,
-  "updateAuthorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "updateAuthorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency and CI changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
   "series": {
     "supersedesIntakeIds": [],
     "role": "Independent acceptance",

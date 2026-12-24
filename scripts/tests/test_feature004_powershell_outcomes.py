@@ -24,12 +24,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.tests.feature004_sources import current_pin
 
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).resolve().parent / "fixtures/hardening-followup/powershell-outcomes"
 PWSH = shutil.which("pwsh")
-PINS = {item["path"]: item["sha256"] for item in
+PINS = {item["path"]: current_pin(item["path"], item["sha256"]) for item in
         json.loads((FIXTURES / "source-pins.json").read_bytes())}
 PARSER = FIXTURES / "Get-Feature004Decision.ps1"
 

@@ -7,7 +7,7 @@
 
 DE: Der [unabhängige Review](../intake-review-reports/sandbox-development-lifecycle.md)
 bestätigt die fünf Lastenhefte ohne offene Befunde oder Risikoannahmen.
-Vier erneuerte Belege binden alle 320 Quellen. Die
+Vier erneuerte Belege enthalten nach der CI-Korrektur 323 Quellverweise. Die
 [Quellnachweise](../../docs/security/secure-development/004-container-hardening-followup/input-bindings.md)
 enthalten die Prüfsummen und den Vorgänger. Die [Aufgaben](tasks.md)
 bleiben mit 24 offenen Einträgen einschließlich T080 maßgeblich.
@@ -16,7 +16,7 @@ Sie setzt technische Prüfungen voraus. Eine Aktivierung, eine menschliche
 Abnahme oder ein Start der Folgeaufträge ist damit nicht verbunden.
 
 EN: The independent review found no open issues in the five requirements
-documents and accepted no risks. Four renewed receipts bind all 320 sources.
+documents and accepted no risks. Four renewed receipts now bind 323 references.
 The input record includes hashes and predecessor evidence. The task list
 retains 24 open items including T080. The owner requested MergeAndSync
 with admin bypass for this delivery, subject to technical checks. Runtime
@@ -30,7 +30,28 @@ activation, human acceptance and future tasks remain separate.
 | Podman Compose | `podman-compose config` bestanden, kein Start / passed, no startup |
 | Daybreak und Grype | Keine neuen Läufe / no new runs |
 
-## Umfang des Lieferstands / Delivery scope
+## Nachtrag zu PR 171 / PR 171 follow-up
+
+DE: Die CI meldete einen frei wählbaren Pfad im OpenCode-Test. Dieser
+akzeptiert jetzt nur die installierte Policy. CodeQL bestätigte die
+Korrektur auf `1eebe62`. Der Linux/AMD64-Build bestand auf diesem Stand.
+Die Wartungstests brauchen die Git-Historie und die neuen Hashes der
+geprüften Skripte. Die historischen Kataloge bleiben unverändert.
+47 Schnittstellentests und vier Katalogtests bestanden lokal. In der
+Bash-Suite bestanden fünf Tests, einer benötigte optionale Parser.
+Die drei historischen LP7-Testimages wurden nach Sicherung der Nachweise
+entfernt. Für T059 ist ein neuer ARM64-Build erforderlich.
+
+EN: CI flagged a configurable path in the OpenCode test. It now checks
+only the installed policy. CodeQL confirmed the fix at `1eebe62` and
+the Linux/AMD64 build passed there. Maintenance tests need Git history
+and updated hashes for reviewed scripts. Historical catalogs remain
+unchanged. All 47 interface tests and four catalog tests passed locally.
+Five Bash tests passed and one needed optional parsers. The three
+historical LP7 test images were removed after preserving their evidence.
+T059 requires a new ARM64 build.
+
+## Umfang beim ersten Berichtsstand / Scope at first report
 
 DE: Vergleich von `6e25a85` mit dem ersten Commit, der diesen Bericht
 enthält, nach `1aec100` und `e2454fd`. Nettovergleich mit `git diff --numstat`.

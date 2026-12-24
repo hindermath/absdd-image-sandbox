@@ -627,7 +627,7 @@ def maintenance_boundaries():
     yield Case(name, ("--dry-run", *args), 0, "simulated-storage", dict(STORAGE_ENGINE="1"))
     yield Case(name, ("--dry-run", *args), 2, "is required", dict(STORAGE_ENGINE="1", NO_PYTHON="1"))
     yield Case(name, ("--dry-run", *args, "--run-id", "invalid"), 2, "not a valid UUID", dict(STORAGE_ENGINE="1"))
-    yield Case(name, ("--check-only", *args, "--run-id", "fixture-id", "--profile", "deep",
+    yield Case(name, ("--check-only", *args, "--run-id", "00000000-0000-4000-8000-000000000001", "--profile", "deep",
                       "--confirm-deep-cleanup", "--result-file", "out"), 3, "simulated-storage",
                dict(STORAGE_ENGINE="1", BACKEND="3"))
 
@@ -641,7 +641,8 @@ def maintenance_boundaries():
                          ("--powershell-module-registry", "PowerShell-Modul-Registry")]:
         yield Case(name, args, 1, marker)
         args += (flag, "input")
-    yield Case(name, args, 1, "python3", dict(NO_PYTHON="1"))
+    # The OS interpreter is independent of PATH. Both cases must reach the contract guard.
+    yield Case(name, args, 2, "Linux-Haertungsvertrag", dict(NO_PYTHON="1"))
     yield Case(name, args, 2, "Linux-Haertungsvertrag")
 
 

@@ -97,40 +97,40 @@ def samples():
 
     brew = "maintain-agentic-brew-apps"
     formula = {"formulae": [{}, {"name": "demo", "ensureLinked": True, "linkCommands": ["", "demo-cli"]}]}
-    yield Sample(brew, 266, ("in", "out"), "Pass\t", data={"status": "Pass"}, check_file="out")
-    yield Sample(brew, 266, ("invalid", "out"), "Unusable", check_file="out")
-    yield Sample(brew, 345, ("in",), "demo", data=formula)
-    yield Sample(brew, 359, ("in", "demo"), "demo-cli", data=formula)
-    yield Sample(brew, 359, ("in", "none"), data=formula)
-    yield Sample(brew, 392, ("in",), "test", data={"policy": {"excludedCasks": [{}, {"name": "test"}]}})
-    yield Sample(brew, 422, (), "demo", stdin=json.dumps({"formulae": [
+    yield Sample(brew, 267, ("in", "out"), "Pass\t", data={"status": "Pass"}, check_file="out")
+    yield Sample(brew, 267, ("invalid", "out"), "Unusable", check_file="out")
+    yield Sample(brew, 346, ("in",), "demo", data=formula)
+    yield Sample(brew, 360, ("in", "demo"), "demo-cli", data=formula)
+    yield Sample(brew, 360, ("in", "none"), data=formula)
+    yield Sample(brew, 393, ("in",), "test", data={"policy": {"excludedCasks": [{}, {"name": "test"}]}})
+    yield Sample(brew, 423, (), "demo", stdin=json.dumps({"formulae": [
         {}, {"full_name": "demo", "installed": [{"installed_on_request": True}]}]}))
-    yield Sample(brew, 422, (), stdin="invalid")
-    yield Sample(brew, 521, ('["a", "b"]',), "a\nb")
-    yield Sample(brew, 532, ("go", "go", '["version"]'))
+    yield Sample(brew, 423, (), stdin="invalid")
+    yield Sample(brew, 522, ('["a", "b"]',), "a\nb")
+    yield Sample(brew, 533, ("go", "go", '["version"]'))
     for args in [("unknown", "go", "[]"), ("go", "go", "{"), ("go", "other", "[]"), ("go", "go", "[]")]:
-        yield Sample(brew, 532, args, expected=1)
-    yield Sample(brew, 599, ("in",), "6.0", data={"tools": [{}, {"id": "swift", "install": {
+        yield Sample(brew, 533, args, expected=1)
+    yield Sample(brew, 600, ("in",), "6.0", data={"tools": [{}, {"id": "swift", "install": {
         "linux": {"swiftVersion": "6.0"}}}]})
-    yield Sample(brew, 599, ("in",))
-    yield Sample(brew, 650, ("missing",), "InvalidContract")
-    yield Sample(brew, 650, ("in",), "Pass", data={"status": "Pass"})
-    yield Sample(brew, 666, ("in",), "6.0\tmac", data=dict(swiftVersion="6.0", swiftlyPlatform="mac",
+    yield Sample(brew, 600, ("in",))
+    yield Sample(brew, 651, ("missing",), "InvalidContract")
+    yield Sample(brew, 651, ("in",), "Pass", data={"status": "Pass"})
+    yield Sample(brew, 667, ("in",), "6.0\tmac", data=dict(swiftVersion="6.0", swiftlyPlatform="mac",
                                                          url="fixture", sha256="test"))
-    yield Sample(brew, 1159, ("in", "installed"), "a -> b\nc", data={"deprecatedExtensions": [
+    yield Sample(brew, 1160, ("in", "installed"), "a -> b\nc", data={"deprecatedExtensions": [
         {"id": "a", "replacement": "b"}, {"id": "c"}, {"id": "d"}]}, files={"installed": "A\n\nc\n"})
-    yield Sample(brew, 1462, ("in",), "optional=1", data=dict(overallStatus="Drift", exitCode=1,
+    yield Sample(brew, 1463, ("in",), "optional=1", data=dict(overallStatus="Drift", exitCode=1,
                                                               remainingRequired=["a"], optionalDrift=["b"]))
     ws = "maintain-agentic-workspace"
-    yield Sample(ws, 246, (".", "v1"), files={"scripts/lib/maintenance-tui/NuGet.config": "fixture"})
+    yield Sample(ws, 248, (".", "v1"), files={"scripts/lib/maintenance-tui/NuGet.config": "fixture"})
     for platform, code in (("mac", 0), ("other", 1)):
-        yield Sample(ws, 279, ("in", "abc", platform), expected=code,
+        yield Sample(ws, 281, ("in", "abc", platform), expected=code,
                      data=dict(schemaVersion=1, fingerprint="abc", platform="mac"))
-    yield Sample(ws, 279, ("missing", "abc", "mac"), expected=1)
+    yield Sample(ws, 281, ("missing", "abc", "mac"), expected=1)
     for data, marker in [([], "N/A"), (dict(artifacts="bad"), "N/A"), (dict(artifacts=dict(logPath="ok")), "ok")]:
-        yield Sample(ws, 498, ("in", "1", "Fail"), marker, data=data)
-    yield Sample(ws, 498, ("missing", "1", "Fail"), "N/A")
-    yield Sample(ws, 1095, ("home", "in", "."), "repo\t", data=dict(repositories=[dict(path="repo")]),
+        yield Sample(ws, 500, ("in", "1", "Fail"), marker, data=data)
+    yield Sample(ws, 500, ("missing", "1", "Fail"), "N/A")
+    yield Sample(ws, 1097, ("home", "in", "."), "repo\t", data=dict(repositories=[dict(path="repo")]),
                  files={"home/repo/.git/HEAD": "fixture"})
     for data, marker in [
         ({"level0PresetProfile": " "}, "Invalid Level-0"),
@@ -138,10 +138,10 @@ def samples():
         ({"repositories": [{"path": "../bad"}]}, "outside home"),
         ({"repositories": [{"path": "missing"}]}, "repository missing"),
     ]:
-        yield Sample(ws, 1095, ("home", "in", "."), marker, 1, data)
+        yield Sample(ws, 1097, ("home", "in", "."), marker, 1, data)
     for ok in (True, False):
-        yield Sample(ws, 1265, ("in",), str(int(ok)), data=dict(mutationBarrier=dict(fleetReady=ok)))
-        yield Sample(ws, 1273, ("in",), "Passed" if ok else "Blocked",
+        yield Sample(ws, 1267, ("in",), str(int(ok)), data=dict(mutationBarrier=dict(fleetReady=ok)))
+        yield Sample(ws, 1275, ("in",), "Passed" if ok else "Blocked",
                      data=dict(targets=[dict(targetId="level0", result="Pass")] if ok else []))
 
     settings = "setup-antigravity-settings"

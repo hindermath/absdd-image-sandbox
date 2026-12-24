@@ -29,10 +29,11 @@ jobs:
           ./scripts/check-archived-markdown-links.ps1 -Repo .
 
       # Preserve archive bytes. Lychee resolves links against the original directory.
-      - name: Restore two frozen review reports to their link context for Lychee
+      - name: Restore frozen review reports to their link context for Lychee
         shell: pwsh
         run: |
           $reports = @{
+            'specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5/report.md' = 'b9acf4bf7a58a1cdbefc67896ee00b9a176d073e0c276821585c77fdf027f4de'
             'specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/report.md' = 'd507097d68bcf5964cd34b42ca25ccc42cbb7ddab30548e92fb0d7a665272882'
             'specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/report.md' = '5160976116a3a8d7231ab2bad9a7f765f666c6deb4c5f08e2209b5a1e7a45d00'
           }
@@ -55,6 +56,7 @@ jobs:
             --exclude-path scripts/templates/secure-development-compendium-header.md
             --exclude-path docs/security/agent-session-log
             --exclude-path scripts/tests/linked-intake-evidence
+            --exclude-path '^specs/intake-review-archive/1e5f9af8-418f-4a31-883b-7ead19fb8502/552019c9-406f-4b51-bd1d-1b80684e77c5/report\.md$'
             --exclude-path '^specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/report\.md$'
             --exclude-path '^specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/report\.md$'
             --exclude-path '(^|/)specs/intake-series-archive/[^/]+/[^/]+/(order|requirements-order)\.md$'

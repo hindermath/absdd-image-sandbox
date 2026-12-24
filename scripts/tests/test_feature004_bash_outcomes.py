@@ -18,11 +18,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.tests.feature004_sources import current_pin
 
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures/hardening-followup/bash"
-SOURCES = {item["path"]: item["sha256"] for item in
+SOURCES = {item["path"]: current_pin(item["path"], item["sha256"]) for item in
         json.loads((FIXTURES / "reviewed-sources.json").read_bytes())}
 BASH = shutil.which("bash")
 UTILITIES = "dirname basename grep cut tr sed awk head tail cat wc sort cp chmod find mktemp rm mkdir rmdir touch ls realpath"
