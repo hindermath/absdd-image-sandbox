@@ -210,7 +210,8 @@ def run_phase(args):
                "defaultPresetProfile": registry.get("defaultPresetProfile", "constitution-fifteen-governance-presets"),
                "repairDrift": args.repair_drift, "cleanupProfile": args.cleanup_profile,
                "confirmDeepCleanup": args.confirm_deep_cleanup}
-    result = subprocess.run(["podman", "exec", "-i", router.container_id, "python3", "-c", PHASE_PROGRAM],
+    result = subprocess.run(["podman", "exec", "-i", "--workdir", "/", router.container_id,
+                             "/usr/bin/python3", "-I", "-c", PHASE_PROGRAM],
                             input=json.dumps(payload), text=True, capture_output=True, timeout=3600)
     if result.returncode:
         raise ExecutionContextError("Container phase failed (source drift, unavailable tool or lost sandbox); no host fallback")
@@ -321,7 +322,10 @@ class ExecutionContexts:
         self.container_id, self.image = info["Id"], info["Image"]
         bindings = source_bindings(source or pathlib.Path(__file__).resolve().parents[2])
         result = subprocess.run(
-            ["podman", "exec", "-i", self.container_id, "python3", "-c", SOURCE_PROGRAM],
+            # Start before any imports in the immutable root, without caller
+            # cwd, PYTHON* configuration or user-site startup code.
+            ["podman", "exec", "-i", "--workdir", "/", self.container_id,
+             "/usr/bin/python3", "-I", "-c", SOURCE_PROGRAM],
             input=json.dumps({"source": self.data["source"], "bindings": bindings}),
             text=True, capture_output=True, timeout=60)
         if result.returncode:
@@ -339,7 +343,8 @@ class ExecutionContexts:
             raise ExecutionContextError("Sandbox preflight required")
         self.inspect()
         process = subprocess.run(
-            ["podman", "exec", "-i", self.container_id, "python3", "-c", REMOTE_PROGRAM],
+            ["podman", "exec", "-i", "--workdir", "/", self.container_id,
+             "/usr/bin/python3", "-I", "-c", REMOTE_PROGRAM],
             input=json.dumps({"root": mapping[0], "repository": mapping[1], "action": action,
                               "arguments": arguments}), text=True, capture_output=True, timeout=120)
         if process.returncode:

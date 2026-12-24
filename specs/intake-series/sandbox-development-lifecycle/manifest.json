@@ -109,6 +109,7 @@
     "docs/maintenance/intake-ir901-ir903-repair-2026-11-08.md",
     "specs/intake-authoring-operations/9df9c6a1-ceb8-4447-9277-d47640c99849/operation.json",
     "docs/architecture/004-container-hardening-followup/context-and-decisions.md",
-    "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json"
+    "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json",
+    "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/operation.json"
   ]
 }

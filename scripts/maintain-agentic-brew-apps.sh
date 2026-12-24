@@ -172,8 +172,9 @@ if [ ! -f "$POWERSHELL_MODULE_REGISTRY" ]; then
   exit 1
 fi
 
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "Fehler: python3 wird fuer die JSON-Registry benoetigt." >&2
+# Trust the OS interpreter; -I excludes project cwd, PYTHON* and user site.
+if [ ! -x /usr/bin/python3 ]; then
+  echo "Fehler: /usr/bin/python3 wird fuer isolierte Registry-Helfer benoetigt." >&2
   exit 1
 fi
 
@@ -204,7 +205,7 @@ result_mode() {
 publish_failure_result() {
   local failure_class="$1"
   [ -n "$RESULT_FILE" ] || return 0
-  python3 "$LINUX_HARDENING" failure-result \
+  /usr/bin/python3 -I "$LINUX_HARDENING" failure-result \
     --output "$RESULT_FILE" \
     --platform "${OS_NAME:-$(uname -s)}" \
     --mode "$(result_mode)" \
@@ -263,7 +264,7 @@ parse_probe_fields() {
   local probe_json="$WORK_DIR/${label}.json"
   local probe_fields="$WORK_DIR/${label}.tsv"
   printf '%s' "$probe_output" > "$probe_json"
-  python3 - "$probe_json" "$probe_fields" <<'PY'
+  /usr/bin/python3 -I - "$probe_json" "$probe_fields" <<'PY'
 import json
 import sys
 
@@ -342,7 +343,7 @@ registry_scoped_items() {
 }
 
 registry_linked_formulae() {
-  python3 - "$REGISTRY" <<'PY'
+  /usr/bin/python3 -I - "$REGISTRY" <<'PY'
 import json
 import sys
 
@@ -356,7 +357,7 @@ PY
 
 registry_link_commands() {
   local formula="$1"
-  python3 - "$REGISTRY" "$formula" <<'PY'
+  /usr/bin/python3 -I - "$REGISTRY" "$formula" <<'PY'
 import json
 import sys
 
@@ -389,7 +390,7 @@ npm_agent_registry_items() {
 
 registry_excluded_casks() {
   printf '%s\n' "xquartz"
-  python3 - "$REGISTRY" <<'PY'
+  /usr/bin/python3 -I - "$REGISTRY" <<'PY'
 import json
 import sys
 
@@ -419,7 +420,7 @@ installed_requested_formulae() {
     if ! brew info --json=v2 --installed 2>/dev/null; then
       printf '%s\n' '{"formulae":[]}'
     fi
-  } | python3 -c '
+  } | /usr/bin/python3 -I -c '
 import json
 import sys
 
@@ -518,7 +519,7 @@ print_missing() {
 
 json_array_items() {
   local json="$1"
-  python3 - "$json" <<'PY'
+  /usr/bin/python3 -I - "$json" <<'PY'
 import json
 import sys
 
@@ -529,7 +530,7 @@ PY
 
 validate_cli_probe_contract() {
   local id="$1" command_name="$2" args_json="$3"
-  python3 - "$id" "$command_name" "$args_json" <<'PY'
+  /usr/bin/python3 -I - "$id" "$command_name" "$args_json" <<'PY'
 import json
 import sys
 
@@ -575,7 +576,7 @@ probe_cli_tool() {
   probe_exit=0
   if [ "$DRY_RUN" -eq 1 ] || [ "$COMPARE_ONLY" -eq 1 ]; then
     probe_output="$(
-      python3 "$LINUX_HARDENING" resolve-probe \
+      /usr/bin/python3 -I "$LINUX_HARDENING" resolve-probe \
         --tool-id "$tool_id" --launcher "$command_name"
     )" || probe_exit=$?
   else
@@ -583,7 +584,7 @@ probe_cli_tool() {
       args+=("$arg")
     done < <(json_array_items "$args_json")
     probe_output="$(
-      python3 "$LINUX_HARDENING" probe \
+      /usr/bin/python3 -I "$LINUX_HARDENING" probe \
         --tool-id "$tool_id" \
         --timeout-seconds 5 \
         --redact "$HOME" \
@@ -596,7 +597,7 @@ probe_cli_tool() {
       && [ "$CURRENT_PROBE_STATUS" = "Available" ] \
       && [ "$DRY_RUN" -eq 0 ] && [ "$COMPARE_ONLY" -eq 0 ]; then
     expected_swift="$(
-      python3 - "$CLI_REGISTRY" <<'PY'
+      /usr/bin/python3 -I - "$CLI_REGISTRY" <<'PY'
 import json
 import sys
 
@@ -640,14 +641,14 @@ install_swift_tool() {
   fi
 
   contract_json="$(
-    python3 "$LINUX_HARDENING" swift-contract \
+    /usr/bin/python3 -I "$LINUX_HARDENING" swift-contract \
       --registry "$CLI_REGISTRY" \
       --os-release /etc/os-release \
       --architecture "$(uname -m)"
   )" || contract_exit=$?
   contract_file="$WORK_DIR/swift-contract.json"
   printf '%s' "$contract_json" > "$contract_file"
-  contract_status="$(python3 - "$contract_file" <<'PY'
+  contract_status="$(/usr/bin/python3 -I - "$contract_file" <<'PY'
 import json
 import sys
 try:
@@ -663,7 +664,7 @@ PY
     return 0
   fi
   IFS=$'\t' read -r swift_version swiftly_platform url digest <<< "$(
-    python3 - "$contract_file" <<'PY'
+    /usr/bin/python3 -I - "$contract_file" <<'PY'
 import json, sys
 with open(sys.argv[1], encoding="utf-8") as source:
     value = json.load(source)
@@ -690,13 +691,13 @@ PY
     mark_failed_attempt cli "$id"
     return 0
   fi
-  if ! python3 "$LINUX_HARDENING" verify-sha256 \
+  if ! /usr/bin/python3 -I "$LINUX_HARDENING" verify-sha256 \
       --path "$archive" --expected "$digest" >/dev/null; then
     log "SWIFT FAILED: SHA-256-Integritaet nicht bestaetigt / integrity not verified"
     mark_failed_attempt cli "$id"
     return 0
   fi
-  if ! python3 "$LINUX_HARDENING" extract-swiftly \
+  if ! /usr/bin/python3 -I "$LINUX_HARDENING" extract-swiftly \
       --archive "$archive" --output "$extracted" >/dev/null; then
     log "SWIFT FAILED: Archiv konnte nicht sicher extrahiert werden / safe extraction failed"
     mark_failed_attempt cli "$id"
@@ -1002,7 +1003,7 @@ maintain_powershell_modules() {
     return 0
   fi
   probe_output="$(
-    python3 "$LINUX_HARDENING" probe \
+    /usr/bin/python3 -I "$LINUX_HARDENING" probe \
       --tool-id powershell-modules \
       --timeout-seconds 300 \
       --redact "$HOME" \
@@ -1156,7 +1157,7 @@ compare_vscode_registry() {
       "N/A" "N/A" "$([ "$final_status" = "StillMissing" ] && printf 'Extension installieren / install extension.' || printf 'N/A')"
   done 3< "$snapshot"
 
-  deprecated_report="$(python3 - "$VSCODE_REGISTRY" "$installed_ext" <<'PY'
+  deprecated_report="$(/usr/bin/python3 -I - "$VSCODE_REGISTRY" "$installed_ext" <<'PY'
 import json
 import sys
 
@@ -1404,7 +1405,7 @@ snapshot_args=(snapshot-registries --output "$WORK_DIR/registries"
 if [ "$SKIP_VSCODE_EXTENSIONS" -eq 0 ]; then
   snapshot_args+=(--vscode "$VSCODE_REGISTRY")
 fi
-python3 "$LINUX_HARDENING" "${snapshot_args[@]}"
+/usr/bin/python3 -I "$LINUX_HARDENING" "${snapshot_args[@]}"
 
 if command -v brew >/dev/null 2>&1; then
   if [ "$COMPARE_ONLY" -eq 0 ] && [ "$SKIP_UPGRADE" -eq 0 ]; then
@@ -1446,12 +1447,12 @@ result_mode="update"
 [ "$COMPARE_ONLY" -eq 1 ] && result_mode="compare-only"
 result_status=0
 summary_output="$WORK_DIR/toolchain-summary.json"
-python3 "$LINUX_HARDENING" summarize-results \
+/usr/bin/python3 -I "$LINUX_HARDENING" summarize-results \
   --input "$RESULT_ROWS" \
   --output "$RESULT_FILE" \
   --platform "$OS_NAME" \
   --mode "$result_mode" > "$summary_output" || result_status=$?
-if python3 "$LINUX_HARDENING" inspect-result --input "$RESULT_FILE" >/dev/null; then
+if /usr/bin/python3 -I "$LINUX_HARDENING" inspect-result --input "$RESULT_FILE" >/dev/null; then
   RESULT_PUBLISHED=1
 else
   publish_failure_result "ProducerInvalidFinalResult"
@@ -1459,7 +1460,7 @@ else
   result_status=2
 fi
 if [ -f "$RESULT_FILE" ]; then
-  python3 - "$RESULT_FILE" <<'PY'
+  /usr/bin/python3 -I - "$RESULT_FILE" <<'PY'
 import json
 import sys
 

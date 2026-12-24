@@ -4,14 +4,14 @@
 
 Owner ist der Repository-Maintainer. Das `Dockerfile` bleibt die einzige Quelle
 fuer Versionswerte und Archiv-Pruefsummen. Das [Pin-Register](../../scripts/config/toolchain-pins.json)
-ordnet 28 Versions-ARGs offiziellen Quellen und 27 Gruppen zu; das 29. ARG
+ordnet 30 Versions-ARGs offiziellen Quellen und 29 Gruppen zu; das 31. ARG
 `ADE_MSL_PROFILE` ist ein geprüfter Build-Selektor. Python-Version und
 Builddatum bewegen sich gemeinsam. Renovate ist abgeloest; historische Evidence
 bleibt unveraendert.
 
 [Dependabot](../../.github/dependabot.yml) pflegt Actions, externe pre-commit-
-Hooks und die Digests der freigegebenen MCR-Tags `11.0.100-resolute` (SDK)
-und `10.0.15-resolute` (ASP.NET-Runtime). Höhere Versionen
+Hooks und die Digests der freigegebenen MCR-Tags `11.0.101-resolute` (SDK)
+und `10.0.16-resolute` (ASP.NET-Runtime). Höhere Versionen
 sind ausgeschlossen. `docker` bezeichnet das Manifestformat; **Podman bleibt
 die verbindliche Build-Engine**. Zeitplan, Gruppierung und Ausschluesse stehen
 im [Wartungspfad](../../.github/DEPENDENCY-MAINTENANCE.md). Sicherheitsgruppen
@@ -23,6 +23,14 @@ Standard; `propose` bereitet hoechstens einen Gruppen-PR vor. Gruppen mit offene
 PR werden uebersprungen; maximal fuenf eigene PRs bleiben offen. Kein direktes
 Push nach main, kein Force-Update und kein Auto-Merge. Bestehende Gruppen-PRs
 werden manuell abgeschlossen, bevor der naechste Vorschlag folgt.
+
+Die gemeinsamen Werkzeuge direnv, shfmt und actionlint entstehen aus festen
+Go-Modulversionen. Der Build prüft den Compiler je Architektur, nutzt den
+Go-Modulproxy und die Prüfsummendatenbank und sperrt automatische
+Compilerwechsel. Nur die Profile go und all behalten Go. Die Build-Caches
+bleiben außerhalb des fertigen Images. Für passwd und login.defs gilt die
+Ubuntu-Korrektur für [CVE-2026-150246](https://ubuntu.com/security/CVE-2026-150246)
+als Mindestversion.
 
 ### Quellen und Schutzregeln
 
@@ -108,12 +116,19 @@ keinen laufenden Container.
 
 ## English
 
+The build compiles direnv, shfmt and actionlint from pinned Go modules.
+It checks the compiler per architecture, uses the Go module proxy and
+checksum database, and disables automatic compiler switching. Only go and
+all retain Go. Go build caches stay out of the final image. The Ubuntu
+fix for [CVE-2026-150246](https://ubuntu.com/security/CVE-2026-150246)
+sets the minimum version for passwd and login.defs.
+
 The repository maintainer owns this policy. The Dockerfile remains the sole
-source of versions and archive hashes. The registry covers 28 version ARGs in
-27 groups plus the validated `ADE_MSL_PROFILE` build selector; Python version/date move together. Renovate is retired; historical
+source of versions and archive hashes. The registry covers 30 version ARGs in
+29 groups plus the validated `ADE_MSL_PROFILE` build selector; Python version/date move together. Renovate is retired; historical
 evidence is retained. Dependabot maintains Actions, external pre-commit hooks
-and the digests of the approved MCR tags `11.0.100-resolute` (SDK) and
-`10.0.15-resolute` (ASP.NET runtime); higher versions are excluded.
+and the digests of the approved MCR tags `11.0.101-resolute` (SDK) and
+`10.0.16-resolute` (ASP.NET runtime); higher versions are excluded.
 Docker is the manifest ecosystem; **Podman is the required engine**. See the
 maintenance guide for schedules, grouping and exclusions. Security groups do
 not scan arbitrary ARGs for vulnerabilities.

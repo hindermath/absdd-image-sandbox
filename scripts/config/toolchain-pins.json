@@ -3,12 +3,12 @@
   "dockerfile": "Dockerfile",
   "baseImage": {
     "dependency": "mcr.microsoft.com/dotnet/sdk",
-    "tag": "11.0.100-resolute",
+    "tag": "11.0.101-resolute",
     "owner": "dependabot"
   },
   "compatibilityRuntimeImage": {
     "dependency": "mcr.microsoft.com/dotnet/aspnet",
-    "tag": "10.0.15-resolute",
+    "tag": "10.0.16-resolute",
     "owner": "dependabot"
   },
   "runtime": "podman",
@@ -230,16 +230,26 @@
     {
       "arg": "ACTIONLINT_VERSION",
       "group": "ACTIONLINT_VERSION",
-      "package": "rhysd/actionlint",
-      "provider": "github",
+      "package": "github.com/rhysd/actionlint",
+      "provider": "gomod",
       "tagPrefix": "v",
-      "tagSuffix": "",
-      "hashVariable": "actionlint_sha256",
-      "algorithm": "sha256",
-      "assets": {
-        "amd64": "actionlint_{version}_linux_amd64.tar.gz",
-        "arm64": "actionlint_{version}_linux_arm64.tar.gz"
-      }
+      "tagSuffix": ""
+    },
+    {
+      "arg": "DIRENV_VERSION",
+      "group": "DIRENV_VERSION",
+      "package": "github.com/direnv/direnv/v2",
+      "provider": "gomod",
+      "tagPrefix": "v",
+      "tagSuffix": ""
+    },
+    {
+      "arg": "SHFMT_VERSION",
+      "group": "SHFMT_VERSION",
+      "package": "mvdan.cc/sh/v3",
+      "provider": "gomod",
+      "tagPrefix": "v",
+      "tagSuffix": ""
     },
     {
       "arg": "PANDOC_VERSION",

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "fcaec66d-af51-4c3f-9a32-33d67f0a78a4",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-24T14:46:57Z",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "proposalPath": "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/proposal.json",
+  "proposalNormalizedSha256": "ab1a43da33686bee8075783c0ca2d469e5ae10a2c18f7c40bd5798a889035023",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Repository owner",
+    "approvedAt": "2026-12-24T14:46:57Z",
+    "evidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/staging",
+  "intendedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Sandbox-Feature-Update-Ubuntu2604-OpenCode-Web-MSL.md",
+    "Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md",
+    "intakes/learner-fork-self-build-sandbox.md"
+  ],
+  "rollbackBoundary": "Validate in isolation before publication. Restore all preimages on failure.",
+  "failure": {
+    "message": "N/A",
+    "class": "N/A"
+  },
+  "nextAction": "$speckit-intake-review specs/intake-review-requests/sandbox-development-lifecycle.json"
+}

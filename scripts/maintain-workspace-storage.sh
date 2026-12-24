@@ -109,9 +109,11 @@ REGISTRY="${REGISTRY:-${HOME_DIR}/.home-baseline/level2-repository-registry.json
 command -v python3 >/dev/null 2>&1 || die "Python 3 ist erforderlich / is required"
 
 if [ -z "$RUN_ID" ]; then
-  RUN_ID="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+  RUN_ID="$(/usr/bin/python3 -I -c 'import uuid; print(uuid.uuid4())')"
 fi
-python3 -c 'import sys, uuid; uuid.UUID(sys.argv[1])' "$RUN_ID" \
+# These stdlib-only helpers must not import from the caller's checkout,
+# PYTHONPATH or user-site configuration, including preview and explicit IDs.
+/usr/bin/python3 -I -c 'import sys, uuid; uuid.UUID(sys.argv[1])' "$RUN_ID" \
   || die "Run-ID ist keine gültige UUID / run ID is not a valid UUID"
 RESULT_FILE="${RESULT_FILE:-${HOME_DIR}/.home-baseline/reports/workspace-storage-${RUN_ID}.json}"
 

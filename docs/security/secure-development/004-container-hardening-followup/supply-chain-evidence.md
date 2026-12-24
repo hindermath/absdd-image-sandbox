@@ -1,5 +1,81 @@
 # Lieferkettennachweise und Rechte / Supply-chain evidence and rights
 
+## LP7 · Abhängigkeiten nach der Korrektur / Dependency changes · 24.12.2026
+
+DE: Die [Gruppenzuordnung](lp7-dependency-groups.json) ordnet alle 357 Einträge
+des [bisherigen Registers](lp7-candidate-vulnerabilities.json) genau einmal zu.
+Die Spalten C und H zählen Critical- und High-Treffer des alten Linux/ARM64-Images
+`6f27f5b52468`. Sie geben keine Zahl ausnutzbarer Fehler an. Das
+[Dockerfile](../../../../Dockerfile) beschreibt den nächsten Build. Es gibt
+kein neues Gesamtimage, keine neue Prüfung auf Schwachstellen und keine
+Risikoannahme. Die alten Ergebnisse gelten weiter für das alte Image.
+
+EN: The group map assigns each of the 357 original entries exactly once.
+C and H count Critical and High matches for the old Linux/ARM64 image
+`6f27f5b52468`. They do not measure exploitability. The Dockerfile describes
+the next build. No new full image, vulnerability scan or risk acceptance.
+Previous results stay bound to the previous image.
+
+| Gruppe / Group | C | H | Entscheidung / Decision |
+|---|---:|---:|---|
+| tools | 5 | 100 | direnv 2.38.2, shfmt 3.15.0 und actionlint 1.7.12 mit Go 1.27.5 neu bauen. Alte Binärpakete entfallen. / Rebuild all three with Go 1.27.5 and omit old prebuilt packages. |
+| compiler | 0 | 68 | Go 1.27.5 für Compiler, Werkzeuge und vier Go-Helfer. Automatischer Compilerwechsel aus. / Pin the compiler and rebuild four Go helpers with automatic switching disabled. |
+| syft | 2 | 17 | Syft 1.58.0 für ARM64 enthält Go 1.27.5, Brotli 1.2.8, compress 1.20.5, containerd 2.4.3, go-jose 4.1.7 und x/net 0.63.0. blakesmith/ar fehlt in den Builddaten. / Verified these versions in ARM64 build metadata. The previous ar module is absent. |
+| syft-net | 0 | 2 | GO-2026-7051 und -7052 erfordern laut Register x/net 0.64.0. In Syft weiterhin offen. / The register requires 0.64.0 for these two entries. Await a compatible vendor build. |
+| cache | 4 | 50 | Go-Modulcache nach Installation in derselben Schicht entfernen. Enthält eine fremde Workflow-Datei. / Clear build-only module cache in the installation layer, including one third-party workflow. |
+| go-source | 1 | 40 | 22 Treffer in Generator-Modulen, 19 in Go-Quellmanifesten. GO-2026-6612 betrifft hier den x/net-Eintrag in src/go.mod. Die Standardbibliothek wurde aktualisiert. Der zurückportierte Quellstand bleibt gesondert zu bewerten. / 22 generator and 19 toolchain source matches. A patched standard library alone cannot settle the x/net source revision. Preserve vendor sources. |
+| windows | 4 | 0 | GO-2026-6604 gilt laut Go nur für Windows. Für dieses Linux-Ziel technisch nicht anwendbar. / Windows only according to Go. No Linux-specific fix or formal waiver. |
+| runtime | 0 | 20 | SDK 11.0.101 mit Runtime 11.0.1 und zusätzliche ASP.NET-Core-Runtime 10.0.16 über feste MCR-Digests. / Updated both manifest digests, including runtime and reference packs. |
+| sdk-tools | 0 | 4 | Neuer SDK-Stand, eingebettete net472-Hilfsbibliotheken in dotnet-format und Publish noch ungeprüft. / Embedded net472 build tools still need confirmation in the new SDK. |
+| ps-ref | 0 | 4 | PowerShell 7.7.1 enthält System.Text.Json 11.0.1 als Referenz. / Verified the pinned reference assembly. Confirm the second SDK copy separately. |
+| psresource | 0 | 6 | PSResourceGet enthält auch unter 7.7.1 Microsoft.Bcl.Cryptography und System.Text.Json 10.0.14. Ziel 10.0.16. / Await an updated module bundle for both copies. Do not mix individual DLLs. |
+| ubuntu | 0 | 2 | passwd und login.defs explizit installieren. Unter 1:4.17.4-2ubuntu3.2 bricht der Build ab. / Require the Ubuntu security floor for both packages. |
+| pebble | 0 | 4 | Das alte Basiswerkzeug enthält Go 1.27.3. Kein direkter Aufruf im Sandbox-Startpfad belegt. / Check the base vendor binary separately. Updating the compiler cannot patch it. |
+| npm | 0 | 23 | Auch npm 12.2.3 liefert tar 7.5.22 und promzard 4.0.0. Kein erzwungener Majorwechsel im Paket. / Stay on the reviewed pin. The newer bundle still carries both versions. tar needs up to 8.0.2 and the register lists no promzard fix. |
+| reference | 0 | 1 | Die zweite Workflow-Datei gehört zur schreibgeschützten Home-Baseline. Keine aktive Aktion im Sandbox-Repo. / Reference content only. Review upstream before reusing the workflow. |
+
+DE: Die vier Windows-Einträge haben Vorrang bei der Zuordnung. Für elf
+weitere Critical-Treffer gibt es Änderungen am Build oder am Cache.
+Ein Critical-Quelltreffer bleibt offen. Der Maintainer und das Security
+Review bewerten die verbleibenden Punkte vor der Freigabe. Die
+[Quellbindungen](input-bindings.md) sind erneut zu prüfen.
+
+EN: Windows entries take precedence in grouping. Build or cache changes
+target eleven other Critical entries. One Critical source match remains
+open. Maintainer and Security Review own the remaining decisions before
+approval. Recheck the input bindings.
+
+### Prüfgrundlage / Verification basis
+
+- [Go](https://go.dev/doc/devel/release), [GO-2026-6604](https://vuln.go.dev/ID/GO-2026-6604.json),
+  [GO-2026-6612](https://vuln.go.dev/ID/GO-2026-6612.json),
+  [Syft 1.58.0](https://github.com/anchore/syft/releases/tag/v1.58.0),
+  [npm 12.2.3](https://registry.npmjs.org/npm/12.2.3).
+- [SDK 11](https://dotnet.microsoft.com/en-us/download/dotnet/11.0),
+  [Runtime 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0),
+  [PowerShell 7.7.1](https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1),
+  [Ubuntu](https://ubuntu.com/security/CVE-2026-150246).
+- DE: Beide MCR-Manifestlisten mit SHA-256 geprüft, AMD64 und ARM64 enthalten.
+  PowerShell-Pakete beider Architekturen gehasht. Syft-Archiv für ARM64
+  gegen den Herstellerhash geprüft. Drei Go-Werkzeuge auf Mac C für
+  Linux/ARM64 kompiliert. Zwei temporäre Rootless-Container mit UID 1655,
+  ohne Netzwerk oder Ports, nutzten das alte LP7-Image als Testumgebung.
+  Versionen und einfache Werkzeugfunktionen, lokaler PowerShell-Start und
+  Ubuntu-Versionsvergleich bestanden. Syft gab nur die Version aus.
+- EN: Checked both MCR index digests and both architectures, hashed both
+  PowerShell packages and verified the ARM64 Syft archive. Cross-compiled
+  three tools on Mac C. Two disposable rootless containers used the old LP7
+  image with UID 1655 and no network or ports. Version and basic tool checks,
+  local PowerShell startup and Ubuntu version comparisons passed. Syft only
+  reported its version.
+
+## Ausgangsstand / Original LP7 candidate · 24.12.2026
+
+DE: Der [damalige Bindungsnachweis](lp7-candidate-security.json) verknüpft den korrigierten ARM64-Kandidaten, Syft-SBOM, Grype-Scanner, DB-Datum/Archivhash und separate NuGet-Lock-SBOM. 16 Critical- und 341 High-Matches bleiben im [Einzelregister](lp7-candidate-vulnerabilities.json) zur Prüfung offen; keine Betriebs-/Verteilfreigabe. Die [Ergebnisbewertung](daybreak-remediation.md) erklärt Plattformabweichungen, Go-Symbollücken, isolierte Ausführung und mindestens 8 GiB Reserve. T063/T064 sind kandidatbezogen bearbeitet, kein pauschaler Featureabschluss.
+
+EN: The original binding record links the corrected ARM64 candidate, Syft inventory, pinned Grype scanner, database timestamp/archive checksum and separate NuGet-lock inventory. All 16 Critical/341 High matches have explicit review dispositions; no runtime/distribution approval. The result report explains platform mismatches, missing Go symbols, isolated execution and the 8-GiB reserve. Candidate-specific T063/T064 work does not close the whole feature.
+
+
 ## Deutsch
 
 **Stand:** 2026-10-31; Feature-004-Arbeitsstand. **Status:** technische Prüfpunkte teils in Arbeit; Rechte-, Provider- und finale Imageentscheidungen Open. Eine Software-Stückliste (SBOM) listet Komponenten; sie beweist weder Lizenzrechte noch Abwesenheit von Schwachstellen. [Dependency-Audit](dependency-audit.md), [Kontrollmatrix](control-matrix.md), [Lizenzregister](../../../licensing.md) und [Bedrohungsmodell](threat-model.md) sind die aktuellen Projektquellen. Das finale Image und seine SBOM/Schwachstellenbewertung bleiben T063, außerhalb dieses Datensatzes.

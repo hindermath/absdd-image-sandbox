@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0",
+  "gitBase": "e2454fd941e601a34ddd9536fa91716e7a7fcb10",
+  "measurementStatus": "PendingRemeasurement",
+  "currentCoverageClaim": null,
+  "reason": "Previous coverage catalogs remain byte-identical historical evidence. Security fixes and test changes require a new full coverage measurement. Passing the source binding contract does not establish current coverage thresholds.",
+  "changedSources": {
+    "scripts/lib/workspace_storage_maintenance.py": {
+      "historicalSha256": "498587e663805a8e36c519eac207914347dca74e70d0b426004910256027af4a",
+      "historicalGitBlob": "d561257a79a7033e2c7bf48a642570c24ee5122b",
+      "currentSha256": "b530e13047d04b1a4247087b2a45b3282818d6944300cc1e03ad1d1a214996c4",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/codex-bwrap-wrapper.sh": {
+      "historicalSha256": "a498d6054f64fff81aa92e41469dcad4d925ceed5051b469f718060f3522b40c",
+      "historicalGitBlob": "aa49183ac3162b6e57377710b377cf9d107eba9a",
+      "currentSha256": "7222c0804b600d8cb45b5a08694dad8c52ffca8b5e8836b5d95205b907888dc4",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_workspace_storage_maintenance.py": {
+      "historicalSha256": "06ec684c90224da8392e859effad20ecb6fbd0ac942d6fe66e0e5c9b86c9dc2a",
+      "historicalGitBlob": "5a3d502160806a6cde677e8af1167c65672136cf",
+      "currentSha256": "09f500594880163f197afacc9d8d3a058157e09d55613e7f48b02ee94f0a9543",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_codex_bwrap_adapter.py": {
+      "historicalSha256": "1afe204213b1ab0c54295aa40112d2b0a95885a536beeebc35b8fc688f624a81",
+      "historicalGitBlob": "f6abd88d6992641384ad7c7994582f7bdfcc85a1",
+      "currentSha256": "8011701ced90799ad48fb231a1e4036bf0d21e259cf60ed2c797a948f62b2c70",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_feature004_catalog_bindings.py": {
+      "historicalSha256": "2979b2a9d2b816432ab3bd63e68f09456527c6a773685a2179322d8a6c7f691e",
+      "historicalGitBlob": "0496ae8b9d48b924c26cacf3b04afe71b6afa0c2",
+      "currentSha256": "a3e25b987b99f2d0d765d08b35bc47353e32ba300a640cd1866ca338d4567c67",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/audit-export.sh": {
+      "historicalSha256": "a69d9af94d328ddab4c68226a14ab50968a8313b9504518631effc9c6e5feacf",
+      "historicalGitBlob": "9975a0e7bab63b503224e4af7e8439218a21aed6",
+      "currentSha256": "668190fcbf8c708ff8bbcaf49f8490afcfc08cc0527a93e20389b4c705b44612",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/compose-down-with-audit.sh": {
+      "historicalSha256": "505919baf30060276a13e1f1e23f3effdc1ddb3b485a8ba1bb4ff659f876a8ff",
+      "historicalGitBlob": "aaeaca7676c81bc9fd6f880302a69fcdc18f3876",
+      "currentSha256": "3bde09f345b744ab3e9bf9b12d2297fc3fd6bfd50c20b8af311cf0c9fc5b3ec7",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/maintain-workspace-storage.sh": {
+      "historicalSha256": "f938098ece6f41158e45ad55947671502ef2dd9b36e568968475229c15346e89",
+      "historicalGitBlob": "df730362244f0ab38261562687f9bb35263f0b6c",
+      "currentSha256": "607bd30971d659340f1232fb62f278ee03b6a9ec4ea3ace6c86d68e181ac3b9f",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/maintain-agentic-workspace.sh": {
+      "historicalSha256": "8e838efdfc9bbba211222196594438f5dc3dee62861248b750d0c6d185a93b81",
+      "historicalGitBlob": "29791cb66628737a27a4048a7b55d912b612eec5",
+      "currentSha256": "5d2e5ee7e59ad722af5d779ac227cf4dd1fc3c6ddcddd0b082fe760afb08cc77",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/lib/maintenance_execution_context.py": {
+      "historicalSha256": "50bb44648c71edd1ad2414dbf44ba206dd1b4bb6507a5fe9ab4cf46dd2661602",
+      "historicalGitBlob": "53e84b5b3b6b30e44d15647ce8b87109322a003b",
+      "currentSha256": "64e82bb9418b07a395c5c6743f32357f5dbb881e89cc66a091308901780914eb",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/maintain-agentic-brew-apps.sh": {
+      "historicalSha256": "9a56443206e64dc9f6afe232d5e310ac753518dbccfb0838468e16128eaf8300",
+      "historicalGitBlob": "3cc8f7851ca1d1e5c6bc9f2a9c19ba5bee532328",
+      "currentSha256": "54586a8dc648395999f616226388c202a9b5a0f26de4cc3ef365fef682a79c60",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_feature004_storage_branches.py": {
+      "historicalSha256": "659756b5f6aaaf92bcee53920fb01df3fa7d3c6c77f1026410d442110515dcb2",
+      "historicalGitBlob": "1520c7ca16a0e2184328104cb0d069d9de3e796d",
+      "currentSha256": "e9ff5ed55bf4f27ed95903a563e5aa0afede99e6288837e5eec9ab0d7f21e27e",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_linux_maintenance_hardening.py": {
+      "historicalSha256": "658411a16a13afa0b16fa8da2122901016ee7e70bedf58b9b6ab691f8dc283dc",
+      "historicalGitBlob": "ccd7150392bf0406ef2a594841c8e68e0363d582",
+      "currentSha256": "60c18b94fa34adf49afbd26777f84f2d31b8652cc24cff2f1ee732a0766a0f67",
+      "status": "PendingRemeasurement"
+    },
+    "opencode.jsonc": {
+      "historicalSha256": "1cd156854ace81701659b603a9d257e924bc0d9f1d39978740f5da609cf31dfc",
+      "historicalGitBlob": "181e565f8aa82a9490b4db7c76737a43b38b9c17",
+      "currentSha256": "33cc74a303dbff7b9bd257ae5c27f6bd30560ea471f2a8f5f674411c54936313",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_opencode_v2_policy.py": {
+      "historicalSha256": "edc74c4a65c67c39cb4f891d4573d7e758f87e5ddabec36a5cb88186c394a358",
+      "historicalGitBlob": "25c0af688297f2d5f6a1a1e4f243d7b711de92f0",
+      "currentSha256": "2b903e385f0a91e78f21dba94e01aa2d72c5e39765652b0eff1b8dc962d29679",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/analyze-sbom.sh": {
+      "historicalSha256": "d1d6f85090cd89591a5ed23e06388bff2ff8611f560ede6681027d21b6ed8973",
+      "historicalGitBlob": "c52be83830cdb1d7804ef42c447303de657e30a8",
+      "currentSha256": "05eeb3dc991e051316407d109e669c9a2cc6ccfd093682c022257a721665c6e6",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/analyze-sbom.ps1": {
+      "historicalSha256": "716ba6c2c98626ea9e6870e94d8eb26062a1c249673f0a459a5b2526cae4b267",
+      "historicalGitBlob": "8e97f553830b5ca0bdbb27fff5f5cac02bbb3da9",
+      "currentSha256": "d76ee614023e6f4601c977da5469aee131ebac4684e78da16a6b6ae0383befd4",
+      "status": "PendingRemeasurement"
+    },
+    "Dockerfile": {
+      "historicalSha256": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9",
+      "historicalGitBlob": "4317d6d461d3e2711a24a0bf88135cc523755ebe",
+      "currentSha256": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/check-toolchain-pins.py": {
+      "historicalSha256": "4e1beca9b3865c803ee40435f8119580611e24c4e52c1c9548c1e20f73f4d657",
+      "historicalGitBlob": "b59bf3ba4b9cf21d2b39039ce201687f9da85d46",
+      "currentSha256": "3e8c22493f9c9abe28fdae2c897536f405e2fa4687c1e69127d45763802a405b",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/config/toolchain-pins.json": {
+      "historicalSha256": "105523db498e3f990f6a0f100ff57b27036f193e2939c1f01c48713289ad170a",
+      "historicalGitBlob": "1b74e2f824ca8af688cf0bc62788a795d8bffaba",
+      "currentSha256": "f291131887a2994f9ffd8cb85ac8a267a92bea0240dcd1c0f28f94bf184a0a62",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/lib/toolchain-pins.psm1": {
+      "historicalSha256": "cd3a7f9317eb4b886477bf726691e7b6f29dc9aa06854c4aef89fe638286e22e",
+      "historicalGitBlob": "e74d6f1924f5676d4ce21acc4d9d2b1223f03588",
+      "currentSha256": "349616ab0e532e49b3b43c588c6f9b5d3c9b1e9bf265d26f34dccd58225a5aa2",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/smoke-test-toolchains.sh": {
+      "historicalSha256": "1f2d679c5369c39ac476448b6a14f072a7a4b4cb7279f76894c7c5acc8ae87f9",
+      "historicalGitBlob": "f073d95a45e900c4f88beabd4108e540a67961ee",
+      "currentSha256": "1a653fad567d138430f5051ab006e52954d79f5d9d3b524984c789a892d721e1",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test-toolchain-pin-updates.ps1": {
+      "historicalSha256": "175ef05f85afec4b23dca4692ae105f294f0286959f3b4c9939645f1b2c4c248",
+      "historicalGitBlob": "fb62c8eb68faf2ce564c3ba4fe275cf09faa47c9",
+      "currentSha256": "b5a55423510bd58fef718a83bd1755a1438a06dffce25f6896ac5ef0463a958e",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_feature004_pin_coverage.py": {
+      "historicalSha256": "8ce9501a2d5e07cddd10d1a75ba0db830cd674a64f0d46338c18b437a7ae144c",
+      "historicalGitBlob": "75c62bcdb5c24e16e4f1301046249432d6ddb035",
+      "currentSha256": "f8ad4928f5f9bae69cfa20e38ea18306fc50f17f62db1f7f49e062fa37b64312",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_toolchain_version_pins.py": {
+      "historicalSha256": "ecdd308aa144fac4b6f1a2fed940708458163c7cd22ed1cb5ceea66a8a24aaa0",
+      "historicalGitBlob": "97637983c67827021351e61f1b758bf5e7e948cd",
+      "currentSha256": "6e14a55c032b5ae3fb75213486cdd09634e2b91d62479be046779c5cd58e56e7",
+      "status": "PendingRemeasurement"
+    }
+  },
+  "runtimeFixture": {
+    "path": "scripts/tests/fixtures/codex-proc-isolation.py",
+    "sha256": "808830b533354b21db1c6f3c2a924058a44b8e2a4b0e2a32d9ed7ee195ac9616"
+  },
+  "auditRegression": {
+    "path": "scripts/tests/test_audit_python_isolation.py",
+    "sha256": "fa6eb820cccea5bc4d3828879a53375e77cc405a3592c27789938f3e2b2796d9"
+  },
+  "maintenanceRegression": {
+    "path": "scripts/tests/test_maintenance_python_isolation.py",
+    "sha256": "837b2738c080be7bd4752ac0f3ce5f0d83d2b9c7e895d91ef8a0ba40295e6db0"
+  },
+  "cmakeBrewRegression": {
+    "path": "scripts/tests/test_cmake_brew_security.py",
+    "sha256": "0e2b364e458377de3e94167aec966bc2cdde007d4971ca669e9f3c8f317a6d3c"
+  },
+  "opencodePolicyRegression": {
+    "path": "scripts/tests/fixtures/hardening-followup/opencode-policy-core-check.mjs",
+    "sha256": "96c272d233115cebb8425e4b3b4480df1490f52d964b0d0770ea1fc719293176"
+  },
+  "opencodePolicyUpstream": {
+    "path": "scripts/tests/fixtures/hardening-followup/opencode-policy-upstream.json",
+    "sha256": "65db7f8582256fc708feea334abcd17212a6998649cc992f6f6ed651ddd00b78"
+  }
+}

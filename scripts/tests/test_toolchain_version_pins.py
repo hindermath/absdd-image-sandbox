@@ -55,8 +55,8 @@ class VersionPinTests(unittest.TestCase):
         text = (ROOT / "Dockerfile").read_text()
         expected = {
             "syft": {
-                "amd64": "bb65249542db5fedeeb4d3f9b018b75e7264dbfbbb10486f044581a92f90490d",
-                "arm64": "929bd163db2d7cd2255d3bcb8967208079813d7b46b0c952f7b794d8e2c7d304",
+                "amd64": "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8",
+                "arm64": "3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2",
             },
             "uv": {
                 "amd64": "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83",
@@ -65,7 +65,7 @@ class VersionPinTests(unittest.TestCase):
         }
         for tool, architectures in expected.items():
             arg = {"syft": "SYFT_VERSION", "uv": "UV_VERSION"}[tool]
-            reviewed = {"syft": "1.55.0", "uv": "0.13.7"}[tool]
+            reviewed = {"syft": "1.58.0", "uv": "0.13.7"}[tool]
             version = re.search(r"(?m)^ARG " + arg + r"=(\S+)$", text).group(1)
             if version != reviewed:
                 # A later automated update must retain its own version/hash proof.
@@ -105,6 +105,18 @@ class VersionPinTests(unittest.TestCase):
         self.assertNotIn("COPY --from=dotnet-base", text)
         self.assertLess(text.index("COPY --from=dotnet-compat-runtime"), text.index("dotnet tool install"))
         self.assertIn("for major in 10 11", text)
+
+    def test_go_tool_build_and_ubuntu_security_floor(self):
+        text = (ROOT / "Dockerfile").read_text()
+        self.assertNotRegex(text, r"(?m)^ +(?:shfmt|direnv) +\\$")
+        self.assertNotIn("actionlint/releases/download", text)
+        self.assertIn('if [ "${ADE_MSL_PROFILE}" != go ] && [ "${ADE_MSL_PROFILE}" != all ]', text)
+        self.assertEqual(3, text.count("/usr/local/go/bin/go install -trimpath"))
+        self.assertIn("go clean -modcache -cache", text)
+        self.assertIn("for package in passwd login.defs", text)
+        self.assertIn("ge '1:4.17.4-2ubuntu3.2' || exit 1", text)
+        self.assertIn('<packageSources><clear/></packageSources>', text)
+        self.assertIn('tool install --configfile "${tmp_dir}/NuGet.Config"', text)
 
     def test_native_agent_hooks_are_narrow_and_checked(self):
         text = (ROOT / "Dockerfile").read_text()
@@ -226,8 +238,8 @@ esac
         config = json.loads((ROOT / "scripts/config/toolchain-pins.json").read_text())
         text = (ROOT / "Dockerfile").read_text()
         self.assertEqual("podman", config["runtime"])
-        self.assertEqual("11.0.100-resolute", config["baseImage"]["tag"])
-        self.assertEqual("10.0.15-resolute", config["compatibilityRuntimeImage"]["tag"])
+        self.assertEqual("11.0.101-resolute", config["baseImage"]["tag"])
+        self.assertEqual("10.0.16-resolute", config["compatibilityRuntimeImage"]["tag"])
         self.assertRegex(text, r"(?m)^ARG NPM_VERSION=12\.[0-9]+\.[0-9]+$")
         self.assertIn('"npm@${NPM_VERSION}"', text)
         for arg, channel in (("JAVA_VERSION", "25"), ("NODE_MAJOR", "24")):

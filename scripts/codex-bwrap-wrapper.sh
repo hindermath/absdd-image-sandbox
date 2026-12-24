@@ -108,9 +108,9 @@ while (($# > 0)); do
     --proc)
       (($# >= 2)) || { printf '%s\n' 'Missing value for --proc.' >&2; exit 2; }
       if [[ "$2" == /proc ]]; then
-        # The outer container's procfs exposes only container processes. The
-        # inner PID namespace and all remaining Bubblewrap arguments stay set.
-        rewritten+=(--ro-bind /proc /proc)
+        # A fresh procfs must reflect the inner PID namespace. Never borrow
+        # the outer container mount. Unsupported rootless mounts fail closed.
+        rewritten+=(--proc /proc)
         shift 2
         continue
       fi

@@ -116,9 +116,10 @@ def run_command(
     *,
     cwd: pathlib.Path | None = None,
     environment: dict[str, str] | None = None,
+    inherit_environment: bool = True,
     timeout: int = 600,
 ) -> subprocess.CompletedProcess[str]:
-    env = os.environ.copy()
+    env = os.environ.copy() if inherit_environment else {}
     if environment:
         env.update(environment)
     try:
@@ -141,11 +142,55 @@ def run_command(
 
 
 def git(repository: pathlib.Path, *arguments: str) -> subprocess.CompletedProcess[str]:
-    return run_command(["git", "-C", str(repository), *arguments], timeout=60)
+    # Inventory must not execute repository hooks or use inherited Git routing.
+    # Keep only OS/runtime essentials, never credentials or GIT_CONFIG_* pairs.
+    allowed = {
+        "path", "pathext", "systemroot", "windir", "systemdrive", "comspec",
+        "temp", "tmp", "tmpdir", "home", "userprofile", "homedrive", "homepath",
+        "lang", "lc_all", "lc_ctype",
+    }
+    environment = {key: value for key, value in os.environ.items()
+                   if key.casefold() in allowed}
+    environment.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                       GIT_TERMINAL_PROMPT="0", GIT_OPTIONAL_LOCKS="0",
+                       GIT_NO_LAZY_FETCH="1")
+    executable = shutil.which("git")
+    if executable is None:
+        return subprocess.CompletedProcess(["git", *arguments], 127, "", "Git unavailable")
+    with tempfile.TemporaryDirectory(prefix="storage-git-hooks-") as hooks:
+        command = [
+            executable, "--no-pager", "--no-optional-locks", "--no-lazy-fetch",
+            "-c", "core.fsmonitor=false", "-c", f"core.hooksPath={hooks}",
+            "-c", f"core.excludesFile={os.devnull}",
+            "-c", "submodule.recurse=false", "-c", "status.submoduleSummary=false",
+            "-c", "credential.helper=", "-c", "protocol.allow=never",
+            "-c", "gc.auto=0", "-c", "maintenance.auto=false",
+            "-C", str(repository),
+        ]
+        # Reading names does not refresh worktree content. Do not inspect a
+        # checkout whose Git filters could run during a later status refresh.
+        filters = run_command(command + [
+            "config", "--includes", "--null", "--name-only",
+            "--get-regexp", r"^filter\..*\.(clean|process|smudge)$",
+        ], environment=environment, inherit_environment=False, timeout=60)
+        if filters.returncode not in (0, 1):
+            return subprocess.CompletedProcess(command, filters.returncode, "",
+                                               "Git filter configuration check failed")
+        if filters.stdout:
+            return subprocess.CompletedProcess(command, 126, "",
+                                               "Repository Git filters are unsupported; preserve checkout")
+        return run_command(command + list(arguments), environment=environment,
+                           inherit_environment=False, timeout=60)
 
 
 def repository_is_dirty(repository: pathlib.Path) -> bool:
-    result = git(repository, "status", "--porcelain=v1", "--untracked-files=all")
+    index = git(repository, "ls-files", "--stage", "-z")
+    if index.returncode != 0:
+        raise StorageContractError(f"Git index check failed for {repository}")
+    if any(row.startswith("160000 ") for row in index.stdout.split("\0")):
+        raise StorageContractError(f"Submodule inventory is unsupported; preserve {repository}")
+    result = git(repository, "status", "--porcelain=v1", "--untracked-files=all",
+                 "--ignore-submodules=all")
     if result.returncode != 0:
         raise StorageContractError(f"Git status failed for {repository}")
     return bool(result.stdout.strip())
@@ -618,24 +663,17 @@ def handle_cmake(
     for candidate in candidates:
         if not candidate["eligible"]:
             continue
-        candidate["action"] = "CMakeCleanAndRemoveTree"
+        candidate["action"] = "RemoveVerifiedCMakeTree"
         if mode != "update":
             continue
         if dirty or busy:
             candidate["status"] = "SkippedDirtyOrBusy"
             status = "Warning"
             continue
-        build = contained_path(repository / candidate["path"], repository, "CMake build tree")
-        if shutil.which("cmake") is None:
-            candidate["status"] = "ProviderUnavailable"
-            status = "Warning"
-            continue
-        result = run_command(["cmake", "--build", str(build), "--target", "clean"], timeout=900)
-        if result.returncode != 0:
-            candidate["status"] = "NativeCleanFailed"
-            candidate["providerExitCode"] = result.returncode
-            status = "Warning"
-            continue
+        # Generated recipes and build-tool selectors are untrusted data.
+        # Reclaim only the verified tree; never execute its native clean.
+        # remove_candidate rechecks containment, identity, ignored/untracked
+        # proof and observed content before deleting without following links.
         freed += remove_candidate(repository, candidate)
     return candidates, freed, status
 

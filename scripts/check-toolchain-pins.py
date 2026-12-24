@@ -36,7 +36,9 @@ REQUIRED_AGENT_CLIS = {
 }
 
 REQUIRED_OPERATIONAL_TOOLS = {
-    "ACTIONLINT_VERSION": ("rhysd/actionlint", "actionlint_${ACTIONLINT_VERSION}", "actionlint -version"),
+    "ACTIONLINT_VERSION": ("github.com/rhysd/actionlint", "github.com/rhysd/actionlint/cmd/actionlint@${ACTIONLINT_VERSION}", "actionlint -version"),
+    "DIRENV_VERSION": ("github.com/direnv/direnv/v2", "github.com/direnv/direnv/v2@${DIRENV_VERSION}", "direnv version"),
+    "SHFMT_VERSION": ("mvdan.cc/sh/v3", "mvdan.cc/sh/v3/cmd/shfmt@${SHFMT_VERSION}", "shfmt --version"),
 }
 
 
@@ -48,8 +50,8 @@ def main() -> int:
     registry = json.loads(Path("scripts/config/toolchain-pins.json").read_text(encoding="utf-8"))
     failures: list[str] = []
     mcr_images = {
-        "baseImage": ("sdk", "11.0.100-resolute", "dotnet-base"),
-        "compatibilityRuntimeImage": ("aspnet", "10.0.15-resolute", "dotnet-compat-runtime"),
+        "baseImage": ("sdk", "11.0.101-resolute", "dotnet-base"),
+        "compatibilityRuntimeImage": ("aspnet", "10.0.16-resolute", "dotnet-compat-runtime"),
     }
     for key, (kind, tag, stage) in mcr_images.items():
         dependency = f"mcr.microsoft.com/dotnet/{kind}"
@@ -120,16 +122,12 @@ def main() -> int:
         if version_command not in smoke_text:
             failures.append(f"smoke test is missing: {version_command}")
 
-    # Actionlint release assets use Go's "amd64" name, not "x86_64".
-    architecture_contracts = {
-        "actionlint": (
-            r'amd64\) actionlint_arch="amd64"; actionlint_sha256="[0-9a-f]{64}"',
-            r'arm64\) actionlint_arch="arm64"; actionlint_sha256="[0-9a-f]{64}"',
-        ),
-    }
-    for label, patterns in architecture_contracts.items():
-        if not all(re.search(pattern, dockerfile_text) for pattern in patterns):
-            failures.append(f"Dockerfile is missing complete amd64/arm64 hashes for {label}")
+        if not any(pin.get("arg") == arg_name and pin.get("provider") == "gomod"
+                   and pin.get("package") == package for pin in records):
+            failures.append(f"Pin registry Go module mismatch: {package}")
+
+    if dockerfile_text.count("GOTOOLCHAIN=local GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org") != 2:
+        failures.append("Go tools require the checked local compiler and module checksum database")
 
     codex_config = Path("codex/config.toml").read_text(encoding="utf-8")
     codex_requirements = Path("codex/requirements.toml").read_text(encoding="utf-8")
@@ -167,6 +165,11 @@ def main() -> int:
     # The security-pinned installer now uses reviewed per-architecture digests;
     # a same-origin checksum-manifest download must not be required here.
     archive_hash_contracts = {
+        "Go": (
+            r'amd64\) go_arch="amd64"; go_sha256="[0-9a-f]{64}"',
+            r'arm64\) go_arch="arm64"; go_sha256="[0-9a-f]{64}"',
+            'printf \'%s  %s\\n\' "${go_sha256}"',
+        ),
         "Syft": (
             r'amd64\) syft_arch="amd64"; syft_sha256="[0-9a-f]{64}"',
             r'arm64\) syft_arch="arm64"; syft_sha256="[0-9a-f]{64}"',

@@ -10,7 +10,7 @@ Ein Pin bindet eine Version oder einen Inhalt. Die Tabelle nennt die im
 Quelltext vorgesehenen Prüfungen. Die installierten Pakete und die
 Wirksamkeit der Prüfungen sind am neuen Image noch zu bestätigen.
 
-**Open, FR-005 / G004-06.** Die [Anforderung](../../../../specs/004-container-hardening-followup/spec.md#L273)
+**Open, FR-005 / G004-06.** Die [Anforderung](../../../../specs/004-container-hardening-followup/spec.md#funktionale-anforderungen--functional-requirements)
 und T034/T035/T038 nennen Renovate. Die [Update-Regeln](../../dependency-update-policy.md)
 beschreiben inzwischen einen anderen Weg. Vor einer positiven Bewertung klären
 Owner und Security Review die Abweichung. Das [Register](../../../../scripts/config/toolchain-pins.json)

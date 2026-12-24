@@ -41,7 +41,9 @@
     {"action":"read","resource":"*.env.example","effect":"allow"},
     {"action":"read","resource":"**/*.env.example","effect":"allow"},
     {"action":"glob","resource":"*","effect":"allow"},
-    {"action":"grep","resource":"*","effect":"allow"},
+    // DE: V2 grep uebernimmt keine read-Dateiverbote; bis zur Pfadpruefung sperren.
+    // EN: V2 grep does not enforce read path denies; block until per-file checks exist.
+    {"action":"grep","resource":"*","effect":"deny"},
     {"action":"list","resource":"*","effect":"allow"},
     {"action":"edit","resource":"*","effect":"ask"},
     {"action":"edit","resource":"*.env","effect":"deny"},
@@ -63,21 +65,10 @@
     {"action":"edit","resource":"$HOME/.codex/**","effect":"deny"},
     {"action":"edit","resource":"$HOME/.local/share/opencode/**","effect":"deny"},
     {"action":"shell","resource":"*","effect":"ask"},
-    {"action":"shell","resource":"pwd","effect":"allow"},
-    {"action":"shell","resource":"ls","effect":"allow"},
-    {"action":"shell","resource":"ls *","effect":"allow"},
-    {"action":"shell","resource":"git status","effect":"allow"},
-    {"action":"shell","resource":"git status *","effect":"allow"},
-    {"action":"shell","resource":"git diff","effect":"allow"},
-    {"action":"shell","resource":"git diff *","effect":"allow"},
-    {"action":"shell","resource":"git log","effect":"allow"},
-    {"action":"shell","resource":"git log *","effect":"allow"},
-    {"action":"shell","resource":"git show","effect":"allow"},
-    {"action":"shell","resource":"git show *","effect":"allow"},
-    {"action":"shell","resource":"git branch","effect":"allow"},
-    {"action":"shell","resource":"git branch *","effect":"allow"},
-    {"action":"shell","resource":"git remote","effect":"allow"},
-    {"action":"shell","resource":"git remote *","effect":"allow"},
+    // DE: Auch Git-Inspektion kann Helfer starten, schreiben oder Dateien lesen.
+    // EN: Even Git inspection can launch helpers, write or read arbitrary files.
+    // DE: Keine automatische Shell-Freigabe; bestehende harte Verbote bleiben.
+    // EN: No automatic shell grants; retain the explicit deny rules below.
     {"action":"shell","resource":"git commit *","effect":"ask"},
     {"action":"shell","resource":"git push *","effect":"ask"},
     {"action":"shell","resource":"podman *","effect":"ask"},

@@ -42,8 +42,8 @@
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/input-bindings.md",
       "hashKind": "text/raw-and-utf8-lf",
-      "rawSha256": "96ac0502f5535fd126abe123e546a4c9cc32c2fb4503c8e9b8ba53d0689ca79e",
-      "normalizedSha256": "96ac0502f5535fd126abe123e546a4c9cc32c2fb4503c8e9b8ba53d0689ca79e"
+      "rawSha256": "00b4b94ea9180ae4b1b252eb13667f0d93ede539a117e410d2519a8bf2fa7673",
+      "normalizedSha256": "00b4b94ea9180ae4b1b252eb13667f0d93ede539a117e410d2519a8bf2fa7673"
     },
     {
       "path": "docs/security/secure-development/004-container-hardening-followup/control-matrix.md",
@@ -134,6 +134,25 @@
       "hashKind": "text/raw-and-utf8-lf",
       "rawSha256": "87b428d0c4f13ff61b06ecbebd20c7ba3e5daef2a029622a0bea2e5089ad36d1",
       "normalizedSha256": "87b428d0c4f13ff61b06ecbebd20c7ba3e5daef2a029622a0bea2e5089ad36d1"
+    }
+,
+    {
+      "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json",
+      "hashKind": "text/raw-and-utf8-lf",
+      "rawSha256": "23e94e2fb538024bd1de2542cc5e665af37ba013cd0703653d1b0431ff757595",
+      "normalizedSha256": "23e94e2fb538024bd1de2542cc5e665af37ba013cd0703653d1b0431ff757595"
+    },
+    {
+      "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-remediation-evidence.json",
+      "hashKind": "text/raw-and-utf8-lf",
+      "rawSha256": "7bd2f5a8effb9ee0f3ac7b21cadceef0ea4144ec238d04b23e7387b36375977a",
+      "normalizedSha256": "7bd2f5a8effb9ee0f3ac7b21cadceef0ea4144ec238d04b23e7387b36375977a"
+    },
+    {
+      "path": "docs/security/secure-development/004-container-hardening-followup/daybreak-remediation.md",
+      "hashKind": "text/raw-and-utf8-lf",
+      "rawSha256": "30f8e07ca6fe244afd765622f6c7a078489e1222f216c71d7306ec24c244e29e",
+      "normalizedSha256": "30f8e07ca6fe244afd765622f6c7a078489e1222f216c71d7306ec24c244e29e"
     }
   ],
   "contractReview": {

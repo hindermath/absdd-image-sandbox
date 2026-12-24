@@ -5,7 +5,7 @@ T011 · 2026-12-23 · Git `6e25a85` · CL-01-02 · FR-003/005 · SC-003/004
 ## Deutsch
 
 Der OWASP Application Security Verification Standard (ASVS) beschreibt
-Prüfanforderungen für Anwendungen. Laut [Feature-Vertrag](../../../../specs/004-container-hardening-followup/spec.md#L929)
+Prüfanforderungen für Anwendungen. Laut [Feature-Vertrag](../../../../specs/004-container-hardening-followup/spec.md#erwartete-sicherheitsnachweise--security-evidence-expectations)
 ist ein **neuer eigener Web-, API- oder Anmeldedienst** hier `N/A`.
 Das Projekt startet ein fremdes Programm und prüft dessen Erreichbarkeit.
 Es implementiert keinen eigenen Anmeldedienst. Daher werden für diesen
@@ -30,7 +30,7 @@ engen Umfang weder eine Prüfstufe noch erfüllte ASVS-IDs ausgewiesen.
 ## English
 
 The OWASP Application Security Verification Standard (ASVS) defines application
-checks. The [feature contract](../../../../specs/004-container-hardening-followup/spec.md#L929)
+checks. The [feature contract](../../../../specs/004-container-hardening-followup/spec.md#erwartete-sicherheitsnachweise--security-evidence-expectations)
 marks a **new first-party web, API or login service** as `N/A`. The project
 starts a third-party program and checks reachability. It implements no login
 service of its own. This narrow scope has no claimed level or passed ASVS IDs.

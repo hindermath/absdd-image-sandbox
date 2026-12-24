@@ -1,28 +1,28 @@
 {
   "schemaVersion": "1.0",
   "documentType": "IntakeSeriesReceipt",
-  "receiptId": "52f76432-3ed7-4be3-ba26-5e4e0d602e8c",
+  "receiptId": "3600cd39-2569-456b-b0a6-c4cdcc2d9ed0",
   "seriesId": "65371068-4b1d-4465-9ce7-120e6b15b926",
   "generator": {
     "preset": "intake-sequencing-governance",
     "version": "0.2.14"
   },
-  "createdAt": "2026-12-23T22:54:33Z",
+  "createdAt": "2026-12-24T14:46:57Z",
   "operation": {
-    "operationId": "318fda04-fa67-46eb-af99-b495d861f8d6",
+    "operationId": "fcaec66d-af51-4c3f-9a32-33d67f0a78a4",
     "type": "Update",
-    "authorityEvidence": "Owner decision 2026-12-23 on Mac C. Align hardening, independent acceptance and learner self-build with OpenCode Web as the sole graphical interface. Retire SSH user access and remote editor attachment. Renew bindings and conduct an independent five-member series review. Mandatory stop before further work. Preserve LocalImplementation, order, platform and human gates."
+    "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
   },
   "status": "Ready",
   "manifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc"
+    "normalizedSha256": "2c2ff95666223ab20e2531f02fdc5882106610078eeabc055237a15c9bf548c3"
   },
   "supersedes": {
-    "receiptPath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/318fda04-fa67-46eb-af99-b495d861f8d6/receipt.json",
-    "receiptNormalizedSha256": "db8425b19094aad9fca3ec1911d58efd8ad2bcc96709e44f9c4fb221df696dce",
-    "manifestArchivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/318fda04-fa67-46eb-af99-b495d861f8d6/manifest.json",
-    "manifestArchiveSha256": "f952bcff4ac93ffcd8d5c1feec38b0cc91f035c67e0605471f5c91b33522e023"
+    "receiptPath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/receipt.json",
+    "receiptNormalizedSha256": "b272b0add4fd7e9cdcbc6cff502d2988ddc50ffd2118d746d55793d8e4b964a0",
+    "manifestArchivePath": "specs/intake-series-archive/65371068-4b1d-4465-9ce7-120e6b15b926/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/manifest.json",
+    "manifestArchiveSha256": "91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc"
   },
   "tombstone": {
     "path": "N/A",

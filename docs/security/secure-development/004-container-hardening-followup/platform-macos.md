@@ -1,5 +1,18 @@
 # macOS ARM64: getrennter Kandidat / separate candidate
 
+## 2026-12-24 · Daybreak-Korrekturen / Daybreak remediation
+
+DE: [Lokale Korrekturen](daybreak-remediation.md) und
+[Laufzeitnachweis](daybreak-remediation-evidence.json) belegen den
+abgesicherten Git-Helfer und den synthetischen Codex-Prozesstest auf
+einem getrennten ARM64-Derivat. Die vollständige Plattform- und
+Coverage-Abnahme bleibt offen. Kein Einsatz in der geschützten Umgebung.
+
+EN: The linked local changes and runtime evidence cover the hardened Git
+helper and synthetic Codex process test on a separate ARM64 derivative.
+Full platform and coverage acceptance remain open. No protected runtime
+deployment occurred.
+
 ## 2026-12-23 · LP7.7 beendet / LP7.7 closed
 
 DE: Beim Zwischenreview A (LP7.7b.4) blieben drei Sperren bestehen.

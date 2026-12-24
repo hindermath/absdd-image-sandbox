@@ -1,12 +1,88 @@
 # Eingabebindungen für Feature 004 / Feature 004 input bindings
 
-## 2026-12-23 · Q1 · Erneute Prüfung / Revalidation
+## 2026-12-24 · Quellbindungen erneuert / Source bindings renewed · Q1 Ready
+
+DE: Der [Vorgang](../../../../specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/proposal.json)
+erneuert die Belege der Positionen 2 bis 5. Alle vier Texte und ihre IDs
+bleiben gleich. Zu 22 Verweisen auf sechs Paketquellen kamen drei
+Verweise auf die Linkprüfung im Dokumentationsworkflow. Die Prüfung
+verwendet für zwei unveränderte Archivberichte den ursprünglichen
+Linkkontext. Die bisherigen Belege und Texte sind bytegleich archiviert.
+Jeder Vorgänger steht als erste Quelle im neuen Beleg. Damit stimmen
+95 + 28 + 101 + 96 = 320 aktive Bindungen. Position 1 bleibt abgeschlossen.
+
+EN: The operation renews receipts at positions 2 through 5. All four texts
+and identities remain unchanged. The update covers 22 references to six
+dependency inputs and three references to the documentation workflow.
+Two archived reports retain their original bytes and link context.
+Each new receipt lists its archived predecessor first. All 320 active
+bindings match. The first position remains completed.
+
+DE: Der [unabhängige Serienreview](../../../../specs/intake-review-reports/sandbox-development-lifecycle.md)
+`1e5f9af8-418f-4a31-883b-7ead19fb8502` ist Ready für fünf Ziele ohne
+Befunde, Fragen oder Risikoannahmen. Bash und PowerShell bestätigten
+Konfiguration, Einzelbelege, Vorgang, Manifest, Serienbeleg und Ergebnis.
+Die Statusprüfung ließ 1.563 Dateien unter specs und .specify sowie den
+Git-Status unverändert. Eine Wurzel, fünf Kanten und nur Position 2 als
+Kandidat bleiben erhalten. MergeAndSync gilt für diese Lieferung.
+Abnahmen, Betriebsfreigaben und spätere Ausführungsrechte bleiben getrennt.
+
+EN: The independent series review is Ready for five targets with no
+findings, questions or accepted risks. Bash and PowerShell confirmed
+configuration, receipts, operation, manifest and review result. The
+read-only status check preserved 1,563 file hashes and Git status.
+One root, five edges and position 2 as the only eligible target remain.
+MergeAndSync applies to this delivery only. Product approval, runtime
+activation and later execution authority remain separate.
+
+| Datei / File | SHA-256 |
+|---|---|
+| `specs/intake-authoring-receipts/secure-development-container-hardening.json` | `883803b223c64c2d0651b6c7804cc45399d46de3f13b27f054859ea0f02a0055` |
+| `specs/intake-authoring-receipts/sandbox-feature-update-ubuntu2604-opencode-web-msl.json` | `ed0f45eae32326faac9fbd3957f64092c43959e187416c978ed44fb2d7f2d9b0` |
+| `specs/intake-authoring-receipts/sandbox-secure-development-selbstpruefung.json` | `61ceeacbe5d9d85dd5ba3787aba4b1e15da14bdcb9dfe0c860c95bdb884ffd38` |
+| `specs/intake-authoring-receipts/learner-fork-self-build-sandbox.json` | `f07ee60c7daf5e6b999025db73253beb2170c90a021258521de26b08e22eb0f0` |
+| `specs/intake-series/sandbox-development-lifecycle/manifest.json` | `2c2ff95666223ab20e2531f02fdc5882106610078eeabc055237a15c9bf548c3` |
+| `specs/intake-series/sandbox-development-lifecycle/receipt.json` | `7687470cca5e4d59263c1e06e51459580ca303eb1a3e4d91f0b715ea29959430` |
+| `specs/intake-review-requests/sandbox-development-lifecycle.json` | `dc7c2fabd29efa1394104a39821adf2e7258202d3e1befc75121a3fdcee4d56f` |
+| `specs/intake-review-results/sandbox-development-lifecycle.json` | `2222de24e5c5604fcb3b7b9ba1efe839e000140d2287a626f93d4cb205264e4e` |
+| `specs/intake-review-reports/sandbox-development-lifecycle.md` | `b9acf4bf7a58a1cdbefc67896ee00b9a176d073e0c276821585c77fdf027f4de` |
+| `specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/operation.json` | `1653681034560ca0762240bd88339728bcea485eac02a64a818790248c65860c` |
+| `specs/intake-authoring-operations/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/proposal.json` | `ab1a43da33686bee8075783c0ca2d469e5ae10a2c18f7c40bd5798a889035023` |
+
+## Vor der Erneuerung / Before renewal · 24.12.2026 · Q1 Open
+
+DE: Nach den [Paketkorrekturen](supply-chain-evidence.md) stimmen 294 von
+316 aktiven Quellbindungen. Die Positionen 2, 3, 4 und 5 haben jeweils
+6, 4, 6 und 6 Abweichungen. Alle vier binden Dockerfile, Pin-Register,
+Dependabot-Konfiguration und Update-Policy. Hinzu kommen für 2, 4 und 5
+das Lernendenprofil und test_toolchain_version_pins.py. Vor weiterer
+Q1-Abnahme sind ein autorisierter Abgleich und ein unabhängiger
+Serienreview erforderlich. Die alten Belege sind unverändert.
+
+EN: After dependency changes 294 of 316 active source bindings match.
+Positions 2 through 5 differ in 6, 4, 6 and 6 entries. All four bind the
+Dockerfile, pin registry, Dependabot configuration and update policy.
+Positions 2, 4 and 5 also bind the learner profile and the pin test.
+Prior receipts remain intact. Q1 needs authorized reconciliation and
+an independent series review before acceptance.
+
+## 2026-12-24 · Vor den Paketkorrekturen / Before dependency changes
+
+DE: Die [Quellenänderung](daybreak-source-amendment.json) bindet die
+aktuellen Sicherheitskorrekturen und die historische Coverage getrennt.
+Der [Prüfbericht](daybreak-remediation.md) erklärt die Messgrenzen.
+Die Intake-Quellen bleiben durch diese Codeänderungen unberührt.
+EN: The source amendment distinguishes current security changes from
+historical coverage. The linked report explains measurement limits.
+These code changes do not alter the intake sources.
+
+## 2026-12-23 · Q1 · Historische Prüfung / Historical review
 
 **DE · Ready.** Nach der Zugangsentscheidung sind die drei
 [Änderungen](../../../../specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/proposal.json) für Härtung,
 Selbstprüfung und Selbstbau nachvollziehbar. Im
-[unabhängigen Serienreview](../../../../specs/intake-review-reports/sandbox-development-lifecycle.md) wurden alle fünf Ziele
-geprüft. Auftrag und [Ergebnis](../../../../specs/intake-review-results/sandbox-development-lifecycle.json) tragen die Kennung
+[unabhängigen Serienreview](../../../../specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/report.md) wurden alle fünf Ziele
+geprüft. Auftrag und [Ergebnis](../../../../specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/result.json) tragen die Kennung
 `b06c4979-63cd-40ce-8b9e-8ebe618ea4d5`. Der vorige Stand ist im [Archiv](../../../../specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/result.json)
 erhalten. Die Sperre wegen der fünf geänderten Quellen ist behoben.
 
@@ -111,7 +187,7 @@ unabhängige Prüfung der ganzen Reihe. Die [Operation](../../../../specs/intake
 bindet die alten und neuen Hashwerte samt Archivpfaden. Die erste Position
 blieb unverändert. Alle 313 Quellbindungen der vier aktiven Aufträge stimmen.
 Bash und PowerShell bestätigten Konfiguration, fünf Receipts, Manifest,
-Serienreceipt und [Vollreview](../../../../specs/intake-review-reports/sandbox-development-lifecycle.md).
+Serienreceipt und [Vollreview](../../../../specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/report.md).
 Beide Reihenansichten verweisen auf dieselben fünf Ziele. Eine Wurzel und
 fünf Abhängigkeiten ergeben Completed, Eligible und dreimal Blocked.
 Der Review schließt IR1101 und IR1102. Er erlaubt keine Laufzeitfreigabe.

@@ -73,9 +73,18 @@ filesystem state only and do not evaluate a Makefile.*
 `CLionProjects/tvision` bleibt wegen Quell-/ABI-Kompatibilität C++14. Ein
 CMake-Buildverzeichnis wird nur akzeptiert, wenn sein `CMakeCache.txt` auf
 eine Repo-interne Quelle mit getrackter `CMakeLists.txt` zeigt. Verschachtelte
-`_deps`-Builds werden dedupliziert. Der echte Lauf verwendet zunächst
-`cmake --build <DIR> --target clean` und entfernt danach den verifizierten
-Buildbaum.
+`_deps`-Builds werden dedupliziert. Der echte Lauf entfernt den verifizierten
+Buildbaum unter den bestehenden Pfad-, Identitäts-, Alters- und
+Git-Prüfungen. Generatorrezepte und Buildtool-Angaben im Buildbaum werden
+als Daten behandelt und nicht ausgeführt. Check-only und Vorschau erhalten
+den Baum; ein unsicherer oder zwischenzeitlich geänderter Baum bleibt erhalten.
+
+*tvision retains C++14 for source/ABI compatibility. A CMake build directory
+requires a cache pointing to an in-repository source with tracked
+CMakeLists.txt. Nested _deps builds are deduplicated. Update removes the
+verified tree under existing path, identity, age and Git checks. Generated
+recipes and build-tool selectors are treated as data and never executed.
+Check-only/preview and unsafe or concurrently changed trees are preserved.*
 
 *The curated non-MSL adapters preserve each repository's constitutional
 justification and compensating controls. Unknown non-MSL repositories are

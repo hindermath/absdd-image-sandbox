@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "reviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
+  "reviewId": "1e5f9af8-418f-4a31-883b-7ead19fb8502",
   "mode": "Series",
   "policy": "learner-a11y-bilingual-series",
   "targets": [
@@ -177,29 +177,29 @@
     "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/proposal.json",
     "specs/intake-authoring-operations/318fda04-fa67-46eb-af99-b495d861f8d6/operation.json"
   ],
-  "authorityEvidence": "Owner decision 2026-12-23 on Mac C. Align hardening, independent acceptance and learner self-build with OpenCode Web as the sole graphical interface. Retire SSH user access and remote editor attachment. Renew bindings and conduct an independent five-member series review. Mandatory stop before further work. Preserve LocalImplementation, order, platform and human gates.",
-  "operationId": "318fda04-fa67-46eb-af99-b495d861f8d6",
-  "reviewScope": "Separate reviewer, full five-member review of the frozen series including the graphical access decision, source changes, evidence boundaries, delivery authority and handoffs. No execution.",
+  "authorityEvidence": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights.",
+  "operationId": "fcaec66d-af51-4c3f-9a32-33d67f0a78a4",
+  "reviewScope": "Independent review of all five targets, ordering, six dependency inputs and the documentation workflow, predecessor evidence, web-only access, claims and handoffs. Distinguish current delivery from feature and runtime acceptance.",
   "seriesManifest": {
     "path": "specs/intake-series/sandbox-development-lifecycle/manifest.json",
-    "normalizedSha256": "91143f0113d8e873c401dc272a23a4ce5545c21eb6a67bd29fa5476ba1d69bbc"
+    "normalizedSha256": "2c2ff95666223ab20e2531f02fdc5882106610078eeabc055237a15c9bf548c3"
   },
   "seriesReceipt": {
-    "normalizedSha256": "b272b0add4fd7e9cdcbc6cff502d2988ddc50ffd2118d746d55793d8e4b964a0",
+    "normalizedSha256": "7687470cca5e4d59263c1e06e51459580ca303eb1a3e4d91f0b715ea29959430",
     "path": "specs/intake-series/sandbox-development-lifecycle/receipt.json",
-    "receiptId": "52f76432-3ed7-4be3-ba26-5e4e0d602e8c"
+    "receiptId": "3600cd39-2569-456b-b0a6-c4cdcc2d9ed0"
   },
-  "supersedesReviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
+  "supersedesReviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
   "admissionEvidence": {
     "requestedNotExecuted": false,
-    "priorSeriesReviewPath": "specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/result.json",
+    "priorSeriesReviewPath": "specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/result.json",
     "priorSingleReviewPath": "specs/intake-review-archive/0b5f49ef-5dcc-449c-a438-cdc8115ec0be/1cadc99c-e344-4fc9-9fa0-78414f2d82cd/result.json"
   },
   "preparedState": "PreparedForIndependentReview",
   "supersededReview": {
-    "reviewId": "5b82cdb3-237f-5d68-8a1c-7f5e70207f8e",
-    "archiveResultPath": "specs/intake-review-archive/5b82cdb3-237f-5d68-8a1c-7f5e70207f8e/318fda04-fa67-46eb-af99-b495d861f8d6/result.json",
-    "archiveResultRawSha256": "27ac1ec43a84425e7171606617227fabd78e9e0e7fb7b02f4f7551addbd15c92",
-    "reason": "Owner decision 2026-12-23 on Mac C. Align hardening, independent acceptance and learner self-build with OpenCode Web as the sole graphical interface. Retire SSH user access and remote editor attachment. Renew bindings and conduct an independent five-member series review. Mandatory stop before further work. Preserve LocalImplementation, order, platform and human gates."
+    "reviewId": "b06c4979-63cd-40ce-8b9e-8ebe618ea4d5",
+    "archiveResultPath": "specs/intake-review-archive/b06c4979-63cd-40ce-8b9e-8ebe618ea4d5/fcaec66d-af51-4c3f-9a32-33d67f0a78a4/result.json",
+    "archiveResultRawSha256": "2577b29d170acd013985f8a679061e850bd1075d246bbaf299ba84df42033485",
+    "reason": "Owner instruction on Mac C, 2026-12-24. Renew source bindings for four active intakes after dependency changes, independently review the five-member series and consolidate Feature 004 evidence. MergeAndSync with admin bypass is limited to this delivery and regular checks. No further Daybreak or Grype scans, runtime activation, human approval or future execution rights."
   }
 }

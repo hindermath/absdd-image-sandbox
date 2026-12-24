@@ -20,9 +20,9 @@ updates:
   - dependency-name: dotnet/aspnet
   ignore:
   - dependency-name: dotnet/sdk
-    versions: ["> 11.0.100"]
+    versions: ["> 11.0.101"]
   - dependency-name: dotnet/aspnet
-    versions: ["> 10.0.15"]
+    versions: ["> 10.0.16"]
   groups:
     docker-minor-patch:
       applies-to: version-updates

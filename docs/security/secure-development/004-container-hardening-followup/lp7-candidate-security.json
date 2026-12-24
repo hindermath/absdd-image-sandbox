@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-12-24T12:52:52.024911+01:00",
+  "gitBase": "e2454fd941e601a34ddd9536fa91716e7a7fcb10",
+  "delivery": "Local uncommitted changes",
+  "imageId": "sha256:6f27f5b52468e9e409676a4e1733625b88048d8f0a23a06f858ca0ae8c97a238",
+  "baseImageId": "sha256:2a2481da1e3bac5ce124c78af42d4b1eee99d5b9425aa6af49d95d2a4de34b15",
+  "architecture": "linux/arm64",
+  "profile": "all",
+  "build": "Offline derivative of cached LP7 base with corrected policy, audit exporter and Codex wrapper; no full pull rebuild",
+  "buildContextSha256": "f677a43cdef4027430be6803ff9962e123c7569311e36c7963f402cf506f1d59",
+  "runtimeInputs": [
+    {
+      "sha256": "33cc74a303dbff7b9bd257ae5c27f6bd30560ea471f2a8f5f674411c54936313",
+      "path": "opencode.jsonc"
+    },
+    {
+      "sha256": "668190fcbf8c708ff8bbcaf49f8490afcfc08cc0527a93e20389b4c705b44612",
+      "path": "scripts/audit-export.sh"
+    },
+    {
+      "sha256": "7222c0804b600d8cb45b5a08694dad8c52ffca8b5e8836b5d95205b907888dc4",
+      "path": "scripts/codex-bwrap-wrapper.sh"
+    }
+  ],
+  "sourceAmendmentSha256": "13cd8b3b5d6d03a5a5760005e7ed34a8321c4f3998c0a52824dfeabda7208afd",
+  "policy": {
+    "shell": "All shell commands require approval unless explicitly denied; no baseline allow rules",
+    "grep": "Denied because V2 grep does not enforce read path denies",
+    "readEdit": "Existing secret path denies retained",
+    "agentUse": "Planning, allowed reads and approval-controlled edit/build/test remain available",
+    "limit": "Trusted baseline, not an immutable OS policy or approval bypass. Agent/project policy overrides need review; no model/provider live acceptance.",
+    "test": {
+      "assertions": 22,
+      "passed": true,
+      "source": "OpenCode 2.2.6 pinned scanner/evaluator",
+      "configSha256": "33cc74a303dbff7b9bd257ae5c27f6bd30560ea471f2a8f5f674411c54936313",
+      "uid": 1655,
+      "node": "v24.24.0",
+      "modelCalls": 0,
+      "commandsExecuted": 0
+    },
+    "upstreamCommit": "dc2ffcf8bf26f9e669b6aa22b95f50e12be15e06",
+    "fixture": "scripts/tests/fixtures/hardening-followup/opencode-policy-core-check.mjs",
+    "provenance": "scripts/tests/fixtures/hardening-followup/opencode-policy-upstream.json"
+  },
+  "sbom": {
+    "path": "sboms/lp7-policy-20261224/2026-12-24-sha256-6f27f5b52468e9e409676a4e1733625b88048d8f0a23a06f858ca0ae8c97a238-all-arm64-6f27f5b52468.cdx.json",
+    "sha256": "62f54c2b0f5199425a35f88b568d04f7f7907d957bbad776a748987f7712ae10",
+    "syftVersion": "1.55.0",
+    "format": "CycloneDX 1.7",
+    "components": 28897,
+    "versioned": 6365
+  },
+  "imageScan": {
+    "path": "sboms/lp7-policy-20261224/image.grype.json",
+    "sha256": "53467c1d070b1d18ce844567e0d495b928aabee9863fc25858dea432a6398bd5",
+    "scannerImage": "ghcr.io/anchore/grype:v0.117.0@sha256:ddf9e9f204049f3a4a0955ef70873cabab6a31432125ad4f20a490b54950a253",
+    "grypeVersion": "0.117.0",
+    "database": {
+      "schemaVersion": "v6.1.11",
+      "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-23T00:18:54Z_1798093378.tar.zst?checksum=sha256%3A201570a2b35b41bea692b4e9aa0a059a1c0dc154f2cc0e4448985db0d04fe11f",
+      "built": "2026-12-24T06:22:58Z",
+      "path": "/tmp/grype-db/6/vulnerability.db",
+      "valid": true
+    },
+    "databaseArchiveSha256": "201570a2b35b41bea692b4e9aa0a059a1c0dc154f2cc0e4448985db0d04fe11f",
+    "databaseHashLimit": "Archive checksum returned in scanner descriptor; extracted SQLite file not separately retained or hashed",
+    "matches": 1400,
+    "critical": 16,
+    "high": 341,
+    "medium": 971,
+    "low": 61,
+    "negligible": 8,
+    "unknown": 3,
+    "uniqueCriticalAdvisories": 4,
+    "uniqueHighAdvisories": 96,
+    "highWithFixedVersion": 339,
+    "highWithoutFixedVersion": 2,
+    "triage": {
+      "sha256": "afc6f9198d57a437014db88c0cb8041ce9a541441497fdad8fa7fcb0441537a2",
+      "path": "docs/security/secure-development/004-container-hardening-followup/lp7-candidate-vulnerabilities.json"
+    },
+    "warnings": [
+      "Go module matching lacks function symbols; false positives are possible.",
+      "Scanner reports one EOL-distro classification; Ubuntu support/matcher applicability needs review. No automatic upstream EOL assertion."
+    ]
+  },
+  "hostNuget": {
+    "scope": "Source and test lockfiles of host maintenance TUI, separate from container image",
+    "provider": "NuGet official VulnerabilityInfo",
+    "components": 16,
+    "sbomPath": "sboms/lp7-policy-20261224/maintenance-tui.cdx.json",
+    "sbomSha256": "aa8e7e1213113fc10a7304a997e099f46d141f3d7d28746af8c309a57f819c7d",
+    "scanPath": "sboms/lp7-policy-20261224/maintenance-tui.nuget-audit.json",
+    "scanSha256": "0683cf3aa0e1ebfacc23d10ece2b529e69ed8a4650ca4065680b9053a06196de",
+    "matches": 0,
+    "database": {
+      "feeds": [
+        {
+          "sha256": "5d353a6fcfb463426d5e4ee79612ae2dda741dca3ff96a3e24691b204141d0ec",
+          "path": "sboms/lp7-policy-20261224/nuget-feed-index.json",
+          "url": "https://api.nuget.org/v3/vulnerabilities/index.json"
+        },
+        {
+          "sha256": "6b384e85a5b47500c568c99b6df1e4dd57f81512e211964be32df9f82be57143",
+          "path": "sboms/lp7-policy-20261224/nuget-feed-base.json",
+          "url": "https://api.nuget.org/v3-vulnerabilities/2026.12.22.03.27.47/vulnerability.base.json"
+        },
+        {
+          "sha256": "d08f46f9326aaf84489b29869224ece5b0d82da9c94af524279f5fd0871bde43",
+          "path": "sboms/lp7-policy-20261224/nuget-feed-update.json",
+          "url": "https://api.nuget.org/v3-vulnerabilities/2026.12.22.03.27.47/2026.12.23.15.28.03/vulnerability.update.json"
+        }
+      ],
+      "provider": "NuGet official VulnerabilityInfo",
+      "updated": [
+        {
+          "name": "base",
+          "updated": "2026-12-22T03:27:47.8645666Z"
+        },
+        {
+          "name": "update",
+          "updated": "2026-12-23T15:28:03.2071008Z"
+        }
+      ]
+    },
+    "limitation": "Supplemental Grype run stopped after prolonged database retrieval and not counted as passed. Official NuGet base/update feeds and original NuGet.Versioning range evaluation cover all 16 exact locked versions; no code reachability or zero-day guarantee."
+  },
+  "safety": {
+    "rootless": true,
+    "minimumReserveBytes": 13451325440.0,
+    "minimumRequiredBytes": 8589934592,
+    "imageScanSamples": 43,
+    "nugetScanSamples": 1,
+    "protectedMetadataBefore": "12e8182b7268fa7f5aa1416e92c4a4c05e43bb522694b083989897d90aad5372",
+    "protectedMetadataAfter": "12e8182b7268fa7f5aa1416e92c4a4c05e43bb522694b083989897d90aad5372",
+    "protectedMetadataMatched": true,
+    "secureTrader": "Unchanged; no exec, mounts or service lifecycle action",
+    "disposableExceptions": "Syft reads the disposable candidate filesystem as root; Grype uses network only to obtain its database and an ephemeral writable cache. No credentials, personal mounts, published ports or named volumes. Own test/scanner containers removed."
+  },
+  "verification": {
+    "hostTests": "8 policy + 4 catalog binding + 1 SBOM normalization tests passed",
+    "upstreamAssertions": 22,
+    "initialFailures": [
+      "One initial fixture incorrectly expected a static eval command to be opaque; replaced by a truly malformed syntax case.",
+      "Initial scanner stdin adapter exited early; switched to the existing read-only file mount.",
+      "Pinned Grype default /.cache is unwritable; corrected both repository wrappers to an ephemeral /tmp cache.",
+      "Initial all-files hooks had passing tests but detected concurrent authorized file edits; rerun the affected hook after writes are finished.",
+      "Supplemental Grype run stopped after prolonged database retrieval; replaced by official NuGet base/update feed evaluation. HTTP-compressed feed decoding corrected before the successful range check."
+    ],
+    "coverage": "PendingRemeasurement",
+    "platform": "Mac C only, no Windows/WSL2 acceptance",
+    "checks": {
+      "preCommit": "All ten checks passed across the final targeted run and prior all-files run; concurrent-edit bookkeeping failure resolved",
+      "secretScan": "All modified/untracked nonignored paths passed",
+      "composeConfig": "Passed",
+      "diffCheck": "Passed"
+    }
+  },
+  "acceptance": "BlockedByCriticalAndHighMatchesPendingDisposition",
+  "daybreak": "NotRunInThisWorkBlock",
+  "humanApproval": "Not granted",
+  "commitPush": "Not performed",
+  "reviewSources": [
+    "https://vuln.go.dev/ID/GO-2026-6604.json",
+    "https://vuln.go.dev/ID/GO-2026-6612.json",
+    "https://vuln.go.dev/ID/GO-2026-4337.json",
+    "https://github.com/andybalholm/brotli/security/advisories/GHSA-c9gr-gmg4-2vqv",
+    "https://api.nuget.org/v3/vulnerabilities/index.json"
+  ],
+  "closeout": {
+    "observedAt": "2026-12-24T14:04:17.1631340+01:00",
+    "status": "AuthorizedLocalWorkBlockCompletedAtMandatoryReview",
+    "userDirection": "No scan is running; close out without a sequence of further scans.",
+    "additionalScans": "Not started; no scan cancellation claimed",
+    "existingEvidence": "13 targeted host tests, 22 isolated upstream assertions, exact candidate SBOM/Grype and separate official NuGet feed assessment",
+    "preCloseoutContinuity": "All 44 frozen modified/untracked nonignored files and bound raw SBOM/scan artifacts matched before closeout documentation was updated.",
+    "freshDaybreak": "Not performed; no success or replacement clearance claimed",
+    "featureAcceptance": "Still blocked by candidate dependency findings and existing feature gates",
+    "riskAcceptance": "None; no Critical/High disposition closed",
+    "secureTrader": "Unchanged by this work; no runtime action during closeout",
+    "delivery": "No commit, push or activation"
+  }
+}

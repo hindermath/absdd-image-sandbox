@@ -3,6 +3,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import unittest
 
 
@@ -21,6 +22,86 @@ class CatalogBindings(unittest.TestCase):
     def setUpClass(cls):
         cls.coverage = json.loads((EVIDENCE / "coverage-modules.json").read_bytes())
         cls.interfaces = json.loads((EVIDENCE / "interface-catalog.json").read_bytes())
+        cls.amendment = json.loads((EVIDENCE / "daybreak-source-amendment.json").read_bytes())
+
+    def assert_source(self, path, historical):
+        actual = digest(ROOT / path)
+        if actual == historical:
+            return
+        amendment = self.amendment
+        self.assertEqual("PendingRemeasurement", amendment["measurementStatus"])
+        self.assertIsNone(amendment["currentCoverageClaim"])
+        record = amendment["changedSources"][path]
+        self.assertEqual(actual, record["currentSha256"], path)
+        self.assertEqual(historical, record["historicalSha256"], path)
+        # A recorded amendment cannot bless arbitrary stale measurement bytes.
+        original = subprocess.check_output(
+            ["git", "-C", str(ROOT), "show", amendment["gitBase"] + ":" + path])
+        self.assertEqual(historical, hashlib.sha256(original).hexdigest(), path)
+
+    def test_amendment_binds_changed_sources_and_runtime_fixture(self):
+        self.assertEqual("e2454fd941e601a34ddd9536fa91716e7a7fcb10",
+                         self.amendment["gitBase"])
+        self.assertEqual("PendingRemeasurement", self.amendment["measurementStatus"])
+        self.assertIsNone(self.amendment["currentCoverageClaim"])
+        self.assertEqual({
+            "scripts/lib/workspace_storage_maintenance.py",
+            "scripts/codex-bwrap-wrapper.sh",
+            "scripts/tests/test_workspace_storage_maintenance.py",
+            "scripts/tests/test_codex_bwrap_adapter.py",
+            "scripts/tests/test_feature004_catalog_bindings.py",
+            "scripts/audit-export.sh",
+            "scripts/compose-down-with-audit.sh",
+            "scripts/maintain-workspace-storage.sh",
+            "scripts/maintain-agentic-workspace.sh",
+            "scripts/lib/maintenance_execution_context.py",
+            "scripts/maintain-agentic-brew-apps.sh",
+            "scripts/tests/test_feature004_storage_branches.py",
+            "scripts/tests/test_linux_maintenance_hardening.py",
+            "opencode.jsonc",
+            "scripts/tests/test_opencode_v2_policy.py",
+            "scripts/analyze-sbom.sh",
+            "scripts/analyze-sbom.ps1",
+            "Dockerfile",
+            "scripts/check-toolchain-pins.py",
+            "scripts/config/toolchain-pins.json",
+            "scripts/lib/toolchain-pins.psm1",
+            "scripts/smoke-test-toolchains.sh",
+            "scripts/tests/test-toolchain-pin-updates.ps1",
+            "scripts/tests/test_feature004_pin_coverage.py",
+            "scripts/tests/test_toolchain_version_pins.py",
+        }, set(self.amendment["changedSources"]))
+        for path, record in self.amendment["changedSources"].items():
+            self.assertEqual("PendingRemeasurement", record["status"])
+            self.assertEqual(digest(ROOT / path), record["currentSha256"])
+            original = subprocess.check_output(
+                ["git", "-C", str(ROOT), "show", self.amendment["gitBase"] + ":" + path])
+            self.assertEqual(hashlib.sha256(original).hexdigest(),
+                             record["historicalSha256"])
+            blob = subprocess.check_output(
+                ["git", "-C", str(ROOT), "rev-parse",
+                 self.amendment["gitBase"] + ":" + path], text=True).strip()
+            self.assertEqual(blob, record["historicalGitBlob"])
+            self.assert_source(path, record["historicalSha256"])
+        for name in ("coverage-modules.json", "interface-catalog.json"):
+            path = (EVIDENCE / name).relative_to(ROOT).as_posix()
+            original = subprocess.check_output(
+                ["git", "-C", str(ROOT), "show", self.amendment["gitBase"] + ":" + path])
+            self.assertEqual(hashlib.sha256(original).hexdigest(), digest(ROOT / path))
+        fixture = self.amendment["runtimeFixture"]
+        self.assertEqual(digest(ROOT / fixture["path"]), fixture["sha256"])
+        audit = self.amendment["auditRegression"]
+        self.assertEqual("scripts/tests/test_audit_python_isolation.py", audit["path"])
+        self.assertEqual(digest(ROOT / audit["path"]), audit["sha256"])
+        maintenance = self.amendment["maintenanceRegression"]
+        self.assertEqual("scripts/tests/test_maintenance_python_isolation.py", maintenance["path"])
+        self.assertEqual(digest(ROOT / maintenance["path"]), maintenance["sha256"])
+        cmake_brew = self.amendment["cmakeBrewRegression"]
+        self.assertEqual("scripts/tests/test_cmake_brew_security.py", cmake_brew["path"])
+        self.assertEqual(digest(ROOT / cmake_brew["path"]), cmake_brew["sha256"])
+        for key in ("opencodePolicyRegression", "opencodePolicyUpstream"):
+            record = self.amendment[key]
+            self.assertEqual(digest(ROOT / record["path"]), record["sha256"])
 
     def test_module_inventory_and_decisions(self):
         scope = ROOT / self.coverage["scopePath"]
@@ -33,7 +114,7 @@ class CatalogBindings(unittest.TestCase):
         self.assertCountEqual(paths, [m["path"] for m in modules])
         for module in modules:
             with self.subTest(path=module["path"]):
-                self.assertEqual(digest(ROOT / module["path"]), module["sourceHash"])
+                self.assert_source(module["path"], module["sourceHash"])
                 sites = list(module["decisionSites"])
                 for child in module["nestedExecutableRegions"]:
                     self.assertEqual(child["parentSourceHash"], module["sourceHash"])
@@ -57,7 +138,7 @@ class CatalogBindings(unittest.TestCase):
     def test_measurement_inputs(self):
         evidence = self.coverage["localMeasurement"]
         for path, expected in evidence["testInputs"].items():
-            self.assertEqual(digest(ROOT / path), expected, path)
+            self.assert_source(path, expected)
         for name, expected in evidence["bashFixtures"].items():
             folder = TESTS if name.startswith("test_") else FIXTURES / "bash"
             self.assertEqual(digest(folder / name), expected, name)
@@ -79,7 +160,7 @@ class CatalogBindings(unittest.TestCase):
             self.assertEqual(digest(ROOT / item["path"]), item["sha256"], item["path"])
             self.assertLessEqual(set(item["additionalPairIds"]), set(ids))
         for item in catalog["fixtureRecheck"]["paths"] + catalog["supplementalPairs"]:
-            self.assertEqual(digest(ROOT / item["path"]), item["sourceHash"], item["path"])
+            self.assert_source(item["path"], item["sourceHash"])
         rows = catalog["localShellCases"]
         self.assertTrue(all(x["interfaceId"] in ids for x in rows))
         counts = Counter((x["interfaceId"], x["variant"]) for x in rows)

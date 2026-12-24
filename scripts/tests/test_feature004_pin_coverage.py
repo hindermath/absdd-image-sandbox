@@ -139,8 +139,17 @@ class PinValidationCoverageTests(unittest.TestCase):
         for arch in ("amd64", "arm64"):
             with self.subTest(arch=arch):
                 self.check_mutation("Dockerfile", lambda text, arch=arch:
-                                    re.sub(rf'({arch}\) actionlint_arch="{arch}"; actionlint_sha256=")[0-9a-f]+',
-                                           r'\g<1>0', text), "hashes for actionlint")
+                                    re.sub(rf'({arch}\) go_arch="{arch}"; go_sha256=")[0-9a-f]+',
+                                           r'\g<1>0', text), "SHA-256 verification for Go")
+
+    def test_go_source_identity_and_verified_compiler(self):
+        for _, (package, _, _) in PINS.REQUIRED_OPERATIONAL_TOOLS.items():
+            with self.subTest(package=package):
+                self.check_mutation("scripts/config/toolchain-pins.json",
+                                    lambda text: text.replace(package, "example.invalid/tool"),
+                                    f"Go module mismatch: {package}")
+        self.check_mutation("Dockerfile", lambda text: text.replace("GOSUMDB=sum.golang.org", "GOSUMDB=off"),
+                            "local compiler and module checksum database")
 
     def test_mcr_sdk_and_runtime_reject_missing_digests(self):
         for stage, key in (("dotnet-base", "baseImage"),

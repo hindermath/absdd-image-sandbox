@@ -28,7 +28,7 @@ class OpenCodePolicyTests(unittest.TestCase):
     def setUp(self):
         self.config = load_config()
 
-    def test_every_previous_rule_is_preserved_in_order(self):
+    def test_previous_rules_preserved_except_reviewed_security_restrictions(self):
         previous = json.loads(
             (ROOT / "scripts/tests/fixtures/opencode-v1-policy.json").read_text()
         )
@@ -37,6 +37,12 @@ class OpenCodePolicyTests(unittest.TestCase):
             if isinstance(values, str):
                 values = {"*": values}
             for resource, effect in values.items():
+                # The reviewed V2 correction removes automatic shell grants
+                # and blocks grep because it does not enforce read path denies.
+                if action == "bash" and effect == "allow":
+                    continue
+                if action == "grep":
+                    effect = "deny"
                 expected.append({
                     "action": {"bash": "shell", "task": "subagent"}.get(action, action),
                     "resource": resource,
@@ -52,7 +58,13 @@ class OpenCodePolicyTests(unittest.TestCase):
 
     def test_effective_security_examples(self):
         cases = [
-            ("shell", "git status --short", "allow"),
+            ("shell", "git status --short", "ask"),
+            ("shell", "git branch --delete synthetic", "ask"),
+            ("shell", "git remote set-url origin https://example.invalid/repo", "ask"),
+            ("shell", "git diff --output=synthetic-output", "ask"),
+            ("shell", "git show --ext-diff", "ask"),
+            ("shell", "pwd", "ask"),
+            ("grep", "synthetic-pattern", "deny"),
             ("shell", "git push origin main", "ask"),
             ("shell", "rm -rf /workspace", "deny"),
             ("shell", "curl https://example.org", "ask"),
@@ -72,6 +84,12 @@ class OpenCodePolicyTests(unittest.TestCase):
                             and fnmatch.fnmatchcase(resource, rule["resource"])):
                         result = rule["effect"]
                 self.assertEqual(result, expected)
+
+    def test_no_automatic_shell_or_grep_authority(self):
+        # Model calls are unnecessary: inspect the complete baseline contract.
+        for rule in self.config["permissions"]:
+            if rule["action"] in {"shell", "grep"}:
+                self.assertNotEqual(rule["effect"], "allow", rule)
 
     def test_package_and_pin_registry_follow_v2(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
