@@ -464,29 +464,29 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 789687 lines |
+| Textbasis / Text base | 789719 lines |
 | Textdateien / Text files | 3002 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-28..2026-12-24 |
 | Aktivtage / Active days | 118 |
-| Relevante Commits / Relevant commits | 431 |
-| Zeilen je Aktivtag / Lines per active day | 6692.3 |
+| Relevante Commits / Relevant commits | 432 |
+| Zeilen je Aktivtag / Lines per active day | 6692.5 |
 | Peak-Tag im Fenster / Peak day in window | 2026-12-19 / 157682 |
 | Peak-Woche im Fenster / Peak week in window | 2026-10-25 / 266277 |
 | Laengste Serie / Longest streak | 8 days |
 | Speedup vs. 80 lines/day | 83.7x |
 | Speedup vs. 100 lines/day | 66.9x |
-| Methodik / Methodology | v2; source `576466b63c06` |
+| Methodik / Methodology | v2; source `b98740fb36b0` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.0% | 97
 Tests                           [#...................]   3.8% | 30037
-Dokumentation / Documentation   [############........]  57.7% | 455496
+Dokumentation / Documentation   [############........]  57.7% | 455813
 Skripte / Scripts               [#...................]   5.8% | 46190
 Konfiguration / Configuration   [#####...............]  24.6% | 194412
 Daten und Medien / Data and media [....................]   0.0% | 0
-Sonstiger Text / Other text     [##..................]   8.0% | 63455
+Sonstiger Text / Other text     [##..................]   8.0% | 63170
 ```
 
 Die Balken teilen die aktuelle getrackte Textbasis in stabile Kategorien. Prozent und Zeilenwert sind die genaue, textorientierte Aussage.
@@ -617,7 +617,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [#############.......] 6692.3
+Visible repository [#############.......] 6692.5
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -643,6 +643,6 @@ DE: Das Fenster beginnt am 2025-12-28 und endet am 2026-12-24. Es enthaelt 118 a
 | 2026-09 | 61410 |
 | 2026-10 | 325107 |
 | 2026-11 | 82872 |
-| 2026-12 | 315558 |
+| 2026-12 | 315590 |
 
 <!-- project-statistics-v2:end -->
