@@ -51,6 +51,26 @@ Five Bash tests passed and one needed optional parsers. The three
 historical LP7 test images were removed after preserving their evidence.
 T059 requires a new ARM64 build.
 
+## Git-Lieferung / Git delivery
+
+DE: [PR #171](https://github.com/hindermath/absdd-image-sandbox/pull/171)
+lieferte `2b1a672` mit 25 erfolgreichen Prüfungen, zwei ausgelassenen
+Update-Jobs und keinem offenen Thread per Admin-Bypass. Der Merge
+`99c0ecd` und das lokale main stimmten überein (0/0). Gegenüber
+`6e25a85` änderten sich 199 Dateien (+81.625/−4.652), davon 70
+Intake-Dateien (+50.643/−687). Der anschließende
+[GitHub-Job](https://github.com/hindermath/absdd-image-sandbox/actions/runs/51619802123)
+deutete drei archivierte Markdown-Texte als pip-Paketlisten.
+Die Korrektur ändert ihre Endung von `.txt` zu `.md` ohne Inhaltsänderung.
+
+EN: PR #171 delivered `2b1a672` with 25 passing checks, two skipped update
+jobs and no unresolved threads using the authorized admin bypass. Local
+main matched merge `99c0ecd` (0/0). Compared with `6e25a85`, 199 files
+changed (+81,625/−4,652), including 70 intake files (+50,643/−687).
+The subsequent GitHub job interpreted three archived Markdown documents
+as pip package lists. The correction changes their extension from `.txt`
+to `.md` with identical file contents.
+
 ## Umfang beim ersten Berichtsstand / Scope at first report
 
 DE: Vergleich von `6e25a85` mit dem ersten Commit, der diesen Bericht
