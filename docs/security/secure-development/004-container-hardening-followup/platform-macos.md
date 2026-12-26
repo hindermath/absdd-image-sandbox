@@ -1,5 +1,83 @@
 # macOS ARM64: getrennter Kandidat / separate candidate
 
+## 26.12.2026 · Mac C · T059 · Teilnachweis / Partial evidence
+
+DE: Auf Apple Silicon lief ein isolierter Test mit nativer Rootless-Verbindung.
+Basis `9d63f0413d431869c86156b70de88aa78ba99bf8`. Die 23 Build-Eingaben
+stammten aus Git. Das verwendete Testimage ist ein Derivat. Es gibt keine
+Abnahme des unveränderten Dockerfiles oder des Webzugangs. Die getrennte
+[Messdatei](mac-c-runtime-2026-12-26.json) enthält Eingabehashes, Argumente,
+Schichtbezug, Grenzen und Prüfsummen der lokalen Ausgaben.
+
+EN: Apple Silicon used a separate native rootless connection. The 23 build
+inputs came from the Git revision above. The tested image was a derivative.
+Neither the unchanged Dockerfile nor web access is accepted. The linked
+measurement file records input hashes, arguments, layer identity, limits
+and digests of local outputs.
+
+| UTC · 26.12.2026 | Ergebnis / Result |
+| --- | --- |
+| 16:56:03–17:40:40 | Swift 6.4.2, TLS-Abbruch / connection ended, curl 56 |
+| 17:42:34–18:03:24 | 45 Cache-Schritte / cached steps, erneut / repeat curl 56 |
+| 18:07:22–18:40:28 | 66 geprüfte Bytebereiche / verified ranges, 1102122483 bytes |
+| 18:40:40–19:07:27 | Swift-Signatur und Schlüsselbindung gültig / signature and signer verified. Stopp bei / stopped at 10660524032 bytes free |
+| 19:09:27–19:47:14 | Fortsetzung ab Schicht 49 / continued from layer 49, exit 0 |
+| 19:47–19:49 | Offline-Profile und ARM64-Verträge / offline profiles and ARM64 contracts |
+
+DE: Die ersten beiden Versuche verwendeten das Original mit `--pull`.
+Im temporären Dockerfile ersetzte ein schreibgeschützter Mount den
+Swift-Archivdownload. Die Signaturprüfung bestätigte den vorgegebenen
+Fingerabdruck. GPG meldete fehlendes persönliches Vertrauen in den Schlüssel.
+Nach dem Speicherstopp wurde die lokale Schicht 49 per ID festgelegt.
+Die Fortsetzung nutzte die ursprünglichen ARG-Werte, `--pull=never` und einen
+eigenen npm-Cache, der vor dem Speichern der Schicht entfernt wurde.
+Kein Rosetta- oder AMD64-Ersatz. Der niedrigste gemessene Platz in allen
+Builds betrug 9,93 GiB. Stoppgrenze 10 GiB, geforderte Reserve 8 GiB.
+
+EN: The first two attempts used the original with `--pull`. The temporary
+Dockerfile used a read-only mount for the Swift archive. Verification
+confirmed the required signer. GPG warned that the key lacked personal
+trust. After the storage stop, the continuation used the exact local layer
+49, original ARG values, `--pull=never` and a private npm cache removed
+before committing the layer. No Rosetta or AMD64 fallback. Minimum observed
+free space was 9.93 GiB with a 10 GiB stop threshold and 8 GiB required.
+
+**linux/arm64 · all · 10245161299 bytes**
+`sha256:32e4e039fde4d1ff20d74341cc8a4b4d5923b86ec1561a30fbefc1fbd27cf37d`
+
+| Prüfung / Check | Standard / Default | Schreibgeschützt / Read-only |
+| --- | --- | --- |
+| Root-Dateisystem / Root filesystem | rw | ro |
+| adedev UID/GID | 1655/1655 | 1655/1655 |
+| CapPrm, CapEff, CapBnd, CapAmb | 0 | 0 |
+| NoNewPrivs | 1 | 1 |
+| Hostports / Host ports | 0 | 0 |
+| JSON, Markdown → PDF, Sprachen / languages | 0, 0, 0 | 0, 0, 0 nach Anpassung / after adjustment |
+
+DE: Die abgeleiteten Compose-Einmalprofile nutzten nur flüchtige
+Testverzeichnisse, keine persönlichen Bindings, keine Env-Datei und
+kein Netzwerk. Zunächst scheiterte der Codex-Sitzungsstart am
+schreibgeschützten Home. Ein flüchtiges Verzeichnis für
+`/home/adedev/smoke-tests` behob das. Das Entpacken scheiterte danach an
+256 MiB Cache. Mit 768 MiB für Cache und Copilot wurden 413 MiB im Cache
+belegt. Die Sprachtests liefen mit .NET, Java, Go, Rust, Python und Swift
+sowie PowerShell und Node.js. Die absichtlich fehlende lokale Referenz
+wurde erkannt. Der PDF-Test bestätigt keine Barrierefreiheit.
+Der gesonderte ARM64-Vertragstest mit zehn Fällen lief als Container-UID 0
+unter Rootless, ohne Capabilities und ohne Netzwerk. Kein Modellaufruf,
+kein Webserver, kein Browser, kein SSH- oder Editorzugang zum Container.
+
+EN: The derived one-off Compose profiles used only temporary test paths,
+no personal mounts, environment file or network. Initial Codex session
+startup failed on the read-only home. A temporary smoke-tests directory
+fixed it. Package extraction then ran out of space with a 256 MiB cache.
+With 768 MiB limits for cache and Copilot, cache use reached 413 MiB.
+Language checks exercised .NET, Java, Go, Rust, Python, Swift, PowerShell
+and Node.js. The deliberately missing link was detected. PDF accessibility
+remains unverified. A separate ten-case ARM64 contract test used container
+UID 0 under rootless Podman with no capabilities or network. No model turn,
+web server, browser, SSH login or editor attachment to the container.
+
 ## 2026-12-24 · Daybreak-Korrekturen / Daybreak remediation
 
 DE: [Lokale Korrekturen](daybreak-remediation.md) und

@@ -1,5 +1,101 @@
 # Secure-Coding-Prüfung / Secure coding review
 
+## 26.12.2026 · Mac C · Q2/Q4 · T043, T044, T053
+
+DE: [Teilwerte je Datei und Modus](mac-c-measurement-2026-12-26.json) gehören
+zu `9d63f04` plus lokalen Testkorrekturen. Die Referenzkataloge behalten
+ihren historischen Inhalt. Die neue Messung enthält die aktuellen Dateihashes,
+die Hashes beider Kataloge und die Prüfsummen der vor dem Aufräumen erfassten
+Rohdaten. 14 Modul- und 27 Modusbindungen weichen vom historischen Stand ab.
+Die [Änderungsliste](daybreak-source-amendment.json) hält beide Seiten fest.
+Die Python-Datei `workspace_storage_maintenance.py` hat 348 statt 342 Zweige.
+Der Intake-Test hat durch den expliziten Temp-Pfad 258 statt 256 Ausgänge.
+Es gibt keine Übertragung früherer Quoten und keinen endgültigen Freeze.
+
+EN: [Per-file and per-mode observations](mac-c-measurement-2026-12-26.json)
+cover `9d63f04` with local fixture fixes. Both historical catalogs remain
+intact. The supplement records current file hashes, catalog hashes and raw
+digests before disposal. The amendment tracks changes affecting 14 modules
+and 27 modes. The storage helper now has 348 Python branches, up from 342.
+The explicit temporary path brings the intake test from 256 to 258 outcomes.
+Earlier rates do not carry over. The final freeze is pending.
+
+| Messung / Measurement | ≥ 85 % | < 85 % | Ohne Zweige / No branches |
+| --- | ---: | ---: | ---: |
+| Bash | 14 | 39 | 3 |
+| PowerShell | 21 | 33 | 0 |
+| Python | 14 | 0 | 0 |
+
+DE: Pro Datei zählen ausgeführte gegenüber möglichen Ausgängen. Drei
+Weiterleitungen haben eigene Erfolgs- und Fehlerbelege ohne Prozentwert.
+Bash mit tree-sitter 0.25.2 und tree-sitter-bash 0.25.0 prüfte 663 von
+670 Fällen. Sieben Fälle für Hook und Scanner entfielen. Test 423 erkennt
+jetzt den isolierten Python-Aufruf. Test 560 vergleicht eine feste Zieldatei
+und prüft weiterhin die erzeugte Laufkennung. PowerShell 7.7.1 verglich 305
+Original- und instrumentierte Fälle einschließlich 30 nativer Kindprozesse
+und zwei Vorlagen. Zwei Scannerfälle entfielen. 13 neue Offline-Fälle prüfen
+unter anderem Version, Prüfsummen und die Lernendendokumentation.
+`toolchain-pins.psm1` stieg von 223 auf 232 der 345 Ausgänge.
+Python 3.11.14 mit coverage.py 7.10.7 bildet je Datei die Vereinigung der
+ausgeführten Kanten aus A, B und dem korrigierten C-Lauf. Jede Kante zählt
+einmal. Die Zahlen ersetzen keine unabhängige Prüfung.
+
+EN: Each file counts observed outcomes against possible outcomes. Three
+forwarders have separate success and error evidence without a percentage.
+Bash with tree-sitter 0.25.2 and tree-sitter-bash 0.25.0 exercised 663 of
+670 cases, excluding seven hook and scanner cases. Case 423 recognises
+isolated Python. Case 560 uses a stable result path and still validates
+the generated run ID. PowerShell 7.7.1 compared 305 original and instrumented
+cases including 30 native children and two templates. Two scanner cases
+were excluded. Thirteen new offline cases check versions, hashes and learner
+documentation. The pin module rose from 223 to 232 of 345 outcomes.
+Python 3.11.14 with coverage.py 7.10.7 uses the union of executed arcs per
+file from A, B and corrected C. Each arc counts once. Independent review is due.
+
+| Q2 · Auswahl / Selection | Bestanden / Passed | Fehler / Failed | Skips |
+| --- | ---: | ---: | ---: |
+| A · erste zwei Gruppen / first two groups | 74 | 0 | 0 |
+| B · Gruppen / groups 3–6 | 141 | 0 | 10 |
+| C · Feature 004 auf Host / host | 330 | 0 | 4 |
+
+DE: Die Auswahl lässt die Module für Pre-Push und Gitleaks sowie fünf
+Einzeltests mit Scannerbezug oder vollständigem Bash-Durchlauf aus.
+Testdoppel bleiben lokal. C enthält fünf echte TUI-Prozesstests und zwei
+Workshop-Tests. Die vier Containerfälle gehören zu Q5. C meldete LIE010
+beim ersten Intake-Fehlertest. Der Einzellauf ohne Instrumentierung bestand,
+unter Instrumentierung lag das Testverzeichnis außerhalb von TMPDIR.
+Der Test übergibt die Vorlage nun direkt an mktemp. Die Schutzprüfung bleibt
+unverändert. Nach Rücknahme einer doppelten Hashanpassung bestand der
+Wiederholungslauf in 221,7 Sekunden mit vier Skips. Die Tabelle zeigt
+diesen Lauf. Die fünf Bindungstests und der PowerShell-Test bestanden.
+
+EN: The selection omits the pre-push and Gitleaks modules and five individual
+tests involving scanners or the full Bash run. Doubles remain local. C
+includes five real terminal UI process tests and two workshop tests. The
+four container cases belong to Q5. C initially returned LIE010. The
+standalone test passed without instrumentation. Under instrumentation the
+fixture directory was outside TMPDIR. The fixture now passes an explicit
+template to mktemp. The guard stays intact. After reverting a duplicate
+hash update the rerun passed in 221.7 seconds with four skips. The table
+shows that run. All five binding tests and the PowerShell replay passed.
+
+DE: 95 öffentliche Modi und sieben kritische Bedienabläufe ergeben 102.
+Neun interne Grenzen bleiben separat. Die Zuordnung belegt für mindestens
+84 der 102 ein lokales Positiv-/Negativpaar. Nur bei einem öffentlichen
+Modus sind in dieser Teilauswertung alle Varianten beobachtet, und dessen
+historische Quellbindung hat sich geändert. Lokale Paare erreichen 37
+der 44 geänderten und sieben der 17 neuen Modi. Gefordert sind 82 vollständige
+Modi und alle neuen und geänderten Varianten. Fehlende Zuordnungen sind
+kein Beleg für einen fehlgeschlagenen Test. Keine Freigabe.
+
+EN: 95 public modes and seven critical UI flows make 102. Nine internal
+boundaries stay separate. At least 84 of 102 have a mapped local positive
+and negative pair. Only one public mode has every variant observed in this
+subset and its historical source binding changed. Local pairs cover 37 of
+44 changed and seven of 17 new modes. At least 82 complete modes and all new
+and changed variants are required. Missing mappings do not imply failed
+tests. No approval.
+
 ## LP1–LP6 · T043 / T044 / T053 · Mac C · 2026-12-23 UTC
 
 **Basis / Base** `6e25a85e5eb1fd3b23ed22df505680612c08cb35` · macOS 27.3.1 arm64

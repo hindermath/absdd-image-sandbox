@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "SecureDevelopmentGateEvidence",
+  "contextId": "004-container-hardening-followup",
+  "gate": "image-impact",
+  "mode": "development",
+  "createdAt": "2026-12-26T16:59:32Z",
+  "review": {
+    "owner": "Repository Maintainer",
+    "reviewer": "Codex, local technical evidence reconciliation only",
+    "reviewedAt": "2026-12-26T16:59:32Z",
+    "reviewDue": "2027-01-09",
+    "residualRisk": "Platform, release, coverage and human decisions are outstanding. No risk accepted.",
+    "reevaluationTrigger": "Changed inputs, host, baseline, image or review decision, and before use"
+  },
+  "assessments": [
+    {
+      "id": "FINAL-CANDIDATE",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/platform-parity.md",
+      "nextAction": "Review final native builds, image identities, matching inventories and required dispositions before distribution. Prior CI is limited to the merged head.",
+      "owner": "Platform and Security Review",
+      "dueAt": "2027-01-09"
+    }
+  ],
+  "outcome": "Blocked",
+  "externalComparisonBoundary": "HOSK/GWDG: ExternalComparison only; never local evidence",
+  "acceptedRisks": [],
+  "verificationScope": "Local interim evidence on 9d63f04 plus working-tree corrections. Review date is a proposed technical checkpoint.",
+  "imageChecks": {
+    "build": "Partly Fulfilled",
+    "compose": "Fulfilled",
+    "toolchain": "Partly Fulfilled",
+    "ociDigest": "Not Assessed",
+    "sbom": "Not Assessed",
+    "secrets": "Not Assessed",
+    "mounts": "Partly Fulfilled",
+    "network": "Partly Fulfilled",
+    "ci": "Partly Fulfilled"
+  }
+}

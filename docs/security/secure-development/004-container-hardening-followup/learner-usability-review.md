@@ -1,5 +1,20 @@
 # Betreuter Lernenden-Pilot / Supervised learner pilot
 
+## 2026-12-26 · T066 · Open
+
+DE: Freigegeben sind Build und Offline-Prüfungen. Für das folgende Protokoll
+fehlen Teilnahmefreigabe und betreute Laufzeit. Keine Beobachtungen,
+Fehlversuche oder Zeitwerte erfasst. Learning Review plant den Pilot vor
+der Erstnutzung je Zielgruppe und Plattform nach Freigabe mit Testdaten.
+Der [Zugangsweg](../../../fuer-lernende/vscode-dev-containers.md) endet ohne
+bestätigte Anmeldung bei der Lernbegleitung.
+
+EN: Only the build and offline checks were authorised. Participation and
+supervised runtime approval are missing. No observations, failed attempts or
+times were recorded. Learning Review schedules the protocol below for each
+audience and platform before first use, with approval and synthetic data.
+Without confirmed login, the access path ends with the instructor.
+
 **Stand 2026-10-31: Open.** Es hat noch keine Teilnahme und keine
 Barrierefreiheits- oder Nutzungsabnahme stattgefunden. Owner: Learning/A11Y
 Review. Nächste Aktion: freiwillige Teilnehmende und einen betreuten Termin

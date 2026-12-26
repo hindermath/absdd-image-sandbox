@@ -73,7 +73,9 @@ set_fixture_manifest_hashes() {
   done < <(sdh_jq -r '.orderedTargets[].path' "$manifest")
 }
 
-fixture_repo="$(mktemp -d)"
+# On macOS an implicit mktemp directory can fall outside the caller's TMPDIR.
+# Use the same root as sdh_assert_fixture_fault_scope, including paths with spaces.
+fixture_repo="$(mktemp -d "${TMPDIR:-/tmp}/sdh-intake.XXXXXXXXXX")"
 cleanup() {
   rm -rf -- "$fixture_repo"
 }

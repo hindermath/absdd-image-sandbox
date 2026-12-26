@@ -1,5 +1,13 @@
 # Ubuntu/WSL2 / Ubuntu on WSL2
 
+## 26.12.2026 · T061 · Open
+
+DE: Mac C bietet keine Ubuntu-WSL2-Umgebung. [Q5](../../../../specs/004-container-hardening-followup/quickstart.md)
+erfordert einen eigenen Linux-Checkout, lokale Rootless-Laufzeit als Nutzer
+ohne Root-Rechte, Bash und PowerShell 7 auf AMD64. Keine Ausführung oder Image-ID.
+EN: Mac C has no Ubuntu WSL2 environment. Q5 needs a Linux checkout and its
+own non-root runtime, Bash and PowerShell 7 on AMD64. No run or image ID.
+
 **Stand 2026-10-31: UPD-AMD64 Open/Blocked.** Eine getrennte Ubuntu/WSL2-
 Umgebung mit Checkout im Linux-Dateisystem, Bash und PowerShell 7, UID
 ungleich 0, eigenem rootless Podman, nativem `linux/amd64`-Build

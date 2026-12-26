@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "004-container-hardening-followup",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Feature 004 offline verification, access and evidence handoff",
+      "decision": "UpdateRequired",
+      "rationale": "The test candidate requires an explicit identity. An offline test does not grant browser access or runtime acceptance.",
+      "documents": [
+        "docs/fuer-lernende/vscode-dev-containers.md",
+        "docs/betrieb/README.md",
+        "specs/004-container-hardening-followup/quickstart.md",
+        "docs/accessibility/004-container-hardening-followup.md",
+        "docs/security/secure-development/004-container-hardening-followup/documentation-review.md"
+      ],
+      "owner": "Repository Maintainer and Learning Review",
+      "audiences": [
+        "Learners",
+        "Instructors",
+        "Maintainers",
+        "Security reviewers"
+      ],
+      "readerPaths": [
+        "Learner index to sandbox access",
+        "Operations index to current test status"
+      ],
+      "canonicalSource": "Feature 004 quickstart and controlled evidence in docs/security/secure-development/004-container-hardening-followup",
+      "navigationImpact": "Keep the access page linked by the learner index. Link the current status from that page and the operations index.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first and equivalent English second at CEFR B2.",
+      "languagePartners": [],
+      "platformAndExampleProof": "Mac C host, PowerShell 7 or Bash. Static Compose configuration only for the reader example. No web, Windows, WSL2 or accessibility approval.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/documentation-review.md",
+      "risk": "Confusing offline checks with approved access could lead to unauthorised port publication.",
+      "criticality": "Security",
+      "reevaluationTrigger": "Changes to access, port binding, image, target platform or delivery through a Home runtime."
+    }
+  ]
+}

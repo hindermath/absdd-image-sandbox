@@ -9,9 +9,10 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-IMAGE = "sha256:432b0091feedbd8d8d47c1d169db602424361537090e64940e391aa09e49ba7c"
 CATALOG = "docs/security/secure-development/004-container-hardening-followup/interface-catalog.json"
 FILES = (
+    "scripts/tests/feature004_sources.py",
+    "docs/security/secure-development/004-container-hardening-followup/daybreak-source-amendment.json",
     CATALOG, "scripts/codex-bwrap-wrapper.sh", "scripts/container-entrypoint.sh",
     "scripts/install-home-baseline-reference.sh", "scripts/sync-home-baseline-runtime.sh",
     "scripts/opencode-tui.sh", "scripts/opencode-tui-mini.sh", "scripts/opencode-web.sh",
@@ -25,6 +26,12 @@ FILES = (
 @unittest.skipUnless(os.environ.get("ADE_TEST_ARM64_CONTRACTS") == "1", "isolated Podman run only")
 class Arm64Contracts(unittest.TestCase):
     def test_isolated_contracts(self):
+        image = os.environ.get("ADE_TEST_ARM64_IMAGE", "")
+        self.assertRegex(image, r"\Asha256:[0-9a-f]{64}\Z", "Select the isolated candidate by immutable ID")
+        metadata = subprocess.check_output(
+            ["podman", "image", "inspect", "--format", "{{.Os}}/{{.Architecture}}", image],
+            text=True, timeout=15).strip()
+        self.assertEqual("linux/arm64", metadata)
         with tempfile.TemporaryFile() as bundle:
             with tarfile.open(fileobj=bundle, mode="w") as archive:
                 for name in FILES:
@@ -36,7 +43,7 @@ class Arm64Contracts(unittest.TestCase):
                 "podman", "run", "--pull=never", "--rm", "-i", "--network=none",
                 "--read-only", "--no-healthcheck", "--cap-drop=ALL", "--security-opt=no-new-privileges",
                 "--tmpfs=/tmp:rw,exec,nosuid,nodev,size=128m", "--user=0:0",
-                "--workdir=/tmp", "--entrypoint=/bin/bash", IMAGE, "-euc",
+                "--workdir=/tmp", "--entrypoint=/bin/bash", image, "-euc",
                 "mkdir case && cd case && tar --no-same-owner -xf - && "
                 "exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp LANG=C.UTF-8 "
                 "ADE_ISOLATED_ARM64=1 python3 -B -m unittest -v "

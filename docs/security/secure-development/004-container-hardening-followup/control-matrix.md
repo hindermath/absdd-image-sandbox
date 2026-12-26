@@ -1,5 +1,18 @@
 # Kontrollmatrix Feature 004 / Feature 004 control matrix
 
+## 26.12.2026 · T053 · Mac C
+
+DE: 50 eindeutige CL-IDs. G01 bis G10 haben der Reihe nach 3, 6, 3, 5, 7,
+16, 5, 1, 2 und 2 Zuordnungen. Jede Zeile behält das gleich nummerierte
+H-344- und AC-H-344-Paar. [Übergabe](handoff.md) und
+[Prüfregister](checkpoints.md) unterscheiden Prüfstand und formale Abnahme.
+Keine Zeile wird durch bloßes Vorhandensein einer Datei erfüllt.
+
+EN: The 50 distinct CL IDs map to G01 through G10 in groups of 3, 6, 3, 5,
+7, 16, 5, 1, 2 and 2. Each row keeps the matching H-344 and AC-H-344 pair.
+The handoff and checkpoints distinguish observations from formal acceptance.
+A file alone cannot close a control.
+
 ## Mac C · LP1–LP6 · 2026-12-23
 
 DE: Die Zuordnung der 50 Kontroll-IDs zu G01–G10, H-344 und AC-H-344

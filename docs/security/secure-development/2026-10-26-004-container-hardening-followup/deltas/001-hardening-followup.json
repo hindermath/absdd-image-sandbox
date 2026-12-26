@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "SecureDevelopmentGateEvidence",
+  "contextId": "004-container-hardening-followup",
+  "gate": "delta",
+  "mode": "development",
+  "createdAt": "2026-12-26T16:59:32Z",
+  "review": {
+    "owner": "Repository Maintainer",
+    "reviewer": "Codex, local technical evidence reconciliation only",
+    "reviewedAt": "2026-12-26T16:59:32Z",
+    "reviewDue": "2027-01-09",
+    "residualRisk": "Platform, release, coverage and human decisions are outstanding. No risk accepted.",
+    "reevaluationTrigger": "Changed inputs, host, baseline, image or review decision, and before use"
+  },
+  "assessments": [
+    {
+      "id": "G004-01",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`control-matrix.md`, `input-bindings.md`",
+      "owner": "Maintainer",
+      "reviewer": "Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "50er-Matrix nach finalen Änderungen reviewen; vor US3; bei Quellenwechsel."
+    },
+    {
+      "id": "G004-02",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`platform-parity.md`, `threat-model.md`",
+      "owner": "Maintainer",
+      "reviewer": "Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "Rechte, Mounts und Egress prüfen; vor Runtime; bei Compose-/Mountwechsel."
+    },
+    {
+      "id": "G004-03",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`platform-parity.md`, optionale Read-only-Konfiguration",
+      "owner": "Maintainer",
+      "reviewer": "Platform Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "Variante isoliert prüfen; vor Nutzung der Variante; bei neuem Schreibort."
+    },
+    {
+      "id": "G004-04",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`coverage-modules.json`, `interface-catalog.json`, `secure-coding-review.md`, `msl-applicability.md`",
+      "owner": "Maintainer",
+      "reviewer": "unabhängiger Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "Nenner, Zweige und Fälle messen; vor Code-Freeze; bei Quell-/Katalogwechsel."
+    },
+    {
+      "id": "G004-05",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`dependency-audit.md`",
+      "owner": "Maintainer",
+      "reviewer": "Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "Downloads, Pins und Herkunft prüfen; vor Image-Build; bei Abhängigkeitswechsel."
+    },
+    {
+      "id": "G004-06",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`agent-security-review.md`",
+      "owner": "Maintainer",
+      "reviewer": "Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "Sechs Clients und effektive Updates/Overrides prüfen; vor Agentennutzung; bei Versions-/Konfigwechsel."
+    },
+    {
+      "id": "G004-07",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`audit-retention-review.md`, `gdpr-applicability.md`",
+      "owner": "Maintainer",
+      "reviewer": "Security und Privacy Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "Export, 30-Tage-Auswahl und Stopp isoliert prüfen; vor auditpflichtigem Betrieb; bei Datenfluss-/Fristwechsel."
+    },
+    {
+      "id": "G004-08",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`supply-chain-evidence.md`, finale SBOM",
+      "owner": "Maintainer",
+      "reviewer": "Security und Rights Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "T063/T064 nach finalem Image; vor Weitergabe; bei Image-/Lizenzwechsel. Kein vorgezogener Abschluss."
+    },
+    {
+      "id": "G004-09",
+      "applicability": "Open",
+      "implementation": "Not Assessed",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`regulatory-applicability.md` und Rechtsdetaildateien",
+      "owner": "Repository Owner",
+      "reviewer": "qualifizierter Privacy/Legal Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "O-344-HUMAN: Land, Rolle und Pflicht entscheiden; vor betroffener Nutzung/Weitergabe, bei Rollenwechsel. Kalenderfrist durch Owner festlegen."
+    },
+    {
+      "id": "G004-10",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`crypto-tls-inventory.md`",
+      "owner": "Maintainer",
+      "reviewer": "Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "TLS/Signaturen und Migration prüfen; vor finalem Code-Freeze; bei Profilwechsel. Keine agentische Rotation."
+    },
+    {
+      "id": "G004-11",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`preset-assurance-review.md`, datierter Assurance-Kontext",
+      "owner": "Maintainer",
+      "reviewer": "unabhängiger Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "15 Presets und Mutationsfälle prüfen; vor Review; quartalsweise, anlassbezogen und am 3. Oktober."
+    },
+    {
+      "id": "G004-12",
+      "applicability": "Open",
+      "implementation": "Not Assessed",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`cloud-autonomy-applicability.md`, `cloud-compliance-assurance.md`",
+      "owner": "Repository Owner",
+      "reviewer": "Architecture Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "O-344-CLOUD: C3A/C5 und Providerrolle entscheiden; vor Cloud-/Providererweiterung, bei Hosting-/Registrywechsel. Kalenderfrist durch Owner festlegen."
+    },
+    {
+      "id": "G004-13",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`agent-parity-review.md`, `documentation-review.md`",
+      "owner": "Maintainer",
+      "reviewer": "Learning/Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "Agentenflächen und DE/EN-Leserpfade prüfen; vor Übergabe; bei gemeinsamer Regel-/Textänderung."
+    },
+    {
+      "id": "G004-14",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`docs/accessibility/004-container-hardening-followup.md`, `learner-usability-review.md`",
+      "owner": "Learning/A11Y Review",
+      "reviewer": "unabhängiger Reviewer",
+      "dueAt": "2027-01-09",
+      "nextAction": "Manuelle WCAG-/Erstnutzungsprüfung organisieren; vor A11Y-/unbegleitetem Erstnutzungsclaim; bei UI-/Dokumentationsänderung."
+    },
+    {
+      "id": "G004-15",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`platform-macos.md`",
+      "owner": "Maintainer",
+      "reviewer": "Platform Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "ARM64-Kandidaten und OpenCode Web getrennt nach Q5 prüfen, vor begrenzter technischer Übergabe; bei Head-/Imagewechsel."
+    },
+    {
+      "id": "G004-16",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`platform-windows.md`",
+      "owner": "Windows Platform Review",
+      "reviewer": "unabhängiger Reviewer",
+      "dueAt": "2027-01-09",
+      "nextAction": "UPD-AMD64: Windows-Host/Podman und OpenCode Web getrennt nach Q5 prüfen, vor AMD64-Nutzungsclaim; bei Head-/Imagewechsel. Fehlender Runner bleibt Open/Blocked."
+    },
+    {
+      "id": "G004-17",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`platform-wsl2.md`",
+      "owner": "Ubuntu/WSL2 Platform Review",
+      "reviewer": "unabhängiger Reviewer",
+      "dueAt": "2027-01-09",
+      "nextAction": "UPD-AMD64: rootless WSL2 und OpenCode Web getrennt nach Q5 prüfen, vor AMD64-Nutzungsclaim; bei Head-/Imagewechsel. Fehlender Runner bleibt Open/Blocked."
+    },
+    {
+      "id": "G004-18",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "docs/security/secure-development/004-container-hardening-followup/checkpoints.md",
+      "scope": "`independent-review.md`, `handoff.md`",
+      "owner": "Repository Owner",
+      "reviewer": "unabhängiger Security Review",
+      "dueAt": "2027-01-09",
+      "nextAction": "T068 und Übergabe nach eingefrorenem Paket; vor Handoff; nach jeder Korrektur neu prüfen."
+    }
+  ],
+  "outcome": "NeedsRemediation",
+  "externalComparisonBoundary": "HOSK/GWDG: ExternalComparison only; never local evidence",
+  "acceptedRisks": [],
+  "verificationScope": "Local interim evidence on 9d63f04 plus working-tree corrections. Review date is a proposed technical checkpoint."
+}

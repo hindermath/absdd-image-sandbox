@@ -1,5 +1,15 @@
 # Sicherer Zugang zur Sandbox / Accessing the sandbox safely
 
+**26.12.2026 · Mac C** — Ein Offline-Test prüft die Werkzeuge ohne Netzwerk.
+Er erlaubt dir noch keinen Webzugang. Wenn du die Sandbox nicht erreichst,
+frage die Lernbegleitung und lasse die Einstellungen unverändert.
+[Prüfstand und Hilfen](../security/secure-development/004-container-hardening-followup/documentation-review.md)
+
+**26 December 2026 · Mac C** — An offline test checks tools without network
+access. Web access still needs approval. If you cannot reach the sandbox,
+ask your instructor and leave the settings unchanged.
+[Test status and help](../security/secure-development/004-container-hardening-followup/documentation-review.md)
+
 ## Deutsch
 
 Für Feature 004 ist OpenCode Web die einzige vorgesehene grafische Oberfläche.

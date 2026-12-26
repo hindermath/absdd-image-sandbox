@@ -1,5 +1,47 @@
 # Abdeckung und Plattformübergabe / Coverage and platform handoff
 
+## Nachtrag / Supplement · 26.12.2026 · `0bfd52b`
+
+DE: Drei zusätzliche isolierte Tests bestanden. Für zwei weitere
+macOS-Varianten liegen damit Positiv- und Negativfälle vor. Zusammen
+mit dem früheren Stand sind es 88 von 89. Die Testdoppel zeigen
+Argumente und Fehlerweitergabe. Sie prüfen keine realen Komponenten.
+`scan-agent-secrets/Default` bleibt offen. Der frühere Messdatensatz
+bleibt unverändert. T044 und die plattformübergreifende Quote sind offen.
+
+EN: Three additional isolated tests passed. They add positive and negative
+cases for two macOS variants, bringing the local total to 88 of 89.
+Doubles verify arguments and error propagation only. No real components
+were assessed. The remaining mode above, T044 and the cross-platform
+threshold stay open. The earlier measurement file remains unchanged.
+
+| Variante / Variant | Ausgeführter Test / Executed test | Beobachtung / Observation |
+| --- | --- | --- |
+| `analyze-sbom/Scan` | `BashPairs.test_explicit_sbom_summary_scan_and_preview` | Lokales Podman-Testdoppel mit Erfolg und Exit 3 / Local Podman double with success and exit 3 |
+| `analyze-sbom/Scan` | `ExplicitSbomSelectionTests.test_both_analyzers_preserve_sbom_argument_and_fail_on_scanner_error` | Beide Shells behalten den Pfad und melden einen Fehler / Both shells preserve the path and signal failure |
+| `invoke-psscriptanalyzer/Default` | `MacInterfaces.test_analyzer_propagates_finding` | Testmodul liefert leeres Ergebnis oder synthetische Warnung / Test module returns an empty result or synthetic warning |
+
+## 26.12.2026 · Q4 · Mac C
+
+DE: Der [aktuelle Zusatz](mac-c-measurement-2026-12-26.json) ordnet 86 von
+89 ausdrücklich für macOS benannten Varianten mindestens ein positives und
+ein negatives Beispiel zu. Offen sind `analyze-sbom/Scan`,
+`invoke-psscriptanalyzer/Default` und `scan-agent-secrets/Default`.
+Die reine Zusammenfassung las eine synthetische Komponente und lehnte die
+fehlende Dateiangabe mit Exit 2 ab. Testdoppel für externe Werkzeuge belegen
+nur die Übergabe. Die 21 .NET-Fälle aus `Feature004FlowTests` bestanden mit
+lokalen, gesperrten Paketversionen. Sie prüfen unter anderem Ereignisse,
+Abbruch und einfache Ausgabe. Der [Gesamtnenner](secure-coding-review.md)
+umfasst weitere Plattformen. Keine Hochrechnung auf diese Plattformen.
+
+EN: The current supplement maps positive and negative examples to 86 of 89
+explicitly named macOS variants. The three analysis modes above remain
+unmapped. Summary-only processing read one synthetic component and rejected
+an omitted filename with exit 2. External tool doubles establish argument
+handoff only. All 21 .NET cases in `Feature004FlowTests` passed using locked
+local packages, including events, cancellation and plain output. The overall
+denominator includes other platforms. No results transfer to them.
+
 ## Mac C · 2026-12-23 · T043 / T044 / T053
 
 DE: Die [Messung](secure-coding-review.md) gilt für lokale Ergänzungen

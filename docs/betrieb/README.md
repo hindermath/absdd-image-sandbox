@@ -1,5 +1,13 @@
 # Betriebs- und Maintainer-Referenz / Operations and Maintainer Reference
 
+**Feature 004 · 26.12.2026** — [Prüfstand und Fehlerhilfe](../security/secure-development/004-container-hardening-followup/documentation-review.md)
+und [offene Abnahmen](../security/secure-development/004-container-hardening-followup/handoff.md).
+Der Prüfaufbau gibt keine Hostports frei. Die Nutzung im Browser bleibt offen.
+
+**Feature 004 · 26 December 2026** — [Checks and troubleshooting](../security/secure-development/004-container-hardening-followup/documentation-review.md)
+and [outstanding approvals](../security/secure-development/004-container-hardening-followup/handoff.md).
+The test setup publishes no host ports. Browser use remains pending.
+
 ## Zweck / Purpose
 
 **DE:** Diese Referenz erklärt, wie das Image gebaut ist, welche Host- und
