@@ -1,5 +1,26 @@
 # Abdeckung und Plattformübergabe / Coverage and platform handoff
 
+## 26.12.2026 · Q4 · Mac C
+
+DE: Der [aktuelle Zusatz](mac-c-measurement-2026-12-26.json) ordnet 86 von
+89 ausdrücklich für macOS benannten Varianten mindestens ein positives und
+ein negatives Beispiel zu. Offen sind `analyze-sbom/Scan`,
+`invoke-psscriptanalyzer/Default` und `scan-agent-secrets/Default`.
+Die reine Zusammenfassung las eine synthetische Komponente und lehnte die
+fehlende Dateiangabe mit Exit 2 ab. Testdoppel für externe Werkzeuge belegen
+nur die Übergabe. Die 21 .NET-Fälle aus `Feature004FlowTests` bestanden mit
+lokalen, gesperrten Paketversionen. Sie prüfen unter anderem Ereignisse,
+Abbruch und einfache Ausgabe. Der [Gesamtnenner](secure-coding-review.md)
+umfasst weitere Plattformen. Keine Hochrechnung auf diese Plattformen.
+
+EN: The current supplement maps positive and negative examples to 86 of 89
+explicitly named macOS variants. The three analysis modes above remain
+unmapped. Summary-only processing read one synthetic component and rejected
+an omitted filename with exit 2. External tool doubles establish argument
+handoff only. All 21 .NET cases in `Feature004FlowTests` passed using locked
+local packages, including events, cancellation and plain output. The overall
+denominator includes other platforms. No results transfer to them.
+
 ## Mac C · 2026-12-23 · T043 / T044 / T053
 
 DE: Die [Messung](secure-coding-review.md) gilt für lokale Ergänzungen

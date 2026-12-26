@@ -52,7 +52,7 @@ def python_fragment(node):
             return node.text, node.start_point.row + 1, redir.start_point.row + 1, "Heredoc"
     if node.type in ("raw_string", "string") and node.parent.type == "command":
         leader = node.parent.text[:node.start_byte - node.parent.start_byte]
-        if re.search(rb"\bpython[03.]*\s+-c\s*$", leader):
+        if re.search(rb"\bpython[03.]*(?:\s+-I)?\s+-c\s*$", leader):
             return node.text[1:-1], node.start_point.row + 1, node.start_point.row + 1, "Literal"
     return None
 

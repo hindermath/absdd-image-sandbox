@@ -1,5 +1,23 @@
 # Lieferkettennachweise und Rechte / Supply-chain evidence and rights
 
+## 26.12.2026 · T063/T064 · Open
+
+DE: Für den neuen Prüfaufbau sind keine weiteren Scans beauftragt.
+Es gibt keine neue Software-Stückliste (SBOM) und keine aktuelle Bewertung
+der Critical-/High-Einträge für einen neuen Kandidaten. Das frühere Image
+`6f27f5b52468` und seine 357 gruppierten Treffer sind historisch.
+Eine geänderte Paketversion allein belegt keine Behebung im neuen Image.
+Vor Freigabe müssen Maintainer und Security Review die Nachweise genau
+an die [Image- und Eingabeidentität](platform-macos.md) binden.
+Bis dahin ist die Zahl kritischer Treffer unbekannt.
+
+EN: No additional scans are authorised for this run. There is no new
+software bill of materials (SBOM) or current Critical/High disposition
+for a new candidate. Image `6f27f5b52468` and its 357 grouped matches are
+historical. A version change alone cannot establish remediation in another
+image. Before release, maintainers and Security Review must bind evidence
+to the exact image and input identity. The critical count is unknown.
+
 ## LP7 · Abhängigkeiten nach der Korrektur / Dependency changes · 24.12.2026
 
 DE: Die [Gruppenzuordnung](lp7-dependency-groups.json) ordnet alle 357 Einträge

@@ -908,6 +908,41 @@ def portable_cases():
                   ("Dockerfile", "scripts/config/toolchain-pins.json", "docs/fuer-lernende/sandbox-profil.md"))
     yield Case("pin-providers", "lib/toolchain-pins.psm1", None, "& ./scripts/tests/test-toolchain-pin-updates.ps1",
                "offline-pin-checks", files=files + ((suite, offline + "'offline-pin-checks'"),))
+    # Exercise the actual module with in-memory proposals, without provider requests.
+    module = "lib/toolchain-pins.psm1"
+    setup = IMPORT + """
+        $pin = @{group='fixture'; provider='npm'; channel='2'; arg='TOOL'}
+        $ctx = @{registry=@{pins=@($pin)}; values=@{TOOL='2.1'}; text='ARG TOOL=2.1'}
+        $proposal = @{group='fixture'; updates=@{TOOL='2.2'}; hashes=@{}}
+    """
+    for name, change, expected in (
+        ("upgrade", "", "ARG TOOL=2.2"),
+        ("empty", "$proposal.updates.Clear()", "Unknown or empty proposal group"),
+        ("other", "$proposal.updates=@{OTHER='2.2'}", "unrelated pin"),
+        ("older", "$proposal.updates.TOOL='2.0'", "downgrade rejected"),
+        ("channel", "$proposal.updates.TOOL='3.0'", "channel drift"),
+        ("suffix", "$pin.valueSuffix='-resolute'", "suffix drift"),
+        ("hash", "$proposal.hashes.all='unexpected'", "Unexpected archive hashes"),
+        ("arch", "$pin.hashVariable='SHA'; $proposal.hashes.arm64='a'*64",
+         "Incomplete architecture digest set"),
+        ("digest", "$pin.hashVariable='SHA'; $pin.algorithm='sha256'; "
+         "$proposal.hashes=@{arm64='invalid'; amd64='b'*64}", "Malformed archive digest"),
+        ("block", "$pin.hashVariable='SHA'; $pin.algorithm='sha512'; "
+         "$proposal.hashes=@{arm64='a'*128; amd64='b'*128}", "Ambiguous archive hash block"),
+    ):
+        yield Case("proposal-" + name, module, None,
+                   setup + change + "\nUpdate-AdePinDockerfile $ctx $proposal",
+                   expected, int(name != "upgrade"))
+    profile = "docs/fuer-lernende/sandbox-profil.md"
+    for name, text, expected, code in (
+        ("current", "| **Go** | 1.25 |", "| **Go** | 1.26 |", 0),
+        ("stale", "| **Go** | 1.24 |", "Learner version source has drifted", 1),
+        ("duplicate", "| **Go** | 1.25 |\n" * 2, "Learner version source has drifted", 1),
+    ):
+        yield Case("profile-go-" + name, module, None, IMPORT + """
+            Get-AdePinLearnerProfile @{root=$PWD.Path; values=@{GO_VERSION='1.25'}} `
+                @{updates=@{GO_VERSION='1.26'}}
+        """, expected, code, files=((profile, text),), contents=((profile, text),))
 
     for case in intake_cases():
         yield case
@@ -1538,6 +1573,7 @@ class TestPowerShellDecisions(unittest.TestCase):
         self.assertIn("scripts/lib/windows-maintenance-hardening.psm1", inv)
         self.assertIn("scripts/templates/antigravity-statusline.ps1", inv)
         samples = {"native-success", "native-failure", "status-installed", "managed", "msl-releases"}
+        samples.update(c.name for c in portable_cases() if c.name.startswith(("proposal-", "profile-go-")))
         samples.update(("managed-rejected-set", "package-templates", "package-state", "package-outcomes"))
         fixtures = list(portable_cases())
         if os.name == "posix":

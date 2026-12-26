@@ -1,5 +1,25 @@
 # Feature 004: Prüfregister / Review checkpoints
 
+## Mac C · 26.12.2026 · T070 · Blocked
+
+DE: Der [aktuelle Status](gate-status-2026-12-26.json) ergänzt das ursprüngliche
+Register unten. Die 18 Einträge übernehmen Zuständigkeiten und Prüfumfang
+aus dem Gate-Vertrag. `Partly Fulfilled` kennzeichnet Teilarbeit.
+`Not Assessed` kennzeichnet fehlende Wirksamkeits- oder Fachprüfung.
+Kein Eintrag bestätigt die endgültige Abnahme. Für einen begrenzten Abschluss
+fehlen mindestens die aktuelle Feststellung zu kritischen Treffern, die
+Dispositionen aller Pflichtbefunde und der unabhängige Schlussreview.
+[Übergabe](handoff.md) und [Assurance](../2026-10-26-004-container-hardening-followup/evidence-matrix.md)
+bleiben gesperrt. Die vier menschlichen Entscheidungen sind offen.
+
+EN: The current status file supplements the original register below. Its
+18 entries retain the contract's responsibilities and scope. Partial work
+is marked `Partly Fulfilled`. Missing effectiveness or specialist review
+is marked `Not Assessed`. No entry asserts final acceptance. Even bounded
+closure lacks a current critical finding assessment, all mandatory dispositions
+and independent final review. Handoff and assurance remain blocked.
+The four human decisions are open.
+
 ## Deutsch
 
 **Angelegt:** 2026-10-31 nach T001/T002. Dieses Register beginnt mit geplanten Prüfungen. `Applicable` und `Open` bezeichnen Anwendbarkeit, `Not Assessed` die noch fehlende Wirksamkeitsbewertung. Eine Datei, ein grüner Hash oder ein Scan allein erzeugt keinen `Fulfilled`-Status. Alle Nachweise beziehen sich auf den jeweils aktuellen Git- und Eingabestand; Änderungen verlangen eine betroffene Neubewertung. Die vollständige 50-ID-Zuordnung steht in [control-matrix.md](control-matrix.md).

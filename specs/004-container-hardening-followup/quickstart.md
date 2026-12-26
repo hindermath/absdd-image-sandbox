@@ -30,11 +30,13 @@ Planned CLI extensions must exist before their commands can be used.
 ## Q1: Eingabefrische / Input Freshness
 
 DE: Host, Bash aus Repo-Wurzel; kein Container nötig. Bestehende Validatoren
-lesen Ziele, Quellen und Review. Erwartung: Exit 0, 316 aktuelle Quellbindungen der vier aktiven Intakes und
+lesen Ziele, Quellen und Review. Erwartung am 26.12.2026 auf Basis von
+`9d63f04` sind Exit 0, 323 Quellbindungen der vier aktiven Intakes und
 Ready-Reihenreview. Fehler: stoppen, Drift benennen; nicht eigenmächtig
 Receipts erneuern. Auch Spec-/Plan-Hash und Clarifications beim Übergang zu
 Tasks/Implementierung neu binden.
-EN: Host Bash, repository root, no container. Expect 316 current active bindings and
+EN: Host Bash, repository root, no container. For `9d63f04` on 26 December
+2026 expect 323 active bindings and a current
 review, exit 0. Stop/report drift rather than regenerate receipts silently;
 bind current spec/plan hashes at subsequent phase boundaries.
 
@@ -153,21 +155,24 @@ zur separat mit .NET 10 gebauten TUI. `ARTIFACT_TOOL_MODULES` zeigt
 auf die vertrauenswürdigen Node-Module mit artifact-tool. Der Export
 braucht Pandoc, Arial und Courier New. Der letzte Test startet ein
 temporäres, netzloses ARM64-Testsystem mit Podman. Er benötigt das
-lokale, im Test festgelegte Image. Bei fehlendem Image auslassen und
+lokale ARM64-Image aus Q5 und die geprüfte Rootless-Verbindung.
+`ADE_TEST_ARM64_IMAGE` muss die vollständige ID mit `sha256:` enthalten.
+Bei fehlendem Image auslassen und
 als offen dokumentieren. Keinen Ersatz automatisch aktivieren.
 
 EN: Run in Bash at the repository root on the host. Check the provenance
 of all opt-in inputs. Provide the absolute path of the separately built
 .NET 10 TUI and the trusted Node module directory with artifact-tool.
 The export needs Pandoc, Arial and Courier New. The final test starts a
-temporary offline ARM64 Podman container from the local pinned image.
+temporary offline ARM64 Podman container on the verified rootless connection.
+Set `ADE_TEST_ARM64_IMAGE` to the full `sha256:` ID of the local Q5 candidate.
 If absent, record the missing evidence. Never activate a substitute.
 
 ~~~bash
 python3 -B -m unittest -v scripts.tests.test_feature004_interface_mac
 ADE_TEST_TUI_APP="${ADE_TEST_TUI_APP:?}" python3 -B -m unittest -v scripts.tests.test_feature004_tui_process
 ARTIFACT_TOOL_MODULES="${ARTIFACT_TOOL_MODULES:?}" ADE_TEST_WORKSHOP_EXPORT=1 python3 -B -m unittest -v scripts.tests.test_feature004_workshop
-ADE_TEST_ARM64_CONTRACTS=1 python3 -B -m unittest -v scripts.tests.test_feature004_arm64.Arm64Contracts
+CONTAINER_CONNECTION="${CONTAINER_CONNECTION:?}" ADE_TEST_ARM64_IMAGE="${ADE_TEST_ARM64_IMAGE:?}" ADE_TEST_ARM64_CONTRACTS=1 python3 -B -m unittest -v scripts.tests.test_feature004_arm64.Arm64Contracts
 ~~~
 
 DE: Erwartet werden 10, 5, 2 und 1 erfolgreiche Tests ohne Skips. Der
@@ -291,13 +296,29 @@ candidate="localhost/ade004-review:local"
 podman build --pull --platform linux/arm64 -t "$candidate" .
 image_id="$(podman image inspect --format '{{.Id}}' "$candidate")"
 podman image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' "$image_id"
-podman run --rm --pull=never --network=none --user adedev --entrypoint id "$image_id"
-podman run --rm --pull=never --network=none --user adedev -e SMOKE_TEST_ROOT=/tmp/ade004-smoke --entrypoint bash "$image_id" -s < scripts/smoke-test-toolchains.sh
-podman run --rm --pull=never --network=none --user adedev --entrypoint bash "$image_id" -s < scripts/smoke-test-documentation.sh
-podman run --rm --pull=never --network=none --user adedev --entrypoint bash "$image_id" -s -- --json < scripts/smoke-test-toolchains.sh
+# Host Bash · Für einen sauberen Git-Stand / For a clean Git revision
+set -o pipefail
+git archive HEAD scripts/smoke-test-{toolchains,documentation}.sh \
+  scripts/lib/codex_session_smoke.py scripts/tests/fixtures/documentation-toolchain |
+  podman run --rm -i --pull=never --network=none --no-healthcheck --user adedev \
+    --cap-drop=ALL --security-opt=no-new-privileges -e SMOKE_TEST_ROOT=/tmp/ade004-smoke \
+    --entrypoint bash "$image_id" -euc '
+      id
+      test "$(id -un)" = adedev
+      cd "$(mktemp -d)"
+      tar --no-same-owner -xf -
+      bash scripts/smoke-test-toolchains.sh --json
+      bash scripts/smoke-test-documentation.sh
+      bash scripts/smoke-test-toolchains.sh'
 ```
 
-DE: Offline-Sprach-Smokes brauchen vorab vorbereitete Paketquellen/Caches.
+DE: Die Tests benötigen ihre Hilfsskripte und Beispieldateien im selben
+Verzeichnisbaum. Im gesonderten schreibgeschützten Prüfprofil auch
+`/home/adedev/smoke-tests` flüchtig beschreibbar machen. Bei ENOSPC
+die Belegung der flüchtigen Verzeichnisse getrennt von der VM prüfen.
+Auf [Mac C](../../docs/security/secure-development/004-container-hardening-followup/platform-macos.md)
+benötigte der Cache 413 MiB. Offline-Sprach-Smokes brauchen vorab
+vorbereitete Paketquellen/Caches.
 Fehlt etwas, Scope als Blocked dokumentieren; Netzwerk nicht still aktivieren.
 Optional erlaubte Download-Smokes separat und synthetisch mit expliziter
 Egress-Entscheidung. Smokes allein belegen keine Compose-Mounts/Cap-Drops:
@@ -307,6 +328,10 @@ produktiven `.env`-/persönlichen Volumenamen wiederverwenden. Dort Identität,
 Rootless, /proc-Status, Schreiborte, Projekt-Smokes und Portgrenzen
 prüfen. Die Web-Prüfung erfolgt wie oben beschrieben. Nachher nur Kandidatenressourcen
 mit erfasstem Eigentum entfernen; kein system/volume prune.
+EN: Include helper scripts and fixtures in their original directory tree.
+For the separate read-only test profile add ephemeral write access to
+`/home/adedev/smoke-tests`. On ENOSPC check temporary filesystem usage
+separately from VM free space. The Mac C cache used 413 MiB.
 EN: Offline smokes require prepared caches; missing prerequisites block rather
 than silently enabling network. Direct image smokes do not prove Compose
 isolation. Use a separate disposable Compose project with synthetic mounts

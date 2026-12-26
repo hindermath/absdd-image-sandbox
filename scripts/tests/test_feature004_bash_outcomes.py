@@ -427,6 +427,18 @@ trap 'rm -f -- "$file"' EXIT
             NESTED.instrument(b"if True: pass", {"sourceForm": "Heredoc", "firstChildLine": 1,
                                                "decisionSites": [{"line": 2}]}, b"")
 
+    @unittest.skipUnless(bash_ready() and importlib.util.find_spec("tree_sitter_bash") and
+                         importlib.util.find_spec("tree_sitter"), "Needs Bash 5 and pinned Bash parser")
+    def test_every_inline_sample_has_a_parsed_launcher(self):
+        decisions = load("decisions")
+        children = {}
+        samples = list(NESTED.samples())
+        for path in sorted({s.path for s in samples}):
+            decisions.collect(path, reviewed(path), BASH, children)
+        for sample in samples:
+            with self.subTest(path=sample.path, line=sample.line):
+                self.assertIn((sample.path, sample.line), children)
+
     def test_inventory_and_fixture_identity(self):
         cases = list(CASES.cases())
         self.assertEqual(set(SOURCES), {case.path for case in cases})

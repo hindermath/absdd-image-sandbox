@@ -1,5 +1,74 @@
 # Feature 004 – Lieferstand und offene Abnahme / Delivery and pending acceptance
 
+## Zwischenbericht / Interim report · 26.12.2026 · Mac C
+
+DE: **66 von 80 Aufgaben bearbeitet und abgehakt. 14 bleiben offen.**
+Von 24 offenen Aufgaben wurden zehn für den lokalen Umfang erledigt.
+T067 betrifft die Erstellung der Nachweise. T069/T070 dokumentieren die
+vorbereitete Übergabe und die Sperre. T071/T072 betreffen Regelabgleich
+und Dokumentation. T074/T075 betreffen Statistikprüfung und Eingabefrische.
+T076 bezeichnet nur diesen Zwischenbericht. T077/T078 dokumentieren
+Sitzung und Bereinigung. Die Gesamtprüfung `All` meldet in Bash und
+PowerShell `Blocked` mit Exit 3. Keine technische oder menschliche Freigabe.
+
+1. Abgleich der [Aufgaben](tasks.md) und 323 Quellbindungen. Die Serie
+   blieb unverändert. Kein neuer Intake, Commit, Push, PR oder Rollout.
+2. [Messung](../../docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md) und
+   Korrekturen an sieben Testdateien mit 73 hinzugefügten und fünf
+   gelöschten Zeilen. Die übrigen Änderungen betreffen Anleitung, Status
+   und Nachweise. Keine Änderung des produktiven Dockerfiles.
+3. In der Q2-Auswahl bestanden 545 Tests, 14 wurden übersprungen.
+   Der anfängliche Intake-Fehler ist im Wiederholungslauf behoben.
+   Weitere 21 .NET-Fälle bestanden. Getrennte [ARM64-Prüfung](../../docs/security/secure-development/004-container-hardening-followup/platform-macos.md)
+   mit zehn Containerfällen und zwei Offline-Profilen auf dem Derivat
+   `32e4e039fde4`. Der reguläre Build scheiterte am Swift-Download.
+   Der erste abgeleitete Build stoppte an der Speicherschwelle.
+   Das Ausweichen auf eine vorhandene Schicht und einen temporären
+   Paketcache ist ein eigener Teststand. Dieser wurde entfernt.
+4. [Dokumentationsprüfung](../../docs/security/secure-development/004-container-hardening-followup/documentation-review.md),
+   [Sitzungslog](../../docs/security/agent-session-log/2026-12-26-2053.md)
+   und [Übergabe](../../docs/security/secure-development/004-container-hardening-followup/handoff.md). Die VM ist wieder gestoppt.
+   Keine zusätzlichen Scans. Der Bestand der geschützten Sandbox blieb gleich.
+
+EN: **66 of 80 tasks checked, 14 open.** Ten of the 24 outstanding tasks
+were addressed within local scope. T067 records evidence creation. T069/T070
+prepare the handoff and document the block. T071/T072 cover rule parity and
+documentation. T074/T075 cover statistics checks and input freshness.
+T076 covers this interim report only. T077/T078 cover the log and cleanup.
+Both Bash and PowerShell report `All` blocked with exit 3. No technical or
+human approval.
+
+1. Reconciled tasks and 323 source references. Series unchanged. No new
+   intake, commit, push, pull request or rollout.
+2. Seven test files changed by 73 additions and five deletions. Other
+   changes concern instructions, status and evidence. Production Dockerfile unchanged.
+3. Selected Q2 tests had 545 passes and 14 skips after fixing the intake test.
+   A separate 21 .NET tests passed. Ten container cases and both offline
+   profiles passed on derivative `32e4e039fde4`. Swift download failures
+   prevented the ordinary build. The first derivative hit the storage guard.
+   Resuming from a local layer with a temporary package cache produced a
+   separate test image. It was removed.
+4. The documentation checks, session log and handoff are linked above.
+   VM restored to stopped. No additional scans. Protected inventory unchanged.
+
+| Aufgaben / Tasks | Restarbeit / Remaining work |
+| --- | --- |
+| T043, T044, T053 | Zweigquoten, vollständige Varianten und Freeze / Branch thresholds, all variants and freeze |
+| T059, T060, T061 | Regulärer Kandidat, Web, Windows und WSL2 / Standard candidate, web, Windows and WSL2 |
+| T063, T064 | Aktuelle SBOM und Befunddispositionen / Current inventory and dispositions |
+| T065, T066 | Menschliche Zugänglichkeitsprüfung und Pilot / Human accessibility review and pilot |
+| T068, T079 | Unabhängiger Review und endgültige Übergabe / Independent review and final handoff |
+| T073 | Ausgenommene Lieferprüfungen / Excluded delivery checks |
+| T080 | Gesondert autorisierte Archivierung / Separately authorised archival |
+
+DE: Git-Vergleich `6e25a85..9d63f04` vor dieser lokalen Arbeit.
+199 Dateien, +81657/−4652 Zeilen und zehn Nicht-Merge-Commits einschließlich
+generierter Nachweise. Keine Aussage über aktive Arbeitszeit oder Menge
+der Programmlogik. Der folgende Stand ist historisch.
+EN: The prior Git range above covers 199 files, +81657/−4652 lines and ten
+non-merge commits including generated evidence. These figures measure
+neither active time nor program logic. Earlier sections below are historical.
+
 > Zwischenbericht / Interim report · Mac C · 24.12.2026
 > **Q1 Ready · Gesamtfreigabe offen / Overall acceptance open**
 

@@ -624,7 +624,8 @@ def maintenance_boundaries():
     for option, marker in [("--bad", "unknown option"), ("bad", "unexpected argument"), ("--", "registry is missing")]:
         yield Case(name, ("--dry-run", option), 2, marker)
     args = ("--registry", "input", "--policy", "input")
-    yield Case(name, ("--dry-run", *args), 0, "simulated-storage", dict(STORAGE_ENGINE="1"))
+    # Keep real UUID generation, but give both measurement copies the same report path.
+    yield Case(name, ("--dry-run", *args, "--result-file", "out"), 0, "simulated-storage", dict(STORAGE_ENGINE="1"))
     yield Case(name, ("--dry-run", *args), 2, "is required", dict(STORAGE_ENGINE="1", NO_PYTHON="1"))
     yield Case(name, ("--dry-run", *args, "--run-id", "invalid"), 2, "not a valid UUID", dict(STORAGE_ENGINE="1"))
     yield Case(name, ("--check-only", *args, "--run-id", "00000000-0000-4000-8000-000000000001", "--profile", "deep",

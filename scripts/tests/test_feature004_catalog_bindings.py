@@ -51,8 +51,11 @@ class CatalogBindings(unittest.TestCase):
             "scripts/tests/test_codex_bwrap_adapter.py",
             "scripts/tests/test_feature004_catalog_bindings.py",
             "scripts/tests/test_feature004_bash_outcomes.py",
+            "scripts/test-requirements-intake-governance.sh",
             "scripts/tests/fixtures/hardening-followup/bash/nested.py",
             "scripts/tests/fixtures/hardening-followup/bash/cases.py",
+            "scripts/tests/fixtures/hardening-followup/bash/decisions.py",
+            "scripts/tests/test_feature004_arm64.py",
             "scripts/tests/fixtures/hardening-followup/bash/double.bash",
             "scripts/tests/test_feature004_powershell_outcomes.py",
             "scripts/tests/test_feature004_interface_pairs.py",
@@ -111,6 +114,13 @@ class CatalogBindings(unittest.TestCase):
         for key in ("opencodePolicyRegression", "opencodePolicyUpstream"):
             record = self.amendment[key]
             self.assertEqual(digest(ROOT / record["path"]), record["sha256"])
+
+    def test_arm64_fixture_includes_amended_sources(self):
+        from scripts.tests.test_feature004_arm64 import FILES
+        self.assertIn(self.amendment["fixturePinResolver"]["path"], FILES)
+        self.assertIn((EVIDENCE / "daybreak-source-amendment.json").relative_to(ROOT).as_posix(), FILES)
+        for name in FILES:
+            self.assertTrue((ROOT / name).is_file(), name)
 
     def test_module_inventory_and_decisions(self):
         scope = ROOT / self.coverage["scopePath"]

@@ -32,7 +32,7 @@
     "scripts/tests/test_feature004_catalog_bindings.py": {
       "historicalSha256": "2979b2a9d2b816432ab3bd63e68f09456527c6a773685a2179322d8a6c7f691e",
       "historicalGitBlob": "0496ae8b9d48b924c26cacf3b04afe71b6afa0c2",
-      "currentSha256": "02303aedbbbaae4dca93e085aced2d49e22bf9977f09439c33e478d33104128b",
+      "currentSha256": "128f71998a5afe0e2f1df74912238d9979b9fdcd4cb39c477161ea0e4c2481a0",
       "status": "PendingRemeasurement"
     },
     "scripts/audit-export.sh": {
@@ -164,13 +164,13 @@
     "scripts/tests/test_feature004_bash_outcomes.py": {
       "historicalSha256": "44a9986a5cae1967d71373cf2f93ffecb6e6ca4e6b565cae6fc6b6aeee389d38",
       "historicalGitBlob": "695aa44052c161e66a89b97c2a987484fae82df5",
-      "currentSha256": "6b858bac8bd2a90c8a4b32205aed92ed7447b97ff955b381faf63cd9e7c9905a",
+      "currentSha256": "fc989692261a802db3a31bbbca627be8c1ad7444248835e4957ca0f5689a41c7",
       "status": "PendingRemeasurement"
     },
     "scripts/tests/test_feature004_powershell_outcomes.py": {
       "historicalSha256": "aa02a8a70d539902879d31a0fb2b166ada5d04401aab83efcc2df0a58efcf795",
       "historicalGitBlob": "ca85b2a9547a6a2d09c7de363eec50040430a4fa",
-      "currentSha256": "5f51d511760975186fd73303790f1954a0f8c9a23d9a3a81dbb354920dd1f398",
+      "currentSha256": "0cc40b4d12578ea30edb7dad7fa4d62e3fe388cc14f2ac6ff6d29e95106d0884",
       "status": "PendingRemeasurement"
     },
     "scripts/tests/fixtures/hardening-followup/bash/nested.py": {
@@ -182,13 +182,31 @@
     "scripts/tests/fixtures/hardening-followup/bash/cases.py": {
       "historicalSha256": "76921d84b104dac9b6dcbb043c352fe74c8ba9d5aabf03353e17ffd1f9e102d0",
       "historicalGitBlob": "1fa14bdf88d36f6af4bc2fdf2c192bf514bddbc5",
-      "currentSha256": "fdebbbd899388647e4d0ed0c56523c548470d7ebcff49c3166b8fc896edcf11e",
+      "currentSha256": "4477a7c167ec239bf8e68d741d824f1cbd1cd0756d66568a1245c034c448394d",
       "status": "PendingRemeasurement"
     },
     "scripts/tests/fixtures/hardening-followup/bash/double.bash": {
       "historicalSha256": "c8d0ef9c11f0feacd34b1b10e5e65c46f6a3e976daaccc523f8f8321345b8a87",
       "historicalGitBlob": "549e5578ac6d71805febbffa9a304712e8fbbf7d",
       "currentSha256": "13ea12f6ec6e4513e3c1791575c6407e5c871826c84777da74fa0b80c37a172c",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/test_feature004_arm64.py": {
+      "historicalSha256": "a57fe8e3f719508c8c70ef3de27012c79745bd32868621a7a0e06a457bf82b57",
+      "historicalGitBlob": "81d04dc398aaa9f862a0bd79518ff61f2154b5a5",
+      "currentSha256": "ca78d458e3fb74bb3c2b95bde9ee655e487e5cc1b8622ce799103d07e3677460",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/tests/fixtures/hardening-followup/bash/decisions.py": {
+      "historicalSha256": "7b51aba07385f2115a40c0abc9aa7e20106d8bdf93700f7bfc5ca5490848b7e0",
+      "historicalGitBlob": "c75a6a579e0f3391b2779546bfcba415d80b800c",
+      "currentSha256": "cb8bd1d3e526eb189e729d065efba80499fbe91c1bda59dddd65932674e48d02",
+      "status": "PendingRemeasurement"
+    },
+    "scripts/test-requirements-intake-governance.sh": {
+      "historicalSha256": "f0f81a4ad0b0cc84697d559ed5f1b668dc5de615674f228e85532236a7dbbf58",
+      "historicalGitBlob": "ec305374a8f8eeaeaddbee76ff879a2faff95708",
+      "currentSha256": "51738cbed91eec481f864e270188a400bcb5e27b3c0551e98ffddfa9f469846d",
       "status": "PendingRemeasurement"
     }
   },

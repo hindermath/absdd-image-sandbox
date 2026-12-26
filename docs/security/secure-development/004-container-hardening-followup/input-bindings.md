@@ -1,5 +1,35 @@
 # Eingabebindungen für Feature 004 / Feature 004 input bindings
 
+## 26.12.2026 · Mac C · T075
+
+DE: Ausgangspunkt ist `9d63f0413d431869c86156b70de88aa78ba99bf8` mit
+lokalem Test- und Dokumentationsstand. Der Vertrag behält seinen
+Planungsbezug `82a3393`. Der [Status](gate-status-2026-12-26.json)
+trennt diesen Bezug vom Arbeitsstand. Die 25 Vertragsquellen werden als
+Rohbytes und mit LF-Zeilenenden geprüft. Die [Teständerungen](daybreak-source-amendment.json)
+und [Teilwerte](mac-c-measurement-2026-12-26.json) ergänzen die historischen
+Modul- und Modusdateien. [Build](platform-macos.md) und [Lieferkette](supply-chain-evidence.md)
+weisen die Grenzen des Imagebezugs aus.
+
+Q1 prüft in Bash und PowerShell die Konfiguration, fünf Autorenbelege,
+Manifest, Serienbeleg und Review. Die vier aktiven Belege umfassen
+96 + 28 + 102 + 97 = 323 Bindungen. Eine Wurzel und fünf Kanten.
+Die Reihenfolge bleibt Completed, Eligible, dreimal Blocked. Der Review
+`a722c9f7-520c-4a3e-bd2e-7a44a110cbb7` betrifft die Serie. Kein
+Receipt wurde erneuert und keine Folgearbeit gestartet.
+
+EN: The base is `9d63f04` plus local test and documentation changes.
+The status file distinguishes the contract's planning reference `82a3393`
+from this working copy. Verify the 25 contract inputs as raw bytes and
+LF-normalised text. Test amendments and partial measurements supplement
+historical catalogs. Platform and supply-chain records delimit image claims.
+
+Q1 checks configuration, five authoring receipts, manifest, series receipt
+and review in Bash and PowerShell. The four active receipts contain 323
+bindings. One root, five edges. The order stays Completed, Eligible and
+three Blocked. The review ID above covers the series. No receipts were
+renewed and no follow-on activity started.
+
 ## 2026-12-24 · Nach CI-Korrektur / After CI correction · Q1 Ready
 
 DE: Der [Folgevorgang](../../../../specs/intake-authoring-operations/552019c9-406f-4b51-bd1d-1b80684e77c5/proposal.json)

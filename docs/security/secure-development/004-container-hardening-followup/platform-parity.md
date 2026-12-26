@@ -1,5 +1,37 @@
 # Plattform- und Schreibgrenzen / Platform and write boundaries
 
+## 26.12.2026 · T059–T061, T078
+
+DE: [Mac C](platform-macos.md) belegt zwei angepasste Offline-Profile.
+[Windows](platform-windows.md) und [WSL2](platform-wsl2.md) bleiben offen.
+Beim Speicherstopp wurden 51 eigene Arbeitscontainer anhand von Name,
+Zeitfenster und Image-ID abgeglichen und bereinigt. Nach dem Test stimmten
+alle 132 Rootless-Image-IDs mit dem Build-Protokoll überein. Das Derivat
+und seine temporären Schichten wurden entfernt. Danach null Rootless-Images
+und null Testcontainer. Keine Löschung von Volumes. Keine globale Bereinigung.
+
+Vorher, nach den Tests und nach der Bereinigung ergab der Vergleich der
+beiden geschützten Container mit Status, Start-/Endzeiten und Neustarts,
+der geschützten Image-IDs und beider Netzwerk- und Volumenlisten denselben
+SHA-256-Wert. Beide Container blieben beendet. Die Images `624c3bfb4205`
+und `432b0091feed`, 18 Rootful- und sechs Rootless-Volumes blieben erhalten.
+Die VM hatte zum Schluss 30471561216 Bytes frei und wurde wie vor dem
+Test gestoppt. Es wurden weder Volumeninhalte noch Sitzungsdaten gelesen.
+
+EN: Mac C demonstrates two adjusted offline profiles. Windows and WSL2
+remain open. After the storage stop, 51 build containers were matched by
+name, creation window and image ID and removed. All 132 rootless image IDs
+matched the build logs. The derivative and temporary layers were removed.
+Zero rootless images and test containers remained. No volume deletion or
+global prune. The inventory digest matched before, after testing and after
+cleanup. It covers both protected container identities, states, start and
+finish times, restart counts, protected image IDs and both network and volume
+lists. Both containers stayed exited. Both images above and all 18 rootful
+and six rootless volumes remain. The VM had 30471561216 bytes free and was
+returned to its stopped state. No volume contents or session data were read.
+
+`736cbf9398b5916168e828cc2168d6d13efbbb5b6ae1197403aef254301340d8`
+
 ## 2026-12-23 · T059–T061 · G004-15 bis / through G004-17
 
 DE: [Q5](../../../../specs/004-container-hardening-followup/quickstart.md)

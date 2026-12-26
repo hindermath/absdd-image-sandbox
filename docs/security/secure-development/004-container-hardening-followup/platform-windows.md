@@ -1,5 +1,13 @@
 # Windows-Host / Windows host
 
+## 26.12.2026 · T060 · Open
+
+DE: Mac C stellt keinen nativen Windows-Runner bereit. [Q5](../../../../specs/004-container-hardening-followup/quickstart.md)
+auf Windows mit PowerShell 7 und eigener AMD64-Machine erst nach Festlegung
+des endgültigen Quellstands prüfen. Keine Ausführung und keine Image-ID.
+EN: No native Windows runner on Mac C. Use Q5 on Windows with PowerShell 7
+and its own AMD64 machine after the final revision is fixed. No run or image ID.
+
 **Stand 2026-10-31: UPD-AMD64 Open/Blocked.** Der Owner hat nur macOS ARM64
 als verfügbare getrennte Testumgebung genannt. Ein Windows-Host mit
 PowerShell 7, Podman Machine, nativem `linux/amd64`, eigenem Build und eigener

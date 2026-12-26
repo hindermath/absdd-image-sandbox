@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-26",
+  "base": "9d63f0413d431869c86156b70de88aa78ba99bf8",
+  "host": "Mac C",
+  "architecture": "linux/arm64",
+  "rootless": true,
+  "profile": "all",
+  "image": "sha256:32e4e039fde4d1ff20d74341cc8a4b4d5923b86ec1561a30fbefc1fbd27cf37d",
+  "imageBytes": 10245161299,
+  "disposition": "Isolated derivative removed after checks. No release or web acceptance.",
+  "buildTarSha256": "478e184878b81448226364256e0b781b35140527eb6bc500ceea31668a0b401e",
+  "inputs": {
+    "Dockerfile": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745",
+    ".containerignore": "fc40ff82964c576d18a9d3d730081863ed05168d794c0a1ee0647c71c877dbda",
+    ".dockerignore": "fc40ff82964c576d18a9d3d730081863ed05168d794c0a1ee0647c71c877dbda",
+    "dotnet/dotnet-wrapper.sh": "062f1e02da1c7af7a8a20c6a87a73c9576b2eebebdd8c1407b21bbaf0b5c00b8",
+    "spec-kit/patch-specify-cli.py": "f46f8941e713c4e50ba700f1b4f686cce961ada09504e8b13d2a400f54319ca2",
+    "codex/config.toml": "243b581505a1180d4ef7719ceabb04aed59eb777a09498abd31c435a2b61188d",
+    "codex/requirements.toml": "fdebbf6e192a355f0d3f504a3736c245832e41d36761765a23fb478ad934e0cc",
+    "gemini/system-settings.json": "6a813a4a219dc135b96f50290e3b4e785577f9d9cd6174039eeb3d4618cfd180",
+    "opencode.jsonc": "33cc74a303dbff7b9bd257ae5c27f6bd30560ea471f2a8f5f674411c54936313",
+    "scripts/codex-bwrap-wrapper.sh": "7222c0804b600d8cb45b5a08694dad8c52ffca8b5e8836b5d95205b907888dc4",
+    "scripts/audit-export.sh": "668190fcbf8c708ff8bbcaf49f8490afcfc08cc0527a93e20389b4c705b44612",
+    "scripts/lib/audit_retention.py": "2b6e12973057341c039ef280f656c4540dfe719480d343e28ced19824fdbf2a9",
+    "scripts/container-entrypoint.sh": "cbeacc63948ca31c50b2563cb0085c15a474690ba7503aaccfefae6eb775b942",
+    "scripts/install-home-baseline-reference.sh": "71040410aff766017b3bb17d02582d1098a04267e794d4bdf2507f3611fbec65",
+    "scripts/sync-home-baseline-runtime.sh": "8f7e8d199c6297d5099cd6a1c55d04966bbca21d5cc3897faf7a2ac395364f65",
+    "scripts/agent-prompt.sh": "bb2f6b67a4f04f272aaf992f8d063bfc6667dff25576c6fc131d3746084fce94",
+    "scripts/agent-prompt.ps1": "85f5fd344a37ad203105790b4ef3a3a13da2166c2112da013e49bb19b9152fc6",
+    "scripts/opencode-web.sh": "578e7feeb219340fc5a1599525ed30799eabc20a532fd4120de76ef3e5acdfaf",
+    "scripts/opencode-tui.sh": "07b9ce0903a030ed1aa56b5e182c84c4ec77bab0f7e70fbaa836ff8b630818b0",
+    "scripts/opencode-tui-mini.sh": "2dcd51e0c76bd14dd72dffa81c7404370ee4f454ed330ef2f3da5434b2a58be1",
+    "scripts/healthcheck-opencode-web.py": "7bb7a1464e427c4d7dc0d133c96ccfe05ca0e38c188aecd392c4af2b1773a386",
+    "scripts/test-opencode-local-web.py": "e0125553428b5301e4793281b5d21d42372a3cea552668bc5a1623a940306006",
+    "home-baseline.lock.json": "a6efbead239ea42cc8d87302f7f98964cc81c66ce8de5e86149ef112e07a1df2"
+  },
+  "testInputs": {
+    "compose.yml": "76397948e4bafcecf369c1ade8dadc21a2414c0ba8ef009ce3faee51bfc8750e",
+    "compose.read-only.yml": "62481c34f5c36cdc75399a24024e7d35349bdc0355df1005114c6847c263c070",
+    "scripts/smoke-test-toolchains.sh": "1a653fad567d138430f5051ab006e52954d79f5d9d3b524984c789a892d721e1",
+    "scripts/smoke-test-documentation.sh": "63878daeb7b82f0c9f040d8d7e88165f4217cf29c0ea6fe89235ba24a154f1fc",
+    "scripts/lib/codex_session_smoke.py": "67f1b72766b39f917833c9e5e5fe5edd9820501863abd6eb7f9cdd58eae97e77",
+    "scripts/tests/fixtures/documentation-toolchain/technical-documentation.md": "5ab2f383e40858fdb34a58d8f1660e87b8d4d7d62932e31c03896b378b487a1b",
+    "scripts/tests/fixtures/documentation-toolchain/reference.md": "379fe1d9208abf70de2418f69fc61ec406f685705859d2d6081ea638e43176cd",
+    "scripts/tests/test_feature004_arm64.py": "ca78d458e3fb74bb3c2b95bde9ee655e487e5cc1b8622ce799103d07e3677460"
+  },
+  "swift": {
+    "bytes": 1102122483,
+    "parts": 66,
+    "sha256": "54b2f791c815f4b8fe9371e85969a14269efe0dddb30a350773781fa8ebb220c",
+    "verifiedSigner": "52BB7E3DE28A71BE22EC05FFEF80A866B47A981F"
+  },
+  "probeDockerfileSha256": "e76515cfa5c89ed953f85b57b24cb79a5fc055a82f48b35723e6e8571813102e",
+  "continuationBase": "sha256:ba0262d4a6934dd02db3fcfbd4246b25d679f9376b2363ff4940734264a038e0",
+  "continuationDockerfileSha256": "1f1b3642c2ca819fe0dba4875aa21a2859ab2f768e71f156eb55b1c16484c642",
+  "builds": [
+    {
+      "argv": [
+        "podman",
+        "build",
+        "--pull",
+        "--platform",
+        "linux/arm64",
+        "--layers",
+        "--tag",
+        "localhost/feature004-macc:9d63f04-20261226-1655",
+        "."
+      ],
+      "outcome": "curl 56",
+      "samples": 10524,
+      "minBytes": 25633587200,
+      "sampleSha256": "824020c2dd22de34748c67a7edfb282129146baeb7dd3c63b4359e5e04115b65"
+    },
+    {
+      "argv": [
+        "podman",
+        "build",
+        "--pull",
+        "--platform",
+        "linux/arm64",
+        "--layers",
+        "--tag",
+        "localhost/feature004-macc:9d63f04-20261226-1655",
+        "."
+      ],
+      "outcome": "curl 56",
+      "samples": 4879,
+      "minBytes": 26430304256,
+      "sampleSha256": "9ca97c848c50f62f9230a7fe982d196022478bb92e99d92663df631889a227cf"
+    },
+    {
+      "argv": [
+        "podman",
+        "build",
+        "--pull",
+        "--platform",
+        "linux/arm64",
+        "--layers",
+        "--tag",
+        "localhost/feature004-macc:9d63f04-20261226-offline",
+        "-f",
+        "Dockerfile.probe",
+        "."
+      ],
+      "outcome": "storage guard stop",
+      "samples": 6320,
+      "minBytes": 10660524032,
+      "sampleSha256": "9474db78a47f4835e4bc1ade60c3ffd13b63dc926636ba2be899c93c17622b58"
+    },
+    {
+      "argv": [
+        "podman",
+        "build",
+        "--pull=never",
+        "--platform",
+        "linux/arm64",
+        "--layers",
+        "--tag",
+        "localhost/feature004-macc:9d63f04-20261226-offline",
+        "-f",
+        "Dockerfile.continue",
+        "."
+      ],
+      "outcome": "exit 0",
+      "samples": 8904,
+      "minBytes": 16394100736,
+      "sampleSha256": "63040f763364bbf24caff5cbb4c430715b55109c7f7d491fbc4e9c4c4549ea74"
+    }
+  ],
+  "minimumRequiredBytes": 8589934592,
+  "buildStopBytes": 10737418240,
+  "profiles": [
+    {
+      "root": "rw",
+      "ephemeral": true,
+      "network": "none",
+      "hostPorts": [],
+      "capDrop": [
+        "ALL"
+      ],
+      "noNewPrivileges": true,
+      "uid": 1655,
+      "gid": 1655,
+      "configSha256": "7783264065426ec0508a2459f880a79de688c966d0f4064ce43f04e0627cd704",
+      "outputSha256": "7afa1af8536ae9e3ad5bdee5a874d09d94f3371c8cf4081241c4af191435ac86",
+      "exits": {
+        "json": 0,
+        "documentation": 0,
+        "languages": 0
+      },
+      "argv": [
+        "podman-compose",
+        "--podman-path",
+        "<rootless-wrapper>",
+        "-f",
+        "rw.yml",
+        "-p",
+        "f004maccrw",
+        "--in-pod=false",
+        "run",
+        "--rm",
+        "--no-deps",
+        "-T",
+        "--name",
+        "ade004-9d63f04-rw",
+        "ade"
+      ]
+    },
+    {
+      "root": "ro",
+      "ephemeral": true,
+      "network": "none",
+      "hostPorts": [],
+      "capDrop": [
+        "ALL"
+      ],
+      "noNewPrivileges": true,
+      "uid": 1655,
+      "gid": 1655,
+      "configSha256": "3f933f3773078493ce633aa39fce55c371f66349ff7773e3962c0ac0577fc52f",
+      "outputSha256": "d80ddf12ae6bd131072dc3e5bd93da178dba64b3dd899e143078ff2b09ebd7c0",
+      "exits": {
+        "json": 0,
+        "documentation": 0,
+        "languages": 0
+      },
+      "argv": [
+        "podman-compose",
+        "--podman-path",
+        "<rootless-wrapper>",
+        "-f",
+        "ro.yml",
+        "-p",
+        "f004maccro",
+        "--in-pod=false",
+        "run",
+        "--rm",
+        "--no-deps",
+        "-T",
+        "--name",
+        "ade004-9d63f04-ro",
+        "ade"
+      ]
+    }
+  ],
+  "runtimeSamples": 264,
+  "runtimeMinBytes": 19552231424,
+  "runtimeSampleSha256": "174962dcf3148ea4b1d0341ef0327d6d4e453c7a5b09781abd81ad7a58e56906",
+  "arm64Contracts": {
+    "test": "scripts.tests.test_feature004_arm64.Arm64Contracts",
+    "containerCases": 10,
+    "skips": 0,
+    "exitCode": 0,
+    "outputSha256": "410afff6d3f9ef6cc81928d017751e39b501e9b89e70b69a0c1474797d3a1997"
+  },
+  "inventorySha256": "736cbf9398b5916168e828cc2168d6d13efbbb5b6ae1197403aef254301340d8",
+  "removedBuildIdListSha256": "3d66e922efa193d2158ff6ee1b78cb74efcead24fa04b0b69005e89bb1c641fa"
+}
