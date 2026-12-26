@@ -1,5 +1,25 @@
 # Dokumentationsprüfung / Documentation review · 26.12.2026
 
+## Lokaler Stand / Local status · 26.12.2026 · `0bfd52b`
+
+DE: T073 bleibt teilweise offen. Die Prüfung des vorgemerkten Lieferumfangs
+bestand für 41 Dateien ohne Ausnahme. Der Baum
+`d1a48acb79d3766c74500b71ca0ac6f8780f5f16` entspricht dem Commit.
+Der reguläre Hook prüfte die Lernendendokumentation und führte Gitleaks aus.
+Beide Prüfungen bestanden. Nicht betroffene Hook-Einträge wurden übersprungen.
+Die ausgeschlossenen Testfälle und der endgültige Lieferumfang bleiben offen.
+Die statische Compose-Prüfung bestand. T074 wurde für diesen Commit
+aktualisiert. Bash und PowerShell bestätigten 792045 Textzeilen und
+119 Aktivtage. Der folgende Übergabenachtrag liegt außerhalb dieses Stands.
+
+EN: T073 remains partial. The staged set of 41 files passed validation
+without exceptions. The tree above matches the commit. The regular hook
+passed learner documentation and Gitleaks checks. Unrelated hooks were
+skipped. Excluded tests and the final delivery set remain open. Static
+Compose validation passed. T074 was refreshed for this commit. Bash and
+PowerShell confirmed 792045 text lines and 119 active days. The subsequent
+handoff supplement is outside that snapshot.
+
 ## Deutsch
 
 T072 · CHG001 · [UpdateRequired](../../../documentation-impact/004-container-hardening-followup.json).

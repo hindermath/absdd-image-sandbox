@@ -16,12 +16,12 @@
     "docs/security/secure-development/004-container-hardening-followup/supply-chain-evidence.md": "71e4039f4cc152772048a179102a7ab77d0d81d6f899607da417270e3bcfffe5",
     "docs/security/secure-development/004-container-hardening-followup/mac-c-measurement-2026-12-26.json": "7ebdf9e5da04070f0984b613640b735f1901b9e9edaf7dc76c6d1cb34aceb97e",
     "docs/security/secure-development/004-container-hardening-followup/mac-c-runtime-2026-12-26.json": "a71aef9415a0a87817f38c94fb72a4f205bb28ae989220e2c012a39f658f0e08",
-    "docs/security/secure-development/004-container-hardening-followup/coverage-platform-handoff.md": "fc88899a4ceb36b0c9cb3fa4eab424c89b55cfb43c201921f8687690bfc467fa",
-    "docs/security/secure-development/004-container-hardening-followup/documentation-review.md": "c605b5bf613d4b70a3bda0344a92cdf136c3d6bb4e69e59f113b07e0eb02a6e9",
+    "docs/security/secure-development/004-container-hardening-followup/coverage-platform-handoff.md": "62a71169829ffa9810551205f114ed95c37742de89ad2ae2b77003b6b3b93a40",
+    "docs/security/secure-development/004-container-hardening-followup/documentation-review.md": "fd0d4630078d50ee8c6da548347e49a03d98274a13de5b255f74daebeb5e319f",
     "docs/security/secure-development/004-container-hardening-followup/agent-parity-review.md": "c35aec5f2740cdc77267269c82fc6cfd86d3c2571b450b768ffaa30e23b2fb88",
     "docs/security/secure-development/004-container-hardening-followup/learner-usability-review.md": "c23fc0481d07f5b5fe7fe9637742c7ba9bcac61abbc2161104fb2260aafcfe26",
     "docs/security/secure-development/004-container-hardening-followup/independent-review.md": "729fe05c9076f176830f86b10a3aa0abffce8c5ff656759fc5d0ca69d1f65b3c",
-    "docs/security/secure-development/004-container-hardening-followup/handoff.md": "490ccce718e12e9b529623182121238eea2671f9895cd685323fe8c549ac2fc6",
+    "docs/security/secure-development/004-container-hardening-followup/handoff.md": "a4ab21b507e809bc29417d21799bd886c0730fcd9403aa1f8d8d74077f6dc0bf",
     "docs/security/secure-development/004-container-hardening-followup/secure-coding-review.md": "0b36213cb42fa7fb341cf9239d205bff705c804b495c392bf8435f56d43bcb00",
     "docs/security/secure-development/2026-10-26-004-container-hardening-followup/baseline.json": "88faaf2d3ce02c9b403f88cab327b6986f080619e39ed4d2027fc7b5b4f12a6c",
     "docs/security/secure-development/2026-10-26-004-container-hardening-followup/closure.json": "e6f1dde4c84deee99fc15b7d59a6502cb71ca08e5a249bc3a0356d796a314399",
@@ -32,7 +32,8 @@
     "docs/documentation-impact/004-container-hardening-followup.json": "257fad95e7e3fac01cc85c3414e0a55ec2d10f612c4679356443f69a66c941d3",
     "docs/betrieb/README.md": "dc38fc78f4934a79fa0d11f6ebe4d789adad90d7e6e877d5a50a1c05f17df414",
     "docs/fuer-lernende/vscode-dev-containers.md": "fc4d7e512c5424c8226a00e5ee81e404365603e71799075c66289e127df24b57",
-    "specs/004-container-hardening-followup/completion-report.md": "55e48d3427dd29a5886ebf3504729d2a70013c5cf71d2f13c2614307c946617d"
+    "specs/004-container-hardening-followup/completion-report.md": "ca1b91f7c455c664bf60fa158b6237b80f31296495cc1b1a5f41dce993bcc6f0",
+    "docs/security/agent-session-log/2026-12-26-2117.md": "6fc3664237910ada5cbc647ecd8495203461bcb0fc068740083af31505b2ee7d"
   },
   "checkpoints": [
     {
@@ -487,5 +488,29 @@
       "trigger": "Changed inputs, host, baseline, image or review decision, and before use",
       "limitations": "Final freeze and independent package review missing."
     }
-  ]
+  ],
+  "localCloseout": {
+    "baseCommit": "0bfd52bc8a8204c0c6cec00e9052752b982051d3",
+    "observedAt": "2026-12-26T20:17:33Z",
+    "localWork": "Closed",
+    "acceptance": "Blocked",
+    "handoff": "docs/security/secure-development/004-container-hardening-followup/handoff.md",
+    "openTaskIds": [
+      "T043",
+      "T044",
+      "T053",
+      "T059",
+      "T060",
+      "T061",
+      "T063",
+      "T064",
+      "T065",
+      "T066",
+      "T068",
+      "T073",
+      "T079",
+      "T080"
+    ],
+    "scope": "Owner-directed local closeout only. No risk acceptance, follow-on start, release or delivery."
+  }
 }

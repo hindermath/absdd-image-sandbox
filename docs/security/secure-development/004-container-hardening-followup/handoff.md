@@ -1,5 +1,47 @@
 # Übergabe von Feature 004 / Feature 004 handoff
 
+## Lokaler Abschluss auf Mac C / Local closeout on Mac C · 26.12.2026
+
+**DE · Arbeitsstand abgeschlossen, Abnahme gesperrt.** Der Auftraggeber
+hat die lokale Arbeit an `0bfd52bc8a8204c0c6cec00e9052752b982051d3`
+mit Übergabe der 14 offenen [Aufgaben](../../../../specs/004-container-hardening-followup/tasks.md)
+beendet. Diese Tabelle regelt die Weiterarbeit. Es gibt keine automatische
+Fortsetzung. Die Rollen bezeichnen Zuständigkeiten. Eine Annahme durch
+einzelne Personen ist nicht belegt. Die erste Wiedervorlage am 09.01.2027
+ist vorgeschlagen. Frühere Änderungen an den Eingaben lösen die betroffene
+Prüfung vor jeder weiteren Verwendung aus.
+
+**EN · Local work closed, acceptance blocked.** The owner chose to close
+local work at the revision above and hand over the 14 outstanding tasks.
+The table governs future work. Nothing restarts automatically. The roles
+indicate responsibility. No individual acknowledgement is recorded.
+The proposed first review date is 9 January 2027. Earlier input changes
+require the affected check before further use.
+
+| ID | Zuständigkeit / Owner | Voraussetzung und Abschlussnachweis / Prerequisite and required evidence |
+| --- | --- | --- |
+| T043 | PowerShell-Maintainer | Vor T053 native Prozesse, Module und installierte Vorlagen mit echten Entscheidungsfällen belegen. / Before T053 record native process, module and installed template outcomes. |
+| T044 | Testteam / Test team | Vor T053 alle Pflichtvarianten positiv und negativ belegen. Mindestens 82 von 102 Modi und alle geänderten und neuen Modi. / Before T053 cover both outcomes for required variants, at least 82 of 102 modes and all changed and new modes. |
+| T053 | Maintainer und Review / Maintainer and reviewer | Nach T043/T044 den Quellstand festlegen, Nenner prüfen und Q2/Q4 je Datei wiederholen. Unter 85 % bleibt eine Lücke offen. / After T043/T044 freeze sources, verify denominators and repeat Q2/Q4 per file. Keep gaps below 85% open. |
+| T059 | macOS Platform Review | Nach T053/T058 den regulären ARM64-Kandidaten in beiden Profilen prüfen. Webzugang braucht gesonderte Freigabe und Beobachtung. / After T053/T058 verify the standard ARM64 candidate in both profiles. Web access requires separate authority and observation. |
+| T060 | Windows Platform Review | Vor Windows-Zusage denselben Stand nativ mit PowerShell 7 auf AMD64 bauen und Q5 einschließlich Web belegen. / Before claiming Windows support build the same revision natively on AMD64 using PowerShell 7 and document Q5 including web. |
+| T061 | WSL2 Platform Review | Vor WSL2-Zusage eigenen Linux-Checkout und Rootless-Build auf AMD64 mit Q5 einschließlich Web nachweisen. / Before claiming WSL2 support use an independent Linux checkout and rootless AMD64 build with Q5 including web. |
+| T063 | Maintainer und Security Review | Erst nach neuer Freigabe die Software-Stückliste und Befundprüfung an die endgültige Image-ID binden. / Only with new authority bind the software inventory and assessment to the final image ID. |
+| T064 | Security Review | Nach T063 alle Critical- und High-Einträge einzeln entscheiden. SC-004 bleibt bei unbekanntem Ergebnis gesperrt. / After T063 disposition every Critical and High item. An unknown result blocks SC-004. |
+| T065 | Learning/A11Y Review | Vor Lernfreigabe gerenderte Ausgaben, Tastatur und Hilfsmittel je Sprache und Gerät prüfen. / Before learner approval check rendering, keyboard and assistive technology per language and device. |
+| T066 | Lernbegleitung / Instructor | Nach Teilnahme- und Laufzeitfreigabe die Erstnutzung samt Wiederanlauf nach Exportfehler beobachten. / After participation and runtime approval observe first use and recovery from an export failure. |
+| T068 | Unabhängiger Reviewer / Independent reviewer | Vor T079 den festen Stand T053–T067 samt 50 Kontrollen prüfen. Befunde, Rückgaben und Nachprüfung dokumentieren. / Before T079 review the frozen T053–T067 package and 50 controls. Record findings, returns and rechecks. |
+| T073 | Delivery-Maintainer | Vor Lieferung den endgültigen Dateisatz einschließlich neuer Dateien nach Q2/Q8 prüfen. Ausgelassene Fälle bleiben offen. / Before delivery check the final file set including additions under Q2/Q8. Omitted cases stay open. |
+| T079 | Maintainer und Review / Maintainer and reviewer | Nach T068 die tatsächlichen Ergebnisse gegen FR, SC, H-344, AC-H-344 und G004 prüfen. Änderungen erneut vorlegen. / After T068 reconcile actual results with those requirements and resubmit changes. |
+| T080 | Repository Owner | Erst nach vollständigem Merge und gesondertem Auftrag das Lastenheft mit erhaltener Historie archivieren. / Archive the requirements document with intact provenance only after full merge and separate authority. |
+
+DE: Die lokale Übergabe erlaubt keine Aktivierung und keinen Start des
+Folge-Intakes. Der [Prüfstatus](gate-status-2026-12-26.json) bleibt
+gesperrt. Die folgenden Kontrollzuordnungen gelten weiter.
+
+EN: Local handoff grants no activation or start of the next intake.
+The gate status remains blocked. The control mappings below still apply.
+
 ## Deutsch · 26.12.2026 · Blocked
 
 T069/T070. Dies ist die Vorbereitung für die [gesonderte Selbstprüfung](../../../../Lastenheft_Sandbox-Secure-Development-Selbstpruefung.md).

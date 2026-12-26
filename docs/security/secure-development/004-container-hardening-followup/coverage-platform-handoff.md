@@ -1,5 +1,26 @@
 # Abdeckung und Plattformübergabe / Coverage and platform handoff
 
+## Nachtrag / Supplement · 26.12.2026 · `0bfd52b`
+
+DE: Drei zusätzliche isolierte Tests bestanden. Für zwei weitere
+macOS-Varianten liegen damit Positiv- und Negativfälle vor. Zusammen
+mit dem früheren Stand sind es 88 von 89. Die Testdoppel zeigen
+Argumente und Fehlerweitergabe. Sie prüfen keine realen Komponenten.
+`scan-agent-secrets/Default` bleibt offen. Der frühere Messdatensatz
+bleibt unverändert. T044 und die plattformübergreifende Quote sind offen.
+
+EN: Three additional isolated tests passed. They add positive and negative
+cases for two macOS variants, bringing the local total to 88 of 89.
+Doubles verify arguments and error propagation only. No real components
+were assessed. The remaining mode above, T044 and the cross-platform
+threshold stay open. The earlier measurement file remains unchanged.
+
+| Variante / Variant | Ausgeführter Test / Executed test | Beobachtung / Observation |
+| --- | --- | --- |
+| `analyze-sbom/Scan` | `BashPairs.test_explicit_sbom_summary_scan_and_preview` | Lokales Podman-Testdoppel mit Erfolg und Exit 3 / Local Podman double with success and exit 3 |
+| `analyze-sbom/Scan` | `ExplicitSbomSelectionTests.test_both_analyzers_preserve_sbom_argument_and_fail_on_scanner_error` | Beide Shells behalten den Pfad und melden einen Fehler / Both shells preserve the path and signal failure |
+| `invoke-psscriptanalyzer/Default` | `MacInterfaces.test_analyzer_propagates_finding` | Testmodul liefert leeres Ergebnis oder synthetische Warnung / Test module returns an empty result or synthetic warning |
+
 ## 26.12.2026 · Q4 · Mac C
 
 DE: Der [aktuelle Zusatz](mac-c-measurement-2026-12-26.json) ordnet 86 von

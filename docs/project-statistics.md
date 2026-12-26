@@ -464,27 +464,27 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 789719 lines |
-| Textdateien / Text files | 3002 |
-| Beobachtbarer Zeitraum / Observable period | 2025-12-28..2026-12-24 |
-| Aktivtage / Active days | 118 |
-| Relevante Commits / Relevant commits | 432 |
-| Zeilen je Aktivtag / Lines per active day | 6692.5 |
+| Textbasis / Text base | 792045 lines |
+| Textdateien / Text files | 3017 |
+| Beobachtbarer Zeitraum / Observable period | 2025-12-28..2026-12-26 |
+| Aktivtage / Active days | 119 |
+| Relevante Commits / Relevant commits | 433 |
+| Zeilen je Aktivtag / Lines per active day | 6655.8 |
 | Peak-Tag im Fenster / Peak day in window | 2026-12-19 / 157682 |
 | Peak-Woche im Fenster / Peak week in window | 2026-10-25 / 266277 |
 | Laengste Serie / Longest streak | 8 days |
-| Speedup vs. 80 lines/day | 83.7x |
-| Speedup vs. 100 lines/day | 66.9x |
-| Methodik / Methodology | v2; source `b98740fb36b0` |
+| Speedup vs. 80 lines/day | 83.2x |
+| Speedup vs. 100 lines/day | 66.6x |
+| Methodik / Methodology | v2; source `0bfd52bc8a82` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.0% | 97
-Tests                           [#...................]   3.8% | 30037
-Dokumentation / Documentation   [############........]  57.7% | 455813
-Skripte / Scripts               [#...................]   5.8% | 46190
-Konfiguration / Configuration   [#####...............]  24.6% | 194412
+Tests                           [#...................]   3.8% | 30103
+Dokumentation / Documentation   [############........]  57.8% | 458071
+Skripte / Scripts               [#...................]   5.8% | 46192
+Konfiguration / Configuration   [#####...............]  24.5% | 194412
 Daten und Medien / Data and media [....................]   0.0% | 0
 Sonstiger Text / Other text     [##..................]   8.0% | 63170
 ```
@@ -513,8 +513,8 @@ Mo/Mo  0 0 4 4 0 0 0 2 0 0 4 2 0 0 0 0 4 0 4 3 1 1 1 3 0 0
 Di/Tu  0 0 3 4 4 0 0 0 0 0 4 4 0 0 4 0 4 4 4 2 0 0 0 0 0 2
 Mi/We  0 2 1 2 4 0 0 2 0 0 0 0 0 0 0 0 4 0 0 0 0 0 1 0 0 4
 Do/Th  0 0 1 3 0 0 4 0 0 0 0 0 0 0 0 0 0 2 4 3 0 2 0 0 0 4
-Fr/Fr  4 4 4 4 1 0 4 0 0 3 0 3 0 0 0 0 0 4 3 4 4 0 0 2 4 -
-Sa/Sa  4 4 0 4 2 0 2 0 0 0 4 1 3 0 4 0 4 4 3 2 0 0 0 1 4 -
+Fr/Fr  4 4 4 4 1 0 4 0 0 3 0 3 0 0 0 0 0 4 3 4 4 0 0 2 4 0
+Sa/Sa  4 4 0 4 2 0 2 0 0 0 4 1 3 0 4 0 4 4 3 2 0 0 0 1 4 4
 ```
 
 DE: 0 = keine Aenderung; 1 = 1..79; 2 = 80..399; 3 = 400..1599; 4 = 1600+ geaenderte Textzeilen; - = noch nicht abgelaufen.
@@ -603,8 +603,8 @@ Die festen Slots halten den Phasenvergleich auch bei fehlenden oder spaeter erga
 
 ```text
 Scale: 0..100x
-80 lines/day       [#################...] 83.7x
-100 lines/day      [#############.......] 66.9x
+80 lines/day       [#################...] 83.2x
+100 lines/day      [#############.......] 66.6x
 ```
 
 Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen Referenzen. Sie messen keine Arbeitszeit.
@@ -617,7 +617,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [#############.......] 6692.5
+Visible repository [#############.......] 6655.8
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -626,9 +626,9 @@ Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schre
 
 ### Textalternative / Text Alternative
 
-DE: Das Fenster beginnt am 2025-12-28 und endet am 2026-12-24. Es enthaelt 118 aktive und 244 inaktive vergangene Tage. Peak-Tag: 2026-12-19 / 157682. Peak-Woche: 2026-10-25 / 266277. Laengste Serie: 8 Tage (2026-07-10..2026-07-17).
+DE: Das Fenster beginnt am 2025-12-28 und endet am 2026-12-26. Es enthaelt 119 aktive und 245 inaktive vergangene Tage. Peak-Tag: 2026-12-19 / 157682. Peak-Woche: 2026-10-25 / 266277. Laengste Serie: 8 Tage (2026-07-10..2026-07-17).
 
-*EN: The window starts on 2025-12-28 and ends on 2026-12-24. It contains 118 active and 244 inactive elapsed days. Peak day: 2026-12-19 / 157682. Peak week: 2026-10-25 / 266277. Longest streak: 8 days (2026-07-10..2026-07-17).*
+*EN: The window starts on 2025-12-28 and ends on 2026-12-26. It contains 119 active and 245 inactive elapsed days. Peak day: 2026-12-19 / 157682. Peak week: 2026-10-25 / 266277. Longest streak: 8 days (2026-07-10..2026-07-17).*
 
 | Monat / Month | Geaenderte Textzeilen / Changed text lines |
 |---|---:|
@@ -643,6 +643,6 @@ DE: Das Fenster beginnt am 2025-12-28 und endet am 2026-12-24. Es enthaelt 118 a
 | 2026-09 | 61410 |
 | 2026-10 | 325107 |
 | 2026-11 | 82872 |
-| 2026-12 | 315590 |
+| 2026-12 | 318008 |
 
 <!-- project-statistics-v2:end -->

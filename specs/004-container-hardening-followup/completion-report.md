@@ -1,5 +1,36 @@
 # Feature 004 – Lieferstand und offene Abnahme / Delivery and pending acceptance
 
+## Lokaler Abschluss / Local closeout · 26.12.2026
+
+**DE · Der Arbeitsauftrag auf Mac C ist beendet. Die Abnahme von Feature 004
+bleibt gesperrt.** 66 von 80 Aufgaben sind abgehakt. Die
+[verbindliche Übergabe](../../docs/security/secure-development/004-container-hardening-followup/handoff.md)
+nennt für alle 14 übrigen Aufgaben die verantwortliche Rolle, Voraussetzung
+und den benötigten Nachweis. Die Entscheidung ändert weder Anforderungen
+noch Reihenfolge. Es gibt keinen automatischen Start der Selbstprüfung.
+
+Der lokale Commit `0bfd52bc8a8204c0c6cec00e9052752b982051d3` enthält
+41 Dateien mit 2372 hinzugefügten und 46 gelöschten Zeilen einschließlich
+Nachweisen. Der geprüfte Index entspricht dem Commit-Baum. Der reguläre
+Hook bestand. [Drei weitere isolierte Tests](../../docs/security/secure-development/004-container-hardening-followup/coverage-platform-handoff.md)
+ergänzen die unten stehende Auswahl. Die flüchtige ARM64-Variante ist
+entfernt. Eine belastbare Aussage zu Critical- und High-Befunden des
+regulären Zielimages fehlt. Keine erneute Imageprüfung, kein Push,
+kein Merge und keine Betriebsfreigabe.
+
+**EN · Work on Mac C is closed. Feature 004 acceptance remains blocked.**
+66 of 80 tasks are checked. The binding handoff identifies the responsible
+role, prerequisite and evidence for each of the 14 remaining tasks.
+Requirements and sequence stay unchanged. No self-assessment starts
+automatically.
+
+The local commit above covers 41 files with 2372 additions and 46 deletions
+including evidence. Its tree matches the validated index. The regular hook
+passed. Three additional isolated tests supplement the selection below.
+The temporary ARM64 derivative was removed. Critical and High findings for
+the intended standard image are unknown. No new image assessment, push,
+merge or operational approval.
+
 ## Zwischenbericht / Interim report · 26.12.2026 · Mac C
 
 DE: **66 von 80 Aufgaben bearbeitet und abgehakt. 14 bleiben offen.**
