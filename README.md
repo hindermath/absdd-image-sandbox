@@ -1,7 +1,16 @@
 # Agentische Podman-Sandbox / Agentic Podman Sandbox
 
-Model Routing Governance **0.2.6** und Autonomous Run Governance **0.4.10**:
-Diese Lieferung aktualisiert die lokale Preset-Integration und den geprüften
+[Deutscher Lernweg](docs/lernweg.md) · [English introduction](README.en.md)
+
+Der Host ist dein Rechner. Der Container ist eine getrennte Arbeitsumgebung auf diesem Rechner. Prüfe, welche Umgebung deinen Befehl ausführt. Verwende den laufenden Standarddienst `ade` aus diesem Projekt.
+
+**Dein Einstieg ab dem ersten Ausbildungsjahr**
+
+[Host und Container](docs/lernweg.md) mit Startordner, Beispiel und Fehlerhilfe.
+Weiterlesen – [Erster Tag im Container](./docs/fuer-lernende/erste-schritte.md).
+
+Früherer Stand / Earlier versions – Model Routing Governance **0.2.6** und Autonomous Run Governance **0.4.10**.
+Diese Lieferung aktualisierte die lokale Preset-Integration und den geprüften
 normalen Ausführungspfad. [Nachweis und Grenzen](docs/maintenance/model-routing-v026-installation.md).
 
 **DE:** [Lizenz und Herkunft](docs/licensing.md): MIT für nachweislich eigene
