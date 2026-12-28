@@ -1,51 +1,51 @@
 {
+  "proof": {
+    "humanReview": "Pending",
+    "sbomSha256": "fa8a4e15a8a96820e181f96ce420ff7e6d2ad0d989948d24edd255f04e0dd2ce",
+    "runtime": "podman",
+    "dockerfileSha256": "ac9f0b30422bc9a9404c27db76c5a17da5efcbe1d8cc94fb9d4a5f5a351e554b",
+    "sbomExit": 0,
+    "run": "https://github.com/hindermath/absdd-image-sandbox/actions/runs/52241803258",
+    "sourceRevision": "6b9d216d52f3e45bab8395c3b4827d6807e79c5e",
+    "arm64Execution": "NotPerformed",
+    "toolchainSmokeExit": 0,
+    "imageId": "sha256:d93a265da347df3d84c481664329e3b37cabf813c9fa9b04de7593476fa1e98b",
+    "schemaVersion": 1,
+    "buildExit": 0,
+    "documentationSmokeExit": 0,
+    "platform": "linux/amd64"
+  },
+  "proposal": {
+    "updates": {
+      "PYTHON_VERSION": "3.15.3",
+      "PYTHON_BUILD_DATE": "20261215"
+    },
+    "baseSha256": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745",
+    "hashes": {
+      "amd64": "8b24d2ebd7326059c68fabc9101526523421fc54b3a56e89e77b113111677da5",
+      "arm64": "f3cc37a6c2bc9e6e7b1dbae6c4b831a9c40721e06030b8421d0dc1669057e46d"
+    },
+    "group": "PYTHON_RUNTIME",
+    "source": "https://api.github.com/repos/astral-sh/python-build-standalone/releases/latest",
+    "baseHead": "6b9d216d52f3e45bab8395c3b4827d6807e79c5e",
+    "schemaVersion": 1,
+    "resultSha256": "ac9f0b30422bc9a9404c27db76c5a17da5efcbe1d8cc94fb9d4a5f5a351e554b"
+  },
+  "schemaVersion": 1,
   "documentationImpact": [
     {
+      "scope": "Reader guidance; versions remain canonical in Dockerfile",
       "reevaluation": "Changed update source, channel, trust boundary or install mechanism",
       "owner": "Repository Maintainer",
-      "scope": "Reader guidance; versions remain canonical in Dockerfile",
       "decision": "NoUpdateRequired"
     },
     {
-      "source": "Committed Dockerfile and Git history",
-      "homeSyncRequired": false,
-      "owner": "Repository Maintainer",
-      "scope": "Configured statistics outputs and any derived Go/Rust learner version row",
       "distributionClass": "sourceOnly",
-      "decision": "GeneratedUpdate"
+      "homeSyncRequired": false,
+      "source": "Committed Dockerfile and Git history",
+      "decision": "GeneratedUpdate",
+      "scope": "Configured statistics outputs and any derived Go/Rust learner version row",
+      "owner": "Repository Maintainer"
     }
-  ],
-  "proposal": {
-    "group": "PYTHON_RUNTIME",
-    "updates": {
-      "PYTHON_VERSION": "3.15.2",
-      "PYTHON_BUILD_DATE": "20261124"
-    },
-    "schemaVersion": 1,
-    "baseSha256": "593a5f5dc1e2e8f9122cb1a599191689b6ca2d2d71c672aaa2640525a8539820",
-    "hashes": {
-      "arm64": "dac9832fe240524c092015b99ed76fcef1a32a096d744fcb39eafa980d1a0ffa",
-      "amd64": "d94bcba1ca1c63f591fa63109c3eeaacc76ee6796844ac7bdf2ae10715646f05"
-    },
-    "baseHead": "69d367bb4499e2e491107815837dd6cbf1421279",
-    "resultSha256": "51a2e56cdd7900089654b4e8fbc46b1e7debe667495ad1f3f9aea7e7d8b1c023",
-    "source": "https://api.github.com/repos/astral-sh/python-build-standalone/releases/latest"
-  },
-  "schemaVersion": 1,
-  "proof": {
-    "buildExit": 0,
-    "sbomSha256": "23828c8fd45dca4dd6f503a37498ec613fc490349f03dede6fcb91852eee0b8e",
-    "sbomExit": 0,
-    "imageId": "sha256:b641600bf85d6a887883248f9b1253d72e90f9cc57e2cd94fafd4154e6a8436f",
-    "humanReview": "Pending",
-    "runtime": "podman",
-    "arm64Execution": "NotPerformed",
-    "schemaVersion": 1,
-    "platform": "linux/amd64",
-    "run": "https://github.com/hindermath/absdd-image-sandbox/actions/runs/46368767419",
-    "documentationSmokeExit": 0,
-    "dockerfileSha256": "51a2e56cdd7900089654b4e8fbc46b1e7debe667495ad1f3f9aea7e7d8b1c023",
-    "toolchainSmokeExit": 0,
-    "sourceRevision": "69d367bb4499e2e491107815837dd6cbf1421279"
-  }
+  ]
 }
