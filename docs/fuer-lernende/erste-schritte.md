@@ -1,5 +1,7 @@
 # Erster Tag: Vom Start zum ersten Erfolg / First Day: From Start to First Success
 
+[Erste Übung – Host und Container](../lernweg.md) · [First exercise – Host and container](../lernweg.en.md)
+
 **Stand / Date:** 2026-10-27 (Dokumentation / documentation, keine neue Runtime-Abnahme / no new runtime acceptance)
 **Ausrichtung / Orientation:** DE-first, EN-second, CEFR B2, WCAG 2.2 AA
 
