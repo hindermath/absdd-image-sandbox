@@ -431,9 +431,9 @@ across Spec Kit updates.*
 
 DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
 `constitution-fifteen-governance-presets`. Die 15 Presets enthalten
-`secure-development-assurance-governance` v0.1.11 (Priorität 15),
-`project-statistics-governance` v0.1.5 (90) und
-`constitution-governance` v0.1.5 (5). Die Quellrepos der Klasse
+`secure-development-assurance-governance` v0.1.13 (Priorität 15),
+`project-statistics-governance` v0.1.8 (90) und
+`constitution-governance` v0.2.2 (5). Die Quellrepos der Klasse
 `preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
 eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
 Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
@@ -441,9 +441,9 @@ bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
 
 EN: Level 0 and all canonical Level 1/2 targets use
 `constitution-fifteen-governance-presets`. The 15 presets include
-`secure-development-assurance-governance` v0.1.11 (priority 15),
-`project-statistics-governance` v0.1.5 (90) and
-`constitution-governance` v0.1.5 (5). Source repositories in the
+`secure-development-assurance-governance` v0.1.13 (priority 15),
+`project-statistics-governance` v0.1.8 (90) and
+`constitution-governance` v0.2.2 (5). Source repositories in the
 `preset` class stay excluded. Select a trusted Level 0 source for
 constitution commands on Levels 1/2. Installation does not change a
 constitution or start measurement or rollout. Existing statistics stay
@@ -465,8 +465,8 @@ migration templates whenever runner labels change. See the linked guide.
 
 ## Governance-Zielstand 2026-10-24 / Governance target 2026-10-24
 
-DE: Das 15er-Profil bindet Security 0.7.5, Architecture 0.6.6 und Intake
-Authoring 0.3.14 / Review 0.2.9 / Sequencing 0.2.14. DS-GVO, KI-VO, CRA, NIS2
+DE: Das 15er-Profil bindet Security 0.7.7, Architecture 0.6.8 und Intake
+Authoring 0.3.17 / Review 0.2.12 / Sequencing 0.4.1. DS-GVO, KI-VO, CRA, NIS2
 und DORA werden fuer Beispielprodukt, Entwicklungswerkzeuge und Organisation
 getrennt auf Anwendbarkeit geprueft; Ausbildung ist keine pauschale Ausnahme.
 Ungeklaerte Rollen bleiben Open. C5 Typ 1 und Typ 2 sind getrennte Nachweise,
@@ -475,8 +475,8 @@ keine Intake-Receipts und ersetzt keine menschliche Sandbox-/Risikofreigabe.
 Vor einem Lauf Quellen-/Review-Frische, Serie, lokales Routing und aktuelle
 Delivery-Autoritaet erneut pruefen. Nachweis: docs/maintenance/stable-preset-rollout-2026-10-24.md.
 
-EN: The fifteen-preset profile includes Security 0.7.5, Architecture 0.6.6
-and Intake Authoring 0.3.14 / Review 0.2.9 / Sequencing 0.2.14. Screen GDPR, AI Act, CRA,
+EN: The fifteen-preset profile includes Security 0.7.7, Architecture 0.6.8
+and Intake Authoring 0.3.17 / Review 0.2.12 / Sequencing 0.4.1. Screen GDPR, AI Act, CRA,
 NIS2 and DORA separately for example product, development tools and organization;
 education is not a blanket exemption and unknown roles remain Open. Distinguish
 C5 Type 1 from Type 2 evidence, without claiming product certification.
