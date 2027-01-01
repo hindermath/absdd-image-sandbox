@@ -461,11 +461,20 @@ COPY ./scripts/healthcheck-opencode-web.py /usr/local/bin/healthcheck-opencode-w
 COPY ./scripts/test-opencode-local-web.py /usr/local/bin/test-opencode-local-web
 # DE: Isolierter Generator wie im Level-0-Test. Die interaktive CLI bleibt unverändert.
 # EN: Isolated generator aligned with Level 0 CI. Keep the interactive CLI unchanged.
-RUN /usr/local/bin/uv venv --no-python-downloads --python /usr/bin/python3 /opt/home-baseline-cli \
-    && /usr/local/bin/uv pip install --no-cache --no-python-downloads --python /opt/home-baseline-cli/bin/python \
-        'git+https://github.com/github/spec-kit.git@e802a7dd52a6eceba9403cbbf40e60dced043238' \
-    && /opt/home-baseline-cli/bin/python -I -c 'from importlib.metadata import version; assert version("specify-cli") == "0.12.11"' \
-    && chmod -R a-w /opt/home-baseline-cli
+COPY ./spec-kit/offline-generator.txt /usr/local/share/absdd-image-sandbox/offline-generator.txt
+RUN set -eu; \
+    /usr/local/bin/uv venv --no-python-downloads --python /usr/bin/python3 /opt/home-baseline-cli; \
+    /usr/local/bin/uv pip install --no-cache --no-python-downloads --python /opt/home-baseline-cli/bin/python \
+        --only-binary=:all: --require-hashes --no-deps -r /usr/local/share/absdd-image-sandbox/offline-generator.txt; \
+    curl -q --fail --silent --show-error --proto '=https' --max-time 120 --retry 2 \
+        'https://codeload.github.com/github/spec-kit/tar.gz/e802a7dd52a6eceba9403cbbf40e60dced043238' -o /tmp/spec-kit-source.tar.gz; \
+    echo '5498e05aca882842a972e67cf10638a46abfe91bd98dfcb2814ad6af61b63e39  /tmp/spec-kit-source.tar.gz' | sha256sum --check; \
+    /usr/local/bin/uv pip install --no-cache --no-python-downloads --python /opt/home-baseline-cli/bin/python \
+        --offline --no-build-isolation --no-deps /tmp/spec-kit-source.tar.gz; \
+    /usr/local/bin/uv pip check --offline --python /opt/home-baseline-cli/bin/python; \
+    /opt/home-baseline-cli/bin/python -I -c 'from importlib.metadata import version; assert version("specify-cli") == "0.12.11"'; \
+    rm /tmp/spec-kit-source.tar.gz; \
+    chmod -R a-w /opt/home-baseline-cli
 COPY ./home-baseline.lock.json /usr/local/share/absdd-image-sandbox/home-baseline.lock.json
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \

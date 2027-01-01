@@ -294,13 +294,27 @@ Baseline owns the learner path, Git and hosting governance, and the source and
 runtime contract. This repository owns the build, tool versions, mounts,
 container commands, and installed runtime wrapper.
 
-**DE:** Kein Baseline-Skript läuft beim Build oder Start automatisch. Nur der
+**DE:** Beim Bau mit Netzwerkzugriff lädt root die 15 ZIP-Dateien per HTTPS.
+Der Build lädt dafür das durch den Commit gebundene Level-0-Modul
+`maintenance_preset_repair.py` und nutzt `prepare()` ausschließlich zur Prüfung.
+Er führt keinen Code aus den ZIPs aus. Für den Generator prüft er das
+Quellarchiv und alle Laufzeit- und Build-Abhängigkeiten einschließlich
+Hatchling anhand der SHA-256-Werte in Dockerfile und
+[Versionsliste](../../spec-kit/offline-generator.txt). Der lokale Build der
+CLI erfolgt mit deaktiviertem uv-Netzzugriff und ohne neue Abhängigkeitsauflösung.
+Beim Containerstart läuft keine Wartung. Nur der
 explizite Wrapper `sync-home-baseline-runtime` kennt die drei Modi
 `--dry-run`, `--check-only` und `--apply`. Ein Schreibmodus benötigt einen
 bewussten Aufruf und bleibt auf manifestdefinierte `homeRuntime`-Inhalte
 begrenzt.
 
-**EN:** No baseline script runs automatically during build or startup. Only
+**EN:** During the networked build root downloads 15 ZIPs over HTTPS.
+The build loads the commit-bound Level 0 module `maintenance_preset_repair.py`
+and calls `prepare()` only for validation. No ZIP code runs. The generator
+source archive and all build and runtime dependencies including Hatchling
+are checked against SHA-256 values in the Dockerfile and
+[lock file](../../spec-kit/offline-generator.txt). The CLI build uses
+offline uv with no new dependency resolution. No maintenance runs on startup. Only
 the explicit `sync-home-baseline-runtime` wrapper supports the three modes
 `--dry-run`, `--check-only`, and `--apply`. A write mode needs a deliberate
 call and remains limited to manifest-defined `homeRuntime` content.

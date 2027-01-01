@@ -237,6 +237,71 @@ from the [archive set](image-aufbau.md). A clean tree is required. After a
 failure review any retained backup in `.specify/.preset-repair`. Do not
 download missing archives at runtime.
 
+#### Test ohne Projekte / Test without projects
+
+**DE** Im Stamm dieses Image-Repositories auf dem Host mit Podman und Python 3
+ausführen. Eine lokal geprüfte Image-ID mit 64 Hex-Zeichen eingeben. Die
+Probe nutzt nur eine temporäre Kopie im Container, ohne Netzwerk und ohne
+Projekt-Mounts. Erwartet werden gesperrte Änderungen ohne Auftrag oder bei
+lokalen Änderungen, dann 15 passende Presets, gleiche Agentenzuordnungen und
+Ausführungsrechte sowie `PASS`. Bei einem Fehler keine Aktivierung.
+
+**EN** Run from this image repository root on the host with Podman and
+Python 3. Enter a verified 64-digit hexadecimal local image ID. The test
+uses a temporary copy in the container without network or project mounts.
+Expect refusal without authorization and on a dirty tree, then 15 matching
+presets, preserved agent registrations and executable bits, and `PASS`.
+Stop before activation on any error.
+
+PowerShell 7
+```powershell
+$imageId = Read-Host "Image-ID / image ID"
+Start-Process -FilePath python3 -ArgumentList @('scripts/tests/probe_offline_repair.py', $imageId) -Wait -NoNewWindow -PassThru
+```
+
+Bash
+```bash
+read -r -p "Image-ID / image ID " image_id
+python3 scripts/tests/probe_offline_repair.py "$image_id"
+```
+
+#### Flottenbefehle / Fleet commands
+
+**DE** Diese Beispiele betreffen die gesamte Flotte auf dem Host. Sie brauchen
+einen eigenen Auftrag, den Level-0-Quellklon, die aktive Sandbox, gültige
+Geräte- und Vorgangsfreigabe, Podman, Git und angemeldetes GitHub CLI.
+`PresetPreviewOnly` genügt nicht für die gesamte Flotte. Die Vorschau zeigt
+bei einer Abweichung im sauberen 15er-Ziel unter
+`delegatedPhases[].records[].repairPreview` den Plan. Bei einer Sperre
+anhalten, lokale Änderungen erhalten und die Ursache prüfen. Die letzte,
+auskommentierte Zeile ist ein Update. Sie benötigt eine gesonderte
+Schreibfreigabe und einen Vertrag, der Updates unterstützt.
+
+**EN** These examples cover the whole fleet on the host. They require a
+separate request, the Level 0 source clone, an active sandbox, valid device
+and operation approval, Podman, Git and an authenticated GitHub CLI.
+`PresetPreviewOnly` is insufficient for the full fleet. When a clean standard
+target has drift, preview lists the plan under
+`delegatedPhases[].records[].repairPreview`. Stop on refusal, preserve local
+edits and investigate. The commented final line is an update. It needs a
+separate write decision and a contract supporting updates.
+
+PowerShell 7
+```powershell
+Set-Location -LiteralPath (Join-Path $HOME 'home-baseline-source') -ErrorAction Stop
+./scripts/maintain-agentic-workspace.ps1 -CheckOnly
+./scripts/maintain-agentic-workspace.ps1 -WhatIf
+# ./scripts/maintain-agentic-workspace.ps1 -RepairDrift
+```
+
+Bash
+```bash
+cd "$HOME/home-baseline-source" || exit 1
+bash scripts/maintain-agentic-workspace.sh --check-only
+bash scripts/maintain-agentic-workspace.sh --dry-run
+# bash scripts/maintain-agentic-workspace.sh --repair-drift
+```
+
 ## Web-App-Prüfung / Web App Check
 
 **DE:** Lege das Beispiel unter `/tmp` an, binde es im Container an

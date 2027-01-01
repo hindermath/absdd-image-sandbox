@@ -48,7 +48,7 @@ copy of the Level 0 CI generator. The interactive CLI remains unchanged.
   Organisational approvals remain open. The probe leaves the previous
   container and projects untouched.
 
-## Prüfdaten / Evidence
+## Früherer Kandidat ohne Aktivierung / Earlier candidate, never activated
 
 - Datum / Date 2027-01-01, Linux ARM64, profile `all`
 - [Level 0](https://github.com/hindermath/home-baseline/commit/8c0dbe51b85a57df30277e133ac79ea6e7766fbf) `8c0dbe51b85a57df30277e133ac79ea6e7766fbf`
@@ -71,3 +71,30 @@ verified archive cache. The catalog check detected the old file binding.
 We reconciled the source amendment and its active references. The previous
 test record and December measurement remain historical. Feature 004 coverage
 is pending remeasurement. The offline repair test provides no coverage claim.
+
+## Geprüfter Neubau / Verified rebuild
+
+Die neue Fassung bindet die Pakete des Generators samt Build-Werkzeugen an
+Prüfsummen. Der Build lädt die festgelegte Level-0-Quelle und prüft Archive
+mit Netzwerkzugriff als root. Die spätere Reparaturprobe lief offline mit
+einer Testkopie ohne Projektordner. Die dokumentierte Probe bestätigte die
+183 Dateien und die Sperren bei fehlendem Auftrag oder lokalen Änderungen.
+Nach der Reparatur stimmten 15 Presets, Agentenzuordnungen und Dateirechte.
+Bash, PowerShell und die Werkzeugprüfung bestanden. Der neue Vertrag prüft
+das Gerät und begrenzt die Delegation auf Prüfung und Vorschau. Die Freigabe
+des früheren Kandidaten gilt nur für dessen Image-ID.
+
+The new build verifies hashes for the generator dependencies and build tools.
+The build loads the pinned Level 0 source and checks archives as root with
+network access. The offline probe used a fixture without project mounts.
+It checked all 183 files and refused repair without a request or on local
+changes. After repair, all 15 presets, agent registrations and file modes
+matched. Bash, PowerShell and toolchain checks passed. The new contract
+checks the device and limits delegation to verification and preview.
+The earlier decision covers only the earlier image ID.
+
+- Datum / Date 2027-01-01, Linux ARM64, profile `all`
+- [Level 0](https://github.com/hindermath/home-baseline/commit/4e82a9c29ccd0075b49626303c4b95c6ce7005f8) `4e82a9c29ccd0075b49626303c4b95c6ce7005f8`
+- Paket / Package SHA-256 `a1b6e82c7be22b75d20ff92088a079450b087110e9bb3070e58fc2d1f9cc79ee`
+- Image ID `sha256:e42fee34718898334092d3fd244c8682d2acdb8df4cf2f766e9760a553ede019`
+- CycloneDX 1.7 (28 333 Komponenten / components), SHA-256 `095102c6bb8a897fb2eee6d6d55cd9ae55acceaa4993d9aee971ec4be59ee15c`
