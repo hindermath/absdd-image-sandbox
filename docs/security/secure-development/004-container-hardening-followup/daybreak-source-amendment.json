@@ -110,7 +110,7 @@
     "Dockerfile": {
       "historicalSha256": "81949226587c6cc3800972c663e97b3c4d06158c1389ebcdab3b96dd429ecbd9",
       "historicalGitBlob": "4317d6d461d3e2711a24a0bf88135cc523755ebe",
-      "currentSha256": "f33580a9ca60e03221b32845cef608dac33f351f01f77009d1a2ef5cf9245745",
+      "currentSha256": "cc0364d38860caf62bf383d304b65ae184d45ddf8a66aca6de7c0457aa79ebc4",
       "status": "PendingRemeasurement"
     },
     "scripts/check-toolchain-pins.py": {

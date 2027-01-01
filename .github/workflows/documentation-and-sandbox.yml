@@ -79,6 +79,7 @@ jobs:
           python3 scripts/check-toolchain-pins.py
           python3 scripts/check-home-baseline-lock.py
           python3 scripts/tests/test_home_baseline_reference_pin.py
+          python3 scripts/tests/test_offline_cache.py
           python3 scripts/tests/test_specify_container_patch.py
 
       - name: Check shell syntax

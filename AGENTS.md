@@ -164,7 +164,18 @@ cd /home/adedev/home-baseline-source
 
 Moves to the pinned read-only `home-baseline` reference included in the image.
 Its source, release, commit, and license are locked in
-`home-baseline.lock.json`; no script from the reference runs automatically.
+`home-baseline.lock.json`.
+
+DE: Beim Image-Bau lädt root mit Netzwerkzugriff 15 ZIPs. Nur zur Prüfung
+lädt der Build das gebundene Level-0-Modul `maintenance_preset_repair.py`
+und ruft `prepare()` auf. Kein ZIP-Code, kein Home Sync und keine automatische
+Wartung beim Start.
+
+EN: During the networked build, root downloads 15 ZIPs. For validation only,
+the build loads the pinned Level 0 module `maintenance_preset_repair.py` and
+calls `prepare()`. It runs no ZIP code or Home sync. Startup runs no automatic
+maintenance.
+
 For writable Level-0 work, public users create their personal fork or
 institution-provided repository and set `HOME_BASELINE_DIR` locally. The
 Compose override replaces `/opt/home-baseline` while preserving this user-facing

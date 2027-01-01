@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "offline-preset-repair",
+  "entries": [
+    {
+      "changeId": "CHG028",
+      "scope": "Embed verified standard preset archives and a dedicated offline generator",
+      "decision": "UpdateRequired",
+      "rationale": "Maintainers must distinguish image build acceptance from explicit owner approval and operational activation.",
+      "documents": [
+        "home-baseline.lock.json",
+        "docs/betrieb/validierung-und-wartung.md",
+        "docs/security/sandbox-freigabe.md",
+        "docs/project-statistics.md",
+        "docs/betrieb/image-aufbau.md",
+        "docs/security/agent-session-log/2027-01-01-offline-repair.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".github/agents/copilot-instructions.md",
+        "docs/security/sandbox-isolation.md",
+        "README.md"
+      ],
+      "owner": "Repository Maintainer",
+      "audiences": [
+        "Maintainers",
+        "Security reviewers",
+        "Learners"
+      ],
+      "readerPaths": [
+        "Operations validation",
+        "Pinned Home Baseline reference",
+        "Concrete image approval before activation"
+      ],
+      "canonicalSource": "home-baseline.lock.json and Dockerfile select the embedded package, generator and archive cache.",
+      "navigationImpact": "Operations guide links to isolated test evidence. Build, isolation and all five agent guides explain the networked validation step and offline generator.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first and equivalent English second, around CEFR B2.",
+      "languagePartners": [],
+      "platformAndExampleProof": "Native ARM64 build, CycloneDX, isolated repair and refusal paths, Bash, PowerShell and toolchain tests passed. No live project repair or operational activation by these tests.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/security/agent-session-log/2027-01-01-offline-repair.md",
+      "risk": "Confusing a built image with an approved operational sandbox could bypass the exact-image and package decision. Approval remains pending until the owner explicitly decides.",
+      "criticality": "Security",
+      "reevaluationTrigger": "Any source pin, actual image, package fingerprint, mount, credential boundary or expiry change."
+    }
+  ]
+}

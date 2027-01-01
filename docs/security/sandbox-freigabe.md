@@ -1,6 +1,22 @@
 # Sandbox-Freigabe
 
-Status: Owner-Freigabe für Secure-Trader-Wartungsupdates erteilt; gesonderte Rollenfreigabe nach P1-4 nicht nachgewiesen.
+[Offline-Prüfnachweis / Offline test record](agent-session-log/2027-01-01-offline-repair.md)
+
+**DE:** Für den Offline-Kandidaten aus [Level 0 PR #461](https://github.com/hindermath/home-baseline/pull/461)
+gilt zunächst `PendingOwnerApproval`. Frühere Entscheidungen unten sind
+historisch. Für die Aktivierung müssen Image-ID, Paketfingerabdruck, Gerät,
+Mounts und Ablaufdatum mit der gesonderten Owner-Freigabe übereinstimmen.
+Der aktuelle [Level-0-Vertrag](https://github.com/hindermath/home-baseline/blob/main/scripts/config/maintenance-execution-contexts.json)
+ist maßgeblich. Eine gesonderte Rollenfreigabe nach P1-4 ist nicht nachgewiesen.
+
+**EN:** The offline candidate from [Level 0 PR #461](https://github.com/hindermath/home-baseline/pull/461)
+starts as `PendingOwnerApproval`. Earlier decisions below are historical.
+Activation requires an exact owner decision covering image ID, package digest,
+device, mounts and expiry under the current [Level 0 contract](https://github.com/hindermath/home-baseline/blob/main/scripts/config/maintenance-execution-contexts.json).
+Separate P1-4 role approval remains unproven.
+
+- Eingebetteter Commit / Embedded commit (`home-baseline.lock.json`) `4e82a9c29ccd0075b49626303c4b95c6ce7005f8`
+- Wartungspaket / Maintenance package (183 files, SHA-256) `a1b6e82c7be22b75d20ff92088a079450b087110e9bb3070e58fc2d1f9cc79ee`
 
 Dieses Dokument hält die ausdrückliche Owner-Entscheidung fest. Sie ist keine vom Agenten erteilte Freigabe und weist keine zusätzliche CISO-/ISB-/KIB-Rolle nach. Der gesonderte PR-Ablauf für diese Rollen ist in `docs/security/sandbox-freigabe-review.md` beschrieben.
 

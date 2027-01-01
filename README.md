@@ -454,9 +454,11 @@ Commit, Quelle und MIT-Lizenz sind in `home-baseline.lock.json` festgehalten.
 Im Container liegt die Referenz technisch unter `/opt/home-baseline`;
 `~/home-baseline-source` ist der kanonische Benutzerpfad. Der veraltete
 Uebergangspfad `~/home-baseline-tmp` zeigt vorerst auf dasselbe Ziel. Dadurch
-sind die Lernreihen direkt und nach dem Build auch offline lesbar. Es wird kein
-Baseline-Skript automatisch ausgefuehrt und es werden keine Zugangsdaten
-eingebaut.
+sind die Lernreihen direkt und nach dem Build auch offline lesbar. Beim Bau mit Netzwerkzugriff
+lädt root für 15 Archive das gepinnte Prüfmodul
+`maintenance_preset_repair.py` und ruft `prepare()` auf. Kein ZIP-Code
+wird ausgeführt. Beim Start läuft keine Wartung. Zugangsdaten bleiben außerhalb
+des Images. Siehe [Image-Aufbau](docs/betrieb/image-aufbau.md).
 
 Der eingebettete und offline lesbare Stand wird ausschliesslich durch Release
 und Commit in `home-baseline.lock.json` bestimmt. Links auf den Branch `main`
@@ -1007,8 +1009,10 @@ server. Other web apps use ports `5100-5198`.
 4. The image includes a pinned, read-only shallow Git reference at
    `~/home-baseline-source`. The deprecated `~/home-baseline-tmp` path remains
    as a compatibility link. Its release, commit, source, and MIT license are
-   recorded in `home-baseline.lock.json`; no baseline script runs
-   automatically. To make changes, optionally replace it with your personal
+   recorded in `home-baseline.lock.json`. During the networked build root loads
+   the pinned `maintenance_preset_repair.py` module and calls `prepare()` to
+   validate 15 archives. No ZIP code runs. Startup runs no maintenance. See
+   [image construction](docs/betrieb/image-aufbau.md). To make changes, optionally replace it with your personal
    `home-baseline` repository. First fork the reference provided by your
    institution into your personal namespace, then clone it persistently on the
    host. Only the direct GitHub profile uses
