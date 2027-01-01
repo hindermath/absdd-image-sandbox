@@ -55,3 +55,19 @@ copy of the Level 0 CI generator. The interactive CLI remains unchanged.
 - Paket / Package SHA-256 `06a18d387d0dedad43697aceb16550ebb1cadea0983ea7505be82e3b0878b939`
 - Image ID `sha256:f35afcf39034eb460c580f60528a007b32a48d9367c4d9eef2751a9dbaf5f87d`
 - CycloneDX (28319 Komponenten / components), SHA-256 `a155cfe676e339c776bf8f3a972b2898f33bbe3c30d3ab4b48a65a7d9849e246`
+
+## Nachtrag zu Feature 004 / Feature 004 amendment
+
+Der neue Dockerfile-Schritt installiert den separaten Generator und baut den
+geprüften Archivbestand. Der Katalogtest erkannte die alte Dateibindung.
+Die [Änderungsliste](../secure-development/004-container-hardening-followup/daybreak-source-amendment.json)
+und ihre aktiven Verweise wurden abgeglichen. Der frühere Teststand und die
+Messung vom Dezember bleiben historisch. Die Testabdeckung für Feature 004
+muss neu gemessen werden (`PendingRemeasurement`). Der Funktionstest für die
+Offline-Reparatur liefert dafür keine neue Abdeckungsquote.
+
+The new Dockerfile steps install the separate generator and assemble the
+verified archive cache. The catalog check detected the old file binding.
+We reconciled the source amendment and its active references. The previous
+test record and December measurement remain historical. Feature 004 coverage
+is pending remeasurement. The offline repair test provides no coverage claim.
