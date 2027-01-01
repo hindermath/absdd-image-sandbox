@@ -1,0 +1,57 @@
+# Offline-Reparatur der Presets / Offline preset repair
+
+## Deutsch
+
+Bei einem Versionsunterschied kann der freigegebene Wartungsdienst das
+Standardprofil mit 15 Presets aus dem Image wiederherstellen. Dafür prüft er
+die eingebauten Archive und erzeugt eine getrennte Arbeitskopie. Der erste
+Versuch mit der interaktiven CLI verlor Agentenzuordnungen und zwölf
+Ausführungsrechte. Dieser Kandidat wurde verworfen. Der Wartungsdienst
+verwendet jetzt den separat geschützten Generator aus der Level-0-CI.
+Die interaktive CLI bleibt unverändert.
+
+- P0-2/P0-3. Bestehende Basis- und Toolchain-Pins bleiben erhalten. Für den
+  Generator ist die Spec-Kit-Quelle an einen Commit gebunden. Jeder Neubau
+  braucht eine eigene Prüfung der Image-ID und der Stückliste.
+- P2-3. Nativer ARM64-Build mit Profil `all`. Die isolierte Offline-Probe
+  lief ohne Projektordner als `adedev` mit schreibgeschütztem Root-Dateisystem.
+  Geprüft wurden alle 183 Paketdateien, 15 Archive, Vorschau, Sperre ohne
+  Reparaturauftrag, Sperre bei lokalen Änderungen, Reparatur einer Testkopie,
+  erneute Prüfung mit Bash und PowerShell sowie Agentenzuordnungen und
+  Ausführungsrechte. Werkzeug- und Dokumentationstest separat bestanden.
+- P1-1. Keine Anmeldedaten, privaten Projektinhalte oder Modellaufrufe.
+- P1-4. Der Build erteilt keine Freigabe. Die konkrete Owner-Entscheidung
+  wird separat im [Level-0-Vertrag](https://github.com/hindermath/home-baseline/blob/main/scripts/config/maintenance-execution-contexts.json)
+  dokumentiert. Organisatorische Rollenfreigaben bleiben offen. Diese Probe
+  ändert weder den bisherigen Container noch Projekte.
+
+## English
+
+The approved worker can restore the standard 15 presets from the image if
+versions differ. It checks the archives and builds a separate candidate.
+We rejected the first image because the interactive CLI lost agent
+registrations and twelve executable bits. The worker now uses a protected
+copy of the Level 0 CI generator. The interactive CLI remains unchanged.
+
+- P0-2/P0-3. Existing base and toolchain pins remain in force. The generator
+  uses a fixed Spec Kit commit. Verify the image ID and the bill of materials
+  for each new build.
+- P2-3. Native ARM64 build with profile `all`. The offline test ran as
+  `adedev` with a read-only root and no project mounts. It checked all
+  183 package files, 15 archives, preview, refusal without a repair request,
+  refusal on local changes, repair of a test copy, Bash and PowerShell
+  rechecks, agent registrations and executable bits. A separate toolchain and
+  documentation test passed.
+- P1-1. No credentials, private project contents or model requests.
+- P1-4. The build grants no approval. The exact owner decision belongs in the
+  separate [Level 0 contract](https://github.com/hindermath/home-baseline/blob/main/scripts/config/maintenance-execution-contexts.json).
+  Organisational approvals remain open. The probe leaves the previous
+  container and projects untouched.
+
+## Prüfdaten / Evidence
+
+- Datum / Date 2027-01-01, Linux ARM64, profile `all`
+- [Level 0](https://github.com/hindermath/home-baseline/commit/8c0dbe51b85a57df30277e133ac79ea6e7766fbf) `8c0dbe51b85a57df30277e133ac79ea6e7766fbf`
+- Paket / Package SHA-256 `06a18d387d0dedad43697aceb16550ebb1cadea0983ea7505be82e3b0878b939`
+- Image ID `sha256:f35afcf39034eb460c580f60528a007b32a48d9367c4d9eef2751a9dbaf5f87d`
+- CycloneDX (28319 Komponenten / components), SHA-256 `a155cfe676e339c776bf8f3a972b2898f33bbe3c30d3ab4b48a65a7d9849e246`

@@ -203,8 +203,8 @@ und Fast-forwards bleiben in der Sandbox. Ein erfolgreicher Image-Build oder
 CI-Lauf aktiviert die Freigabe nicht. Vor dem ersten echten Wartungslauf muss
 der Owner die konkrete Image-ID und den Paketfingerabdruck ausdruecklich
 freigeben; `PendingOwnerApproval` bleibt bis dahin gesperrt. Ein zusaetzlicher
-Owner-Schluessel ist nicht erforderlich. Das Ablaufdatum bleibt 31.12.2026;
-offene organisatorische Rollenfreigaben bleiben davon getrennt.
+Owner-Schluessel ist nicht erforderlich. Es gilt das Ablaufdatum der konkreten Freigabe.
+Offene organisatorische Rollenfreigaben bleiben davon getrennt.
 
 **EN:** The commit in `home-baseline.lock.json` selects the maintenance package
 embedded at `/opt/home-baseline`. Bundle transport downloads remote objects
@@ -213,10 +213,29 @@ sandbox, never GitHub credentials. Local Git checks and fast-forwards remain
 inside the sandbox. Successful image builds or CI do not activate approval.
 Before real maintenance, the owner must explicitly approve the exact image ID
 and package fingerprint; `PendingOwnerApproval` blocks until then. No extra
-owner signing key is needed. Expiry remains 31 December 2026, separate from
+owner signing key is needed. The exact approval sets expiry, separate from
 pending organizational role approvals.
 
 [Pruef- und Aktivierungsgrenze vom 08.11.2026 / Validation and activation boundary](../security/agent-session-log/2026-11-08-1726.md).
+
+### Offline-Reparatur / Offline repair
+
+[Offline-Prüfnachweis / Offline test record](../security/agent-session-log/2027-01-01-offline-repair.md)
+
+**DE:** Vor der Aktivierung das neue Image ohne Projektordner und Netzwerk
+mit einem Testprojekt prüfen. Der Wartungsprozess vergleicht die 15 Presets
+mit der eingebetteten Matrix. Er darf sie nur im freigegebenen Update mit
+`--repair-drift` nach einer Vorschau aus dem [Archivbestand](image-aufbau.md)
+ersetzen. Der Arbeitsbaum muss sauber sein. Bei einem Fehler die Sicherung
+unter `.specify/.preset-repair` prüfen, falls der Ordner noch vorhanden ist.
+Ohne vollständige Archive keinen Download zur Laufzeit versuchen.
+
+**EN:** Before activation, test the new image using a fixture without project
+mounts or networking. The worker checks 15 presets against its embedded matrix.
+Only an authorized update with `--repair-drift` may replace them after preview
+from the [archive set](image-aufbau.md). A clean tree is required. After a
+failure review any retained backup in `.specify/.preset-repair`. Do not
+download missing archives at runtime.
 
 ## Web-App-Prüfung / Web App Check
 

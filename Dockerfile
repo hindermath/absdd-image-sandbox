@@ -459,6 +459,13 @@ COPY ./scripts/opencode-tui.sh /usr/local/bin/opencode-tui
 COPY ./scripts/opencode-tui-mini.sh /usr/local/bin/opencode-tui-mini
 COPY ./scripts/healthcheck-opencode-web.py /usr/local/bin/healthcheck-opencode-web
 COPY ./scripts/test-opencode-local-web.py /usr/local/bin/test-opencode-local-web
+# DE: Isolierter Generator wie im Level-0-Test. Die interaktive CLI bleibt unverändert.
+# EN: Isolated generator aligned with Level 0 CI. Keep the interactive CLI unchanged.
+RUN /usr/local/bin/uv venv --no-python-downloads --python /usr/bin/python3 /opt/home-baseline-cli \
+    && /usr/local/bin/uv pip install --no-cache --no-python-downloads --python /opt/home-baseline-cli/bin/python \
+        'git+https://github.com/github/spec-kit.git@e802a7dd52a6eceba9403cbbf40e60dced043238' \
+    && /opt/home-baseline-cli/bin/python -I -c 'from importlib.metadata import version; assert version("specify-cli") == "0.12.11"' \
+    && chmod -R a-w /opt/home-baseline-cli
 COPY ./home-baseline.lock.json /usr/local/share/absdd-image-sandbox/home-baseline.lock.json
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
@@ -490,6 +497,10 @@ RUN sed -i 's/\r$//' /usr/local/bin/audit-export /usr/local/bin/audit-retention 
     && ln -s /opt/home-baseline /home/adedev/home-baseline-tmp \
     && chown -h adedev:adedev /home/adedev/home-baseline-source \
         /home/adedev/home-baseline-tmp
+# DE: 15 geprüfte Archive für die Offline-Wartung. Nur beim Build herunterladen.
+# EN: Fetch 15 verified archives at build time only. No project mounts or credentials.
+COPY ./scripts/lib/build_preset_cache.py /usr/local/libexec/build_preset_cache.py
+RUN python3 -I -B /usr/local/libexec/build_preset_cache.py
 # npm now blocks unnamed install hooks. Finalize only these native-agent hooks;
 # do not persist an npm allow-scripts setting or grant agent permissions.
 RUN apt-get -y update \

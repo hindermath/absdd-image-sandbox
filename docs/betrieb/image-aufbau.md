@@ -237,18 +237,46 @@ prepared for this user.
 
 ## Eingebettete Home Baseline / Embedded Home Baseline
 
-**DE:** `home-baseline.lock.json` enthält öffentliche Quelle, Release-Tag,
-exakten Commit und Lizenz. Der Build prüft Tag und Commit, erstellt einen
+**DE:** `home-baseline.lock.json` enthält öffentliche Quelle, optionalen Release-Tag,
+exakten Commit und Lizenz. Der Build prüft den Commit und gegebenenfalls den Tag, erstellt einen
 shallow Git-Checkout unter `/opt/home-baseline` und entfernt Schreibrechte.
 `/home/adedev/home-baseline-source` ist der kanonische Link;
 `/home/adedev/home-baseline-tmp` bleibt nur als veralteter Kompatibilitätslink.
 
-**EN:** `home-baseline.lock.json` records the public source, release tag, exact
-commit, and license. The build verifies tag and commit, creates a shallow Git
+**EN:** `home-baseline.lock.json` records the public source, optional release tag, exact
+commit, and license. The build verifies the commit and any tag, creates a shallow Git
 checkout under `/opt/home-baseline`, and removes write permissions.
 `/home/adedev/home-baseline-source` is the canonical link;
 `/home/adedev/home-baseline-tmp` remains only as a deprecated compatibility
 link.
+
+**DE:** Die interaktive CLI bleibt auf Spec Kit 1.2.3. Für die delegierte
+Preset-Reparatur installiert der Build separat die [Level-0-Testversion](https://github.com/hindermath/home-baseline/blob/main/.github/workflows/assurance-preset.yml)
+0.12.11 aus Commit `e802a7dd52a6eceba9403cbbf40e60dced043238`.
+Der Generator unter `/opt/home-baseline-cli` ist schreibgeschützt und gehört
+nicht zum allgemeinen Suchpfad. So bleiben auch inaktive Agenten registriert
+und die Ausführungsrechte der Archive erhalten.
+
+**EN:** The interactive CLI remains on Spec Kit 1.2.3. Delegated preset
+repair uses the separate [Level 0 test version](https://github.com/hindermath/home-baseline/blob/main/.github/workflows/assurance-preset.yml)
+0.12.11 from commit `e802a7dd52a6eceba9403cbbf40e60dced043238`.
+The read-only generator under `/opt/home-baseline-cli` stays outside the
+general search path. This preserves inactive agent registrations and the
+archives' executable bits.
+
+**DE:** Beim Build lädt `scripts/lib/build_preset_cache.py` die 15 öffentlichen
+ZIP-Archive aus der eingebetteten Standardmatrix. Die Quellenliste
+`docs/maintenance/preset-source-lock.json` im selben Checkout bindet Adresse,
+Tag, Commit und Prüfsumme. Nur nach vollständiger Prüfung stehen die Archive
+schreibgeschützt unter `/opt/home-baseline-presets`. Ein fehlendes oder
+abweichendes Archiv stoppt den Build. Das optionale 16. Preset bleibt außen vor.
+
+**EN:** At build time, `scripts/lib/build_preset_cache.py` downloads 15 public
+ZIPs from the embedded default matrix. The same checkout's source lock
+`docs/maintenance/preset-source-lock.json` pins URL, tag, commit and checksum.
+Only a fully verified set becomes available read-only at
+`/opt/home-baseline-presets`. A missing or mismatched archive stops the build.
+The optional sixteenth preset stays excluded.
 
 **DE:** Dieser Lock ist die exakte Wahrheit fuer den eingebetteten und offline
 lesbaren Stand. Die
