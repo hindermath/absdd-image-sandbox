@@ -1,7 +1,13 @@
-"""Mount-free offline repair fixture. Requires one explicit local image ID."""
+"""Mount-free offline Git and preset fixtures. Requires one explicit local image ID."""
 import argparse
+import json
+from pathlib import Path
 import re
 import subprocess
+
+LOCK = Path(__file__).resolve().parents[2] / "home-baseline.lock.json"
+# Independent pin. The image must never supply its own expected digest.
+PACKAGE_SHA256 = "ea2dd112aab42486b23cfec38b941c5257de7f0d39864b45f530d81b195150ab"
 
 PROBE = r"""
 import json, os, sys, subprocess, tempfile
@@ -20,8 +26,10 @@ assert {p.name for p in Path("/sys/class/net").iterdir()}=={"lo"}
 assert len(list(cache.iterdir()))==15 and all(not os.access(f,os.W_OK) for f in [cache,*cache.iterdir()])
 bindings=context.source_bindings(src)
 context.verify_preset_inputs(src,bindings)
-assert context.source_binding_sha256(bindings)=="a1b6e82c7be22b75d20ff92088a079450b087110e9bb3070e58fc2d1f9cc79ee"
-verify=subprocess.run(["python3","-B","-c",context.SOURCE_PROGRAM],input=json.dumps(dict(source=str(src),bindings=bindings,revision="4e82a9c29ccd0075b49626303c4b95c6ce7005f8")),text=True,capture_output=True)
+embedded=Path("/usr/local/share/absdd-image-sandbox/home-baseline.lock.json")
+assert json.loads(embedded.read_bytes())==expected_lock
+assert context.source_binding_sha256(bindings)==expected_package
+verify=subprocess.run(["python3","-B","-c",context.SOURCE_PROGRAM],input=json.dumps(dict(source=str(src),bindings=bindings,revision=expected_lock["commit"])),text=True,capture_output=True)
 assert verify.returncode==0 and verify.stdout.strip()=="ready", verify.stderr
 print("read-only, isolated, uid",os.geteuid(),"bindings",len(bindings),context.source_binding_sha256(bindings),flush=True)
 
@@ -86,6 +94,109 @@ with tempfile.TemporaryDirectory() as temp:
 """
 
 
+GIT_FIXTURE = r"""
+import datetime, hashlib, io, uuid
+import maintenance_git_bundle as bundle
+
+# Use registry metadata only. The full history is made locally inside /tmp.
+fleet=json.loads((src/"scripts/config/agentic-workspace-fleet.json").read_bytes())
+target,=[t for t in fleet["targets"] if t["id"]=="secure-casetracker-go"]
+branch=target["defaultBranch"]
+ref="refs/heads/"+branch
+with tempfile.TemporaryDirectory() as temp:
+    sandbox=Path(temp).resolve()
+    os.environ.update(HOME=str(sandbox),XDG_CONFIG_HOME=str(sandbox/"config"))
+    root=sandbox/"projects"
+    root.mkdir()
+    repo=root/target["path"].split("/")[1]
+    fixture=sandbox/"fixture"
+    fixture.mkdir()
+    def git_at(path,*args):
+        return bundle.git_command(path,list(args)).strip()
+    git_at(fixture,"init","-q","--template=","-b",branch)
+    (fixture/".gitignore").write_text("cache\n")
+    git_at(fixture,"add",".gitignore")
+    for index in (1,2):
+        if index==2:
+            (fixture/"cache").mkdir()
+            (fixture/"cache"/"entry").write_text("new")
+            git_at(fixture,"add","-f","cache/entry")
+        (fixture/"demo.txt").write_text(str(index))
+        git_at(fixture,"add","demo.txt")
+        git_at(fixture,"-c","user.name=Fixture","-c","user.email=test@example.invalid",
+               "commit","-qm","fixture")
+        head=git_at(fixture,"rev-parse","HEAD")
+        package=sandbox/f"demo-{index}.bundle"
+        git_at(fixture,"bundle","create",str(package),ref)
+        contents=package.read_bytes()
+        run_id=str(uuid.uuid4())
+        snapshot=dict(schemaVersion=1,runId=run_id,targetId=target["id"],
+                      url=target["remote"],defaultBranch=branch,refs={ref:head},
+                      createdAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                      bundleSha256=hashlib.sha256(contents).hexdigest())
+        request=dict(root=str(root),repository=str(repo),target=target,source=str(src),
+                     runId=run_id,snapshot=snapshot,bindings=bindings)
+        def run(stage,expectedBefore=None):
+            # Exercise the actual worker bootstrap, framing and source binding.
+            payload=dict(request,stage=stage,dryRun=stage=="verify",expectedBefore=expectedBefore)
+            result=subprocess.run([sys.executable,"-I","-B","-c",context.GIT_PROGRAM],
+                                  input=json.dumps(payload).encode()+b"\n"+contents,
+                                  capture_output=True,timeout=60)
+            assert result.returncode==0, result.stderr[-1000:]
+            return json.loads(result.stdout)
+        def expect_refusal():
+            try:
+                payload=dict(request,stage="verify",dryRun=True,expectedBefore=None)
+                bundle.receive_git_sync(payload,io.BytesIO(contents))
+            except bundle.BundleError:
+                return
+            raise AssertionError("Unsafe update was accepted")
+        preview=run("verify")
+        assert preview["status"]=="Verified" and preview["head"]==head
+        if index==1:
+            assert preview["before"] is None and not repo.exists()
+        else:
+            assert preview["before"]==previous==git_at(repo,"rev-parse","HEAD")
+            assert git_at(repo,"rev-parse","@{upstream}")==previous
+            marker=repo/"untracked"
+            marker.write_text("keep")
+            expect_refusal()
+            assert marker.read_text()=="keep" and git_at(repo,"rev-parse","HEAD")==previous
+            marker.unlink()
+            ignored=repo/"cache"
+            ignored.write_text("keep")
+            assert not git_at(repo,"status","--porcelain")
+            expect_refusal()
+            assert ignored.read_text()=="keep" and git_at(repo,"rev-parse","HEAD")==previous
+            ignored.unlink()
+        result=run("apply",expectedBefore=preview["before"])
+        assert result["status"]=="Synced" and result["head"]==head
+        assert git_at(repo,"rev-parse","HEAD")==git_at(repo,"rev-parse","@{upstream}")==head
+        assert (repo/"demo.txt").read_text()==str(index)
+        if index==2:
+            assert (repo/"cache"/"entry").read_text()=="new"
+        assert not git_at(repo,"status","--porcelain")
+        previous=head
+    assert run("verify")["before"]==head
+    snapshot["bundleSha256"]="0"*64
+    expect_refusal()
+    assert git_at(repo,"rev-parse","HEAD")==head
+    print("PASS offline Git clone, clean fast-forward, dirty, ignored path and digest refusal")
+"""
+
+
+def probe_program():
+    lock = json.loads(LOCK.read_bytes())
+    if (not isinstance(lock, dict) or
+            set(lock) != {"schemaVersion", "source", "refType", "commit", "license"} or
+            type(lock["schemaVersion"]) is not int or lock["schemaVersion"] != 2 or
+            lock["refType"] != "commit" or lock["license"] != "MIT" or
+            lock["source"] != "https://github.com/hindermath/home-baseline.git" or
+            not isinstance(lock["commit"], str) or not re.fullmatch(r"[a-f0-9]{40}", lock["commit"])):
+        raise ValueError("Invalid host commit lock")
+    return f"expected_lock={lock!r}\nexpected_package={PACKAGE_SHA256!r}\n" + PROBE + GIT_FIXTURE
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image_id", help="Local 64-digit Podman image ID")
@@ -95,7 +206,7 @@ def main():
     subprocess.run(["podman", "run", "--pull=never", "--rm", "-i", "--network=none",
                     "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
                     "--user", "adedev", "--entrypoint", "python3", image, "-I", "-B", "-"],
-                   check=True, input=PROBE.encode("utf-8"), timeout=1800)
+                   check=True, input=probe_program().encode("utf-8"), timeout=1800)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+
+if __package__:
+    from . import probe_offline_repair as probe
+else:
+    import probe_offline_repair as probe
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "install-home-baseline-reference.sh"
@@ -63,6 +69,31 @@ class ReferencePinTests(unittest.TestCase):
         return {"schemaVersion": 2, "refType": "commit",
                 "source": "https://github.com/hindermath/home-baseline.git",
                 "commit": COMMIT, "license": "MIT", **overrides}
+
+    def test_probe_binds_lock_offline_and_never_mounts_projects(self):
+        image = "a" * 64
+        with mock.patch.object(sys, "argv", ["probe", image]), mock.patch.object(subprocess, "run") as run:
+            probe.main()
+        run.assert_called_once()
+        command = run.call_args.args[0]
+        self.assertIn(image, command)
+        for option in ("--pull=never", "--network=none", "--read-only", "--cap-drop=ALL",
+                       "--security-opt=no-new-privileges", "adedev", "-I"):
+            self.assertIn(option, command)
+        self.assertFalse(any(arg.startswith(("-v", "--volume", "--mount")) for arg in command))
+        script = run.call_args.kwargs["input"].decode()
+        compile(script, "<offline-probe>", "exec")
+        self.assertIn(json.loads(probe.LOCK.read_bytes())["commit"], script)
+        self.assertIn(probe.PACKAGE_SHA256, script)
+        self.assertIn("receive_git_sync", script)
+
+    def test_probe_rejects_ambiguous_pin_before_podman(self):
+        for lock in ([], self.lock(commit="main"), self.lock(commit=int("1" * 40)),
+                     self.lock(tag="v0.18.0"), self.lock(source="https://example.invalid")):
+            with self.subTest(lock=lock), mock.patch.object(probe, "LOCK") as path:
+                path.read_bytes.return_value = json.dumps(lock).encode()
+                with self.assertRaises(ValueError):
+                    probe.probe_program()
 
     def test_commit_pin_fetches_exact_hash(self):
         result, log = self.run_install(self.lock())
