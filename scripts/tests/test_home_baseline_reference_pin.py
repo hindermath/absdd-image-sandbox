@@ -6,6 +6,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+
+if __package__:
+    from . import probe_offline_repair as probe
+else:
+    import probe_offline_repair as probe
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "install-home-baseline-reference.sh"
@@ -63,6 +69,64 @@ class ReferencePinTests(unittest.TestCase):
         return {"schemaVersion": 2, "refType": "commit",
                 "source": "https://github.com/hindermath/home-baseline.git",
                 "commit": COMMIT, "license": "MIT", **overrides}
+
+    def test_probe_binds_lock_offline_and_never_mounts_projects(self):
+        image = "a" * 64
+        with mock.patch.object(sys, "argv", ["probe", image]), mock.patch.object(subprocess, "run") as run:
+            probe.main()
+        run.assert_called_once()
+        command = run.call_args.args[0]
+        self.assertIn(image, command)
+        for option in ("--pull=never", "--network=none", "--read-only", "--cap-drop=ALL",
+                       "--security-opt=no-new-privileges", "adedev", "-I"):
+            self.assertIn(option, command)
+        self.assertFalse(any(arg.startswith(("-v", "--volume", "--mount")) for arg in command))
+        script = run.call_args.kwargs["input"].decode()
+        compile(script, "<offline-probe>", "exec")
+        self.assertIn(json.loads(probe.LOCK.read_bytes())["commit"], script)
+        self.assertIn(probe.PACKAGE_SHA256, script)
+        self.assertIn("receive_git_sync", script)
+        self.assertIn(probe.MANIFEST_SHA256, script)
+        self.assertLess(script.index("bindings=check_package"), script.index("import maintenance_execution_context"))
+        self.assertIn('"git-sync","--check-only"', script)
+        self.assertIn("cli.returncode==2", script)
+
+    def test_external_verifier_rejects_modified_manifest_and_worker(self):
+        import hashlib
+        # Run only the standalone verifier against a tiny synthetic file set.
+        namespace = {}
+        exec(probe.VERIFY, namespace)
+        check = namespace["check_package"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            manifest = root / "scripts/config/agentic-toolchain-maintenance-files.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_bytes(b'{"files":[],"referenceFiles":[]}')
+            digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            with self.assertRaisesRegex(ValueError, "manifest"):
+                check(root, "0"*64, "0"*64)
+            for name in ("lib/maintenance_execution_context.py", "lib/maintenance_git_bundle.py",
+                         "config/agentic-workspace-fleet.json", "lib/maintenance_container_worker.py",
+                         "lib/secure-development-hardening.sh", "register-level2-repository.sh",
+                         "propagate-agentic-toolchain-maintenance.sh", "propagate-agentic-toolchain-maintenance.ps1"):
+                file = root / "scripts" / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(b"fixture")
+            expected = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in root.rglob("*") if p.is_file()}
+            package = hashlib.sha256(json.dumps(expected, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            self.assertEqual(check(root, digest, package), expected)
+            (root / "scripts/lib/maintenance_execution_context.py").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "package"):
+                check(root, digest, package)
+
+    def test_probe_rejects_ambiguous_pin_before_podman(self):
+        for lock in ([], self.lock(commit="main"), self.lock(commit=int("1" * 40)),
+                     self.lock(tag="v0.18.0"), self.lock(source="https://example.invalid")):
+            with self.subTest(lock=lock), mock.patch.object(probe, "LOCK") as path:
+                path.read_bytes.return_value = json.dumps(lock).encode()
+                with self.assertRaises(ValueError):
+                    probe.probe_program()
 
     def test_commit_pin_fetches_exact_hash(self):
         result, log = self.run_install(self.lock())

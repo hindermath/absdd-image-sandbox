@@ -1,5 +1,28 @@
 # Sandbox-Freigabe
 
+## Git-Abgleich auf Mac C / Git sync on Mac C
+
+**DE** Der Kandidat aus [Level 0 PR #462](https://github.com/hindermath/home-baseline/pull/462)
+hat den Status `PendingOwnerApproval`. Die frühere Freigabe zur Vorschau
+bleibt auf das damalige Gerät, Image und den damaligen Zweck begrenzt.
+Für `GitSyncOnly` muss der Owner die konkrete Image-ID, die Gerätebindung,
+den Paketstand, den Benutzer, die drei Mounts und das Ablaufdatum separat
+bestätigen. Der schreibende Lauf für die 21 Ziele bleibt bis dahin gesperrt.
+Die formelle Rollenfreigabe nach P1-4 ist ein eigener Schritt.
+
+**EN** The candidate from [Level 0 PR #462](https://github.com/hindermath/home-baseline/pull/462)
+is `PendingOwnerApproval`. The previous preview approval stays limited to
+its original device, image and purpose. For `GitSyncOnly` the owner must
+separately confirm the exact image ID, device binding, package, user,
+three mounts and expiry. Writes to the 21 targets remain blocked until then.
+Formal P1-4 role approval is separate.
+
+- Level 0 (`home-baseline.lock.json`) `e79c49e8da6ab80f7cd86d19f5b1a15be36abf45`
+- Wartungspaket / Maintenance package (183 files, SHA-256) `ea2dd112aab42486b23cfec38b941c5257de7f0d39864b45f530d81b195150ab`
+- [Prüfumfang / Test scope](agent-session-log/2027-01-02-1521.md)
+
+## Frühere Offline-Prüfung / Previous offline verification
+
 [Offline-Prüfnachweis / Offline test record](agent-session-log/2027-01-01-offline-repair.md)
 
 **DE:** Für den Offline-Kandidaten aus [Level 0 PR #461](https://github.com/hindermath/home-baseline/pull/461)

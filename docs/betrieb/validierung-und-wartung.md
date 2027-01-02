@@ -218,6 +218,41 @@ pending organizational role approvals.
 
 [Pruef- und Aktivierungsgrenze vom 08.11.2026 / Validation and activation boundary](../security/agent-session-log/2026-11-08-1726.md).
 
+### Git-Abgleich auf einem freigegebenen Gerät / Git sync on an approved device
+
+**DE** Der Modus `GitSyncOnly` erfordert eine eigene Entscheidung für das
+Gerät, den genauen Image- und Paketstand, den Benutzer, die drei
+Projektverzeichnisse und das Ablaufdatum. Die Gerätekennung und der private
+Geräteschlüssel bleiben auf dem Mac. `PresetPreviewOnly` erlaubt keinen
+Git-Import. Bewahre frühere Container und Volumes für eine Rückkehr auf.
+Eine abgelaufene Freigabe bleibt auch nach einer Wiederherstellung ungültig.
+
+Prüfe vor jedem Lauf die Offline-Sandbox mit schreibgeschütztem
+Root-Dateisystem und dem Benutzer `adedev`. Nur die drei freigegebenen
+Projektverzeichnisse dürfen als beschreibbare Projekt-Mounts eingebunden
+sein. Prüfe alle 21 Ziele vor der ersten Änderung. Ein Fast-Forward zieht
+den sauberen Standardzweig auf den geprüften Nachfolgestand. Ein fehlendes
+Repository darf nur aus einem geprüften Git-Paket in einen freien Zielpfad
+übernommen werden. Bei lokalen Änderungen, einem anderen aktiven Zweig oder
+abweichender Historie anhalten. Nach einem Abbruch jedes Ziel erneut prüfen.
+Die 21 Änderungen bilden keine gemeinsame Transaktion. Der Modus erlaubt
+weder Push noch Preset-Reparaturen.
+
+**EN** The `GitSyncOnly` mode requires a separate decision for the device,
+exact image and package, user, three project directories and expiry. The
+device identifier and private device key stay on the Mac. `PresetPreviewOnly`
+does not allow Git imports. Keep previous containers and volumes for recovery.
+Restoring them does not renew expired approval.
+
+Before each run verify the offline sandbox, read-only root filesystem and
+`adedev` user. Mount only the three approved project directories as writable
+project mounts. Verify all 21 targets before the first change. A fast-forward
+moves the clean default branch to the verified descendant commit. A missing
+repository may only be created from a verified Git bundle at a free target
+path. Stop on local changes, another active branch or divergent history.
+Recheck every target after interruption. The 21 changes do not share a
+single transaction. The mode permits neither pushes nor preset repairs.
+
 ### Offline-Reparatur / Offline repair
 
 [Offline-Prüfnachweis / Offline test record](../security/agent-session-log/2027-01-01-offline-repair.md)
@@ -244,14 +279,28 @@ ausführen. Eine lokal geprüfte Image-ID mit 64 Hex-Zeichen eingeben. Die
 Probe nutzt nur eine temporäre Kopie im Container, ohne Netzwerk und ohne
 Projekt-Mounts. Erwartet werden gesperrte Änderungen ohne Auftrag oder bei
 lokalen Änderungen, dann 15 passende Presets, gleiche Agentenzuordnungen und
-Ausführungsrechte sowie `PASS`. Bei einem Fehler keine Aktivierung.
+Ausführungsrechte sowie `PASS`. Die Probe vergleicht den lokalen und den
+eingebetteten Lock und den Git-Commit. Vor dem Laden der Module aus dem Image
+prüft sie die 183 Dateien mit einem unabhängig festgelegten Manifest und
+Paketprüfwert. Der echte Befehl `git-sync --check-only` muss im alleinstehenden
+Image ohne Host-Freigabe anhalten. Nur der Level-0-Quellklon auf dem
+freigegebenen Mac darf den Flottenlauf starten. Ein zweites
+Testprojekt mit künstlicher Historie prüft das Klonen, den Fast-Forward und
+die Sperre bei lokalen Änderungen oder falscher Prüfsumme. Beide Tests
+müssen bestehen. Bei einem Fehler keine Aktivierung.
 
 **EN** Run from this image repository root on the host with Podman and
 Python 3. Enter a verified 64-digit hexadecimal local image ID. The test
 uses a temporary copy in the container without network or project mounts.
 Expect refusal without authorization and on a dirty tree, then 15 matching
 presets, preserved agent registrations and executable bits, and `PASS`.
-Stop before activation on any error.
+The probe compares the local and embedded locks and Git commit. Before
+loading image modules it verifies all 183 files using an independently pinned
+manifest and package digest. The real `git-sync --check-only` command must
+stop in the standalone image without host approval. Only the Level 0 source
+clone on the approved Mac may start a fleet run. A second fixture creates synthetic history to test cloning, a
+fast-forward and refusal on local changes or a wrong digest. Both tests
+must pass. Stop before activation on any error.
 
 PowerShell 7
 ```powershell
