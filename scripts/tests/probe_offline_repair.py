@@ -9,11 +9,53 @@ LOCK = Path(__file__).resolve().parents[2] / "home-baseline.lock.json"
 # Independent pin. The image must never supply its own expected digest.
 PACKAGE_SHA256 = "ea2dd112aab42486b23cfec38b941c5257de7f0d39864b45f530d81b195150ab"
 
+MANIFEST_SHA256 = "6ff4d5c5d10737cf26ec00b91b45bdbdd4863a13a5e2cff666ba198adaf86493"
+
+# Executed before importing anything from the candidate. Keep this verifier
+# external to /opt/home-baseline, including its manifest and package pins.
+VERIFY = r"""
+import hashlib, json
+from pathlib import Path
+
+def check_package(src, manifest_sha, package_sha):
+    def read(name):
+        path = src / name
+        if not path.is_relative_to(src) or path.resolve() != path or not path.is_file():
+            raise ValueError("Invalid package member")
+        return path.read_bytes().replace(b"\r\n", b"\n")
+
+    manifest = "scripts/config/agentic-toolchain-maintenance-files.json"
+    raw = read(manifest)
+    if hashlib.sha256(raw).hexdigest() != manifest_sha:
+        raise ValueError("Wrong maintenance manifest")
+    data = json.loads(raw)
+    paths = {manifest, *data["referenceFiles"], *(row["path"] for row in data["files"]),
+             "scripts/lib/maintenance_execution_context.py", "scripts/lib/maintenance_git_bundle.py",
+             "scripts/config/agentic-workspace-fleet.json", "scripts/lib/maintenance_container_worker.py",
+             "scripts/lib/secure-development-hardening.sh", "scripts/register-level2-repository.sh",
+             "scripts/propagate-agentic-toolchain-maintenance.sh",
+             "scripts/propagate-agentic-toolchain-maintenance.ps1"}
+    paths.discard("scripts/config/maintenance-execution-contexts.json")
+    bindings = {name: hashlib.sha256(read(name)).hexdigest() for name in sorted(paths)}
+    digest = hashlib.sha256(json.dumps(bindings, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    if digest != package_sha:
+        raise ValueError("Wrong maintenance package")
+    return bindings
+"""
+
 PROBE = r"""
 import json, os, sys, subprocess, tempfile
 from pathlib import Path
 src=Path("/opt/home-baseline")
 cache=Path("/opt/home-baseline-presets")
+bindings=check_package(src,expected_manifest,expected_package)
+assert len(bindings)==183
+# The device decision belongs to the host. A standalone image is never
+# sufficient authority for the Git entry point, even in check-only mode.
+cli=subprocess.run([sys.executable,"-B",str(src/"scripts/lib/maintenance_execution_context.py"),
+                    "git-sync","--check-only"],capture_output=True,text=True,timeout=30)
+assert cli.returncode==2 and "Missing canonical Git sync decision" in cli.stderr, cli.stderr
+print("PASS independent package check and standalone Git CLI refusal",flush=True)
 sys.path.insert(0,str(src/"scripts/lib"))
 import maintenance_execution_context as context
 import maintenance_preset_repair as repair
@@ -24,14 +66,13 @@ assert int(status["CapEff"].strip(),16)==0 and int(status["NoNewPrivs"])==1
 assert os.statvfs("/").f_flag & os.ST_RDONLY and os.statvfs(src).f_flag & os.ST_RDONLY
 assert {p.name for p in Path("/sys/class/net").iterdir()}=={"lo"}
 assert len(list(cache.iterdir()))==15 and all(not os.access(f,os.W_OK) for f in [cache,*cache.iterdir()])
-bindings=context.source_bindings(src)
+assert context.source_bindings(src)==bindings
 context.verify_preset_inputs(src,bindings)
 embedded=Path("/usr/local/share/absdd-image-sandbox/home-baseline.lock.json")
 assert json.loads(embedded.read_bytes())==expected_lock
-assert context.source_binding_sha256(bindings)==expected_package
 verify=subprocess.run(["python3","-B","-c",context.SOURCE_PROGRAM],input=json.dumps(dict(source=str(src),bindings=bindings,revision=expected_lock["commit"])),text=True,capture_output=True)
 assert verify.returncode==0 and verify.stdout.strip()=="ready", verify.stderr
-print("read-only, isolated, uid",os.geteuid(),"bindings",len(bindings),context.source_binding_sha256(bindings),flush=True)
+print("read-only, isolated, uid",os.geteuid(),"bindings",len(bindings),expected_package,flush=True)
 
 with tempfile.TemporaryDirectory() as temp:
     root=Path(temp).resolve()
@@ -194,7 +235,8 @@ def probe_program():
             lock["source"] != "https://github.com/hindermath/home-baseline.git" or
             not isinstance(lock["commit"], str) or not re.fullmatch(r"[a-f0-9]{40}", lock["commit"])):
         raise ValueError("Invalid host commit lock")
-    return f"expected_lock={lock!r}\nexpected_package={PACKAGE_SHA256!r}\n" + PROBE + GIT_FIXTURE
+    pins = f"expected_lock={lock!r}\nexpected_package={PACKAGE_SHA256!r}\nexpected_manifest={MANIFEST_SHA256!r}\n"
+    return pins + VERIFY + PROBE + GIT_FIXTURE
 
 
 def main():

@@ -280,7 +280,11 @@ Probe nutzt nur eine temporäre Kopie im Container, ohne Netzwerk und ohne
 Projekt-Mounts. Erwartet werden gesperrte Änderungen ohne Auftrag oder bei
 lokalen Änderungen, dann 15 passende Presets, gleiche Agentenzuordnungen und
 Ausführungsrechte sowie `PASS`. Die Probe vergleicht den lokalen und den
-eingebetteten Lock, den Git-Commit und den Paketfingerabdruck. Ein zweites
+eingebetteten Lock und den Git-Commit. Vor dem Laden der Module aus dem Image
+prüft sie die 183 Dateien mit einem unabhängig festgelegten Manifest und
+Paketprüfwert. Der echte Befehl `git-sync --check-only` muss im alleinstehenden
+Image ohne Host-Freigabe anhalten. Nur der Level-0-Quellklon auf dem
+freigegebenen Mac darf den Flottenlauf starten. Ein zweites
 Testprojekt mit künstlicher Historie prüft das Klonen, den Fast-Forward und
 die Sperre bei lokalen Änderungen oder falscher Prüfsumme. Beide Tests
 müssen bestehen. Bei einem Fehler keine Aktivierung.
@@ -290,8 +294,11 @@ Python 3. Enter a verified 64-digit hexadecimal local image ID. The test
 uses a temporary copy in the container without network or project mounts.
 Expect refusal without authorization and on a dirty tree, then 15 matching
 presets, preserved agent registrations and executable bits, and `PASS`.
-The probe compares the local and embedded locks, Git commit and package
-digest. A second fixture creates synthetic history to test cloning, a
+The probe compares the local and embedded locks and Git commit. Before
+loading image modules it verifies all 183 files using an independently pinned
+manifest and package digest. The real `git-sync --check-only` command must
+stop in the standalone image without host approval. Only the Level 0 source
+clone on the approved Mac may start a fleet run. A second fixture creates synthetic history to test cloning, a
 fast-forward and refusal on local changes or a wrong digest. Both tests
 must pass. Stop before activation on any error.
 
